@@ -12,6 +12,8 @@ myst:
 # Blocks and views
 
 The Volto add-on `@plone-collective/volto-techevent` registers these blocks, views and listing templates.
+The Aurora add-on `@plone-collective/aurora-techevent` offers the same components, with the same data.
+See {doc}`components` for each of them, side by side with its screenshots.
 
 ## Blocks
 

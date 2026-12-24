@@ -1,18 +1,12 @@
-name: Documentation Build
-
-# Fork of plone/meta/.github/workflows/docs-build.yml@2.x, adding artifact
-# upload so the built site can be deployed alongside Storybook by
-# tmp-docs-publish.yml. The `tmp-` prefix marks it as living here only until
-# plone/meta grows the same capability; keep the diff against upstream small.
+name: Documentation
 
 on:
   workflow_call:
     inputs:
       python-version:
-        # Upstream marks this required *and* gives it a default, which
-        # actionlint flags as unreachable. The caller always passes one.
         required: true
         type: string
+        default: '3.12'
       working-directory:
         type: string
         required: false
@@ -46,8 +40,6 @@ jobs:
       artifacts-name: ${{ steps.artifact-name.outputs.name }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
 
       - name: Setup uv
         uses: plone/meta/.github/actions/setup_uv@2.x
@@ -79,13 +71,13 @@ jobs:
       - name: Compute artifact name
         id: artifact-name
         shell: bash
-        # Artifact names may not contain "/", which branch names often do, so
-        # it is replaced. The branch reaches the script through the environment
-        # rather than an expression, so its text is never parsed as shell.
         env:
+          PREFIX: ${{ inputs.artifacts-name-prefix }}
           REF_NAME: ${{ github.ref_name }}
+        # Artifact names cannot contain "/", which branch names such as
+        # dependabot/github_actions/... do, so replace it with "-".
         run: |
-          echo "name=${{ inputs.artifacts-name-prefix }}-${REF_NAME//\//-}" >> "$GITHUB_OUTPUT"
+          echo "name=${PREFIX}-${REF_NAME//\//-}" >> "$GITHUB_OUTPUT"
 
       - name: Archive documentation artifacts
         if: ${{ inputs.artifacts-store }}
@@ -93,4 +85,3 @@ jobs:
         with:
           name: ${{ steps.artifact-name.outputs.name }}
           path: ${{ inputs.working-directory }}/_build/html
-          if-no-files-found: error

@@ -11,10 +11,27 @@ myst:
 
 # Install the add-on in an existing project
 
-This guide shows you how to add Tech Event Support for Plone to a Plone 6 project that already runs Volto.
-It assumes that you have a working project with the Plone backend and the Volto frontend.
+This guide shows you how to add Tech Event Support for Plone to a Plone 6 project.
+It assumes that you have a working Plone 6.2 backend.
+The frontend is one of two: Volto, with the Volto add-on, or Plone Aurora, with the Aurora add-on.
+Both frontends show the same content, so you can pick the one that fits your project.
 
-Supported versions are Plone 6.1 and 6.2, Python 3.11 to 3.14 (Python 3.14 requires Plone 6.2), and Volto 19.
+Supported versions are Plone 6.2 on Python 3.11 to 3.14, Volto 19.9, and Plone Aurora 1.0.0-alpha.39.
+
+## Choose the frontend
+
+| Volto | Aurora |
+|---|---|
+| ![The home page in Volto](../_static/screenshots/volto/home.png) | ![The home page in Aurora](../_static/screenshots/aurora/home.png) |
+
+| | Volto | Aurora |
+|---|---|---|
+| Frontend add-on | `@plone-collective/volto-techevent` | `@plone-collective/aurora-techevent` |
+| Built with | Semantic UI and the Volto block editor | Quanta and `@plone/components` |
+| Install with | `pnpm add` in the Volto project | `pnpm add` in the Aurora project |
+
+Install the backend in both cases.
+Then follow the section for your frontend.
 
 ## Install the backend add-on
 
@@ -38,7 +55,7 @@ ZCML changes only take effect after a restart.
 Then install the profile in the Plone site.
 In the Add-ons control panel, activate **Tech Event for Plone: Install**.
 
-## Install the frontend add-on
+## Install the Volto add-on
 
 Add the Volto add-on to your frontend project with `pnpm`.
 
@@ -58,6 +75,27 @@ Add the add-on to the `addons` list in the project's `package.json`.
 
 Your project also brings its own theme.
 See {doc}`configure-the-volto-add-on` for the theme that the add-on is tested with.
+
+## Install the Aurora add-on
+
+Add the Aurora add-on and the core package it needs to your Plone Aurora project with `pnpm`.
+
+```shell
+pnpm add @plone-collective/aurora-techevent @plone-collective/techevent
+```
+
+Then add the add-on to the `addons` list of the project's `registry.config.ts`, as the Aurora app of this project does.
+
+```typescript
+import { addons } from '@plone/aurora/registry.config';
+
+addons.push('@plone-collective/aurora-techevent');
+
+export { addons };
+```
+
+The Aurora add-on reads the same `@schedule` and `@sponsors` endpoints as the Volto add-on, so the content is the same.
+See {doc}`/reference/components` for the components that it offers.
 
 ## Check the installation
 

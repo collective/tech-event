@@ -7,7 +7,7 @@ export type SortableItemRenderProps = {
   /** The unique identifier of the item: its `@id`, else its position. */
   uid: string;
   /** The item itself. */
-  item: Record<string, any>;
+  item: Record<string, unknown>;
   /** The position of the item in the list, from zero. */
   index: number;
   /** Whether the item can move one position up. */
@@ -22,7 +22,7 @@ export type SortableItemRenderProps = {
 
 export type DndSortableListProps = {
   /** The items to order. Each should carry an `@id`, or its position is used. */
-  items: Array<Record<string, any>>;
+  items: Array<Record<string, unknown>>;
   /** Called with the position an item comes from and the one it goes to. */
   onMove: (from: number, to: number) => void;
   /** Whether the items can be moved at all. */
@@ -40,8 +40,10 @@ export type DndSortableListProps = {
  * @param index - The position of the item.
  * @returns Its `@id`, or its position when it has none.
  */
-export const sortableUid = (item: Record<string, any>, index: number): string =>
-  String(item['@id'] ?? index);
+export const sortableUid = (
+  item: Record<string, unknown>,
+  index: number,
+): string => String(item['@id'] ?? index);
 
 /**
  * The position an item lands on when it is dropped on the item `target`.

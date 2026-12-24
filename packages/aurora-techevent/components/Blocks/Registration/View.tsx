@@ -43,23 +43,17 @@ export const RegistrationBlockView: React.FC<BlockViewProps> = (props) => {
   // The page being shown is the root route's content: the block sits on it
   const root = useRouteLoaderData<RootLoaderData>('root');
   const page = (root?.content ?? props.properties) as
-    | (WithComponents & { '@id'?: string })
-    | undefined;
+    (WithComponents & { '@id'?: string }) | undefined;
   const eventRoot = toAppPath(useEventRoot(page));
   const [open, setOpen] = useState(false);
   const isLoggedIn = Boolean(root?.isAuthenticated);
-  const {
-    status,
-    loading,
-    error,
-    submitting,
-    submitError,
-    register,
-    cancel,
-  } = useRegistration(eventRoot, isLoggedIn);
+  const { status, loading, error, submitting, submitError, register, cancel } =
+    useRegistration(eventRoot, isLoggedIn);
   const Modal = registrationModalComponent();
 
-  const message = (text: string) => <p className="registration-message">{text}</p>;
+  const message = (text: string) => (
+    <p className="registration-message">{text}</p>
+  );
 
   const body = () => {
     if (loading && !status) {

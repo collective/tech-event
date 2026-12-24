@@ -44,4 +44,4 @@ If your theme changes the colors or the fonts, check these pages after you chang
 
 The Volto add-on lists the theme as a peer dependency.
 Install a version of the theme that satisfies that range.
-Use the same Volto version in the whole project, as the add-on targets Volto 19.
+Use the same Volto version in the whole project, as the add-on targets Volto 19.9.

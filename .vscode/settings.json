@@ -1,5 +1,5 @@
 {
-  "eslint.workingDirectories": ["./volto"],
+  "eslint.workingDirectories": ["./volto", "./aurora"],
   "stylelint.enable": true,
   "css.validate": false,
   "less.validate": false,
@@ -16,6 +16,7 @@
   "python-envs.workspaceSearchPaths": [
     ".venv"
   ],
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
   "python.terminal.activateEnvironment": true,
   "python.testing.pytestArgs": [
     "packages/collective-techevent/tests"

@@ -99,7 +99,12 @@ export async function cancelRegistration(
   this: EndpointClient,
   path: string,
 ): Promise<EndpointResponse<Registration>> {
-  return callEndpoint(this, 'POST', `${contentPath(path)}/@registration/cancel`, {});
+  return callEndpoint(
+    this,
+    'POST',
+    `${contentPath(path)}/@registration/cancel`,
+    {},
+  );
 }
 
 /** `POST <event>/@registration/verify`: confirm the email address with the emailed token. */
@@ -108,9 +113,14 @@ export async function verifyRegistration(
   path: string,
   token: string,
 ): Promise<EndpointResponse<Registration>> {
-  return callEndpoint(this, 'POST', `${contentPath(path)}/@registration/verify`, {
-    token,
-  });
+  return callEndpoint(
+    this,
+    'POST',
+    `${contentPath(path)}/@registration/verify`,
+    {
+      token,
+    },
+  );
 }
 
 /** `GET <attendees>/@attendees`: the registrations of an Attendees container. */

@@ -1,7 +1,13 @@
 import type { BlockViewProps } from '@plone/types';
 import { Container, Text } from '@plone/quanta';
-import type { SponsorBenefit, SponsorLevel } from '@plone-collective/techevent/types/sponsors';
-import { benefitValue, navLevels } from '@plone-collective/techevent/helpers/benefits';
+import type {
+  SponsorBenefit,
+  SponsorLevel,
+} from '@plone-collective/techevent/types/sponsors';
+import {
+  benefitValue,
+  navLevels,
+} from '@plone-collective/techevent/helpers/benefits';
 import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
 import { useSponsors } from '../../../hooks/useSponsors';
 import { translate } from '../../../helpers/i18n';
@@ -17,13 +23,19 @@ interface LevelComparisonData {
  */
 export function LevelComparisonView(props: BlockViewProps) {
   const data = (props.data ?? {}) as LevelComparisonData;
-  const { benefits, levels, loading } = useSponsors(getEventRoot(props.properties));
+  const { benefits, levels, loading } = useSponsors(
+    getEventRoot(props.properties),
+  );
   const displayLevels: SponsorLevel[] = navLevels(levels);
   const hasTable = benefits.length > 0 && displayLevels.length > 0;
 
   return (
-    <Container className={`block levelComparison ${props.className ?? ''}`.trim()}>
-      {data.title && <Container className="levelComparison title">{data.title}</Container>}
+    <Container
+      className={`block levelComparison ${props.className ?? ''}`.trim()}
+    >
+      {data.title && (
+        <Container className="levelComparison title">{data.title}</Container>
+      )}
       {loading && <Text>{translate('Loading…')}</Text>}
       {hasTable && (
         <Container className="levelComparison tableContainer">
@@ -54,7 +66,9 @@ export function LevelComparisonView(props: BlockViewProps) {
                   </td>
                   {displayLevels.map((level) => (
                     <td key={level.id} className="benefitValue cell level">
-                      <span className="value">{benefitValue(benefit, level.id)}</span>
+                      <span className="value">
+                        {benefitValue(benefit, level.id)}
+                      </span>
                     </td>
                   ))}
                 </tr>

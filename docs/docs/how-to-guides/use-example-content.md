@@ -29,9 +29,13 @@ EXAMPLE_CONTENT=0 make backend-create-site
 
 ## Load the demo profile in an existing site
 
-The example content is a separate profile.
-Apply it with the `portal_setup` tool, using the profile id `profile-collective.techevent:demo`.
-The profile is titled **Tech Event for Plone: Demo content** in the profile list.
+The example content is a separate package, `demo`, with one profile for each frontend.
+Apply the profile of your frontend with the `portal_setup` tool:
+
+- `profile-demo:volto`, titled **Tech Event demo: Volto content**, for the Volto frontend;
+- `profile-demo:aurora`, titled **Tech Event demo: Aurora content**, for the Aurora frontend.
+
+Each profile creates the example pages of its frontend.
 
 ```{warning}
 The demo profile adds content to the site.
@@ -45,7 +49,7 @@ To update it with the content of your development site, run the following target
 It overwrites the example content that the package ships, so review the changes before you commit them.
 
 ```shell
-make backend-update-example-content
+make -C backend update-example-content
 ```
 
 ## Remove the example content

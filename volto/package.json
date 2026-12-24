@@ -58,7 +58,6 @@
     "onlyBuiltDependencies": [
       "core-js",
       "core-js-pure",
-      "cypress",
       "es5-ext",
       "esbuild",
       "lightningcss-cli",

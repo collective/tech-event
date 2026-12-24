@@ -135,9 +135,10 @@ def create_aurora_content(portal_setup: SetupTool) -> None:
 
 
 def create_aurora_site(portal_setup: SetupTool) -> None:
-    """Create the example content of the Aurora profile: the example pages
-    and the registration desk, then their Plate documents. The Aurora and
-    Volto profiles are alternatives: apply one of them to a site.
+    """Create the example content of the Aurora profile: the example pages,
+    then their Plate documents. The Aurora and Volto profiles are alternatives:
+    apply one of them to a site. The registration desk is the `registration`
+    profile, which applies to either.
 
     :param portal_setup: The GenericSetup tool.
     """
@@ -146,8 +147,7 @@ def create_aurora_site(portal_setup: SetupTool) -> None:
 
 
 def create_example_content(portal_setup: SetupTool) -> None:
-    """Import content available at the examplecontent folder, and the
-    registration desk of the demo event.
+    """Import content available at the examplecontent folder.
 
     :param portal_setup: The GenericSetup tool (unused).
     """
@@ -155,4 +155,13 @@ def create_example_content(portal_setup: SetupTool) -> None:
     importer = importers.get_importer(portal)
     for line in importer.import_site(EXAMPLE_CONTENT_FOLDER):
         logger.info(line)
-    create_attendees(portal)
+
+
+def create_registration_desk(portal_setup: SetupTool) -> None:
+    """Create the registration desk of the demo event, for the `registration`
+    profile. Tests of the add-on apply the demo content without it: its
+    Attendees desk would block the tests that create their own.
+
+    :param portal_setup: The GenericSetup tool (unused).
+    """
+    create_attendees(api.portal.get())

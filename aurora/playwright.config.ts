@@ -1,9 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Acceptance tests run against the demo backend (`make backend-start`, on the
+// Acceptance tests run against the demo backend (`make acceptance-backend-start`, on the
 // port of PLONE_API_PATH) and a running Aurora frontend (FRONTEND_URL, by
-// default the Aurora dev server on port 5195, which the repository's
-// `make aurora-start` starts with PLONE_API_PATH set to the same backend).
+// default the Aurora production server on port 3000, which the repository's
+// `make acceptance-frontend-prod-start` starts with PLONE_API_PATH set to the same backend).
 export default defineConfig({
   testDir: 'acceptance/tests',
   testMatch: ['**/*.{spec,test}.{ts,tsx}'],
@@ -17,7 +17,7 @@ export default defineConfig({
     timeout: 10_000,
   },
   use: {
-    baseURL: process.env.FRONTEND_URL || 'http://localhost:5195',
+    baseURL: process.env.FRONTEND_URL || 'http://localhost:3000',
     trace: 'retain-on-failure',
   },
   projects: [

@@ -3,9 +3,18 @@
 `collective.techevent` is a Plone add-on for building tech event sites: conferences, symposiums and seminars.
 It provides the content types, the behaviors, the vocabularies and the REST endpoints that a tech event needs.
 
-The add-on is designed to be used with the Volto add-on [@plone-collective/volto-techevent](https://www.npmjs.com/package/@plone-collective/volto-techevent), which provides the user interface.
+The add-on is designed to be used with one of the two frontends that show the event:
 
-Read the documentation at [collective.github.io/tech-event](https://collective.github.io/tech-event/).
+-   [@plone-collective/volto-techevent](https://www.npmjs.com/package/@plone-collective/volto-techevent), the Volto add-on.
+-   [@plone-collective/aurora-techevent](https://www.npmjs.com/package/@plone-collective/aurora-techevent), the Plone Aurora add-on, which offers the same components and the same data.
+
+The two frontends show the same content, so you choose the one that fits your project.
+
+| Volto | Aurora |
+|---|---|
+| ![A session in Volto](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/volto/talk.png) | ![A session in Aurora](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/aurora/talk.png) |
+
+Read the documentation at [collective.github.io/tech-event](https://collective.github.io/tech-event/), which shows every component of both frontends side by side.
 
 ## Features
 
@@ -42,25 +51,33 @@ If your project loads its ZCML explicitly, add the include to your configuration
 Restart the backend after you install the package.
 
 Then install the profile **Tech Event for Plone: Install** in the Add-ons control panel of the Plone site.
-The profile **Tech Event for Plone: Demo content** adds example content, which is useful to explore the add-on.
+The demo package adds example content, which is useful to explore the add-on.
+It has one profile for each frontend: **Tech Event demo: Volto content** and **Tech Event demo: Aurora content**.
+The demo package is not installed with this package: it lives in the backend app of the repository.
 
 ## Frontend
 
-Install the Volto add-on in your frontend project, with pnpm.
+Install the frontend add-on that your project uses.
+The Volto add-on needs the Volto theme of your project, and it is tested with `@kitconcept/volto-light-theme` version 8.0.0.
+
+Volto, with the Volto add-on:
 
 ```shell
 pnpm add @plone-collective/volto-techevent
 ```
 
-Your project also brings its own Volto theme.
-The add-on is tested with `@kitconcept/volto-light-theme` version 8.0.0.
+Plone Aurora, with the Aurora add-on and the core package that both frontends share:
+
+```shell
+pnpm add @plone-collective/aurora-techevent @plone-collective/techevent
+```
 
 ## Documentation
 
 -   [Concepts](https://collective.github.io/tech-event/concepts/): how an event site is built.
 -   [Tutorial](https://collective.github.io/tech-event/tutorials/first-event.html): create your first event.
 -   [How-to guides](https://collective.github.io/tech-event/how-to-guides/): install, configure and run an event.
--   [Reference](https://collective.github.io/tech-event/reference/): content types, behaviors, endpoints and settings.
+-   [Reference](https://collective.github.io/tech-event/reference/): content types, behaviors, endpoints, settings and the components of both frontends.
 
 ## Contribute
 
@@ -68,7 +85,7 @@ The add-on is tested with `@kitconcept/volto-light-theme` version 8.0.0.
 -   [Source code](https://github.com/collective/tech-event)
 
 To set up a development environment, clone the repository and run `make install` in the root of the repository.
-Run `make test` in the `backend` folder to run the tests.
+Run `make backend-test` in the root of the repository to run the tests of the backend.
 
 ## License
 

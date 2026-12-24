@@ -55,9 +55,7 @@ export const AttendeeView: React.FC = () => {
                 <span className="attendee-email-status">
                   (
                   {translate(
-                    email_verified
-                      ? 'Email confirmed'
-                      : 'Email not confirmed',
+                    email_verified ? 'Email confirmed' : 'Email not confirmed',
                   )}
                   )
                 </span>

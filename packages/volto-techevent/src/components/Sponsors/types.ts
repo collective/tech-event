@@ -17,7 +17,10 @@ export type SponsorsSchemaArgs = {
 export type SponsorsStyles = Record<string, any>;
 
 /** A sponsor as the tile receives it: the API may send an `id` beside `@id`. */
-export type SponsorTileItem = SponsorInfo & { id?: string };
+export type SponsorTileItem = SponsorInfo & {
+  id?: string;
+  image?: { download: string };
+};
 
 /** The data of the sponsor level block. */
 export type SponsorLevelBlockData = BlocksFormData & {

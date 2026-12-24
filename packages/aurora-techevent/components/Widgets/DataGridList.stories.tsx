@@ -8,7 +8,9 @@ const schema: DataGridListProps['schema'] = {
   items: {
     title: 'Step',
     addMessage: 'Add step',
-    fieldsets: [{ id: 'default', title: 'Default', fields: ['title', 'level'] }],
+    fieldsets: [
+      { id: 'default', title: 'Default', fields: ['title', 'level'] },
+    ],
     properties: {
       title: { title: 'Title', type: 'string' },
       level: {

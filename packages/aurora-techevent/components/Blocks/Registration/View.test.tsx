@@ -1,5 +1,19 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import { useRouteLoaderData } from 'react-router';
 import config from '@plone/registry';
 import type { BlockViewProps } from '@plone/types';
@@ -26,7 +40,9 @@ const properties = {
   },
 } as never;
 
-const status = (overrides: Partial<RegistrationStatus> = {}): RegistrationStatus => ({
+const status = (
+  overrides: Partial<RegistrationStatus> = {},
+): RegistrationStatus => ({
   '@id': `${EVENT}/attendees`,
   state: 'open',
   open: true,
@@ -60,7 +76,9 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
-  vi.mocked(useRouteLoaderData).mockReturnValue({ isAuthenticated: false } as never);
+  vi.mocked(useRouteLoaderData).mockReturnValue({
+    isAuthenticated: false,
+  } as never);
 });
 
 afterEach(() => {
@@ -81,15 +99,25 @@ describe('RegistrationBlockView', () => {
     render(<RegistrationBlockView {...props({ title: 'Join us' })} />);
     fireEvent.click(await screen.findByRole('button', { name: 'Register' }));
     const dialog = await screen.findByRole('dialog', { name: 'Join us' });
-    expect(within(dialog).getByRole('textbox', { name: 'First name' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('textbox', { name: 'Last name' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('textbox', { name: 'Email' })).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('textbox', { name: 'First name' }),
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('textbox', { name: 'Last name' }),
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('textbox', { name: 'Email' }),
+    ).toBeInTheDocument();
   });
 
   it('uses the button label of the block', async () => {
     vi.stubGlobal('fetch', answerStatus(status()));
-    render(<RegistrationBlockView {...props({ buttonLabel: 'Sign up now' })} />);
-    expect(await screen.findByRole('button', { name: 'Sign up now' })).toBeInTheDocument();
+    render(
+      <RegistrationBlockView {...props({ buttonLabel: 'Sign up now' })} />,
+    );
+    expect(
+      await screen.findByRole('button', { name: 'Sign up now' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the registration of the user, when there is one', async () => {
@@ -113,12 +141,17 @@ describe('RegistrationBlockView', () => {
     fireEvent.click(
       await screen.findByRole('button', { name: 'Your registration' }),
     );
-    const dialog = await screen.findByRole('dialog', { name: 'Your registration' });
+    const dialog = await screen.findByRole('dialog', {
+      name: 'Your registration',
+    });
     expect(within(dialog).getByText('ABC123')).toBeInTheDocument();
   });
 
   it('says that registration is not open, and why', async () => {
-    vi.stubGlobal('fetch', answerStatus(status({ open: false, expired: true })));
+    vi.stubGlobal(
+      'fetch',
+      answerStatus(status({ open: false, expired: true })),
+    );
     render(<RegistrationBlockView {...props()} />);
     expect(
       await screen.findByText('The registration deadline has passed.'),
@@ -132,7 +165,9 @@ describe('RegistrationBlockView', () => {
       answerStatus(status({ requires_ticket: true, tickets: [] })),
     );
     render(<RegistrationBlockView {...props()} />);
-    expect(await screen.findByText('No tickets are available.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('No tickets are available.'),
+    ).toBeInTheDocument();
   });
 
   it('tells a visitor to log in, without a link, when anonymous registration is off', async () => {
@@ -149,19 +184,25 @@ describe('RegistrationBlockView', () => {
   });
 
   it('offers the form to a logged-in visitor when anonymous registration is off', async () => {
-    vi.mocked(useRouteLoaderData).mockReturnValue({ isAuthenticated: true } as never);
+    vi.mocked(useRouteLoaderData).mockReturnValue({
+      isAuthenticated: true,
+    } as never);
     vi.stubGlobal(
       'fetch',
       answerStatus(status({ allow_anonymous_registration: false })),
     );
     render(<RegistrationBlockView {...props()} />);
-    expect(await screen.findByRole('button', { name: 'Register' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Register' }),
+    ).toBeInTheDocument();
   });
 
   it('shows nothing when the event has no registration', async () => {
     vi.stubGlobal('fetch', answerStatus(404));
     const { container } = render(<RegistrationBlockView {...props()} />);
-    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument(),
+    );
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -173,14 +214,20 @@ describe('RegistrationBlockView', () => {
 
   it('renders nothing without an event', () => {
     const fetchMock = vi.fn(
-      async () => new Response(JSON.stringify({ eventRoot: '' }), { status: 200 }),
+      async () =>
+        new Response(JSON.stringify({ eventRoot: '' }), { status: 200 }),
     );
     vi.stubGlobal('fetch', fetchMock);
-    const emptyProps = { data: {}, properties: {} } as unknown as BlockViewProps;
+    const emptyProps = {
+      data: {},
+      properties: {},
+    } as unknown as BlockViewProps;
     const { container } = render(<RegistrationBlockView {...emptyProps} />);
     expect(container).toBeEmptyDOMElement();
     // Only the event root of the page is asked for, never the registration
     const urls = fetchMock.mock.calls.map(([url]) => String(url));
-    expect(urls.every((url) => url.includes('@techevent-event-root'))).toBe(true);
+    expect(urls.every((url) => url.includes('@techevent-event-root'))).toBe(
+      true,
+    );
   });
 });

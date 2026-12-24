@@ -109,7 +109,9 @@ export const ManageRegistrations: React.FC<ManageRegistrationsProps> = ({
       } catch (failure) {
         if (signal?.aborted) return;
         setData(null);
-        setErrorStatus(failure instanceof RequestFailure ? failure.status : null);
+        setErrorStatus(
+          failure instanceof RequestFailure ? failure.status : null,
+        );
         setError(failure instanceof Error ? failure.message : String(failure));
       } finally {
         if (!signal?.aborted) setLoading(false);
@@ -129,7 +131,10 @@ export const ManageRegistrations: React.FC<ManageRegistrationsProps> = ({
     try {
       await requestJSON(
         'POST',
-        resourceUrl(REGISTRATION_ROUTES.transition, toAppPath(item['@id'] ?? '')),
+        resourceUrl(
+          REGISTRATION_ROUTES.transition,
+          toAppPath(item['@id'] ?? ''),
+        ),
         { transition: transitionId },
       );
     } catch (failure) {
@@ -152,7 +157,9 @@ export const ManageRegistrations: React.FC<ManageRegistrationsProps> = ({
     return (
       <Container className="manage-registrations">
         <Heading level={1}>{title}</Heading>
-        <p role="alert">{translate('This event does not take registrations.')}</p>
+        <p role="alert">
+          {translate('This event does not take registrations.')}
+        </p>
       </Container>
     );
   }
@@ -198,14 +205,20 @@ export const ManageRegistrations: React.FC<ManageRegistrationsProps> = ({
           )}
         </p>
       )}
-      {data && !data.expired && <RegistrationDeadline closesAt={data.closes_at} />}
+      {data && !data.expired && (
+        <RegistrationDeadline closesAt={data.closes_at} />
+      )}
       {error && (
         <p role="alert" className="registration-error">
           {error}
         </p>
       )}
       {data && (
-        <div className="attendees-filter" role="group" aria-label={translate('Attendees')}>
+        <div
+          className="attendees-filter"
+          role="group"
+          aria-label={translate('Attendees')}
+        >
           {filterButton('all', translate('All'), '', total)}
           {STATES.map((state) =>
             filterButton(

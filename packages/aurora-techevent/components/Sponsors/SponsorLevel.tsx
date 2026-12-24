@@ -11,7 +11,11 @@ export interface SponsorLevelProps {
 }
 
 /** The sponsors of one level, under the level's title. */
-export function SponsorLevel({ item, title = '', align = 'left' }: SponsorLevelProps) {
+export function SponsorLevel({
+  item,
+  title = '',
+  align = 'left',
+}: SponsorLevelProps) {
   const heading = title || item.title;
   return (
     <Container className={`sponsorLevel ${item.id}`}>

@@ -18,7 +18,11 @@ const fill = (label: string, value: string) =>
 describe('validateRegistration', () => {
   it('asks for both names and a valid email', () => {
     expect(
-      validateRegistration({ first_name: ' ', last_name: '', email: 'ada' }, '', false),
+      validateRegistration(
+        { first_name: ' ', last_name: '', email: 'ada' },
+        '',
+        false,
+      ),
     ).toEqual({
       first_name: 'Enter your first name.',
       last_name: 'Enter your last name.',
@@ -49,14 +53,24 @@ describe('RegistrationForm', () => {
   it('labels each field, and fills in the defaults of a logged-in user', () => {
     render(
       <RegistrationForm
-        defaults={{ first_name: 'Ada', last_name: 'Lovelace', email: 'ada@example.org' }}
+        defaults={{
+          first_name: 'Ada',
+          last_name: 'Lovelace',
+          email: 'ada@example.org',
+        }}
         tickets={[]}
         onSubmit={vi.fn()}
       />,
     );
-    expect(screen.getByRole('textbox', { name: 'First name' })).toHaveValue('Ada');
-    expect(screen.getByRole('textbox', { name: 'Last name' })).toHaveValue('Lovelace');
-    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveValue('ada@example.org');
+    expect(screen.getByRole('textbox', { name: 'First name' })).toHaveValue(
+      'Ada',
+    );
+    expect(screen.getByRole('textbox', { name: 'Last name' })).toHaveValue(
+      'Lovelace',
+    );
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveValue(
+      'ada@example.org',
+    );
     expect(screen.getByRole('textbox', { name: 'Email' })).toBeRequired();
   });
 
@@ -97,7 +111,10 @@ describe('RegistrationForm', () => {
     const onSubmit = vi.fn();
     render(
       <RegistrationForm
-        tickets={[ticket('t1', 'Early bird', 'Until June'), ticket('t2', 'Regular')]}
+        tickets={[
+          ticket('t1', 'Early bird', 'Until June'),
+          ticket('t2', 'Regular'),
+        ]}
         onSubmit={onSubmit}
       />,
     );
@@ -107,18 +124,27 @@ describe('RegistrationForm', () => {
     fill('Last name', 'Lovelace');
     fill('Email', 'ada@example.org');
     fireEvent.click(screen.getByRole('button', { name: 'Register' }));
-    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ ticket: 't1' }));
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ ticket: 't1' }),
+    );
   });
 
   it('takes the only ticket without asking', () => {
     const onSubmit = vi.fn();
-    render(<RegistrationForm tickets={[ticket('only', 'Free')]} onSubmit={onSubmit} />);
+    render(
+      <RegistrationForm
+        tickets={[ticket('only', 'Free')]}
+        onSubmit={onSubmit}
+      />,
+    );
     expect(screen.queryByRole('radiogroup')).not.toBeInTheDocument();
     fill('First name', 'Ada');
     fill('Last name', 'Lovelace');
     fill('Email', 'ada@example.org');
     fireEvent.click(screen.getByRole('button', { name: 'Register' }));
-    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ ticket: 'only' }));
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ ticket: 'only' }),
+    );
   });
 
   it('shows the error of a refused registration, and waits while sending', () => {
@@ -130,7 +156,9 @@ describe('RegistrationForm', () => {
         onSubmit={vi.fn()}
       />,
     );
-    expect(screen.getByRole('alert')).toHaveTextContent('The registration is not open.');
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'The registration is not open.',
+    );
     expect(screen.getByRole('button', { name: 'Register' })).toBeDisabled();
   });
 });

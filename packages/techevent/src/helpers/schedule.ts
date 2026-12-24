@@ -1,4 +1,4 @@
-import { slotIconKey } from './icons.js';
+import { slotIconKey } from './icons';
 import type {
   ScheduleRoom,
   ScheduleSlot,

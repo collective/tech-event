@@ -16,7 +16,13 @@ function DrawnIcons() {
       {Object.entries(DRAWN_ICONS).map(([key, Icon]) => (
         <figure
           key={key}
-          style={{ margin: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}
+          style={{
+            margin: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '0.5rem',
+          }}
         >
           <Icon width={96} height={96} aria-hidden="true" />
           <figcaption style={{ fontFamily: 'monospace', fontSize: '0.875rem' }}>

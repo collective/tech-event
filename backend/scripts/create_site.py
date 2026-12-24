@@ -70,5 +70,6 @@ if site_id not in app.objectIds():
 
     if EXAMPLE_CONTENT:
         portal_setup.runAllImportStepsFromProfile("profile-demo:volto")
+        portal_setup.runAllImportStepsFromProfile("profile-demo:registration")
         transaction.commit()
     app._p_jar.sync()

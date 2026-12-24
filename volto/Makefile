@@ -24,7 +24,7 @@ REPOSITORY_SETTINGS := $(shell uvx --prerelease=allow --from "repoplone>=2.0.0a5
 DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
 DOCKER_IMAGE_ACCEPTANCE=plone/server-acceptance:${PLONE_VERSION}
 
-ADDON_NAME := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.frontend.name')
+ADDON_NAME := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.packages[] | select(.type == "node-volto") | .name')
 IMAGE_NAME_PREFIX := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.container_images_prefix')
 IMAGE_NAME_SEPARATOR := -
 IMAGE_NAME_PREFIX_WITH_SEPARATOR := $(IMAGE_NAME_PREFIX)$(IMAGE_NAME_SEPARATOR)
@@ -65,7 +65,7 @@ start: ## Starts Volto, allowing reloading of the add-on during development
 	pnpm start
 
 .PHONY: build
-build: ## Build a production bundle for distribution of the project with the add-on
+build: build-deps ## Build a production bundle for distribution of the project with the add-on
 	pnpm build
 
 core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
@@ -148,11 +148,15 @@ acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
 
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	docker run -it --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start
 
 .PHONY: ci-acceptance-backend-start
 ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
-	docker run -i --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start
+
+.PHONY: install-acceptance
+install-acceptance: ## Install the Playwright browsers used by the acceptance tests
+	pnpm exec playwright install --with-deps chromium
 
 .PHONY: acceptance-test
 acceptance-test: ## Start Playwright in interactive UI mode
@@ -163,5 +167,5 @@ ci-acceptance-test: ## Run Playwright tests in headless mode for CI
 	CI=1 pnpm exec playwright test
 
 .PHONY: build-image
-build-image:  ## Build Docker Image
-	@DOCKER_BUILDKIT=1 docker build . -t $(IMAGE_NAME):$(IMAGE_TAG) -f Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
+build-image:  ## Build Docker Image, from the root of the repository
+	@DOCKER_BUILDKIT=1 docker build .. -t $(IMAGE_NAME):$(IMAGE_TAG) -f volto/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)

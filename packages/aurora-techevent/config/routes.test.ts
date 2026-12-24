@@ -14,7 +14,9 @@ function registeredRoutes() {
 
 describe('installRoutes', () => {
   it('registers the resource routes under single-@ names, with a catch-all child', () => {
-    const resources = registeredRoutes().filter((entry) => entry.type === 'prefix');
+    const resources = registeredRoutes().filter(
+      (entry) => entry.type === 'prefix',
+    );
     expect(resources.map((entry) => entry.path)).toEqual([
       '@techevent-registration',
       '@techevent-registration-cancel',

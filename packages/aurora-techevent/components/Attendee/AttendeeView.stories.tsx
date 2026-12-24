@@ -31,7 +31,9 @@ export const Default: Story = {};
 /** The email address of the registration is not confirmed yet. */
 export const EmailNotConfirmed: Story = {
   parameters: {
-    root: { content: { ...attendee, email_verified: false, review_state: 'pending' } },
+    root: {
+      content: { ...attendee, email_verified: false, review_state: 'pending' },
+    },
   },
 };
 

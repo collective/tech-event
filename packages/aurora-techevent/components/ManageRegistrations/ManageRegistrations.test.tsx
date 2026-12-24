@@ -1,12 +1,24 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import config from '@plone/registry';
 import type { AttendeesListing } from '@plone-collective/techevent/types/registration';
-import { ManageRegistrations, matches, TRANSITIONS } from './ManageRegistrations';
+import {
+  ManageRegistrations,
+  matches,
+  TRANSITIONS,
+} from './ManageRegistrations';
 
 const BASE = 'http://localhost:8080/Plone/event/attendees';
 
-const listing = (overrides: Partial<AttendeesListing> = {}): AttendeesListing => ({
+const listing = (
+  overrides: Partial<AttendeesListing> = {},
+): AttendeesListing => ({
   '@id': BASE,
   state: 'open',
   open: true,
@@ -87,14 +99,20 @@ describe('ManageRegistrations', () => {
     vi.stubGlobal('fetch', fetchMock);
     render(<ManageRegistrations container="/event/attendees" />);
 
-    expect(await screen.findByRole('grid', { name: 'Attendees' })).toBeInTheDocument();
-    expect(fetchMock.mock.calls[0][0]).toBe('/@techevent-attendees/event/attendees');
+    expect(
+      await screen.findByRole('grid', { name: 'Attendees' }),
+    ).toBeInTheDocument();
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      '/@techevent-attendees/event/attendees',
+    );
     expect(screen.getByRole('link', { name: 'ABC123' })).toHaveAttribute(
       'href',
       '/event/attendees/ada',
     );
     expect(screen.getByRole('button', { name: 'All (2)' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Pending \(1\)/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Pending \(1\)/ }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute(
       'href',
       '/event/attendees',
@@ -114,10 +132,9 @@ describe('ManageRegistrations', () => {
         expect.anything(),
       ),
     );
-    expect(screen.getByRole('button', { name: /Pending \(1\)/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(
+      screen.getByRole('button', { name: /Pending \(1\)/ }),
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('searches by name, email or code', async () => {
@@ -125,9 +142,12 @@ describe('ManageRegistrations', () => {
     render(<ManageRegistrations container="/event/attendees" />);
     await screen.findByRole('grid', { name: 'Attendees' });
 
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search by name, email or code' }), {
-      target: { value: 'grace' },
-    });
+    fireEvent.change(
+      screen.getByRole('searchbox', { name: 'Search by name, email or code' }),
+      {
+        target: { value: 'grace' },
+      },
+    );
     const table = screen.getByRole('grid', { name: 'Attendees' });
     expect(within(table).getByText('Grace Hopper')).toBeInTheDocument();
     expect(within(table).queryByText('Ada Lovelace')).not.toBeInTheDocument();
@@ -139,16 +159,24 @@ describe('ManageRegistrations', () => {
     render(<ManageRegistrations container="/event/attendees" />);
     await screen.findByRole('grid', { name: 'Attendees' });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Confirm Ada Lovelace' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Confirm Ada Lovelace' }),
+    );
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(
         '/@techevent-transition/event/attendees/ada',
         expect.objectContaining({ method: 'POST' }),
       ),
     );
-    const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST');
-    expect(JSON.parse(String(post?.[1]?.body))).toEqual({ transition: 'confirm' });
-    await waitFor(() => expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(3));
+    const post = fetchMock.mock.calls.find(
+      ([, init]) => init?.method === 'POST',
+    );
+    expect(JSON.parse(String(post?.[1]?.body))).toEqual({
+      transition: 'confirm',
+    });
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(3),
+    );
   });
 
   it('offers no transitions without the permission to review', async () => {
@@ -161,8 +189,14 @@ describe('ManageRegistrations', () => {
   });
 
   it('offers the transitions of each state', () => {
-    expect(TRANSITIONS.pending.map(({ id }) => id)).toEqual(['confirm', 'cancel']);
-    expect(TRANSITIONS.registered.map(({ id }) => id)).toEqual(['check_in', 'cancel']);
+    expect(TRANSITIONS.pending.map(({ id }) => id)).toEqual([
+      'confirm',
+      'cancel',
+    ]);
+    expect(TRANSITIONS.registered.map(({ id }) => id)).toEqual([
+      'check_in',
+      'cancel',
+    ]);
     expect(TRANSITIONS.attended.map(({ id }) => id)).toEqual(['undo_check_in']);
     expect(TRANSITIONS.cancelled.map(({ id }) => id)).toEqual(['revert']);
   });
@@ -179,7 +213,9 @@ describe('ManageRegistrations', () => {
     vi.stubGlobal('fetch', answer(403));
     render(<ManageRegistrations container="/event/attendees" />);
     expect(
-      await screen.findByText('You are not allowed to manage these registrations.'),
+      await screen.findByText(
+        'You are not allowed to manage these registrations.',
+      ),
     ).toBeInTheDocument();
   });
 });

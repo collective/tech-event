@@ -14,7 +14,9 @@ import { contentTypeIcons } from '../helpers/icons';
  * @returns The same configuration.
  */
 export default function install(config: ConfigType) {
-  const languages = new Set<string>(config.settings.supportedLanguages ?? ['en']);
+  const languages = new Set<string>(
+    config.settings.supportedLanguages ?? ['en'],
+  );
   languages.add('pt-BR');
   config.settings.supportedLanguages = [...languages];
   // The registry types the icons as Volto's SVG files; these are React components

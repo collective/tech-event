@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getEventRootOf } from './index';
 
-const client = { config: { apiPath: 'http://localhost:8080/Plone', token: null } };
+const client = {
+  config: { apiPath: 'http://localhost:8080/Plone', token: null },
+};
 const root = 'http://localhost:8080/Plone/event';
 
 afterEach(() => {

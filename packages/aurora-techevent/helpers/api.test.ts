@@ -60,14 +60,18 @@ describe('requestJSON', () => {
   });
 
   it('posts a JSON body and reads the JSON answer', async () => {
-    const fetchMock = vi.fn(async () =>
-      new Response(JSON.stringify({ code: 'ABC' }), { status: 201 }),
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ code: 'ABC' }), { status: 201 }),
     );
     vi.stubGlobal('fetch', fetchMock);
     const data = await requestJSON('POST', '/@techevent-registration/event', {
       email: 'a@b.org',
     });
-    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
     expect(url).toBe('/@techevent-registration/event');
     expect(init.method).toBe('POST');
     expect(init.headers).toMatchObject({ 'Content-Type': 'application/json' });
@@ -79,7 +83,10 @@ describe('requestJSON', () => {
     const fetchMock = vi.fn(async () => new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
     await requestJSON('GET', '/@techevent-attendees/event');
-    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const [, init] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
     expect(init.body).toBeUndefined();
     expect(init.headers).not.toHaveProperty('Content-Type');
   });
@@ -87,8 +94,11 @@ describe('requestJSON', () => {
   it('throws the message and the status of an error answer', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () =>
-        new Response(JSON.stringify({ message: 'Token expired' }), { status: 400 }),
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ message: 'Token expired' }), {
+            status: 400,
+          }),
       ),
     );
     const failure = await requestJSON('POST', '/x').catch((error) => error);
@@ -97,7 +107,10 @@ describe('requestJSON', () => {
   });
 
   it('falls back to the status text when the answer has no message', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>', { status: 502 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('<html>', { status: 502 })),
+    );
     const failure = await requestJSON('GET', '/x').catch((error) => error);
     expect(failure).toMatchObject({ status: 502 });
     expect((failure as Error).message).toMatch(/^502/);

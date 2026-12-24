@@ -27,5 +27,7 @@ export const Default: Story = {};
 
 /** The table with its own heading for the benefits column. */
 export const WithTableTitle: Story = {
-  args: blockProps({ data: { title: 'Compare the levels', tableTitle: 'Benefit' } }),
+  args: blockProps({
+    data: { title: 'Compare the levels', tableTitle: 'Benefit' },
+  }),
 };

@@ -12,7 +12,11 @@ const meta = {
   title: 'Aurora add-on/Registration Form',
   component: RegistrationForm,
   args: {
-    defaults: { first_name: 'Ada', last_name: 'Lovelace', email: 'ada@example.org' },
+    defaults: {
+      first_name: 'Ada',
+      last_name: 'Lovelace',
+      email: 'ada@example.org',
+    },
     tickets: [EARLY_TICKET],
     onSubmit: noop,
   },

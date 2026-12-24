@@ -22,4 +22,13 @@
       post_handler=".setuphandlers.create_aurora_site"
       />
 
+  <genericsetup:registerProfile
+      name="registration"
+      title="Tech Event demo: registration desk"
+      description="Create the registration desk of the demo event, open for anonymous registration. Apply it with a demo profile, after it."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/registration"
+      post_handler=".setuphandlers.create_registration_desk"
+      />
+
 </configure>

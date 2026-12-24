@@ -7,7 +7,10 @@ import config from '@plone/registry';
  * @returns The parsed JSON body.
  * @throws When the backend answers with an HTTP error.
  */
-export async function fetchJSON<T>(url: string, signal?: AbortSignal): Promise<T> {
+export async function fetchJSON<T>(
+  url: string,
+  signal?: AbortSignal,
+): Promise<T> {
   const response = await fetch(url, {
     headers: { Accept: 'application/json' },
     signal,

@@ -7,7 +7,9 @@ const meta = {
   component: SessionGridItem,
   // The tile reads the event settings of the page it sits in, from the root data.
   parameters: {
-    root: { content: { '@id': `${EVENT_ROOT}/programme`, ...withEventSettings } },
+    root: {
+      content: { '@id': `${EVENT_ROOT}/programme`, ...withEventSettings },
+    },
   },
   decorators: [
     (Story) => (

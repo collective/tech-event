@@ -34,7 +34,10 @@ export function useSchedule(eventRoot: string): ScheduleState {
     }
     const controller = new AbortController();
     setState((previous) => ({ ...previous, loading: true, error: null }));
-    fetchJSON<ScheduleActionResult>(scheduleEndpoint(eventRoot), controller.signal)
+    fetchJSON<ScheduleActionResult>(
+      scheduleEndpoint(eventRoot),
+      controller.signal,
+    )
       .then((data) =>
         setState({ days: data.items ?? [], loading: false, error: null }),
       )

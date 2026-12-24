@@ -27,7 +27,7 @@ LABEL maintainer="PloneGov-BR <gov@plone.org.br>" \
       org.label-schema.vendor="PloneGov-BR"
 
 ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,collective.techevent,demo"
-ENV APPLY_PROFILES="collective.techevent:default,demo:volto"
+ENV APPLY_PROFILES="collective.techevent:default,demo:volto,demo:registration"
 
 # Copy /app from builder
 COPY --from=builder /app /app

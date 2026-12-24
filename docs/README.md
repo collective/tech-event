@@ -5,10 +5,12 @@ It is built with the [Plone Sphinx Theme](https://github.com/plone/plone-sphinx-
 
 The documentation is published at [collective.github.io/tech-event](https://collective.github.io/tech-event/).
 
+The documentation has no environment of its own.
+Its requirements are in `requirements.txt`, and they are installed into the root `.venv` of the repository, the environment that the backend uses.
+
 ## Prerequisites
 
--   [uv](https://docs.astral.sh/uv/) manages the Python version and the dependencies of the documentation.
-    The documentation requires Python 3.14.
+-   [uv](https://docs.astral.sh/uv/) installs the requirements and creates the root `.venv`.
 
 Install uv with the following command, or follow the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/).
 
@@ -18,8 +20,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 ## Install the toolchain
 
-The documentation depends on the backend package `collective.techevent`, installed in editable mode from `../backend`.
-Install the toolchain with the following command, run from this folder or from the root of the repository.
+Install the requirements from this folder or from the root of the repository.
 
 ```shell
 make install
@@ -29,20 +30,14 @@ From the root of the repository, the equivalent command is `make docs-install`.
 
 ## Build the documentation
 
-To build the HTML documentation, run the following command.
+To build the HTML documentation, with warnings as errors as the continuous integration does, run the following command.
 The output goes to `_build/html`.
 
 ```shell
-make build
+make html
 ```
 
-To treat warnings as errors, as the continuous integration does, run the following command.
-
-```shell
-make html SPHINXOPTS=-W
-```
-
-To build the documentation with live reload in the browser, run the following command.
+To build the documentation with live reload in the browser, on port 8050, run the following command.
 
 ```shell
 make livehtml
@@ -50,19 +45,25 @@ make livehtml
 
 ## Check the documentation
 
-To check for broken links, run the following command.
+To check the links, and fail on the broken ones, run the following command.
+The link to the published site is not checked, because the site is published by the same pipeline.
 
 ```shell
 make linkcheckbroken
 ```
 
-To check spelling, grammar and style, run the following command.
-Vale reports errors and warnings.
-The continuous integration fails on warnings, so run it with the same options.
+To check the style, run the following command.
+Vale reads the configuration in `.vale.ini`.
 
 ```shell
-make vale VALEOPTS="--minAlertLevel='warning'"
+make vale
 ```
+
+## Screenshots
+
+The screenshots of the components are in `_static/screenshots`, one folder for each frontend.
+They are captured by `scripts/capture_screenshots.py` from the demo site, with the Volto and Aurora frontends running.
+From the root of the repository, run `make docs-screenshots`.
 
 ## Clean the build
 
@@ -72,20 +73,9 @@ To remove the build, run the following command.
 make clean
 ```
 
-To remove the build and the Python environment, and create the environment again, run the following command.
-
-```shell
-make init
-```
-
-To list all the commands, run the following command.
-
-```shell
-make help
-```
-
 ## Structure
 
 The pages follow the Diátaxis framework, in four sections: tutorials, how-to guides, concepts and reference.
+The Appendices hold the glossary and the index.
 The file `docs/conf.py` controls the configuration of the documentation.
-Add a dependency to the `dev` group of `pyproject.toml`, with `uv add --dev <package>`, and then add its extension to the `extensions` list of `docs/conf.py`.
+To add a dependency, add it to `requirements.txt`, install it with `make install`, and add its extension to the `extensions` list of `docs/conf.py`.

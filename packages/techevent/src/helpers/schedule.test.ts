@@ -228,7 +228,9 @@ describe('buildTimeline', () => {
 
 describe('scheduleEndpoint', () => {
   it('appends @schedule to the event root', () => {
-    expect(scheduleEndpoint('http://localhost/event/')).toBe('http://localhost/event/@schedule');
+    expect(scheduleEndpoint('http://localhost/event/')).toBe(
+      'http://localhost/event/@schedule',
+    );
   });
 });
 

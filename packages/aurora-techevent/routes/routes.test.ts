@@ -5,7 +5,10 @@ import { action as cancelAction } from './registrationCancel';
 import { action as verifyAction } from './registrationVerify';
 import { action as transitionAction } from './transition';
 import { loader as attendeesLoader } from './attendees';
-import { action as registrationAction, loader as registrationLoader } from './registration';
+import {
+  action as registrationAction,
+  loader as registrationLoader,
+} from './registration';
 
 // The root middleware of the app sets the client; here, a fake one.
 vi.mock('@plone/aurora/app/middleware.server', async () => {
@@ -78,7 +81,9 @@ describe('@techevent-registration', () => {
   });
 
   it('reads the root of the site for an empty splat', async () => {
-    const getRegistration = vi.fn().mockResolvedValue({ status: 200, data: {} });
+    const getRegistration = vi
+      .fn()
+      .mockResolvedValue({ status: 200, data: {} });
     await registrationLoader(
       args(
         new Request('http://localhost/@techevent-registration/'),
@@ -167,9 +172,10 @@ describe('@techevent-registration', () => {
 
 describe('@techevent-registration-cancel', () => {
   it('cancels the registration of the user', async () => {
-    const cancelRegistration = vi
-      .fn()
-      .mockResolvedValue({ status: 200, data: { ...registration, state: 'cancelled' } });
+    const cancelRegistration = vi.fn().mockResolvedValue({
+      status: 200,
+      data: { ...registration, state: 'cancelled' },
+    });
     const response = await cancelAction(
       args(
         post('http://localhost/@techevent-registration-cancel/event', {}),
@@ -178,7 +184,9 @@ describe('@techevent-registration-cancel', () => {
       ),
     );
     expect(cancelRegistration).toHaveBeenCalledWith('/event');
-    await expect(response.json()).resolves.toMatchObject({ state: 'cancelled' });
+    await expect(response.json()).resolves.toMatchObject({
+      state: 'cancelled',
+    });
   });
 
   it('passes on the error of the backend', async () => {
@@ -198,9 +206,10 @@ describe('@techevent-registration-cancel', () => {
 
 describe('@techevent-registration-verify', () => {
   it('verifies the token of the emailed link at the event', async () => {
-    const verifyRegistration = vi
-      .fn()
-      .mockResolvedValue({ status: 200, data: { ...registration, email_verified: true } });
+    const verifyRegistration = vi.fn().mockResolvedValue({
+      status: 200,
+      data: { ...registration, email_verified: true },
+    });
     const response = await verifyAction(
       args(
         post('http://localhost/@techevent-registration-verify/event', {
@@ -211,7 +220,9 @@ describe('@techevent-registration-verify', () => {
       ),
     );
     expect(verifyRegistration).toHaveBeenCalledWith('/event', 'secret');
-    await expect(response.json()).resolves.toMatchObject({ email_verified: true });
+    await expect(response.json()).resolves.toMatchObject({
+      email_verified: true,
+    });
   });
 
   it('refuses a request without a token', async () => {
@@ -262,7 +273,10 @@ describe('@techevent-attendees', () => {
       ),
     );
     expect(listAttendees).toHaveBeenCalledWith('/event/attendees', 'pending');
-    await expect(response.json()).resolves.toEqual({ items: [], items_total: 0 });
+    await expect(response.json()).resolves.toEqual({
+      items: [],
+      items_total: 0,
+    });
   });
 
   it('lists all the registrations without a state filter', async () => {

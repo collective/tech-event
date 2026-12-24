@@ -19,7 +19,7 @@ jobs:
 
   build:
     name: "Docs: Build"
-    uses: ./.github/workflows/tmp-docs-build.yml
+    uses: ./.github/workflows/docs-build.yml
     with:
       python-version: ${{ inputs.python-version }}
       working-directory: ${{ inputs.working-directory }}

@@ -1,9 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RegistrationModal } from './RegistrationModal';
-import {
-  ADA_REGISTRATION,
-  OPEN_STATUS,
-} from '../../.storybook/fixtures';
+import { ADA_REGISTRATION, OPEN_STATUS } from '../../.storybook/fixtures';
 
 const noop = () => undefined;
 

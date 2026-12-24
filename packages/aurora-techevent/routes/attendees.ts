@@ -1,7 +1,4 @@
-import {
-  RouterContextProvider,
-  type LoaderFunctionArgs,
-} from 'react-router';
+import { RouterContextProvider, type LoaderFunctionArgs } from 'react-router';
 import { ploneClientContext } from '@plone/aurora/app/middleware.server';
 import { contentPathOf, failureResponse } from '../helpers/resourceRoutes';
 
@@ -20,7 +17,10 @@ export async function loader({
     new URL(request.url).searchParams.get('review_state') || undefined;
   const cli = context.get(ploneClientContext);
   try {
-    const { data } = await cli.listAttendees(contentPathOf(params), reviewState);
+    const { data } = await cli.listAttendees(
+      contentPathOf(params),
+      reviewState,
+    );
     return Response.json(data);
   } catch (error) {
     return failureResponse(error, 'Could not list the registrations');

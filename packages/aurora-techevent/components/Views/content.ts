@@ -89,7 +89,7 @@ export function readableText(background: string): string | undefined {
   });
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   // Contrast against white is (1.05) / (L + 0.05); against black, (L + 0.05) / 0.05
-  return (1.05) / (luminance + 0.05) >= (luminance + 0.05) / 0.05
+  return 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.05
     ? '#ffffff'
     : '#000000';
 }
@@ -135,9 +135,7 @@ export function imageSource(
     download = entry?.scales?.[scale]?.download || entry?.download || '';
   } else {
     const image = (item as Record<string, unknown>)[field] as
-      | ImageScales
-      | null
-      | undefined;
+      ImageScales | null | undefined;
     download = image?.scales?.[scale]?.download || image?.download || '';
   }
   // A catalog brain gives its image relative to the item: the app must not

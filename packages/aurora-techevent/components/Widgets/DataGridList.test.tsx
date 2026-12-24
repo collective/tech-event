@@ -45,7 +45,9 @@ function renderWidget(overrides: Partial<DataGridListProps> = {}) {
 describe('DataGridList', () => {
   it('shows the add button with the add message of the row schema', () => {
     renderWidget();
-    expect(screen.getByRole('button', { name: 'Add step' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Add step' }),
+    ).toBeInTheDocument();
   });
 
   it('names the group after its label', () => {
@@ -146,7 +148,9 @@ describe('DataGridList', () => {
 
   it('shows only the add button when there are no rows', () => {
     renderWidget();
-    expect(screen.getByRole('button', { name: 'Add step' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Add step' }),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: /Remove item/ }),
     ).not.toBeInTheDocument();

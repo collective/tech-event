@@ -31,7 +31,9 @@ describe('registration endpoints', () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe('http://backend:8080/Plone/event/@registration');
     expect(init.method).toBe('GET');
-    expect(new Headers(init.headers).get('Authorization')).toBe('Bearer secret');
+    expect(new Headers(init.headers).get('Authorization')).toBe(
+      'Bearer secret',
+    );
     expect(response).toEqual({ status: 200, data: { open: true } });
   });
 
@@ -55,7 +57,9 @@ describe('registration endpoints', () => {
 
     await onClient('cancelRegistration', '/event');
     const [cancelUrl, cancelInit] = fetchMock.mock.calls[1];
-    expect(cancelUrl).toBe('http://backend:8080/Plone/event/@registration/cancel');
+    expect(cancelUrl).toBe(
+      'http://backend:8080/Plone/event/@registration/cancel',
+    );
     expect(JSON.parse(cancelInit.body)).toEqual({});
   });
 
@@ -106,13 +110,12 @@ describe('registration endpoints', () => {
   it('sends no token without one', async () => {
     const fetchMock = vi.fn().mockResolvedValue(answer(200, {}));
     vi.stubGlobal('fetch', fetchMock);
-    await (clientEndpoints.getRegistration as unknown as (
-      this: EndpointClient,
-      path: string,
-    ) => Promise<unknown>).call(
-      { config: { apiPath: 'http://backend:8080/Plone' } },
-      '/event',
-    );
+    await (
+      clientEndpoints.getRegistration as unknown as (
+        this: EndpointClient,
+        path: string,
+      ) => Promise<unknown>
+    ).call({ config: { apiPath: 'http://backend:8080/Plone' } }, '/event');
     expect(
       new Headers(fetchMock.mock.calls[0][1].headers).get('Authorization'),
     ).toBeNull();

@@ -51,8 +51,15 @@ export async function loadEventDays(
  * @returns The group of checkboxes.
  */
 export const EventDaysWidget: React.FC<EventDaysWidgetProps> = (props) => {
-  const { value, defaultValue, onChange, label, description, disabled, readOnly } =
-    props;
+  const {
+    value,
+    defaultValue,
+    onChange,
+    label,
+    description,
+    disabled,
+    readOnly,
+  } = props;
   const root = useRouteLoaderData<RootLoaderData>('root');
   const content = root?.content as WithComponents | undefined;
   const contentId = (content as { '@id'?: string } | undefined)?.['@id'];

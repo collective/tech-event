@@ -50,7 +50,12 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('SponsorLevelView', () => {
   it('shows the sponsors of the level it sits in, with its call to action', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(response), { status: 200 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () => new Response(JSON.stringify(response), { status: 200 }),
+      ),
+    );
     const props = {
       data: {
         title: 'Gold partners',
@@ -65,24 +70,41 @@ describe('SponsorLevelView', () => {
     render(<SponsorLevelView {...props} />);
 
     // The block shows its content once the sponsors have loaded.
-    await waitFor(() => expect(screen.getByRole('link', { name: 'Acme Ltd' })).toBeInTheDocument());
-    expect(screen.getByText('Gold partners')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Become a partner' })).toHaveAttribute(
-      'href',
-      'https://example.org/partner',
+    await waitFor(() =>
+      expect(
+        screen.getByRole('link', { name: 'Acme Ltd' }),
+      ).toBeInTheDocument(),
     );
+    expect(screen.getByText('Gold partners')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Become a partner' }),
+    ).toHaveAttribute('href', 'https://example.org/partner');
   });
 
   it('hides the call to action when the block turns it off', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(response), { status: 200 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () => new Response(JSON.stringify(response), { status: 200 }),
+      ),
+    );
     const props = {
-      data: { displayCTA: false, href: [{ '@id': 'https://example.org/partner' }] },
+      data: {
+        displayCTA: false,
+        href: [{ '@id': 'https://example.org/partner' }],
+      },
       content: {},
       properties,
       className: '',
     } as unknown as BlockViewProps;
     render(<SponsorLevelView {...props} />);
-    await waitFor(() => expect(screen.getByRole('link', { name: 'Acme Ltd' })).toBeInTheDocument());
-    expect(screen.queryByRole('link', { name: 'Sponsor' })).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        screen.getByRole('link', { name: 'Acme Ltd' }),
+      ).toBeInTheDocument(),
+    );
+    expect(
+      screen.queryByRole('link', { name: 'Sponsor' }),
+    ).not.toBeInTheDocument();
   });
 });

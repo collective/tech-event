@@ -24,7 +24,7 @@ export interface PresenterCategoriesProps {
  */
 export function PresenterCategories({ categories }: PresenterCategoriesProps) {
   const labels = (categories ?? []).flatMap((label) => {
-    const token = typeof label === 'string' ? label : label?.token ?? '';
+    const token = typeof label === 'string' ? label : (label?.token ?? '');
     if (!token) {
       return [];
     }

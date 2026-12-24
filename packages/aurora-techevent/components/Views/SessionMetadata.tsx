@@ -104,7 +104,7 @@ export function languageToken(
   if (!language) {
     return '';
   }
-  return typeof language === 'string' ? language : language.token ?? '';
+  return typeof language === 'string' ? language : (language.token ?? '');
 }
 
 export interface SessionMetadataProps {

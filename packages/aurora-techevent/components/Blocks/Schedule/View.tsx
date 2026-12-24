@@ -1,8 +1,9 @@
 import React from 'react';
 import type { BlockViewProps } from '@plone/types';
 import { Container, Heading } from '@plone/quanta';
-import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
+import type { WithComponents } from '@plone-collective/techevent/helpers/eventSettings';
 import { filterScheduleDays } from '@plone-collective/techevent/helpers/schedule';
+import { useEventRootUrl } from '../../../hooks/useEventRoot';
 import { useSchedule } from '../../../hooks/useSchedule';
 import { translate } from '../../../helpers/i18n';
 import Schedule from '../../Schedule/Schedule';
@@ -22,7 +23,11 @@ interface ScheduleBlockData {
  */
 export const ScheduleView: React.FC<BlockViewProps> = (props) => {
   const data = (props.data ?? {}) as ScheduleBlockData;
-  const eventRoot = getEventRoot(props.properties);
+  // The page may not carry its inherited event settings: the root is then asked for
+  // The schedule is read from the backend, so the URL of the event root is needed
+  const eventRoot = useEventRootUrl(
+    props.properties as WithComponents | null | undefined,
+  );
   const { days, loading, error } = useSchedule(eventRoot);
   const visibleDays = filterScheduleDays(days, data.filterByDay);
 
@@ -33,12 +38,11 @@ export const ScheduleView: React.FC<BlockViewProps> = (props) => {
   return (
     <Container className={`schedule-block ${props.className ?? ''}`}>
       {data.title && <Heading level={2}>{data.title}</Heading>}
-      {loading && <p className="loading">{translate('Loading the schedule')}</p>}
+      {loading && (
+        <p className="loading">{translate('Loading the schedule')}</p>
+      )}
       {!loading && visibleDays.length > 0 && (
-        <Schedule
-          days={visibleDays}
-          displayDayIndex={data.displayDayIndex}
-        />
+        <Schedule days={visibleDays} displayDayIndex={data.displayDayIndex} />
       )}
     </Container>
   );

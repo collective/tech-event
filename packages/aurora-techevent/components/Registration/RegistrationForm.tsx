@@ -1,10 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Button,
-  Radio,
-  RadioGroup,
-  TextField,
-} from '@plone/quanta';
+import { Button, Radio, RadioGroup, TextField } from '@plone/quanta';
 import type {
   RegistrationData,
   RegistrationFormProps,
@@ -20,9 +15,7 @@ type FieldName = 'first_name' | 'last_name' | 'email';
  * The errors of the form, by field: the text the user reads, which is also
  * linked to the field for assistive technology.
  */
-export type RegistrationErrors = Partial<
-  Record<FieldName | 'ticket', string>
->;
+export type RegistrationErrors = Partial<Record<FieldName | 'ticket', string>>;
 
 /**
  * Checks the form before it is sent: the names and the email are required,
@@ -156,11 +149,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
           onChange={setTicket}
         >
           {tickets.map(({ UID, title, description }) => (
-            <Radio
-              key={UID}
-              value={UID}
-              description={description || undefined}
-            >
+            <Radio key={UID} value={UID} description={description || undefined}>
               {title}
             </Radio>
           ))}

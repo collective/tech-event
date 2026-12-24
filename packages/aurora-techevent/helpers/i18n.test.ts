@@ -23,7 +23,9 @@ describe('translate', () => {
     );
     // Messages with separators stay whole: a key is not a path or a namespace.
     expect(
-      translate('Check your email: follow the link we sent to confirm your registration.'),
+      translate(
+        'Check your email: follow the link we sent to confirm your registration.',
+      ),
     ).toBe(
       'Verifique seu e-mail: siga o link que enviamos para confirmar sua inscrição.',
     );

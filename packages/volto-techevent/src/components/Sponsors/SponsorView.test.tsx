@@ -21,9 +21,9 @@ describe('SponsorView', () => {
     const { container } = renderInVolto(
       <SponsorView content={{ ...content, image: { download: 'logo.png' } }} />,
     );
-    expect(container.querySelector('#sponsorLogo img')?.getAttribute('alt')).toBe(
-      'Acme Corp',
-    );
+    expect(
+      container.querySelector('#sponsorLogo img')?.getAttribute('alt'),
+    ).toBe('Acme Corp');
   });
 
   it('shows one line per line of the description', () => {

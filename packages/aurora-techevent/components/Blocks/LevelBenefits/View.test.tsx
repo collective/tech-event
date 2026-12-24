@@ -32,10 +32,20 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('LevelBenefitsView', () => {
   it('lists the benefits of the page with their values', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(response), { status: 200 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () => new Response(JSON.stringify(response), { status: 200 }),
+      ),
+    );
     render(
       <LevelBenefitsView
-        {...({ data: { title: 'Benefits' }, content: {}, properties, className: '' } as unknown as BlockViewProps)}
+        {...({
+          data: { title: 'Benefits' },
+          content: {},
+          properties,
+          className: '',
+        } as unknown as BlockViewProps)}
       />,
     );
     expect(await screen.findByText('Logo')).toBeInTheDocument();
@@ -46,10 +56,20 @@ describe('LevelBenefitsView', () => {
   });
 
   it('renders no list without benefits on the page', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(response), { status: 200 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () => new Response(JSON.stringify(response), { status: 200 }),
+      ),
+    );
     render(
       <LevelBenefitsView
-        {...({ data: {}, content: {}, properties: { ...properties, benefits: [] }, className: '' } as unknown as BlockViewProps)}
+        {...({
+          data: {},
+          content: {},
+          properties: { ...properties, benefits: [] },
+          className: '',
+        } as unknown as BlockViewProps)}
       />,
     );
     await waitFor(() => expect(fetch).toHaveBeenCalled());

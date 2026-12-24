@@ -7,6 +7,12 @@ The types and helpers of a tech event (conference, symposium or seminar) site fo
 
 This package has no user interface. It is a dependency of both add-ons, so install the add-on you use, and it installs this package with it.
 
+The screenshots show the home page of the event in each frontend, which both add-ons render from this package's types and helpers:
+
+| Volto | Aurora |
+|---|---|
+| ![The home page in Volto](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/volto/home.png) | ![The home page in Aurora](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/aurora/home.png) |
+
 ## Installation
 
 Install the package with the package manager of your project:

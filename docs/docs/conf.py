@@ -94,11 +94,13 @@ linkcheck_ignore = [
     r"^/_static/",
     # Ignore pages that require authentication
     r"https://github.com/collective/tech-event/issues/new",  # requires auth
+    # The Pages site this pipeline deploys: it is not up before the first deploy
+    r"https://collective.github.io/tech-event/",
     # Ignore github.com pages with anchors
     r"https://github.com/.*#.*",
     # Ignore other specific anchors
 ]
-linkcheck_allowed_redirects = {  # TODO: Confirm usage of linkcheck_allowed_redirects
+linkcheck_allowed_redirects = {  # Redirects are not reported as broken links
     # Treat all HTTP redirections from the source URI to the canonical URI as
     # working.
 }

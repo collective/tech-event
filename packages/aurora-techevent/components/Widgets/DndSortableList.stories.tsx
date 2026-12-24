@@ -36,13 +36,13 @@ function ControlledList({
       {({ item, index, canMoveUp, canMoveDown, moveUp, moveDown }) => (
         <div className="flex items-center gap-2 rounded border p-2">
           <span className="flex-1">
-            {index + 1}. {item.title}
+            {index + 1}. {String(item.title)}
           </span>
           <button type="button" onClick={moveUp} disabled={!canMoveUp}>
-            Move {item.title} up
+            Move {String(item.title)} up
           </button>
           <button type="button" onClick={moveDown} disabled={!canMoveDown}>
-            Move {item.title} down
+            Move {String(item.title)} down
           </button>
         </div>
       )}

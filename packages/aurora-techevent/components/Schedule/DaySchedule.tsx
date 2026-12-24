@@ -23,7 +23,10 @@ interface DayScheduleProps {
  */
 const DaySchedule: React.FC<DayScheduleProps> = ({ day }) => {
   const rooms = getDayRooms(day.rooms);
-  const gridTemplate = React.useMemo(() => getGridTemplate(day.items), [day.items]);
+  const gridTemplate = React.useMemo(
+    () => getGridTemplate(day.items),
+    [day.items],
+  );
   const timeline = React.useMemo(() => buildTimeline(day.items), [day.items]);
 
   return (
@@ -31,7 +34,10 @@ const DaySchedule: React.FC<DayScheduleProps> = ({ day }) => {
       className={`scheduleDay ${day.id} rooms rooms-${rooms.length}`}
       style={gridTemplate}
     >
-      <div className="day-header" style={{ gridColumn: 'times', gridRow: 'rooms' }} />
+      <div
+        className="day-header"
+        style={{ gridColumn: 'times', gridRow: 'rooms' }}
+      />
       {rooms.map(([id, label], index) => (
         <div
           className={`room-header ${id} room-${index}`}
@@ -49,7 +55,9 @@ const DaySchedule: React.FC<DayScheduleProps> = ({ day }) => {
             style={{ gridColumn: 'times', gridRow: entry.gridRow }}
           >
             <span className="time-indication">
-              {React.createElement(slotIcon(entry.icon), { 'aria-hidden': true })}
+              {React.createElement(slotIcon(entry.icon), {
+                'aria-hidden': true,
+              })}
               {formatHour(new Date(entry.start ?? ''))}
             </span>
           </div>
@@ -57,7 +65,10 @@ const DaySchedule: React.FC<DayScheduleProps> = ({ day }) => {
           <div
             key={`slot-${index}`}
             className={`timeslot ${getSlotRoomsClass(entry.slot.gridColumn)} rows-${entry.slot.gridHeight}`}
-            style={{ gridColumn: entry.slot.gridColumn, gridRow: entry.slot.gridRow }}
+            style={{
+              gridColumn: entry.slot.gridColumn,
+              gridRow: entry.slot.gridRow,
+            }}
           >
             {isSessionSlot(entry.slot) ? (
               <SessionTile item={entry.slot} />

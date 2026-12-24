@@ -1,7 +1,4 @@
-import {
-  RouterContextProvider,
-  type ActionFunctionArgs,
-} from 'react-router';
+import { RouterContextProvider, type ActionFunctionArgs } from 'react-router';
 import { ploneClientContext } from '@plone/aurora/app/middleware.server';
 import {
   contentPathOf,

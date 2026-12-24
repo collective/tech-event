@@ -18,7 +18,9 @@ const inheritedBehavior = {
  * @returns The router around the children.
  */
 function wrapper({ children }: { children: ReactNode }) {
-  return <MemoryRouter initialEntries={['/registration']}>{children}</MemoryRouter>;
+  return (
+    <MemoryRouter initialEntries={['/registration']}>{children}</MemoryRouter>
+  );
 }
 
 afterEach(() => {
@@ -33,7 +35,9 @@ describe('useEventRoot', () => {
       () =>
         useEventRoot({
           '@components': {
-            inherit: { 'collective.techevent.event_settings': inheritedBehavior },
+            inherit: {
+              'collective.techevent.event_settings': inheritedBehavior,
+            },
           },
         }),
       { wrapper },
@@ -60,7 +64,8 @@ describe('useEventRoot', () => {
 
   it('has no event root when the server has none', async () => {
     const fetchMock = vi.fn(
-      async () => new Response(JSON.stringify({ eventRoot: '' }), { status: 200 }),
+      async () =>
+        new Response(JSON.stringify({ eventRoot: '' }), { status: 200 }),
     );
     vi.stubGlobal('fetch', fetchMock);
     const { result } = renderHook(() => useEventRoot(undefined), { wrapper });

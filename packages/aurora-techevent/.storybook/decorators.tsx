@@ -54,8 +54,10 @@ function RootRoute({
  * the widgets read with `useRouteLoaderData('root')`.
  */
 export const withRoot: Decorator = (Story, { parameters }) => {
-  const root = parameters.root as RootParameters | undefined;
-  if (!root) return <Story />;
+  // Every story has a router: the components read the location of the page
+  const root: RootParameters = (parameters.root as RootParameters | undefined) ?? {
+    content: {},
+  };
   return (
     <RootRoute root={root}>
       <Story />

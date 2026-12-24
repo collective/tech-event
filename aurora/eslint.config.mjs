@@ -15,6 +15,8 @@ export default tseslint.config(
       '.react-router/',
       '.plone/',
       'core/',
+      '.storybook-build/',
+      '.pnpmfile.cjs',
     ],
   },
   tseslint.configs.recommended,

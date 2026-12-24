@@ -1,23 +1,12 @@
-name: CI
+name: "Main CI"
 
 on:
   push:
-    paths:
-      - "backend/**"
-      - "packages/**"
-      - "devops/**"
-      - "docs/**"
-      - "frontend/**"
-      - ".github/workflows/*.yml"
-      - ".github/workflows/*.yaml"
-      - "*.md"
-      - "*.toml"
-      - "docker-compose*"
-
   workflow_dispatch:
 
 jobs:
   config:
+    name: "Config: Compute values used in workflow"
     uses: ./.github/workflows/config.yml
 
   backend:
@@ -28,82 +17,90 @@ jobs:
         base-tag: ${{ needs.config.outputs.base-tag }}
         image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
         image-name-suffix: backend
-        python-version: ${{ needs.config.outputs.python-version }}
         plone-version: ${{ needs.config.outputs.plone-version }}
     if: ${{ needs.config.outputs.backend == 'true' }}
     permissions:
       contents: read
       packages: write
 
-  # Built whenever the docs changed, and unconditionally on the branch that
-  # publishes. `deploy-docs` assembles this run's artifacts, and
-  # `download-artifact` only ever looks in this run -- so a push that changes
-  # no docs path would leave the deploy with nothing to fetch, and the
-  # published site would have to be stale or the deploy red. Building it is
-  # cheaper than either.
-  docs:
-    uses: ./.github/workflows/docs.yml
-    needs:
-        - config
-    with:
-        python-version: ${{ needs.config.outputs.python-version }}
-    if: ${{ needs.config.outputs.docs == 'true' || (needs.config.outputs.deploy-docs == 'true' && github.ref == 'refs/heads/main') }}
-    permissions:
-      contents: read
-
-  frontend:
+  volto:
     uses: ./.github/workflows/frontend.yml
     needs:
         - config
     with:
+        name: Volto
         base-tag: ${{ needs.config.outputs.base-tag }}
         image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
-        image-name-suffix: frontend
+        image-name-suffix: volto
         node-version: ${{ needs.config.outputs.node-version }}
-        volto-version: ${{ needs.config.outputs.volto-version }}
-    if: ${{ needs.config.outputs.frontend == 'true' }}
+        build-args: |
+          VOLTO_VERSION=${{ needs.config.outputs.volto-version }}
+        working-directory: volto
+        frontend-url: http://localhost:3000
+    if: ${{ needs.config.outputs.volto == 'true' }}
+    permissions:
+      contents: read
+      packages: write
+
+  aurora:
+    uses: ./.github/workflows/frontend.yml
+    needs:
+        - config
+    with:
+        name: Aurora
+        base-tag: ${{ needs.config.outputs.base-tag }}
+        image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
+        image-name-suffix: aurora
+        node-version: ${{ needs.config.outputs.node-version }}
+        build-args: |
+          AURORA_VERSION=${{ needs.config.outputs.aurora-version }}
+        working-directory: aurora
+        frontend-url: http://localhost:3000
+    if: ${{ needs.config.outputs.aurora == 'true' }}
     permissions:
       contents: read
       packages: write
 
   storybook:
     name: "Storybook"
-    uses: ./.github/workflows/tmp-frontend-storybook.yml
+    uses: ./.github/workflows/storybook.yml
     needs:
       - config
-    # Built whenever the frontend changed, and whenever the documentation site
-    # is published, in parallel with the frontend jobs rather than after them.
-    # Only the deploy waits for the frontend to pass.
-    if: ${{ needs.config.outputs.frontend == 'true' || (needs.config.outputs.deploy-docs == 'true' && github.ref == 'refs/heads/main') }}
+    if: ${{ needs.config.outputs.storybook == 'true' }}
     with:
       node-version: ${{ needs.config.outputs.node-version }}
-      working-directory: "volto"
-      artifacts-store: true
+      artifacts-store: ${{ needs.config.outputs.deploy-docs == 'true' }}
+    permissions:
+      contents: read
+
+  docs:
+    name: "Documentation"
+    uses: ./.github/workflows/docs.yml
+    needs:
+      - config
+    with:
+      python-version: ${{ needs.config.outputs.python-version }}
+    if: ${{ needs.config.outputs.docs == 'true' }}
 
   deploy-docs:
     name: "Deploy documentation and Storybook"
-    uses: ./.github/workflows/tmp-docs-publish.yml
+    uses: ./.github/workflows/docs-publish.yml
     needs:
       - config
-      - docs
-      - frontend
       - storybook
-    if: ${{ needs.config.outputs.deploy-docs == 'true' && always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}
+      - docs
+    if: ${{ needs.config.outputs.deploy-docs == 'true' }}
     concurrency:
       group: pages
       cancel-in-progress: false
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     with:
-      # Both builders run on this branch, so both artifacts exist in this run.
-      # The fallback that used to be here named an artifact rather than
-      # producing one, and `download-artifact` only looks in the current run --
-      # so it turned a skipped builder into a failed deploy instead of
-      # rescuing it.
       artifacts-docs-name: ${{ needs.docs.outputs.artifacts-name }}
       artifacts-storybook-name: ${{ needs.storybook.outputs.artifacts-name }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
 
   report:
     name: "Final report"
@@ -112,9 +109,10 @@ jobs:
     needs:
       - config
       - backend
-      - docs
-      - frontend
+      - volto
+      - aurora
       - storybook
+      - docs
       - deploy-docs
     steps:
       - name: Write report
@@ -124,7 +122,8 @@ jobs:
           echo '| --- | --- |' >> $GITHUB_STEP_SUMMARY
           echo '| config | ${{ needs.config.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| frontend | ${{ needs.frontend.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| volto | ${{ needs.volto.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| aurora | ${{ needs.aurora.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| storybook | ${{ needs.storybook.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| deploy-docs | ${{ needs.deploy-docs.result }} |' >> $GITHUB_STEP_SUMMARY

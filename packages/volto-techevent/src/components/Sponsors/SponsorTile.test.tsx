@@ -19,7 +19,11 @@ describe('SponsorTile', () => {
   it('gives the logo the title as its text when the sponsor has no description', () => {
     const { container } = renderInVolto(
       <SponsorTile
-        item={{ ...sponsorAcme, description: '', image: { download: 'logo.png' } }}
+        item={{
+          ...sponsorAcme,
+          description: '',
+          image: { download: 'logo.png' },
+        }}
       />,
     );
     expect(container.querySelector('img')?.getAttribute('alt')).toBe(

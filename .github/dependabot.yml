@@ -1,6 +1,7 @@
 version: 2
 updates:
 
+  # GitHub Actions: the workflows of .github/workflows
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -9,8 +10,119 @@ updates:
     cooldown:
       default-days: 7
     # Dependabot never writes news fragments, so exempt its pull requests from
-    # the changelog check. Both labels must exist in the repository, otherwise
-    # they are silently ignored.
+    # the changelog check. The label is spelled the way changelog.yml reads it,
+    # with a space. Both labels must exist in the repository, otherwise they
+    # are silently ignored.
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  # The backend app and the Python package, with uv
+
+  - package-ecosystem: "uv"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  - package-ecosystem: "uv"
+    directory: "/packages/collective-techevent"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  # The Volto app, and its Docker image
+
+  - package-ecosystem: "npm"
+    directory: "/volto"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  - package-ecosystem: "docker"
+    directory: "/volto"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  # The Aurora app, and its Docker image
+
+  - package-ecosystem: "npm"
+    directory: "/aurora"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  - package-ecosystem: "docker"
+    directory: "/aurora"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  # The backend image
+
+  - package-ecosystem: "docker"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  # The packages of the frontends
+
+  - package-ecosystem: "npm"
+    directory: "/packages/techevent"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  - package-ecosystem: "npm"
+    directory: "/packages/volto-techevent"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+      - "skip changelog"
+
+  - package-ecosystem: "npm"
+    directory: "/packages/aurora-techevent"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies"
       - "skip changelog"

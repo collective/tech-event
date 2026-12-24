@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BlockViewProps } from '@plone/types';
+import { MemoryRouter } from 'react-router';
 import { ScheduleView } from './View';
 
 const eventRoot = 'http://localhost:8080/Plone/event';
@@ -90,14 +91,24 @@ describe('ScheduleView', () => {
   it('shows the sessions, the slots and the rooms of each day', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => new Response(JSON.stringify(response), { status: 200 })),
+      vi.fn(
+        async () => new Response(JSON.stringify(response), { status: 200 }),
+      ),
     );
-    render(<ScheduleView {...blockProps({ title: 'Programme' })} />);
+    render(
+      <MemoryRouter>
+        <ScheduleView {...blockProps({ title: 'Programme' })} />
+      </MemoryRouter>,
+    );
 
     await waitFor(() =>
-      expect(screen.getByRole('link', { name: 'Opening talk' })).toBeInTheDocument(),
+      expect(
+        screen.getByRole('link', { name: 'Opening talk' }),
+      ).toBeInTheDocument(),
     );
-    expect(screen.getByRole('heading', { name: 'Programme' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Programme' }),
+    ).toBeInTheDocument();
     // Both days have a main room, so the label shows once per day.
     expect(screen.getAllByText('Main room')).toHaveLength(2);
     expect(screen.getByText('Workshop room')).toBeInTheDocument();
@@ -108,14 +119,24 @@ describe('ScheduleView', () => {
   it('shows only the days picked in the block', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => new Response(JSON.stringify(response), { status: 200 })),
+      vi.fn(
+        async () => new Response(JSON.stringify(response), { status: 200 }),
+      ),
     );
-    render(<ScheduleView {...blockProps({ filterByDay: ['2026-06-11'] })} />);
+    render(
+      <MemoryRouter>
+        <ScheduleView {...blockProps({ filterByDay: ['2026-06-11'] })} />
+      </MemoryRouter>,
+    );
 
     await waitFor(() =>
-      expect(screen.getByRole('link', { name: 'Second day talk' })).toBeInTheDocument(),
+      expect(
+        screen.getByRole('link', { name: 'Second day talk' }),
+      ).toBeInTheDocument(),
     );
-    expect(screen.queryByRole('link', { name: 'Opening talk' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: 'Opening talk' }),
+    ).not.toBeInTheDocument();
   });
 
   it('shows nothing when the schedule cannot be loaded', async () => {
@@ -130,13 +151,19 @@ describe('ScheduleView', () => {
           }),
       ),
     );
-    const { container } = render(<ScheduleView {...blockProps({})} />);
+    const { container } = render(
+      <MemoryRouter>
+        <ScheduleView {...blockProps({})} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByText('Loading the schedule')).toBeInTheDocument();
     answer(new Response('', { status: 500, statusText: 'Server Error' }));
 
     await waitFor(() =>
-      expect(screen.queryByText('Loading the schedule')).not.toBeInTheDocument(),
+      expect(
+        screen.queryByText('Loading the schedule'),
+      ).not.toBeInTheDocument(),
     );
     expect(container.querySelector('.schedule')).toBeNull();
     expect(screen.queryByRole('link')).not.toBeInTheDocument();

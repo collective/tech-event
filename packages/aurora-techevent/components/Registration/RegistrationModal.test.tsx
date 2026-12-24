@@ -6,7 +6,9 @@ import type {
   RegistrationStatus,
 } from '@plone-collective/techevent/types/registration';
 
-const status = (overrides: Partial<RegistrationStatus> = {}): RegistrationStatus => ({
+const status = (
+  overrides: Partial<RegistrationStatus> = {},
+): RegistrationStatus => ({
   '@id': 'http://localhost:8080/Plone/event/attendees',
   state: 'open',
   open: true,
@@ -17,7 +19,11 @@ const status = (overrides: Partial<RegistrationStatus> = {}): RegistrationStatus
   requires_ticket: false,
   tickets: [],
   registration: null,
-  defaults: { first_name: 'Ada', last_name: 'Lovelace', email: 'ada@example.org' },
+  defaults: {
+    first_name: 'Ada',
+    last_name: 'Lovelace',
+    email: 'ada@example.org',
+  },
   ...overrides,
 });
 
@@ -50,14 +56,28 @@ describe('RegistrationModal', () => {
       />,
     );
     const dialog = screen.getByRole('dialog', { name: 'Join us' });
-    expect(within(dialog).getByRole('textbox', { name: 'First name' })).toHaveValue('Ada');
-    expect(within(dialog).getByText(/Registration closes on/)).toBeInTheDocument();
-    expect(within(dialog).getByRole('button', { name: 'Register' })).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('textbox', { name: 'First name' }),
+    ).toHaveValue('Ada');
+    expect(
+      within(dialog).getByText(/Registration closes on/),
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('button', { name: 'Register' }),
+    ).toBeInTheDocument();
   });
 
   it('sends the form to onRegister', () => {
     const h = handlers();
-    render(<RegistrationModal open title="Join us" status={status()} isLoggedIn={false} {...h} />);
+    render(
+      <RegistrationModal
+        open
+        title="Join us"
+        status={status()}
+        isLoggedIn={false}
+        {...h}
+      />,
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Register' }));
     expect(h.onRegister).toHaveBeenCalledWith({
       first_name: 'Ada',
@@ -87,9 +107,16 @@ describe('RegistrationModal', () => {
   it('cancels the registration only after the user confirms', () => {
     const h = handlers();
     render(
-      <RegistrationModal open status={status({ registration })} isLoggedIn {...h} />,
+      <RegistrationModal
+        open
+        status={status({ registration })}
+        isLoggedIn
+        {...h}
+      />,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel my registration' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Cancel my registration' }),
+    );
     expect(h.onCancel).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Yes, cancel it' }));
     expect(h.onCancel).toHaveBeenCalledTimes(1);
@@ -97,7 +124,12 @@ describe('RegistrationModal', () => {
 
   it('offers no cancellation to a visitor who is not logged in', () => {
     render(
-      <RegistrationModal open status={status({ registration })} isLoggedIn={false} {...handlers()} />,
+      <RegistrationModal
+        open
+        status={status({ registration })}
+        isLoggedIn={false}
+        {...handlers()}
+      />,
     );
     expect(
       screen.queryByRole('button', { name: 'Cancel my registration' }),
@@ -106,14 +138,27 @@ describe('RegistrationModal', () => {
 
   it('closes with its close button', () => {
     const h = handlers();
-    render(<RegistrationModal open title="Join us" status={status()} isLoggedIn={false} {...h} />);
+    render(
+      <RegistrationModal
+        open
+        title="Join us"
+        status={status()}
+        isLoggedIn={false}
+        {...h}
+      />,
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(h.onClose).toHaveBeenCalled();
   });
 
   it('renders no dialog while closed', () => {
     render(
-      <RegistrationModal open={false} status={status()} isLoggedIn={false} {...handlers()} />,
+      <RegistrationModal
+        open={false}
+        status={status()}
+        isLoggedIn={false}
+        {...handlers()}
+      />,
     );
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });

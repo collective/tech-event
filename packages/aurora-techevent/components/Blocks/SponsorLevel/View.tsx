@@ -20,14 +20,21 @@ interface SponsorLevelBlockData {
  */
 export function SponsorLevelView(props: BlockViewProps) {
   const data = (props.data ?? {}) as SponsorLevelBlockData;
-  const levelId = (props.content?.id as string | undefined) || (props.properties?.id as string | undefined) || '';
+  const levelId =
+    (props.content?.id as string | undefined) ||
+    (props.properties?.id as string | undefined) ||
+    '';
   const eventRoot = getEventRoot(props.properties);
   const { levels, loading } = useSponsors(eventRoot);
-  const level: SponsorLevelType | undefined = levels.find((item) => item.id === levelId);
+  const level: SponsorLevelType | undefined = levels.find(
+    (item) => item.id === levelId,
+  );
   const ctaHref = data.href?.[0]?.['@id'];
 
   return (
-    <Container className={`block sponsorLevelBlock ${props.className ?? ''}`.trim()}>
+    <Container
+      className={`block sponsorLevelBlock ${props.className ?? ''}`.trim()}
+    >
       {!loading && (
         <Container className="level wrapper">
           {data.title && <Container className="title">{data.title}</Container>}

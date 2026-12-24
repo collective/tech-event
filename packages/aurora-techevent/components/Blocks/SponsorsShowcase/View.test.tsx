@@ -68,11 +68,16 @@ describe('SponsorsShowcaseView', () => {
   it('shows the levels that have sponsors, with their sponsors', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => new Response(JSON.stringify(sponsorsResponse), { status: 200 })),
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify(sponsorsResponse), { status: 200 }),
+      ),
     );
     render(<SponsorsShowcaseView {...props({ title: 'Our sponsors' })} />);
 
-    expect(screen.getByRole('heading', { name: 'Our sponsors' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Our sponsors' }),
+    ).toBeInTheDocument();
     await waitFor(() =>
       expect(screen.getByRole('heading', { name: 'Gold' })).toBeInTheDocument(),
     );
@@ -80,11 +85,16 @@ describe('SponsorsShowcaseView', () => {
       'href',
       '/event/sponsors/gold/acme',
     );
-    expect(screen.queryByRole('heading', { name: 'Bronze' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: 'Bronze' }),
+    ).not.toBeInTheDocument();
   });
 
   it('asks the @sponsors endpoint of the event root it inherits', async () => {
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify(sponsorsResponse), { status: 200 }));
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(JSON.stringify(sponsorsResponse), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     render(<SponsorsShowcaseView {...props({})} />);
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
@@ -95,15 +105,27 @@ describe('SponsorsShowcaseView', () => {
   });
 
   it('shows the error of a failed request', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500, statusText: 'Server Error' })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response('', { status: 500, statusText: 'Server Error' }),
+      ),
+    );
     render(<SponsorsShowcaseView {...props({})} />);
-    expect(await screen.findByText(/Error: 500 Server Error/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Error: 500 Server Error/),
+    ).toBeInTheDocument();
   });
 
   it('fetches nothing without an event root', () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    render(<SponsorsShowcaseView {...({ data: {}, properties: {} } as unknown as BlockViewProps)} />);
+    render(
+      <SponsorsShowcaseView
+        {...({ data: {}, properties: {} } as unknown as BlockViewProps)}
+      />,
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

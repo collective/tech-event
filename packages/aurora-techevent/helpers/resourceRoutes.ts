@@ -5,7 +5,9 @@
  * @param params - The route params; `*` is the splat.
  * @returns The content path.
  */
-export function contentPathOf(params: Record<string, string | undefined>): string {
+export function contentPathOf(
+  params: Record<string, string | undefined>,
+): string {
   return `/${params['*'] || ''}`;
 }
 

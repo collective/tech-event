@@ -31,7 +31,8 @@ export const RegistrationSummary: React.FC<RegistrationSummaryProps> = ({
 }) => {
   const [confirming, setConfirming] = useState(false);
   const { code, state, email_verified, ticket } = registration;
-  const cancellable = canCancel && Boolean(onCancel) && CANCELLABLE.includes(state);
+  const cancellable =
+    canCancel && Boolean(onCancel) && CANCELLABLE.includes(state);
 
   return (
     <div className="registration-summary">

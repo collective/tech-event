@@ -24,7 +24,9 @@ beforeEach(() => {
 describe('AttendeeView', () => {
   it('shows the name, the code, the ticket, the email and the state of the registration', () => {
     render(<AttendeeView />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Ada Lovelace' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Ada Lovelace' }),
+    ).toBeInTheDocument();
     expect(screen.getByText('ABC123')).toBeInTheDocument();
     expect(screen.getByText('Early bird')).toBeInTheDocument();
     expect(screen.getByText('ada@example.org')).toBeInTheDocument();

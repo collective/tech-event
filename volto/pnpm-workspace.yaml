@@ -4,3 +4,17 @@ packages:
   - '../packages/*'
   # Aurora's add-on uses the Aurora catalog, and belongs to the aurora/ workspace
   - '!../packages/aurora-techevent'
+
+# The build scripts pnpm may run, as pnpm 11 reads them: the same packages as
+# `pnpm.onlyBuiltDependencies` and `pnpm.ignoredBuiltDependencies` in
+# package.json, which pnpm 11 no longer reads. The image's builder uses pnpm 11,
+# and it fails on the build script of a package that is not listed here.
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: true
+  core-js-pure: true
+  cypress: false
+  es5-ext: true
+  esbuild: true
+  lightningcss-cli: true
+  unrs-resolver: true

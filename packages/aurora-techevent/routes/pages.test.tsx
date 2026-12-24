@@ -15,19 +15,20 @@ afterEach(() => {
 
 describe('RegistrationVerifyPage', () => {
   it('confirms the token of the query string for the event of the path', async () => {
-    const fetchMock = vi.fn(async (_url: string) =>
-      new Response(
-        JSON.stringify({
-          code: 'ABC123',
-          state: 'pending',
-          first_name: 'Ada',
-          last_name: 'Lovelace',
-          email: 'ada@example.org',
-          email_verified: true,
-          ticket: null,
-        }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } },
-      ),
+    const fetchMock = vi.fn(
+      async (_url: string) =>
+        new Response(
+          JSON.stringify({
+            code: 'ABC123',
+            state: 'pending',
+            first_name: 'Ada',
+            last_name: 'Lovelace',
+            email: 'ada@example.org',
+            email_verified: true,
+            ticket: null,
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        ),
     );
     vi.stubGlobal('fetch', fetchMock);
     render(
@@ -35,8 +36,13 @@ describe('RegistrationVerifyPage', () => {
         <RegistrationVerifyPage />
       </MemoryRouter>,
     );
-    expect(await screen.findByText('Your email address is confirmed.')).toBeInTheDocument();
-    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(
+      await screen.findByText('Your email address is confirmed.'),
+    ).toBeInTheDocument();
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [
+      string,
+      RequestInit,
+    ];
     expect(url).toBe('/@techevent-registration-verify/event');
     expect(JSON.parse(String(init.body))).toEqual({ token: 'tok' });
   });
@@ -49,7 +55,9 @@ describe('RegistrationVerifyPage', () => {
         <RegistrationVerifyPage />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('alert')).toHaveTextContent('This link is invalid or has expired.');
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'This link is invalid or has expired.',
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
@@ -80,7 +88,9 @@ describe('ManageRegistrationsPage', () => {
       </MemoryRouter>,
     );
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    expect(fetchMock.mock.calls[0][0]).toBe('/@techevent-attendees/event/attendees');
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      '/@techevent-attendees/event/attendees',
+    );
     expect(await screen.findByText('No registrations.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Back' }));
   });

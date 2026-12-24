@@ -40,7 +40,9 @@ describe('imageSource with a relative download', () => {
   it('keeps a relative download as it is when the item has no URL', () => {
     expect(
       imageSource(
-        { image: { scales: { preview: { download: '@@images/x.jpeg' } } } } as never,
+        {
+          image: { scales: { preview: { download: '@@images/x.jpeg' } } },
+        } as never,
         'image',
       ),
     ).toBe('@@images/x.jpeg');
