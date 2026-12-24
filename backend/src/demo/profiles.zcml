@@ -13,4 +13,13 @@
       post_handler=".setuphandlers.create_example_content"
       />
 
+  <genericsetup:registerProfile
+      name="aurora"
+      title="Tech Event demo: Aurora content"
+      description="Create example content for the Aurora frontend of the tech event add-on: the same pages as the Volto profile, as Plate documents."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/aurora"
+      post_handler=".setuphandlers.create_aurora_site"
+      />
+
 </configure>

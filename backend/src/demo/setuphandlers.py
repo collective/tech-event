@@ -36,6 +36,115 @@ def create_attendees(portal: Any) -> None:
     api.content.transition(obj=container, transition="open")
 
 
+# The blocks of the tech event add-on, which the Aurora frontend shows as the
+# same blocks of its Plate documents
+ADDON_BLOCKS = frozenset({
+    "eventRegistration",
+    "levelBenefitsBlock",
+    "levelComparisonBlock",
+    "scheduleBlock",
+    "sponsorLevelBlock",
+    "sponsorsShowcaseBlock",
+})
+
+
+def _plate_block(data: dict[str, Any]) -> dict[str, Any]:
+    """Return the Plate node of an add-on block, with its data.
+
+    :param data: The Volto block, with its `@type` and its settings.
+    :returns: The node, as the Aurora editor stores a Plone block.
+    """
+    node = dict(data)
+    node["type"] = "ploneBlock"
+    node["blockWidth"] = "default"
+    node["children"] = [{"text": ""}]
+    return node
+
+
+def _plate_document(obj: Any) -> list[dict[str, Any]]:
+    """Return the Plate nodes of a page: its title, its description, and the
+    add-on blocks of its Volto blocks, in their order.
+
+    :param obj: The content item.
+    :returns: The nodes, starting with the title.
+    """
+    nodes: list[dict[str, Any]] = [
+        {
+            "type": "title",
+            "blockWidth": "default",
+            "children": [{"text": obj.Title()}],
+        }
+    ]
+    if obj.Description():
+        nodes.append({
+            "type": "p",
+            "blockWidth": "default",
+            "children": [{"text": obj.Description()}],
+        })
+    blocks = getattr(obj, "blocks", None) or {}
+    layout = (getattr(obj, "blocks_layout", None) or {}).get("items", [])
+    for uid in layout:
+        data = blocks.get(uid) or {}
+        if data.get("@type") in ADDON_BLOCKS:
+            nodes.append(_plate_block(data))
+    return nodes
+
+
+def _set_plate(obj: Any, nodes: list[dict[str, Any]]) -> None:
+    """Store a Plate document as the `main` block of an item.
+
+    :param obj: The content item.
+    :param nodes: The Plate nodes of the document.
+    """
+    blocks = dict(getattr(obj, "blocks", None) or {})
+    blocks["main"] = {"@type": "plate", "value": nodes}
+    obj.blocks = blocks
+    obj.reindexObject()
+
+
+def create_aurora_content(portal_setup: SetupTool) -> None:
+    """Give the pages with add-on blocks a Plate document, for the Aurora
+    frontend: the same blocks, with the same data, as the Volto pages. The
+    registration desk gets its registration block.
+
+    :param portal_setup: The GenericSetup tool (unused).
+    """
+    portal = api.portal.get()
+    catalog = api.portal.get_tool("portal_catalog")
+    site_path = "/".join(portal.getPhysicalPath())
+    for brain in catalog.unrestrictedSearchResults(path=site_path):
+        obj = brain._unrestrictedGetObject()
+        if obj.getId() == ATTENDEES_ID:
+            continue
+        nodes = _plate_document(obj)
+        if any(node.get("@type") in ADDON_BLOCKS for node in nodes):
+            _set_plate(obj, nodes)
+    registration = portal.get(ATTENDEES_ID)
+    if registration is not None:
+        title = {
+            "type": "title",
+            "blockWidth": "default",
+            "children": [{"text": registration.Title()}],
+        }
+        register = _plate_block({
+            "@type": "eventRegistration",
+            "title": "Registration",
+            "buttonLabel": "Register",
+        })
+        _set_plate(registration, [title, register])
+
+
+def create_aurora_site(portal_setup: SetupTool) -> None:
+    """Create the example content of the Aurora profile: the example pages
+    and the registration desk, then their Plate documents. The Aurora and
+    Volto profiles are alternatives: apply one of them to a site.
+
+    :param portal_setup: The GenericSetup tool.
+    """
+    create_example_content(portal_setup)
+    create_aurora_content(portal_setup)
+
+
 def create_example_content(portal_setup: SetupTool) -> None:
     """Import content available at the examplecontent folder, and the
     registration desk of the demo event.
