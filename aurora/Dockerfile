@@ -18,15 +18,7 @@ RUN <<EOT
     set -e
     # Keep pnpm from asking to recreate `node_modules`: there's no TTY here.
     export CI=true
-    cd /app
-    # The builder image has a `node_modules` of its own: start without it.
-    rm -rf node_modules
-    # In this image the first frozen install only installs the config
-    # dependency (`@plone/aurora`) and returns; the second one links the
-    # workspace, each package with its devDependencies (the core's `tsup`).
     pnpm install --frozen-lockfile
-    pnpm install --frozen-lockfile
-    test -x /packages/techevent/node_modules/.bin/tsup
     # The app imports the core from its build.
     pnpm --filter @plone-collective/techevent build
     pnpm build

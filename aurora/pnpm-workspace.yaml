@@ -9,7 +9,7 @@ packages:
 #
 #   pnpm add --config @plone/aurora@<version>
 configDependencies:
-  '@plone/aurora': 1.0.0-alpha.39+sha512-tDo801FaXqeFVORDaH1vELWwGuHf1//aVCpISCl/jt5+lmH4Aiv1+RWGn9CQ1ZCl4Gn3/UeVxyjzNSYA/FhCHw==
+  '@plone/aurora': 1.0.0-alpha.39
 
 # Versions that Plone Aurora's catalog doesn't have: Storybook, for the app's
 # Storybook in `.storybook`, which also builds the stories of the add-on. Keep
@@ -33,6 +33,11 @@ overrides:
   react-dom: ^19.2.7
   jotai: ^2.12.5
 
-# Packages whose build scripts pnpm runs on install (pnpm 10)
-onlyBuiltDependencies:
-  - esbuild
+allowBuilds:
+  '@swc/core': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  lightningcss-cli: true
+  msgpackr-extract: true
+  unrs-resolver: true
+  workerd: true
