@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type {
+  Registration,
   RegistrationData,
   RegistrationStatus,
 } from '@plone-collective/techevent/types/registration';
@@ -77,20 +78,22 @@ export function useRegistration(
   }, [eventRoot, isLoggedIn, load]);
 
   const run = useCallback(
-    async (route: string, body?: unknown) => {
+    async (route: string, body?: unknown): Promise<Registration | null> => {
       setSubmitting(true);
       setSubmitError(null);
       try {
-        await requestJSON(
+        const response = await requestJSON<Registration | null>(
           'POST',
           resourceUrl(route, eventRoot),
           body ?? {},
         );
         await load();
+        return response ?? null;
       } catch (failure) {
         setSubmitError(
           failure instanceof Error ? failure.message : String(failure),
         );
+        return null;
       } finally {
         setSubmitting(false);
       }
@@ -98,15 +101,23 @@ export function useRegistration(
     [eventRoot, load],
   );
 
+  // An anonymous visitor has no registration to read back, so the registration
+  // the POST returns is kept on the status: its code is what the visitor needs.
   const register = useCallback(
-    (data: Partial<RegistrationData>) => run(REGISTRATION_ROUTES.registration, data),
+    async (data: Partial<RegistrationData>) => {
+      const created = await run(REGISTRATION_ROUTES.registration, data);
+      if (created) {
+        setStatus((current) =>
+          current ? { ...current, registration: created } : current,
+        );
+      }
+    },
     [run],
   );
 
-  const cancel = useCallback(
-    () => run(REGISTRATION_ROUTES.cancel),
-    [run],
-  );
+  const cancel = useCallback(async () => {
+    await run(REGISTRATION_ROUTES.cancel);
+  }, [run]);
 
   return {
     status,
