@@ -6,7 +6,7 @@ from collective.techevent.users.content.attendees import Attendees
 from collective.techevent.users.content.attendees import CONFIRMATION_AUTOMATIC
 from collective.techevent.users.content.blocks import add_default_blocks
 from collective.techevent.users.emails import send_confirmation
-from collective.techevent.utils import find_event_root
+from collective.techevent.utils import get_event_root
 from collective.techevent.utils import modify_permission
 from plone import api
 from Products.CMFCore.interfaces import IActionSucceededEvent
@@ -24,7 +24,7 @@ def impose_limit(attendees: Attendees, event: IObjectAddedEvent) -> None:
     :param attendees: The Attendees container being added.
     :param event: The object added event (unused).
     """
-    event_root = find_event_root(attendees)
+    event_root = get_event_root(attendees)
     modify_permission(event_root, ADD_ATTENDEES_PERMISSION, roles=[])
 
 

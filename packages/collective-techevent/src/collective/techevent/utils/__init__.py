@@ -1,6 +1,7 @@
 from collective.techevent import logger
 from collective.techevent.utils.event import find_event_root
 from collective.techevent.utils.event import find_sponsors_db
+from collective.techevent.utils.event import get_event_root
 from collective.techevent.utils.event import get_sponsorship_benefits
 from collective.techevent.utils.event import sponsor_levels
 from plone import api
@@ -151,6 +152,7 @@ def setup_tech_event(portal: DexterityContent) -> None:
 __all__ = [
     "find_event_root",
     "find_sponsors_db",
+    "get_event_root",
     "get_sponsorship_benefits",
     "modify_permission",
     "setup_tech_event",

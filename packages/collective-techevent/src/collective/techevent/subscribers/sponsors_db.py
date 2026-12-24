@@ -12,6 +12,9 @@ def impose_limit(sponsors_db: SponsorsDB, event: IObjectAddedEvent) -> None:
     :param event: The object added event (unused).
     """
     conf_root = find_event_root(sponsors_db)
+    if conf_root is None:
+        # Outside any event there is no root to restrict
+        return
     permission_id = f"{PACKAGE_NAME}: Add SponsorsDB"
     roles: list[str] = []
     modify_permission(conf_root, permission_id, roles=roles)

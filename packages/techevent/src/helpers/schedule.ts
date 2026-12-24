@@ -1,4 +1,7 @@
-import { slotIconKey } from './icons';
+// The built file imports its sibling with the extension an ES module needs
+// (`dist` keeps the import as written), and the source file is `icons.ts`.
+// eslint-disable-next-line import/no-unresolved
+import { slotIconKey } from './icons.js';
 import type { ScheduleRoom, ScheduleSlot } from '../types/schedule';
 
 /** Room id the backend uses for slots without a room. */

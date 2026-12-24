@@ -59,6 +59,8 @@ def slot_rooms(context: DexterityContent) -> SimpleVocabulary:
     """Available Slot Rooms."""
     terms = []
     event_root = find_event_root(context)
+    if event_root is None:
+        return SimpleVocabulary([])
     for brain in api.content.find(
         event_root, portal_type="Room", sort_on=["getObjPositionInParent"]
     ):

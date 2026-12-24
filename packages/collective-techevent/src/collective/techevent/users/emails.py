@@ -3,7 +3,7 @@
 from collective.techevent import _
 from collective.techevent import logger
 from collective.techevent.users.tokens import create_token
-from collective.techevent.utils import find_event_root
+from collective.techevent.utils import get_event_root
 from plone import api
 from smtplib import SMTPException
 from typing import Any
@@ -45,7 +45,7 @@ def verification_url(attendee: Any) -> str:
     :param attendee: The Attendee.
     :returns: The frontend URL of the verification route, with the token.
     """
-    event_url = frontend_url(find_event_root(attendee))
+    event_url = frontend_url(get_event_root(attendee))
     token = create_token(api.content.get_uuid(attendee))
     return f"{event_url}/{VERIFY_ROUTE}?token={token}"
 
@@ -81,7 +81,7 @@ def send_verification(attendee: Any) -> bool:
     :param attendee: The Attendee waiting for verification.
     :returns: ``True`` when the email was sent.
     """
-    event_title = find_event_root(attendee).title
+    event_title = get_event_root(attendee).title
     subject = _(
         "Confirm your registration for ${event}",
         mapping={"event": event_title},
@@ -112,7 +112,7 @@ def send_confirmation(attendee: Any) -> bool:
     :param attendee: The confirmed Attendee.
     :returns: ``True`` when the email was sent.
     """
-    event_title = find_event_root(attendee).title
+    event_title = get_event_root(attendee).title
     subject = _(
         "Your registration for ${event} is confirmed",
         mapping={"event": event_title},

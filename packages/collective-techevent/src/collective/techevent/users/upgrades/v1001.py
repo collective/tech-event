@@ -12,7 +12,7 @@ the new workflow still has.
 from collective.techevent import logger
 from collective.techevent.users.code import prefix_from_id
 from collective.techevent.users.content.blocks import add_default_blocks
-from collective.techevent.utils import find_event_root
+from collective.techevent.utils import get_event_root
 from collective.techevent.utils import setup_tech_event
 from DateTime import DateTime
 from plone import api
@@ -62,7 +62,7 @@ def upgrade(setup_tool: SetupTool) -> None:
     for brain in api.content.find(portal_type="Attendees", unrestricted=True):
         container = brain._unrestrictedGetObject()
         if not getattr(container, "registration_prefix", None):
-            event_root = find_event_root(container)
+            event_root = get_event_root(container)
             container.registration_prefix = prefix_from_id(event_root.getId())
             logger.info(
                 f"{container.absolute_url()}: registration prefix set to "
