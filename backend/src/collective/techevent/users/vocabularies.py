@@ -11,7 +11,7 @@ from zope.schema.vocabulary import SimpleTerm
 from zope.schema.vocabulary import SimpleVocabulary
 
 
-@provider(IVocabularyFactory)
+@provider(IVocabularyFactory)  # type: ignore[type-var]  # zope-stubs bind provider's _C to type
 def tickets(context: Any) -> SimpleVocabulary:
     """List the tickets of an event, whether available now or not.
 
