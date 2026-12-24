@@ -22,7 +22,7 @@ Read the documentation at [collective.github.io/tech-event](https://collective.g
 
 ## Supported versions
 
-Plone 6.1 and 6.2, on Python 3.11 to 3.14 (Python 3.14 requires Plone 6.2).
+Plone 6.2, on Python 3.11 to 3.14.
 
 ## Installation
 

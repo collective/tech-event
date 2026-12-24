@@ -29,7 +29,7 @@ The Listing block has grid templates for presenters, keynotes, talks and trainin
 
 ## Supported versions
 
-Volto 19, with Plone 6.1 or 6.2.
+Volto 19, with Plone 6.2.
 
 ## Installation
 

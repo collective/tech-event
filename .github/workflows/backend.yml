@@ -41,11 +41,7 @@ jobs:
       matrix:
         # plonegovbr.socialmedia 3.x requires Python 3.11 or later.
         python-version: ['3.11', '3.12', '3.13', '3.14']
-        plone-version: ['6.2-latest', '6.1-latest']
-        exclude:
-          # Plone 6.1 does not support Python 3.14.
-          - python-version: '3.14'
-            plone-version: '6.1-latest'
+        plone-version: ['6.2-latest']
     with:
       python-version: ${{ matrix.python-version }}
       plone-version: ${{ matrix.plone-version }}

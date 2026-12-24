@@ -22,8 +22,8 @@ The backend is designed to be used with the frontend.
 
 | Component | Versions |
 | --- | --- |
-| Plone | 6.1 and 6.2 |
-| Python | 3.11 to 3.14 (3.14 requires Plone 6.2) |
+| Plone | 6.2 |
+| Python | 3.11 to 3.14 |
 | Volto | 19 |
 
 ## Quick start
