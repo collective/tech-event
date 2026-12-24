@@ -83,6 +83,6 @@
     "react-i18next": "^15.4.1",
     "react-router": "catalog:",
     "typescript": "catalog:",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   }
 }
