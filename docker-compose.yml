@@ -54,7 +54,8 @@ services:
 
   backend:
     build:
-      context: ./backend
+      context: .
+      dockerfile: backend/Dockerfile
       args:
         - PLONE_VERSION=${PLONE_VERSION}
     environment:

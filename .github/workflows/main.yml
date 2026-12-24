@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "backend/**"
+      - "packages/**"
       - "devops/**"
       - "docs/**"
       - "frontend/**"

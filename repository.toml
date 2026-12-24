@@ -1,32 +1,64 @@
+spec_version = "2"
+
 [repository]
 name = "tech-event"
 changelog = "CHANGELOG.md"
 version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/collective/tech-event"
+description = "Tech event sites (conference, symposium, seminar) with Plone 6, in Volto and Aurora."
+documentation_url = "https://collective.github.io/tech-event/"
+keywords = ["plone", "volto", "volto-addon", "aurora", "aurora-addon", "tech-event"]
 compose = ["docker-compose.yml"]
 
 [repository.towncrier]
+# The heading of the repository itself in CHANGELOG.md
 section = "Project"
 settings = "towncrier.toml"
 
-[backend.package]
-name = "collective.techevent"
+# The apps that develop the packages and build the images
+[[app]]
+name = "backend"
+type = "python-plone"
 path = "backend"
-code_path = "src/collective/techevent"
-changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
-base_package = "Products.CMFPlone"
-publish = true
+changelog_package = "collective.techevent"
 
-[frontend.package]
+[[app]]
+name = "volto"
+type = "node-volto"
+path = "frontend"
+changelog_package = "@plone-collective/volto-techevent"
+
+# The packages, each in packages/, and the apps that install them
+[[package]]
+type = "python-plone"
+name = "collective.techevent"
+path = "packages/collective-techevent"
+code_path = "src/collective/techevent"
+changelog = "packages/collective-techevent/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "collective.techevent"
+towncrier.settings = "packages/collective-techevent/pyproject.toml"
+apps = ["backend"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-volto"
 name = "@plone-collective/volto-techevent"
 path = "frontend/packages/volto-techevent"
 code_path = "src"
 changelog = "frontend/packages/volto-techevent/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-techevent/towncrier.toml"
-base_package = "@plone/volto"
-publish = true
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/volto-techevent"
+towncrier.settings = "frontend/packages/volto-techevent/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
 
 [cookieplone]
 template = "monorepo_addon"

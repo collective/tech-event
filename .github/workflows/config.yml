@@ -122,9 +122,11 @@ jobs:
             acceptance:
               - '.github/workflows/*'
               - 'backend/**'
+              - 'packages/collective-techevent/**'
               - 'frontend/**'
             backend:
               - 'backend/**'
+              - 'packages/collective-techevent/**'
               - '.github/workflows/backend*'
             devops:
               - 'devops/**'
@@ -137,6 +139,7 @@ jobs:
               - '.github/workflows/frontend*'
             changelog-backend:
               - 'backend/**'
+              - 'packages/collective-techevent/**'
             changelog-frontend:
               - 'frontend/**'
             changelog-repository:
