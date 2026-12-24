@@ -4,6 +4,7 @@ import LevelBenefitsBlockInfo from '../components/Blocks/LevelBenefits';
 import LevelComparisonBlockInfo from '../components/Blocks/LevelComparison';
 import SponsorLevelBlockInfo from '../components/Blocks/SponsorLevel';
 import SponsorsShowcaseBlockInfo from '../components/Blocks/SponsorsShowcase';
+import ScheduleBlockInfo from '../components/Blocks/Schedule';
 
 /**
  * The blocks of the tech event. Each one keeps the id and the data of its
@@ -24,6 +25,9 @@ export default function install(config: ConfigType) {
 
   config.blocks.blocksConfig.levelComparisonBlock =
     LevelComparisonBlockInfo as unknown as BlockConfigBase;
+
+  config.blocks.blocksConfig.scheduleBlock =
+    ScheduleBlockInfo as unknown as BlockConfigBase;
 
   return config;
 }
