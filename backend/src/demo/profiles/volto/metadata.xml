@@ -3,5 +3,6 @@
   <version>1000</version>
   <dependencies>
     <dependency>profile-collective.techevent:default</dependency>
+    <dependency>profile-collective.techevent.users:default</dependency>
   </dependencies>
 </metadata>
