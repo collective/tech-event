@@ -42,7 +42,7 @@ const SponsorView: React.FC<SponsorViewProps> = ({ content }) => {
           <Image
             item={content}
             imageField="image"
-            alt={caption}
+            alt={caption || title}
             title={caption}
             responsive={true}
           />

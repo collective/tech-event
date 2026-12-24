@@ -21,7 +21,7 @@ const SponsorTile: React.FC<SponsorTileProps> = ({ item }) => {
         <Image
           item={item}
           imageField="image"
-          alt={item.description}
+          alt={item.description || item.title}
           title={item.title}
           responsive={true}
           className="sponsorTile-logo"

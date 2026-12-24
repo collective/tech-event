@@ -17,6 +17,15 @@ describe('SponsorView', () => {
     expect(container.querySelector('#sponsorLogo')).toBeNull();
   });
 
+  it('gives the logo the title as its text when the image has no caption', () => {
+    const { container } = renderInVolto(
+      <SponsorView content={{ ...content, image: { download: 'logo.png' } }} />,
+    );
+    expect(container.querySelector('#sponsorLogo img')?.getAttribute('alt')).toBe(
+      'Acme Corp',
+    );
+  });
+
   it('shows one line per line of the description', () => {
     const { container } = renderInVolto(<SponsorView content={content} />);
     const lines = Array.from(

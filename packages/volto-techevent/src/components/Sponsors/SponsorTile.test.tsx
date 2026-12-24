@@ -16,6 +16,17 @@ describe('SponsorTile', () => {
     expect(tile?.classList.contains('gold')).toBe(true);
   });
 
+  it('gives the logo the title as its text when the sponsor has no description', () => {
+    const { container } = renderInVolto(
+      <SponsorTile
+        item={{ ...sponsorAcme, description: '', image: { download: 'logo.png' } }}
+      />,
+    );
+    expect(container.querySelector('img')?.getAttribute('alt')).toBe(
+      sponsorAcme.title,
+    );
+  });
+
   it('uses the id sent by the API as the tile id', () => {
     const { container } = renderInVolto(
       <SponsorTile item={{ ...sponsorAcme, id: 'acme-tile' }} />,

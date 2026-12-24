@@ -40,7 +40,11 @@
     "@plone-collective/volto-techevent": "workspace:*"
   },
   "devDependencies": {
-    "mrs-developer": "^2.2.0"
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "mrs-developer": "^2.2.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
   },
   "pnpm": {
     "overrides": {

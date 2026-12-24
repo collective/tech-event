@@ -2,3 +2,5 @@ packages:
   # the Volto checkout managed by mrs-developer, and the add-ons in packages/
   - 'core/packages/*'
   - '../packages/*'
+  # Aurora's add-on uses the Aurora catalog, and belongs to the aurora/ workspace
+  - '!../packages/aurora-techevent'
