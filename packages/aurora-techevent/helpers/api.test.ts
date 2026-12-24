@@ -1,6 +1,12 @@
 import config from '@plone/registry';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RequestFailure, requestJSON, toAppPath, toLinkHref } from './api';
+import {
+  RequestFailure,
+  requestJSON,
+  siteUrlOf,
+  toAppPath,
+  toLinkHref,
+} from './api';
 
 const apiPath = 'http://localhost:8080/Plone';
 
@@ -114,5 +120,35 @@ describe('requestJSON', () => {
     const failure = await requestJSON('GET', '/x').catch((error) => error);
     expect(failure).toMatchObject({ status: 502 });
     expect((failure as Error).message).toMatch(/^502/);
+  });
+});
+
+describe('siteUrlOf', () => {
+  it('takes the site URL off the id of a page', () => {
+    expect(
+      siteUrlOf('http://localhost:55001/plone/registration', '/registration'),
+    ).toBe('http://localhost:55001/plone');
+  });
+
+  it('gives the id itself for a page at the site root', () => {
+    expect(siteUrlOf('http://localhost:55001/plone/', '/')).toBe(
+      'http://localhost:55001/plone',
+    );
+  });
+
+  it('gives an empty string when the id does not end with the path', () => {
+    expect(siteUrlOf('http://example.org/other', '/registration')).toBe('');
+    expect(siteUrlOf(undefined, '/registration')).toBe('');
+  });
+
+  it('makes the app path of an event root that the browser cannot see configured', () => {
+    const site = siteUrlOf(
+      'http://localhost:55001/plone/registration',
+      '/registration',
+    );
+    expect(toAppPath('http://localhost:55001/plone', site)).toBe('/');
+    expect(toAppPath('http://localhost:55001/plone/event', site)).toBe(
+      '/event',
+    );
   });
 });

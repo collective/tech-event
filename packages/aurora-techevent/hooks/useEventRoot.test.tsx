@@ -34,6 +34,7 @@ describe('useEventRoot', () => {
     const { result } = renderHook(
       () =>
         useEventRoot({
+          '@id': 'http://localhost:8080/Plone/registration',
           '@components': {
             inherit: {
               'collective.techevent.event_settings': inheritedBehavior,
@@ -42,8 +43,35 @@ describe('useEventRoot', () => {
         }),
       { wrapper },
     );
-    expect(result.current).toBe(root);
+    // The site is cut off the event root: the app path of the event
+    expect(result.current).toBe('/event');
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('asks the server when the site of the root is unknown, rather than returning a URL', async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({ eventRoot: '/event', eventRootUrl: root }),
+          {
+            status: 200,
+          },
+        ),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const { result } = renderHook(
+      () =>
+        useEventRoot({
+          '@components': {
+            inherit: {
+              'collective.techevent.event_settings': inheritedBehavior,
+            },
+          },
+        }),
+      { wrapper },
+    );
+    await waitFor(() => expect(result.current).toBe('/event'));
+    expect(fetchMock).toHaveBeenCalled();
   });
 
   it('asks the server for the event root of the page when the page does not carry it', async () => {

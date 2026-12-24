@@ -96,12 +96,32 @@ export function apiBase(): string {
  * @returns The path of the object in the app, or the URL itself if it is not
  *   under the site.
  */
-export function toAppPath(url: string): string {
-  const base = apiBase();
+export function toAppPath(url: string, site: string = apiBase()): string {
+  const base = site;
   if (base && (url === base || url.startsWith(`${base}/`))) {
     return url.slice(base.length) || '/';
   }
   return url;
+}
+
+/**
+ * The URL of the site, from the URL of a page and the app path of the page:
+ * the browser has no configured site URL, but the page's own `@id` ends with
+ * its path. A page at the site root gives the site URL as it is.
+ *
+ * @param pageId - The `@id` of the page, as the REST API gives it.
+ * @param pathname - The app path of the page.
+ * @returns The site URL, or an empty string when the page's `@id` does not end
+ *   with its path.
+ */
+export function siteUrlOf(
+  pageId: string | undefined,
+  pathname: string,
+): string {
+  if (!pageId) return '';
+  const path = pathname.replace(/\/+$/, '');
+  if (!path) return pageId.replace(/\/+$/, '');
+  return pageId.endsWith(path) ? pageId.slice(0, -path.length) : '';
 }
 
 /**
