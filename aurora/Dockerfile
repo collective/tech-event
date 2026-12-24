@@ -29,8 +29,10 @@ RUN <<EOT
     # without it, so the packages copied next to the app get linked, each
     # with its devDependencies (the core's `tsup`, for one).
     rm -rf node_modules
-    pnpm install --frozen-lockfile --reporter=append-only
-    pnpm ls -r --depth -1 || true
+    pnpm install --frozen-lockfile --reporter=append-only --loglevel=debug > install_debug.log 2>&1 || true
+    echo "install debug lines: $(wc -l < install_debug.log)"
+    grep -inE 'skip|filter|project|up.to.date|lockfile|modules|link|hoist|error' install_debug.log | head -80 || true
+    tail -30 install_debug.log || true
     ls -la /packages/techevent /packages/aurora-techevent || true
     test -x /packages/techevent/node_modules/.bin/tsup
     # The app imports the core from its build.
