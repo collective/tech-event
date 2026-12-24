@@ -1,6 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import microphoneSVG from '@plone-collective/volto-techevent/icons/microphone.svg';
-import clockSVG from '@plone/volto/icons/clock.svg';
 import type { ScheduleSlot } from '@plone-collective/techevent/types/schedule';
 import {
   buildContinuousGridRows,
@@ -207,13 +205,13 @@ describe('buildTimeline', () => {
       kind: 'time',
       start: nine,
       gridRow: 'time-0900',
-      icon: microphoneSVG,
+      icon: 'microphone',
     });
   });
 
   it('uses the icon of the first slot of the start time', () => {
     const timeline = buildTimeline([lunch]);
-    expect(timeline[0].kind === 'time' && timeline[0].icon).toBe(clockSVG);
+    expect(timeline[0].kind === 'time' && timeline[0].icon).toBe('clock');
   });
 
   it('keeps an empty row for a slot without dates', () => {

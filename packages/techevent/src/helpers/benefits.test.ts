@@ -22,10 +22,7 @@ describe('benefitRows', () => {
 
   it('shows a check mark for a set benefit without a value, and nothing for one that is unset', () => {
     const rows = benefitRows(
-      [
-        { code: { token: 'logo' }, value: '' },
-        { code: { token: 'booth' } },
-      ],
+      [{ code: { token: 'logo' }, value: '' }, { code: { token: 'booth' } }],
       definitions,
     );
     expect(rows[0].value).toBe('✅');
@@ -33,7 +30,10 @@ describe('benefitRows', () => {
   });
 
   it('leaves out a benefit without a definition', () => {
-    const rows = benefitRows([{ code: { token: 'unknown' }, value: '1' }], definitions);
+    const rows = benefitRows(
+      [{ code: { token: 'unknown' }, value: '1' }],
+      definitions,
+    );
     expect(rows).toEqual([]);
   });
 
@@ -66,7 +66,10 @@ describe('navLevels', () => {
       { id: 'hidden', exclude_from_nav: true },
       { id: 'bronze', exclude_from_nav: false },
     ];
-    expect(navLevels(levels).map((level) => level.id)).toEqual(['gold', 'bronze']);
+    expect(navLevels(levels).map((level) => level.id)).toEqual([
+      'gold',
+      'bronze',
+    ]);
     expect(navLevels(null)).toEqual([]);
   });
 });

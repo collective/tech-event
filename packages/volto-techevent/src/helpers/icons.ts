@@ -19,55 +19,59 @@ import showcaseSVG from '@plone/volto/icons/showcase.svg';
 import keynoteSVG from '@plone/volto/icons/star.svg';
 import trophySVG from '@plone/volto/icons/trophy.svg';
 import userSVG from '@plone/volto/icons/user.svg';
+import {
+  CONTENT_ICON_KEYS,
+  SLOT_CATEGORY_ICON_KEYS,
+  slotIconKey,
+  type IconSlot,
+} from '@plone-collective/techevent/helpers/icons';
+
+/** The SVG of each icon key of the core package. */
+const ICON_SVGS: Record<string, string> = {
+  beer: beerSVG,
+  calendar: calendarSVG,
+  camera: cameraSVG,
+  clock: clockSVG,
+  coffee: coffeeSVG,
+  event: eventSVG,
+  'fast-forward': lightningTalksSVG,
+  'finger-print': registrationSVG,
+  group: groupSVG,
+  heart: heartSVG,
+  home: homeSVG,
+  lunch: lunchSVG,
+  map: mapSVG,
+  meeting: meetingSVG,
+  microphone: microphoneSVG,
+  showcase: showcaseSVG,
+  star: keynoteSVG,
+  ticket: ticketSVG,
+  trophy: trophySVG,
+  training: trainingSVG,
+  user: userSVG,
+};
+
+const svgOf = (key: string): string => ICON_SVGS[key] ?? clockSVG;
 
 /** Icon of each content type of the add-on, keyed by portal type. */
-export const contentIcons: Record<string, string> = {
-  'Tech Event': eventSVG,
-  Schedule: calendarSVG,
-  Slot: clockSVG,
-  Break: coffeeSVG,
-  Meeting: meetingSVG,
-  OpenSpace: meetingSVG,
-  Talk: microphoneSVG,
-  Keynote: keynoteSVG,
-  Training: trainingSVG,
-  LightningTalks: lightningTalksSVG,
-  Presenter: userSVG,
-  Venue: homeSVG,
-  Room: mapSVG,
-  SponsorsDB: showcaseSVG,
-  SponsorLevel: trophySVG,
-  Sponsor: heartSVG,
-  Attendees: groupSVG,
-  Attendee: userSVG,
-  Ticket: ticketSVG,
-};
+export const contentIcons: Record<string, string> = Object.fromEntries(
+  Object.entries(CONTENT_ICON_KEYS).map(([type, key]) => [type, svgOf(key)]),
+);
 
-/**
- * Icon of the slot categories that mean more than their content type.
- *
- * The generic categories (`slot`, `activity`) are left out on purpose: those
- * slots show the icon of their type.
- */
-export const slotCategoryIcons: Record<string, string> = {
-  registration: registrationSVG,
-  meeting: meetingSVG,
-  photo: cameraSVG,
-  'coffee-break': coffeeSVG,
-  lunch: lunchSVG,
-  party: beerSVG,
-};
-
-interface IconSlot {
-  '@type'?: string;
-  slot_category?: string | null;
-}
+/** Icon of the slot categories that mean more than their content type. */
+export const slotCategoryIcons: Record<string, string> = Object.fromEntries(
+  Object.entries(SLOT_CATEGORY_ICON_KEYS).map(([category, key]) => [
+    category,
+    svgOf(key),
+  ]),
+);
 
 /** Icon for a schedule slot: its category first, then its type. */
 export function getSlotIcon(slot: IconSlot): string {
-  const category = slot.slot_category;
-  if (category && slotCategoryIcons[category]) {
-    return slotCategoryIcons[category];
-  }
-  return contentIcons[slot['@type'] ?? ''] ?? contentIcons.Slot;
+  return svgOf(slotIconKey(slot));
+}
+
+/** The SVG of an icon key of the core package, such as `clock`. */
+export function iconSvg(key: string): string {
+  return svgOf(key);
 }

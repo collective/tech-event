@@ -2,7 +2,7 @@ import React from 'react';
 import {
   getSlotRoomsClass,
   isSessionSlot,
-} from '@plone-collective/volto-techevent/helpers/schedule';
+} from '@plone-collective/techevent/helpers/schedule';
 import type { ScheduleSlot } from '@plone-collective/techevent/types/schedule';
 import SessionTile from './SessionTile';
 import SlotTile from './SlotTile';

@@ -18,9 +18,11 @@ export const EVENT_SETTINGS_BEHAVIOR = 'collective.techevent.event_settings';
 export function getEventSettingsBehavior(
   content: WithComponents | null | undefined,
 ): EventSettingsBehavior | undefined {
-  const inherit = (content?.['@components'] as
-    | { inherit?: Record<string, EventSettingsBehavior | undefined> }
-    | undefined)?.inherit;
+  const inherit = (
+    content?.['@components'] as
+      | { inherit?: Record<string, EventSettingsBehavior | undefined> }
+      | undefined
+  )?.inherit;
   return inherit?.[EVENT_SETTINGS_BEHAVIOR];
 }
 
@@ -30,6 +32,8 @@ export function getEventSettingsBehavior(
  * @param content - The content item, as the REST API serialized it.
  * @returns The URL of the event root, or an empty string.
  */
-export function getEventRoot(content: WithComponents | null | undefined): string {
+export function getEventRoot(
+  content: WithComponents | null | undefined,
+): string {
   return getEventSettingsBehavior(content)?.from?.['@id'] || '';
 }

@@ -22,7 +22,9 @@ describe('imageDownloadUrl', () => {
         {
           download: 'http://localhost/logo/@@images/image.png',
           scales: {
-            preview: { download: 'http://localhost/logo/@@images/image-400.png' },
+            preview: {
+              download: 'http://localhost/logo/@@images/image-400.png',
+            },
           },
         },
       ],

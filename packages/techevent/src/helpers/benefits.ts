@@ -25,7 +25,9 @@ export function benefitRows(
   localBenefits: LocalBenefit[] | null | undefined,
   benefits: SponsorBenefit[] | null | undefined,
 ): BenefitRow[] {
-  const definitions = new Map((benefits ?? []).map((benefit) => [benefit.id, benefit]));
+  const definitions = new Map(
+    (benefits ?? []).map((benefit) => [benefit.id, benefit]),
+  );
   const rows: BenefitRow[] = [];
   for (const local of localBenefits ?? []) {
     const benefit = definitions.get(local.code?.token);

@@ -1,4 +1,4 @@
-import { getSlotIcon } from '@plone-collective/volto-techevent/helpers/icons';
+import { slotIconKey } from './icons';
 import type {
   ScheduleRoom,
   ScheduleSlot,
@@ -148,7 +148,7 @@ export function buildTimeline(slots: ScheduleSlot[]): TimelineEntry[] {
       kind: 'time',
       start: slot.start,
       gridRow: gridLabels(slot.gridRow)[0] ?? '',
-      icon: getSlotIcon(slot),
+      icon: slotIconKey(slot),
     };
     return [time, entry];
   });
