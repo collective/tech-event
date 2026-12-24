@@ -41,7 +41,11 @@ describe('PresenterTile', () => {
       />,
     );
     const picture = screen.getByRole('img', { hidden: true });
-    expect(picture).toHaveAttribute('src', 'preview.png');
+    // The brain's relative image resolves against the presenter's own URL
+    expect(picture).toHaveAttribute(
+      'src',
+      'http://localhost:8080/Plone/event/presenters/ada/preview.png',
+    );
     expect(picture).toHaveAttribute('alt', 'Ada Lovelace');
     const pictureLink = container.querySelector('.imgWrapper a');
     expect(pictureLink).toHaveAttribute('tabindex', '-1');

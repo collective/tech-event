@@ -99,9 +99,12 @@ export const TicketIcon = glyph(
   'evenodd',
 );
 
-/** A fingerprint: the registration slot category. */
+/**
+ * A fingerprint: the registration slot category. Broken ridges, each with its
+ * own gap, so it reads as a fingerprint rather than a signal.
+ */
 export const FingerPrintIcon = glyph(
-  'M12 2a10 10 0 0 0-10 10h2a8 8 0 0 1 16 0h2A10 10 0 0 0 12 2Zm0 4a6 6 0 0 0-6 6h2a4 4 0 0 1 8 0v1h2v-1a6 6 0 0 0-6-6Zm0 4a2 2 0 0 0-2 2v4h2v-4h0v8h2v-8a2 2 0 0 0-2-2Z',
+  'M7 21.59A10 10.5 0 1 1 8.58 22.37L9.08 21A8.55 9.05 0 1 0 7.73 20.34ZM5.33 16.5A7.7 8 0 1 1 15.85 19.43L15.12 18.17A6.25 6.55 0 1 0 6.59 15.77ZM10.15 17.76A5.4 5.6 0 1 1 17.4 12.5L15.95 12.5A3.95 4.15 0 1 0 10.65 16.4ZM8.95 13.07A3.1 3.3 0 1 1 13.06 15.6L12.56 14.24A1.65 1.85 0 1 0 10.38 12.82Z',
   'evenodd',
 );
 
