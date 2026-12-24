@@ -5,8 +5,6 @@ import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings'
 import { filterScheduleDays } from '@plone-collective/techevent/helpers/schedule';
 import { useSchedule } from '../../../hooks/useSchedule';
 import { translate } from '../../../helpers/i18n';
-import { setEventDays } from '../../../helpers/eventDays';
-import { getEventSettingsBehavior } from '@plone-collective/techevent/helpers/eventSettings';
 import Schedule from '../../Schedule/Schedule';
 
 interface ScheduleBlockData {
@@ -27,9 +25,6 @@ export const ScheduleView: React.FC<BlockViewProps> = (props) => {
   const eventRoot = getEventRoot(props.properties);
   const { days, loading, error } = useSchedule(eventRoot);
   const visibleDays = filterScheduleDays(days, data.filterByDay);
-  const eventDays = getEventSettingsBehavior(props.properties)?.data?.days ?? [];
-  // The settings form offers the event's days as choices; keep them current.
-  setEventDays(eventDays);
 
   if (error) {
     return null;

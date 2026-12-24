@@ -1,6 +1,7 @@
 import type { ConfigType } from '@plone/registry';
 import installBlocks from './config/blocks';
 import installSettings from './config/settings';
+import installWidgets from './config/widgets';
 
 /**
  * Plone Aurora add-on of the tech event: the blocks, the views and the
@@ -12,6 +13,7 @@ import installSettings from './config/settings';
 export default function install(config: ConfigType) {
   installSettings(config);
   installBlocks(config);
+  installWidgets(config);
 
   return config;
 }

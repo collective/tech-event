@@ -1,5 +1,4 @@
 import type { JSONSchema } from '@plone/types';
-import { eventDayChoices } from '../../../helpers/eventDays';
 import { translate } from '../../../helpers/i18n';
 
 /**
@@ -33,7 +32,7 @@ export function scheduleSchema(): JSONSchema {
         title: translate('Filter by Day'),
         isMulti: true,
         default: [],
-        choices: eventDayChoices(),
+        widget: 'eventDays',
       },
     },
     required: [],
