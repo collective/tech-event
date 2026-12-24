@@ -47,7 +47,7 @@ describe('DndSortableList', () => {
     expect(screen.getByText('0|step-a|Intro')).toBeInTheDocument();
     expect(screen.getByText('1|step-b|Deep dive')).toBeInTheDocument();
     expect(screen.getByText('2|2|Wrap-up')).toBeInTheDocument();
-    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getAllByRole('row')).toHaveLength(3);
   });
 
   it('reports the move of an item to the position next to it', () => {

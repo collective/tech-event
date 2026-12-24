@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { useDragAndDrop } from 'react-aria-components';
+import { GridList, GridListItem } from '@plone/quanta';
 
 /** What the render prop of `DndSortableList` receives for each item. */
 export type SortableItemRenderProps = {
@@ -25,6 +27,8 @@ export type DndSortableListProps = {
   onMove: (from: number, to: number) => void;
   /** Whether the items can be moved at all. */
   disabled?: boolean;
+  /** The accessible name of the list. */
+  label?: string;
   /** Renders each item. */
   children: (params: SortableItemRenderProps) => ReactNode;
 };
@@ -40,38 +44,83 @@ export const sortableUid = (item: Record<string, any>, index: number): string =>
   String(item['@id'] ?? index);
 
 /**
- * A list whose items are put in order with move buttons: each item gets the
- * callbacks to move it one position up or down, and the list reports the move
- * with `onMove`. The rows keep their identity while they move, so an item that
- * is open stays open.
+ * The position an item lands on when it is dropped on the item `target`.
+ * A drop after the target lands one place further, and an item that moves
+ * down shifts the others up by one, so the result is the index in the list
+ * once the item has left its place.
  *
- * Keyboard and screen reader users reorder with the buttons, which need no
- * pointer and no drag library, so the list works in the Aurora frontend
- * without a new dependency.
+ * @param from - The position the item comes from.
+ * @param targetIndex - The position of the item it is dropped on.
+ * @param position - Whether the drop goes before or after that item.
+ * @returns The position the item moves to, or `from` when nothing changes.
+ */
+export function dropIndex(
+  from: number,
+  targetIndex: number,
+  position: 'before' | 'after',
+): number {
+  let to = position === 'after' ? targetIndex + 1 : targetIndex;
+  if (from < to) to -= 1;
+  return to;
+}
+
+/**
+ * A list whose items can be dragged to another place, and that also puts
+ * them in order with move buttons: each item gets the callbacks to move it
+ * one position up or down, and the list reports every move with `onMove`.
+ * The rows keep their identity while they move, so an item that is open
+ * stays open.
+ *
+ * The drag and drop uses react-aria, as the other Aurora add-ons do. The move
+ * buttons remain the keyboard and screen reader path: they need no pointer.
  *
  * @param props - The items, the move callback and the render prop of an item.
  * @returns The ordered list.
  */
 export const DndSortableList = (props: DndSortableListProps) => {
-  const { items, onMove, disabled = false, children } = props;
+  const { items, onMove, disabled = false, label, children } = props;
   const count = items.length;
+  const uids = items.map((item, index) => sortableUid(item, index));
+
+  const { dragAndDropHooks } = useDragAndDrop({
+    isDisabled: disabled,
+    getItems: (keys) => [...keys].map((key) => ({ 'text/plain': String(key) })),
+    onReorder(event) {
+      const from = uids.indexOf(String(event.keys.values().next().value));
+      const targetIndex = uids.indexOf(String(event.target.key));
+      // A drop on an item, not between two, is no reorder
+      if (from < 0 || targetIndex < 0 || event.target.dropPosition === 'on') {
+        return;
+      }
+      const to = dropIndex(from, targetIndex, event.target.dropPosition);
+      if (to !== from) onMove(from, to);
+    },
+  });
 
   return (
-    <ol className="m-0 flex list-none flex-col gap-2 p-0">
-      {items.map((item, index) => (
-        <li key={sortableUid(item, index)}>
-          {children({
-            uid: sortableUid(item, index),
-            item,
-            index,
-            canMoveUp: !disabled && index > 0,
-            canMoveDown: !disabled && index < count - 1,
-            moveUp: () => onMove(index, index - 1),
-            moveDown: () => onMove(index, index + 1),
-          })}
-        </li>
-      ))}
-    </ol>
+    <GridList
+      aria-label={label}
+      selectionMode="none"
+      dragAndDropHooks={dragAndDropHooks}
+      className="flex flex-col gap-2"
+    >
+      {items.map((item, index) => {
+        const uid = uids[index];
+        return (
+          <GridListItem key={uid} id={uid} textValue={uid}>
+            {children({
+              uid,
+              item,
+              index,
+              canMoveUp: !disabled && index > 0,
+              canMoveDown: !disabled && index < count - 1,
+              moveUp: () => onMove(index, index - 1),
+              moveDown: () => onMove(index, index + 1),
+            })}
+          </GridListItem>
+        );
+      })}
+    </GridList>
   );
 };
 

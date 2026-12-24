@@ -170,6 +170,9 @@ importers:
       react:
         specifier: ^19.2.7
         version: 19.3.1
+      react-aria-components:
+        specifier: ^1.23.0
+        version: 1.23.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom:
         specifier: ^19.2.7
         version: 19.3.1(react@19.3.1)

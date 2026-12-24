@@ -277,6 +277,7 @@ export function DataGridList(props: DataGridListProps) {
           >
             <DndSortableList
               items={rows}
+              label={label}
               disabled={locked}
               onMove={(from, to) => onChange(moveRow(rows, from, to))}
             >
