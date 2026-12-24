@@ -1,0 +1,1 @@
+Move the add-on to `packages/volto-techevent`, and the Volto project to `volto/`, which installs it from the workspace of the repository. @ericof

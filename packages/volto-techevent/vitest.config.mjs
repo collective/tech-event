@@ -1,13 +1,18 @@
 import { defineConfig } from 'vitest/config';
-import voltoVitestConfig from '@plone/volto/vitest.config.mjs';
+// The Volto checkout is managed by mrs-developer in ../../volto/core.
+import voltoVitestConfig from '../../volto/core/packages/volto/vitest.config.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const packageDir = path.dirname(fileURLToPath(import.meta.url));
 
+// Vite serves only files under its workspace root: the Volto checkout lives
+// beside the add-on, under the repository root, so allow that root.
+const repositoryRoot = path.resolve(packageDir, '../..');
+
 const addonAlias = {
   '@plone-collective/volto-techevent': path.resolve(packageDir, 'src'),
-  '@plone/volto': path.resolve(packageDir, '../../core/packages/volto/src'),
+  '@plone/volto': path.resolve(packageDir, '../../volto/core/packages/volto/src'),
   // Volto resolves an addon's name to its `src` at build time; tests need the
   // same mapping for the social media components this add-on imports.
   '@plonegovbr/volto-social-media': path.resolve(
@@ -21,6 +26,10 @@ const addonAlias = {
 // project, not just the root config.
 const projects = (voltoVitestConfig.test?.projects ?? []).map((project) => ({
   ...project,
+  server: {
+    ...project.server,
+    fs: { ...project.server?.fs, allow: [repositoryRoot] },
+  },
   resolve: {
     ...project.resolve,
     alias: {
@@ -32,6 +41,10 @@ const projects = (voltoVitestConfig.test?.projects ?? []).map((project) => ({
 
 export default defineConfig({
   ...voltoVitestConfig,
+  server: {
+    ...voltoVitestConfig.server,
+    fs: { ...voltoVitestConfig.server?.fs, allow: [repositoryRoot] },
+  },
   resolve: {
     alias: {
       ...(voltoVitestConfig.resolve?.alias ?? {}),

@@ -33,7 +33,8 @@ services:
       - --api
   frontend:
     build:
-      context: ./frontend
+      context: .
+      dockerfile: volto/Dockerfile
       args:
         - VOLTO_VERSION=${VOLTO_VERSION}
     environment:

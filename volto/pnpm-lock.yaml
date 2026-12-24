@@ -113,7 +113,7 @@ importers:
         version: 8.1.1(classnames@2.5.1)(embla-carousel@8.6.0)(lodash@4.18.1)(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react-router-dom@5.2.0(react@18.2.0))(react@18.2.0)
       '@plone-collective/volto-techevent':
         specifier: workspace:*
-        version: link:packages/volto-techevent
+        version: link:../packages/volto-techevent
       '@plone/registry':
         specifier: workspace:*
         version: link:core/packages/registry
@@ -124,6 +124,91 @@ importers:
       mrs-developer:
         specifier: ^2.2.0
         version: 2.3.0
+
+  ../packages/volto-techevent:
+    dependencies:
+      '@dnd-kit/core':
+        specifier: 6.3.1
+        version: 6.3.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@dnd-kit/sortable':
+        specifier: 10.0.0
+        version: 10.0.0(@dnd-kit/core@6.3.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)
+      '@dnd-kit/utilities':
+        specifier: 3.2.2
+        version: 3.2.2(react@18.2.0)
+      '@plone/components':
+        specifier: workspace:*
+        version: link:../../volto/core/packages/components
+      '@plonegovbr/volto-social-media':
+        specifier: 3.1.0
+        version: 3.1.0(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0)
+      classnames:
+        specifier: 2.5.1
+        version: 2.5.1
+      react:
+        specifier: 18.2.0
+        version: 18.2.0
+      react-animate-height:
+        specifier: 2.0.17
+        version: 2.0.17(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      react-dom:
+        specifier: 18.2.0
+        version: 18.2.0(react@18.2.0)
+      react-intl:
+        specifier: '*'
+        version: 3.12.1(react@18.2.0)
+      semantic-ui-react:
+        specifier: '*'
+        version: 2.1.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      uuid:
+        specifier: ^14.0.0
+        version: 14.0.3
+    devDependencies:
+      '@plone/registry':
+        specifier: workspace:*
+        version: link:../../volto/core/packages/registry
+      '@plone/scripts':
+        specifier: workspace:*
+        version: link:../../volto/core/packages/scripts
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../volto/core/packages/types
+      '@storybook/react':
+        specifier: ^8.0.4
+        version: 8.6.14(@storybook/test@8.6.14(storybook@8.6.19(prettier@3.2.5)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(storybook@8.6.19(prettier@3.2.5))(typescript@5.9.3)
+      '@testing-library/react':
+        specifier: ^16.2.0
+        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.21
+      '@types/react-dom':
+        specifier: ^18.3.1
+        version: 18.3.7(@types/react@18.3.21)
+      '@types/react-redux':
+        specifier: ^7.1.34
+        version: 7.1.34
+      '@types/react-router-dom':
+        specifier: ^5.3.3
+        version: 5.3.3
+      react-aria-components:
+        specifier: ^1.17.0
+        version: 1.22.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      react-redux:
+        specifier: 8.1.2
+        version: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
+      react-router-dom:
+        specifier: 5.2.0
+        version: 5.2.0(react@18.2.0)
+      release-it:
+        specifier: ^19.0.5
+        version: 19.2.4(@types/node@24.19.2)(magicast@0.3.5)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.2.4
+        version: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.32.0)(sass@1.89.0)(terser@5.46.0)(yaml@2.8.0)
 
   core/packages/components:
     dependencies:
@@ -1345,91 +1430,6 @@ importers:
       release-it:
         specifier: 'catalog:'
         version: 20.2.1(@types/node@24.19.2)(magicast@0.3.5)
-
-  packages/volto-techevent:
-    dependencies:
-      '@dnd-kit/core':
-        specifier: 6.3.1
-        version: 6.3.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@dnd-kit/sortable':
-        specifier: 10.0.0
-        version: 10.0.0(@dnd-kit/core@6.3.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)
-      '@dnd-kit/utilities':
-        specifier: 3.2.2
-        version: 3.2.2(react@18.2.0)
-      '@plone/components':
-        specifier: workspace:*
-        version: link:../../core/packages/components
-      '@plonegovbr/volto-social-media':
-        specifier: 3.1.0
-        version: 3.1.0(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0)
-      classnames:
-        specifier: 2.5.1
-        version: 2.5.1
-      react:
-        specifier: 18.2.0
-        version: 18.2.0
-      react-animate-height:
-        specifier: 2.0.17
-        version: 2.0.17(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      react-dom:
-        specifier: 18.2.0
-        version: 18.2.0(react@18.2.0)
-      react-intl:
-        specifier: '*'
-        version: 3.12.1(react@18.2.0)
-      semantic-ui-react:
-        specifier: '*'
-        version: 2.1.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      uuid:
-        specifier: ^14.0.0
-        version: 14.0.3
-    devDependencies:
-      '@plone/registry':
-        specifier: workspace:*
-        version: link:../../core/packages/registry
-      '@plone/scripts':
-        specifier: workspace:*
-        version: link:../../core/packages/scripts
-      '@plone/types':
-        specifier: workspace:*
-        version: link:../../core/packages/types
-      '@storybook/react':
-        specifier: ^8.0.4
-        version: 8.6.14(@storybook/test@8.6.14(storybook@8.6.19(prettier@3.2.5)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(storybook@8.6.19(prettier@3.2.5))(typescript@5.8.3)
-      '@testing-library/react':
-        specifier: ^16.2.0
-        version: 16.3.3(@testing-library/dom@10.4.0)(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@types/react':
-        specifier: ^18.3.1
-        version: 18.3.21
-      '@types/react-dom':
-        specifier: ^18.3.1
-        version: 18.3.7(@types/react@18.3.21)
-      '@types/react-redux':
-        specifier: ^7.1.34
-        version: 7.1.34
-      '@types/react-router-dom':
-        specifier: ^5.3.3
-        version: 5.3.3
-      react-aria-components:
-        specifier: ^1.17.0
-        version: 1.22.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      react-redux:
-        specifier: 8.1.2
-        version: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
-      react-router-dom:
-        specifier: 5.2.0
-        version: 5.2.0(react@18.2.0)
-      release-it:
-        specifier: ^19.0.5
-        version: 19.2.4(@types/node@24.19.2)(magicast@0.3.5)
-      typescript:
-        specifier: ^5.7.3
-        version: 5.8.3
-      vitest:
-        specifier: ^3.2.4
-        version: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.32.0)(sass@1.89.0)(terser@5.46.0)(yaml@2.8.0)
 
 packages:
 
@@ -7380,6 +7380,7 @@ packages:
   image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
 
   immer@10.1.1:
@@ -8338,10 +8339,6 @@ packages:
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
     hasBin: true
-
-  macos-release@3.3.0:
-    resolution: {integrity: sha512-tPJQ1HeyiU2vRruNGhZ+VleWuMQRro8iFtJxYgnS4NQe+EukKF6aGiIT+7flZhISAt2iaXBCfFGvAyif7/f8nQ==}
-    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
   macos-release@3.5.1:
     resolution: {integrity: sha512-Lci/1in+elqZ589PXnfP/iwZXpwQifTM94WJRQwG2tZSdfY7NfB/aUaTARHrohWCgHlXoabeaeXRDOnF5X9JQw==}
@@ -13801,7 +13798,7 @@ snapshots:
 
   '@nodeutils/defaults-deep@1.1.0':
     dependencies:
-      lodash: 4.17.21
+      lodash: 4.18.1
 
   '@nolyfill/is-core-module@1.0.39': {}
 
@@ -14404,7 +14401,7 @@ snapshots:
       magic-string: 0.30.17
       path-browserify: 1.0.1
       process: 0.11.10
-      semver: 7.7.2
+      semver: 7.7.4
       storybook: 8.6.19(prettier@3.2.5)
       style-loader: 3.3.1(webpack@5.105.4(esbuild@0.25.12))
       terser-webpack-plugin: 5.4.0(esbuild@0.25.12)(webpack@5.105.4(esbuild@0.25.12))
@@ -14444,7 +14441,7 @@ snapshots:
       jsdoc-type-pratt-parser: 4.1.0
       process: 0.11.10
       recast: 0.23.11
-      semver: 7.7.2
+      semver: 7.7.4
       util: 0.12.5
       ws: 8.18.2
     optionalDependencies:
@@ -14489,7 +14486,7 @@ snapshots:
       react-docgen: 7.1.1
       react-dom: 18.2.0(react@18.2.0)
       resolve: 1.22.10
-      semver: 7.7.2
+      semver: 7.7.4
       storybook: 8.6.19(prettier@3.2.5)
       tsconfig-paths: 4.2.0
       webpack: 5.105.4(esbuild@0.25.12)
@@ -14560,6 +14557,21 @@ snapshots:
     optionalDependencies:
       '@storybook/test': 8.6.14(storybook@8.6.19(prettier@3.2.5))
       typescript: 5.8.3
+
+  '@storybook/react@8.6.14(@storybook/test@8.6.14(storybook@8.6.19(prettier@3.2.5)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(storybook@8.6.19(prettier@3.2.5))(typescript@5.9.3)':
+    dependencies:
+      '@storybook/components': 8.6.14(storybook@8.6.19(prettier@3.2.5))
+      '@storybook/global': 5.0.0
+      '@storybook/manager-api': 8.6.14(storybook@8.6.19(prettier@3.2.5))
+      '@storybook/preview-api': 8.6.14(storybook@8.6.19(prettier@3.2.5))
+      '@storybook/react-dom-shim': 8.6.14(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(storybook@8.6.19(prettier@3.2.5))
+      '@storybook/theming': 8.6.14(storybook@8.6.19(prettier@3.2.5))
+      react: 18.2.0
+      react-dom: 18.2.0(react@18.2.0)
+      storybook: 8.6.19(prettier@3.2.5)
+    optionalDependencies:
+      '@storybook/test': 8.6.14(storybook@8.6.19(prettier@3.2.5))
+      typescript: 5.9.3
 
   '@storybook/test@8.6.14(storybook@8.6.19(prettier@3.2.5))':
     dependencies:
@@ -15081,7 +15093,7 @@ snapshots:
       graphemer: 1.4.0
       ignore: 5.3.2
       natural-compare-lite: 1.4.0
-      semver: 7.7.2
+      semver: 7.7.4
       tsutils: 3.21.0(typescript@5.8.3)
     optionalDependencies:
       typescript: 5.8.3
@@ -15184,7 +15196,7 @@ snapshots:
       debug: 4.3.4(supports-color@8.1.1)
       globby: 11.1.0
       is-glob: 4.0.3
-      semver: 7.7.2
+      semver: 7.7.4
       tsutils: 3.21.0(typescript@5.8.3)
     optionalDependencies:
       typescript: 5.8.3
@@ -15199,7 +15211,7 @@ snapshots:
       globby: 11.1.0
       is-glob: 4.0.3
       minimatch: 9.0.5
-      semver: 7.7.2
+      semver: 7.7.4
       ts-api-utils: 1.4.3(typescript@5.8.3)
     optionalDependencies:
       typescript: 5.8.3
@@ -15216,7 +15228,7 @@ snapshots:
       '@typescript-eslint/typescript-estree': 5.62.0(typescript@5.8.3)
       eslint: 8.57.1
       eslint-scope: 5.1.1
-      semver: 7.7.2
+      semver: 7.7.4
     transitivePeerDependencies:
       - supports-color
       - typescript
@@ -15419,7 +15431,7 @@ snapshots:
       sirv: 3.0.1
       tinyglobby: 0.2.17
       tinyrainbow: 2.0.0
-      vitest: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.30.1)(sass@1.89.0)(terser@5.46.0)(yaml@2.8.0)
+      vitest: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.32.0)(sass@1.89.0)(terser@5.46.0)(yaml@2.8.0)
 
   '@vitest/utils@2.0.5':
     dependencies:
@@ -16557,7 +16569,7 @@ snapshots:
       postcss-modules-scope: 3.2.1(postcss@8.5.30)
       postcss-modules-values: 4.0.0(postcss@8.5.30)
       postcss-value-parser: 4.2.0
-      semver: 7.7.2
+      semver: 7.7.4
     optionalDependencies:
       webpack: 5.105.4(esbuild@0.25.12)
 
@@ -17917,7 +17929,7 @@ snapshots:
       memfs: 3.5.3
       minimatch: 3.1.2
       schema-utils: 2.7.0
-      semver: 7.7.2
+      semver: 7.7.4
       tapable: 1.1.3
       typescript: 5.9.3
       webpack: 5.105.4(esbuild@0.25.12)
@@ -17938,7 +17950,7 @@ snapshots:
       memfs: 3.5.3
       minimatch: 3.1.2
       schema-utils: 2.7.0
-      semver: 7.7.2
+      semver: 7.7.4
       tapable: 1.1.3
       typescript: 5.9.3
       webpack: 5.105.4
@@ -17958,7 +17970,7 @@ snapshots:
       minimatch: 3.1.2
       node-abort-controller: 3.1.1
       schema-utils: 3.3.0
-      semver: 7.7.2
+      semver: 7.7.4
       tapable: 2.2.1
       typescript: 5.8.3
       webpack: 5.105.4(esbuild@0.25.12)
@@ -18550,7 +18562,7 @@ snapshots:
 
   is-bun-module@2.0.0:
     dependencies:
-      semver: 7.7.2
+      semver: 7.7.4
 
   is-callable@1.2.7: {}
 
@@ -19334,8 +19346,6 @@ snapshots:
 
   lz-string@1.5.0: {}
 
-  macos-release@3.3.0: {}
-
   macos-release@3.5.1: {}
 
   magic-string@0.30.17:
@@ -19364,7 +19374,7 @@ snapshots:
 
   make-dir@4.0.0:
     dependencies:
-      semver: 7.7.2
+      semver: 7.7.4
 
   map-or-similar@1.5.0: {}
 
@@ -19720,7 +19730,7 @@ snapshots:
 
   open@10.2.0:
     dependencies:
-      default-browser: 5.2.1
+      default-browser: 5.5.1
       define-lazy-prop: 3.0.0
       is-inside-container: 1.0.0
       wsl-utils: 0.1.0
@@ -19776,7 +19786,7 @@ snapshots:
 
   os-name@6.1.0:
     dependencies:
-      macos-release: 3.3.0
+      macos-release: 3.5.1
       windows-release: 6.1.0
 
   os-name@7.0.0:
@@ -21853,7 +21863,7 @@ snapshots:
     dependencies:
       eastasianwidth: 0.2.0
       emoji-regex: 9.2.2
-      strip-ansi: 7.1.0
+      strip-ansi: 7.2.0
 
   string-width@7.2.0:
     dependencies:
@@ -23321,7 +23331,7 @@ snapshots:
     dependencies:
       ansi-styles: 6.2.1
       string-width: 5.1.2
-      strip-ansi: 7.1.0
+      strip-ansi: 7.2.0
 
   wrap-ansi@9.0.2:
     dependencies:

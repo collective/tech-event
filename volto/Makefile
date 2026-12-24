@@ -19,7 +19,7 @@ GREEN=`tput setaf 2`
 RESET=`tput sgr0`
 YELLOW=`tput setaf 3`
 
-REPOSITORY_SETTINGS := $(shell uvx repoplone settings dump)
+REPOSITORY_SETTINGS := $(shell uvx --prerelease=allow --from "repoplone>=2.0.0a5" repoplone settings dump)
 
 DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
 DOCKER_IMAGE_ACCEPTANCE=plone/server-acceptance:${PLONE_VERSION}

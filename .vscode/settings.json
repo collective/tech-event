@@ -1,5 +1,5 @@
 {
-  "eslint.workingDirectories": ["./frontend"],
+  "eslint.workingDirectories": ["./volto"],
   "stylelint.enable": true,
   "css.validate": false,
   "less.validate": false,

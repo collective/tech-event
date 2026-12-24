@@ -2,15 +2,19 @@
 ARG VOLTO_VERSION=latest
 FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 
+# Build from the root of the repository: the add-on lives in packages/
 COPY --chown=node packages/volto-techevent /app/packages/volto-techevent
-COPY --chown=node volto.config.js /app/
-COPY --chown=node package.json /app/package.json.temp
-COPY --chown=node mrs.developer.json /app/
-COPY --chown=node pnpm-workspace.yaml /app/
-COPY --chown=node pnpm-lock.yaml /app/pnpm-lock.yaml
+COPY --chown=node volto/volto.config.js /app/
+COPY --chown=node volto/package.json /app/package.json.temp
+COPY --chown=node volto/mrs.developer.json /app/
+COPY --chown=node volto/pnpm-workspace.yaml /app/
+COPY --chown=node volto/pnpm-lock.yaml /app/pnpm-lock.yaml
 
 RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     set -e
+    # The workspace is ../packages in the repository, and packages in the image
+    sed -i "s#'../packages/\*'#'packages/*'#" pnpm-workspace.yaml
+    sed -i 's#\.\./packages/volto-techevent#packages/volto-techevent#g' pnpm-lock.yaml
     python3 -c "import json; orig_data = json.load(open('package.json.temp')); orig_deps = orig_data['dependencies']; data = json.load(open('package.json')); data['dependencies'].update(orig_deps); json.dump(data, open('package.json', 'w'), indent=2)"
     rm package.json.temp
     pnpm dlx mrs-developer missdev --no-config --fetch-https

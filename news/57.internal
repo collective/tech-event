@@ -1,1 +1,1 @@
-Move the repository to the repoplone 2 layout: the add-ons live in `packages/`, `backend/` and `frontend/` are apps, and `repository.toml` is spec 2. @ericof
+Move the repository to the repoplone 2 layout: the add-ons live in `packages/`, `backend/` and `volto/` are apps, and `repository.toml` is spec 2. @ericof

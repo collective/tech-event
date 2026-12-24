@@ -102,7 +102,7 @@ jobs:
         id: vars
         shell: bash
         run: |
-          REPOSITORY_SETTINGS="$(uvx repoplone settings dump)"
+          REPOSITORY_SETTINGS="$(uvx --prerelease=allow --from "repoplone>=2.0.0a5" repoplone settings dump)"
           # `repoplone` reports absolute paths, but the checks need them
           # relative to the repository root.
           ROOT="$(jq -r '.root_path' <<< "$REPOSITORY_SETTINGS")"
@@ -124,6 +124,8 @@ jobs:
               - 'backend/**'
               - 'packages/collective-techevent/**'
               - 'frontend/**'
+              - 'volto/**'
+              - 'packages/volto-techevent/**'
             backend:
               - 'backend/**'
               - 'packages/collective-techevent/**'
@@ -136,12 +138,16 @@ jobs:
               - '.github/workflows/tmp-docs-build.yml'
             frontend:
               - 'frontend/**'
+              - 'volto/**'
+              - 'packages/volto-techevent/**'
               - '.github/workflows/frontend*'
             changelog-backend:
               - 'backend/**'
               - 'packages/collective-techevent/**'
             changelog-frontend:
               - 'frontend/**'
+              - 'volto/**'
+              - 'packages/volto-techevent/**'
             changelog-repository:
               - '.github/**'
               - '.vscode/**'

@@ -26,7 +26,7 @@ changelog_package = "collective.techevent"
 [[app]]
 name = "volto"
 type = "node-volto"
-path = "frontend"
+path = "volto"
 changelog_package = "@plone-collective/volto-techevent"
 
 # The packages, each in packages/, and the apps that install them
@@ -48,12 +48,12 @@ mode = "trusted"
 [[package]]
 type = "node-volto"
 name = "@plone-collective/volto-techevent"
-path = "frontend/packages/volto-techevent"
+path = "packages/volto-techevent"
 code_path = "src"
-changelog = "frontend/packages/volto-techevent/CHANGELOG.md"
+changelog = "packages/volto-techevent/CHANGELOG.md"
 # The heading of the package in the repository changelog
 towncrier.section = "@plone-collective/volto-techevent"
-towncrier.settings = "frontend/packages/volto-techevent/towncrier.toml"
+towncrier.settings = "packages/volto-techevent/towncrier.toml"
 apps = ["volto"]
 
 [package.publishing]

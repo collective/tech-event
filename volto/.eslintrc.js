@@ -30,7 +30,7 @@ module.exports = {
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
             '@plone-collective/volto-techevent',
-            './packages/volto-techevent/src',
+            '../packages/volto-techevent/src',
           ],
           ...addonAliases,
         ],

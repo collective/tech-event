@@ -100,7 +100,7 @@ MIT.
 
 ## Development
 
-The `frontend` folder of the repository is the Volto project that develops and tests this add-on, in `packages/volto-techevent`.
+The `volto` folder of the repository is the Volto project that develops and tests this add-on, in `packages/volto-techevent`.
 
 ### Prerequisites
 
@@ -151,4 +151,4 @@ Run `make help` in this folder to list the commands.
 | `make storybook-start` | Start Storybook on port 6006. |
 | `make storybook-build` | Build the static Storybook. |
 
-The add-on lives in `packages/volto-techevent`, and the `core` folder is the Volto checkout that mrs-developer manages.
+The add-on lives in `packages/volto-techevent`, and the `volto/core` folder is the Volto checkout that mrs-developer manages.

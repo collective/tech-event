@@ -14,7 +14,7 @@ GIT_FOLDER=$(CURRENT_DIR)/.git
 # repoplone needs Python 3.11 or later, and calls uv itself. Drop UV_PYTHON,
 # the version under test in CI, so it decides neither the Python that runs
 # repoplone nor the environment its uv looks for.
-REPOSITORY_SETTINGS := $(shell env -u UV_PYTHON uvx --python 3.12 repoplone settings dump)
+REPOSITORY_SETTINGS := $(shell env -u UV_PYTHON uvx --prerelease=allow --python 3.12 --from "repoplone>=2.0.0a5" repoplone settings dump)
 
 PROJECT_NAME=$(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.name')
 STACK_NAME=${PROJECT_NAME}
@@ -78,20 +78,20 @@ docs-clean:  ## Remove the documentation build
 ###########################################
 .PHONY: frontend-install
 frontend-install:  ## Install React Frontend
-	$(MAKE) -C "./frontend/" install
+	$(MAKE) -C "./volto/" install
 
 .PHONY: frontend-build
 frontend-build:  ## Build React Frontend
-	$(MAKE) -C "./frontend/" build
+	$(MAKE) -C "./volto/" build
 
 .PHONY: frontend-start
 frontend-start:  ## Start React Frontend
-	$(MAKE) -C "./frontend/" start
+	$(MAKE) -C "./volto/" start
 
 .PHONY: frontend-test
 frontend-test:  ## Test frontend codebase
 	@echo "Test frontend"
-	$(MAKE) -C "./frontend/" test
+	$(MAKE) -C "./volto/" test
 
 ###########################################
 # Backend
@@ -135,7 +135,7 @@ install:  ## Install
 clean:  ## Clean installation
 	@echo "Clean installation"
 	$(MAKE) -C "./backend/" clean
-	$(MAKE) -C "./frontend/" clean
+	$(MAKE) -C "./volto/" clean
 
 ###########################################
 # QA
@@ -144,13 +144,13 @@ clean:  ## Clean installation
 format:  ## Format codebase
 	@echo "Format the codebase"
 	$(MAKE) -C "./backend/" format
-	$(MAKE) -C "./frontend/" format
+	$(MAKE) -C "./volto/" format
 
 .PHONY: lint
 lint:  ## Format codebase
 	@echo "Lint the codebase"
 	$(MAKE) -C "./backend/" lint
-	$(MAKE) -C "./frontend/" lint
+	$(MAKE) -C "./volto/" lint
 
 .PHONY: check
 check:  format lint ## Lint and Format codebase
@@ -162,7 +162,7 @@ check:  format lint ## Lint and Format codebase
 i18n:  ## Update locales
 	@echo "Update locales"
 	$(MAKE) -C "./backend/" i18n
-	$(MAKE) -C "./frontend/" i18n
+	$(MAKE) -C "./volto/" i18n
 
 ###########################################
 # Testing
@@ -177,7 +177,7 @@ test:  backend-test frontend-test ## Test codebase
 build-images:  ## Build container images
 	@echo "Build"
 	$(MAKE) -C "./backend/" build-image
-	$(MAKE) -C "./frontend/" build-image
+	$(MAKE) -C "./volto/" build-image
 
 ###########################################
 # Local Stack
@@ -222,18 +222,18 @@ acceptance-backend-start:
 .PHONY: acceptance-frontend-dev-start
 acceptance-frontend-dev-start:
 	@echo "Start acceptance frontend"
-	$(MAKE) -C "./frontend/" acceptance-frontend-dev-start
+	$(MAKE) -C "./volto/" acceptance-frontend-dev-start
 
 .PHONY: acceptance-test
 acceptance-test:
 	@echo "Start acceptance tests in interactive mode"
-	$(MAKE) -C "./frontend/" acceptance-test
+	$(MAKE) -C "./volto/" acceptance-test
 
 # Build Docker images
 .PHONY: acceptance-frontend-image-build
 acceptance-frontend-image-build:
 	@echo "Build acceptance frontend image"
-	@docker build frontend -t $(IMAGE_NAME_PREFIX_WITH_SEPARATOR)frontend:acceptance -f frontend/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
+	@docker build . -t $(IMAGE_NAME_PREFIX_WITH_SEPARATOR)frontend:acceptance -f volto/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
 
 .PHONY: acceptance-backend-image-build
 acceptance-backend-image-build:
@@ -271,5 +271,5 @@ ci-acceptance-test:
 	@echo "Run acceptance tests in CI mode"
 	$(MAKE) acceptance-containers-start
 	pnpm dlx wait-on --httpTimeout 20000 http-get://localhost:55001/plone http://localhost:3000
-	$(MAKE) -C "./frontend/" ci-acceptance-test
+	$(MAKE) -C "./volto/" ci-acceptance-test
 	$(MAKE) acceptance-containers-stop

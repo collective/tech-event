@@ -77,7 +77,7 @@ jobs:
     if: ${{ needs.config.outputs.frontend == 'true' || (needs.config.outputs.deploy-docs == 'true' && github.ref == 'refs/heads/main') }}
     with:
       node-version: ${{ needs.config.outputs.node-version }}
-      working-directory: "frontend"
+      working-directory: "volto"
       artifacts-store: true
 
   deploy-docs:
