@@ -76,6 +76,6 @@
     "@testing-library/react": "^16.2.0",
     "react-aria-components": "^1.17.0",
     "release-it": "^19.0.5",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   }
 }
