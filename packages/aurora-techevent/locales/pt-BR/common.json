@@ -1,14 +1,25 @@
 {
   "CTA Label": "Texto CTA",
   "Day": "Dia",
+  "Details": "Detalhes",
   "Display CTA?": "Exibir botão de ação",
   "Display Headline?": "Exibir Cabeçalho",
   "Filter by Day": "Filtro por Dia",
   "Heading": "Cabeçalho",
+  "Instructor": "instrutor/a",
+  "Keynote Speaker": "Keynote",
+  "Materials": "Materiais",
   "Package Benefits": "Benefícios da Cota",
   "Package Comparison": "Comparação de cotas",
   "Packages & Sponsors": "Cotas e Apoiadores",
+  "Plone Foundation Member": "Membro Plone Foundation",
+  "Presentations": "Apresentações",
+  "Presenter Activities": "Atividades do palestrante",
+  "Requirements": "Requisitos",
   "Schedule Block": "Bloco de Grade",
+  "Speaker": "Palestrante",
   "Sponsor Level": "Cota",
-  "Title": "Título"
+  "Title": "Título",
+  "Video": "Vídeo",
+  "opens in a new tab": "abre em nova aba"
 }
