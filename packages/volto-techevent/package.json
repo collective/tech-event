@@ -49,7 +49,7 @@
     "@plone/components": "workspace:*",
     "@plonegovbr/volto-social-media": "3.1.0",
     "classnames": "2.5.1",
-    "react-animate-height": "2.0.17",
+    "react-animate-height": "3.3.0",
     "uuid": "^14.0.0"
   },
   "peerDependencies": {
