@@ -19,21 +19,13 @@ RUN <<EOT
     # Keep pnpm from asking to recreate `node_modules`: there's no TTY here.
     export CI=true
     cd /app
-    # Diagnostics (temporary): the builder's pnpm setup and its install state.
-    ls -la /app /packages
-    cat /app/.npmrc 2>/dev/null || echo "no /app/.npmrc"
-    env | grep -E '^(npm_config|PNPM|pnpm)' | sed 's/=.*/=<set>/' || true
-    pnpm config list || true
-    head -c 1500 /app/node_modules/.modules.yaml 2>/dev/null || echo "no .modules.yaml"
-    # The builder image has a `node_modules` of its own: start the install
-    # without it, so the packages copied next to the app get linked, each
-    # with its devDependencies (the core's `tsup`, for one).
+    # The builder image has a `node_modules` of its own: start without it.
     rm -rf node_modules
-    pnpm install --frozen-lockfile --reporter=append-only --loglevel=debug > install_debug.log 2>&1 || true
-    echo "install debug lines: $(wc -l < install_debug.log)"
-    grep -inE 'skip|filter|project|up.to.date|lockfile|modules|link|hoist|error' install_debug.log | head -80 || true
-    tail -30 install_debug.log || true
-    ls -la /packages/techevent /packages/aurora-techevent || true
+    # In this image the first frozen install only installs the config
+    # dependency (`@plone/aurora`) and returns; the second one links the
+    # workspace, each package with its devDependencies (the core's `tsup`).
+    pnpm install --frozen-lockfile
+    pnpm install --frozen-lockfile
     test -x /packages/techevent/node_modules/.bin/tsup
     # The app imports the core from its build.
     pnpm --filter @plone-collective/techevent build
