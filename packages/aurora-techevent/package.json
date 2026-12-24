@@ -43,8 +43,35 @@
   },
   "peerDependencies": {
     "@plone/aurora": ">=1.0.0-alpha.39 <2",
+    "@plone/components": ">=5.0.0-alpha.10 <6",
+    "@plone/icons": ">=1.0.0-alpha.7 <2",
+    "@plone/quanta": ">=1.0.0-alpha.10 <2",
+    "@plone/registry": ">=4.0.0-alpha.12 <5",
+    "@plone/types": ">=3.0.0-alpha.17 <4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router": ">=8.5.0"
+  },
+  "scripts": {
+    "test": "vitest --run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@plone/components": "catalog:",
+    "@plone/icons": "catalog:",
+    "@plone/quanta": "catalog:",
+    "@plone/registry": "catalog:",
+    "@plone/types": "catalog:",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "jsdom": "^28.1.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "^3.2.4"
   }
 }
