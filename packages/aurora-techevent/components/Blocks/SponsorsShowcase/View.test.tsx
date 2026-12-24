@@ -1,8 +1,11 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BlockViewProps } from '@plone/types';
+import config from '@plone/registry';
 import { SponsorsShowcaseView } from './View';
 
+// The app's site URL: links to the site lose it, as the app paths do.
+config.settings.apiPath = 'http://localhost:8080/Plone';
 const eventRoot = 'http://localhost:8080/Plone/event';
 const properties = {
   '@id': 'http://localhost:8080/Plone/event/session',

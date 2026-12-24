@@ -1,3 +1,4 @@
+import config from '@plone/registry';
 /**
  * Reads the JSON of a backend URL.
  *
@@ -18,19 +19,30 @@ export async function fetchJSON<T>(url: string, signal?: AbortSignal): Promise<T
 }
 
 /**
- * The path of an object in the app, from its backend URL. The backend serves
- * the site under `/Plone`, which the app doesn't show.
+ * The backend URL of the site, without a trailing slash, as the registry
+ * configures it (`apiPath`, for example `http://localhost:8080/Plone`).
+ *
+ * @returns The base URL, or an empty string when the app has none.
+ */
+export function apiBase(): string {
+  return String(config.settings.apiPath ?? '').replace(/\/+$/, '');
+}
+
+/**
+ * The path of a backend URL in the app, the way `flattenToAppURL` of
+ * `@plone/helpers` makes it: the configured site URL is cut off, so
+ * `<apiPath>/schedule` becomes `/schedule`. A URL outside the site stays as it is.
  *
  * @param url - The absolute URL of the object, as the REST API gives it.
- * @returns The path of the object in the app, starting with a slash.
+ * @returns The path of the object in the app, or the URL itself if it is not
+ *   under the site.
  */
 export function toAppPath(url: string): string {
-  try {
-    const path = new URL(url).pathname.replace(/^\/Plone(?=\/|$)/, '');
-    return path || '/';
-  } catch {
-    return url;
+  const base = apiBase();
+  if (base && (url === base || url.startsWith(`${base}/`))) {
+    return url.slice(base.length) || '/';
   }
+  return url;
 }
 
 /**
@@ -41,5 +53,5 @@ export function toAppPath(url: string): string {
  * @returns The href to render.
  */
 export function toLinkHref(url: string): string {
-  return url.includes('/Plone/') || url.endsWith('/Plone') ? toAppPath(url) : url;
+  return toAppPath(url);
 }
