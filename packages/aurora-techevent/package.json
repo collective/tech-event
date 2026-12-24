@@ -76,7 +76,7 @@
     "@types/react-dom": "catalog:",
     "axe-core": "catalog:",
     "i18next": "^26.3.6",
-    "jsdom": "^28.1.0",
+    "jsdom": "^31.3.0",
     "react": "catalog:",
     "react-aria-components": "^1.23.0",
     "react-dom": "catalog:",
