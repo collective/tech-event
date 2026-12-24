@@ -55,7 +55,7 @@
     "react": "^19.1.0",
     "react-aria-components": ">=1.23.0 <2",
     "react-dom": "^19.1.0",
-    "react-i18next": "^15.4.1",
+    "react-i18next": "^18.0.3",
     "react-router": ">=8.5.0"
   },
   "scripts": {
@@ -80,7 +80,7 @@
     "react": "catalog:",
     "react-aria-components": "^1.23.0",
     "react-dom": "catalog:",
-    "react-i18next": "^15.4.1",
+    "react-i18next": "^18.0.3",
     "react-router": "catalog:",
     "typescript": "catalog:",
     "vitest": "^3.2.4"
