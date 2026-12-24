@@ -1,4 +1,3 @@
-from collective.techevent import PACKAGE_NAME
 from plone import api
 from plone.app.testing import SITE_OWNER_NAME
 from plone.app.testing import SITE_OWNER_PASSWORD
@@ -16,7 +15,7 @@ def portal(functional):
     setSite(portal)
     tool: SetupTool = api.portal.get_tool("portal_setup")
     with api.env.adopt_roles(["Manager"]):
-        tool.runAllImportStepsFromProfile(f"{PACKAGE_NAME}:demo")
+        tool.runAllImportStepsFromProfile("demo:volto")
     transaction.commit()
     return portal
 

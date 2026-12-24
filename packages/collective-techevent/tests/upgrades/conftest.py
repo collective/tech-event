@@ -1,6 +1,5 @@
 """Fixtures for the upgrade step tests."""
 
-from collective.techevent import PACKAGE_NAME
 from plone import api
 
 import pytest
@@ -14,5 +13,5 @@ def demo_portal(portal):
     :returns: The same site, with the demo profile applied.
     """
     with api.env.adopt_roles(["Manager"]):
-        portal.portal_setup.runAllImportStepsFromProfile(f"{PACKAGE_NAME}:demo")
+        portal.portal_setup.runAllImportStepsFromProfile("demo:volto")
     return portal

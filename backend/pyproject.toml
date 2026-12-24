@@ -1,8 +1,7 @@
 [project]
-name = "project"
+name = "demo"
 version = "1.0.0b5"
 description = "Demo project of collective.techevent: a Plone site to develop and try the tech event add-on."
-readme = "README.md"
 license = "GPL-2.0-only"
 requires-python = ">=3.11"
 classifiers = [
@@ -36,9 +35,12 @@ test = [
     "pytest-plone>=1.1.0",
 ]
 
-[tool.uv]
-# An app: its dependencies are installed, the project itself is not built.
-package = false
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/demo"]
 
 [tool.uv.sources]
 collective-techevent = { path = "../packages/collective-techevent", editable = true }

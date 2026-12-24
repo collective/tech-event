@@ -41,7 +41,7 @@ REPOSITORY_FOLDER=$(realpath $(BACKEND_FOLDER)/..)
 # The add-on this app installs and develops, in packages/
 PACKAGE_NAME := collective.techevent
 ADDON_FOLDER := $(REPOSITORY_FOLDER)/packages/collective-techevent
-EXAMPLE_CONTENT_FOLDER := $(ADDON_FOLDER)/src/collective/techevent/setuphandlers/examplecontent
+EXAMPLE_CONTENT_FOLDER := $(BACKEND_FOLDER)/src/demo/examplecontent
 
 # The virtual environment is at the root of the repository
 VENV_FOLDER=$(REPOSITORY_FOLDER)/.venv
@@ -86,14 +86,14 @@ constraints.txt: ## Download the Plone constraints for PLONE_VERSION
 $(VENV_FOLDER): constraints.txt ## Install dependencies
 	@echo "$(GREEN)==> Install environment$(RESET)"
 	@if [[ -d "$(VENV_FOLDER)" ]]; then echo "$(YELLOW)==> Environment already exists at $(VENV_FOLDER)$(RESET)"; else uv venv $(UV_VENV_ARGS) $(VENV_FOLDER); fi
-	@uv pip install -c constraints.txt -e "$(ADDON_FOLDER)[test]"
+	@uv pip install -c constraints.txt -e "$(ADDON_FOLDER)[test]" -e $(BACKEND_FOLDER)
 	@# plone-stubs is not on PyPI; install from git only on Python >= 3.12.
 	@uv pip install -c constraints.txt "plone-stubs @ git+https://github.com/plone/plone-stubs.git ; python_version >= '3.12'"
 
 .PHONY: sync
 sync: $(VENV_FOLDER) ## Sync project dependencies
 	@echo "$(GREEN)==> Sync project dependencies$(RESET)"
-	@uv pip install -c constraints.txt -e "$(ADDON_FOLDER)[test]"
+	@uv pip install -c constraints.txt -e "$(ADDON_FOLDER)[test]" -e $(BACKEND_FOLDER)
 
 instance/etc/zope.ini instance/etc/zope.conf: instance.yaml ## Create instance configuration
 	@echo "$(GREEN)==> Create instance configuration$(RESET)"
@@ -142,6 +142,7 @@ lint: ## Check and fix code base according to Plone standards
 	@cd $(ADDON_FOLDER) && uvx pyroma@latest -d .
 	@cd $(ADDON_FOLDER) && uvx check-python-versions@latest .
 	@cd $(ADDON_FOLDER) && uvx zpretty@latest --check src
+	@cd $(BACKEND_FOLDER) && uvx ruff@latest check --config $(ADDON_FOLDER)/pyproject.toml src/demo
 
 .PHONY: format
 format: ## Check and fix code base according to Plone standards
@@ -183,7 +184,7 @@ build-image:  ## Build Docker Images
 # Acceptance tests
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 LISTEN_PORT=55001 APPLY_PROFILES="$(PACKAGE_NAME):default" CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,$(PACKAGE_NAME)" $(BIN_FOLDER)/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
+	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 LISTEN_PORT=55001 APPLY_PROFILES="$(PACKAGE_NAME):default,demo:volto" CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,$(PACKAGE_NAME),demo" $(BIN_FOLDER)/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
 
 .PHONY: acceptance-image-build
 acceptance-image-build:  ## Build Docker Images

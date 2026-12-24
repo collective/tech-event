@@ -1,4 +1,4 @@
-from collective.techevent import logger
+from demo import logger
 from pathlib import Path
 from plone import api
 from plone.exportimport import importers  # type: ignore[attr-defined]  # plone-stubs does not ship plone.exportimport.importers

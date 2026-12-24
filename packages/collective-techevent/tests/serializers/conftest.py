@@ -1,4 +1,3 @@
-from collective.techevent import PACKAGE_NAME
 from plone import api
 from plone.restapi.interfaces import ISerializeToJson
 from plone.restapi.interfaces import ISerializeToJsonSummary
@@ -17,7 +16,7 @@ def http_request(integration_class):
 def portal(portal_class):
     tool: SetupTool = api.portal.get_tool("portal_setup")
     with api.env.adopt_roles(["Manager"]):
-        tool.runAllImportStepsFromProfile(f"{PACKAGE_NAME}:demo")
+        tool.runAllImportStepsFromProfile("demo:volto")
     yield portal_class
 
 

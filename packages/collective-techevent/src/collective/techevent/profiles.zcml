@@ -14,15 +14,6 @@
       />
 
   <genericsetup:registerProfile
-      name="demo"
-      title="Tech Event for Plone: Demo content"
-      description="Create example content to showcase this add-on"
-      provides="Products.GenericSetup.interfaces.EXTENSION"
-      directory="profiles/demo"
-      post_handler=".setuphandlers.demo.create_example_content"
-      />
-
-  <genericsetup:registerProfile
       name="uninstall"
       title="Tech Event for Plone: Uninstall"
       description="Uninstall Tech Event for Plone setup."

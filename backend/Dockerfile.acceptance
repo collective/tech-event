@@ -6,15 +6,16 @@ ARG PLONE_VERSION
 
 WORKDIR /app
 
-# Add local code: the add-on, and the scripts of the app
+# Add local code: the add-on, and the demo project of the app
 COPY packages/collective-techevent /app/packages/collective-techevent
+COPY backend/pyproject.toml backend/src /app/backend/
 COPY backend/scripts /app/scripts
 
 # Install the add-on with the Plone constraints, and pre-compile mo files
 RUN <<EOT
     set -e
     bin/pip install uv
-    bin/uv pip install -c https://dist.plone.org/release/${PLONE_VERSION}/constraints.txt /app/packages/collective-techevent
+    bin/uv pip install -c https://dist.plone.org/release/${PLONE_VERSION}/constraints.txt /app/packages/collective-techevent /app/backend
     bin/python /compile_mo.py
 EOT
 
@@ -25,8 +26,8 @@ LABEL maintainer="PloneGov-BR <gov@plone.org.br>" \
       org.label-schema.description="Tech Event for Plone backend acceptance image." \
       org.label-schema.vendor="PloneGov-BR"
 
-ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,collective.techevent"
-ENV APPLY_PROFILES="collective.techevent:default"
+ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,collective.techevent,demo"
+ENV APPLY_PROFILES="collective.techevent:default,demo:volto"
 
 # Copy /app from builder
 COPY --from=builder /app /app

@@ -8,6 +8,7 @@ from plone.dexterity.content import DexterityContent
 from plone.testing.zope import WSGI_SERVER_FIXTURE
 
 import collective.techevent
+import demo
 
 
 class Layer(PloneSandboxLayer):
@@ -26,6 +27,8 @@ class Layer(PloneSandboxLayer):
 
         self.loadZCML(package=plone.restapi)
         self.loadZCML(package=collective.techevent)
+        # The example content of the tests is the demo profile of the backend app.
+        self.loadZCML(package=demo)
 
     def setUpPloneSite(self, portal: DexterityContent) -> None:
         """Apply the package GenericSetup profile to the Plone site.

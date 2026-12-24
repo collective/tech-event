@@ -1,0 +1,16 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="demo"
+    >
+
+  <genericsetup:registerProfile
+      name="volto"
+      title="Tech Event demo: Volto content"
+      description="Create example content for the Volto frontend of the tech event add-on."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/volto"
+      post_handler=".setuphandlers.create_example_content"
+      />
+
+</configure>
