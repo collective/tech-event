@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import microphoneSVG from '@plone-collective/volto-techevent/icons/microphone.svg';
 import clockSVG from '@plone/volto/icons/clock.svg';
-import type { ScheduleSlot } from '../types/schedule';
+import type { ScheduleSlot } from '@plone-collective/techevent/types/schedule';
 import {
   buildContinuousGridRows,
   buildTimeline,

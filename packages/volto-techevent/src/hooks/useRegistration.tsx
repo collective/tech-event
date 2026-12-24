@@ -6,7 +6,7 @@ import {
   postRegistration,
 } from '@plone-collective/volto-techevent/actions/registration/registration';
 import type { RegistrationReducerState } from '@plone-collective/volto-techevent/reducers/registration/registration';
-import type { RegistrationData } from '@plone-collective/volto-techevent/types/registration';
+import type { RegistrationData } from '@plone-collective/techevent/types/registration';
 
 interface UseRegistrationResult
   extends Omit<RegistrationReducerState, 'verify'> {

@@ -2,7 +2,7 @@ import React from 'react';
 import Image from '@plone/volto/components/theme/Image/Image';
 import SocialNetworks from '@plonegovbr/volto-social-media/components/SocialNetworks/SocialNetworks';
 import { Container } from '@plone/components';
-import type { SocialLink } from '@plone-collective/volto-techevent/types/common';
+import type { SocialLink } from '@plone-collective/techevent/types/common';
 
 /**
  * Type definitions for SponsorView content

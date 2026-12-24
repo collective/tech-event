@@ -5,7 +5,7 @@ import { renderHook } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { useSchedule } from './useSchedule';
 import { LIST_SCHEDULE } from '../constants/ActionTypes';
-import type { DaySchedule } from '../types/schedule';
+import type { DaySchedule } from '@plone-collective/techevent/types/schedule';
 
 const days = [{ id: '2026-10-13', items: [], rooms: [] }] as DaySchedule[];
 

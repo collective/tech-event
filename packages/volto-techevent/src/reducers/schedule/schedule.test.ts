@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import schedule from './schedule';
 import { LIST_SCHEDULE } from '../../constants/ActionTypes';
-import type { DaySchedule } from '../../types/schedule';
+import type { DaySchedule } from '@plone-collective/techevent/types/schedule';
 
 const days: DaySchedule[] = [
   { id: '2026-10-13', items: [], rooms: [['room-a', 'Room A']] },

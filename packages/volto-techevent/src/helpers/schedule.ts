@@ -2,7 +2,7 @@ import { getSlotIcon } from '@plone-collective/volto-techevent/helpers/icons';
 import type {
   ScheduleRoom,
   ScheduleSlot,
-} from '@plone-collective/volto-techevent/types/schedule';
+} from '@plone-collective/techevent/types/schedule';
 
 /** Room id the backend uses for slots without a room. */
 export const ALL_ROOMS = '_all_';

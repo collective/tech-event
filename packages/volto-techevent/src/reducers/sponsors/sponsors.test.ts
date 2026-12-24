@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import sponsors from './sponsors';
 import { LIST_SPONSORS } from '../../constants/ActionTypes';
-import type { SponsorsLevels } from '../../types/sponsors';
+import type { SponsorsLevels } from '@plone-collective/techevent/types/sponsors';
 
 const result = {
   '@id': 'http://example.org/event/@sponsors',

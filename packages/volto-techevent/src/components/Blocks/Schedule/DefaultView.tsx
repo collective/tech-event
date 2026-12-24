@@ -3,7 +3,7 @@ import cx from 'classnames';
 import { Container } from '@plone/components';
 import Schedule from '@plone-collective/volto-techevent/components/Schedule/Schedule';
 import type { BlockViewProps } from '@plone/types';
-import type { DaySchedule } from '@plone-collective/volto-techevent/types/schedule';
+import type { DaySchedule } from '@plone-collective/techevent/types/schedule';
 
 interface ScheduleViewProps extends BlockViewProps {
   items?: DaySchedule[];

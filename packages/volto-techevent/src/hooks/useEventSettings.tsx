@@ -2,7 +2,7 @@ import { useSelector, shallowEqual } from 'react-redux';
 import type {
   EventSettings,
   EventSettingsBehavior,
-} from '@plone-collective/volto-techevent/types/eventSettings';
+} from '@plone-collective/techevent/types/eventSettings';
 
 interface UseEventSettingsResult {
   eventRoot: string;

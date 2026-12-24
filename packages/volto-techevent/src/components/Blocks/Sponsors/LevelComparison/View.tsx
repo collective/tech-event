@@ -9,7 +9,7 @@ import type { BlockViewProps } from '@plone/types';
 import type {
   SponsorBenefit,
   SponsorLevel,
-} from '@plone-collective/volto-techevent/types/sponsors';
+} from '@plone-collective/techevent/types/sponsors';
 import type { LevelComparisonBlockData } from '@plone-collective/volto-techevent/components/Sponsors/types';
 import messages from '@plone-collective/volto-techevent/messages';
 

@@ -4,7 +4,7 @@ import {
   getDayRooms,
   getGridTemplate,
 } from '@plone-collective/volto-techevent/helpers/schedule';
-import type { DaySchedule as DayScheduleData } from '@plone-collective/volto-techevent/types/schedule';
+import type { DaySchedule as DayScheduleData } from '@plone-collective/techevent/types/schedule';
 import ScheduleRoomHeaders from './ScheduleRoomHeaders';
 import ScheduleTimeHeader from './ScheduleTimeHeader';
 import ScheduleTimeslot from './ScheduleTimeslot';

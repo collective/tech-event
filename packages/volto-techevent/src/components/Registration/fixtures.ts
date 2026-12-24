@@ -7,7 +7,7 @@ import type {
   Registration,
   RegistrationStatus,
   Ticket,
-} from '@plone-collective/volto-techevent/types/registration';
+} from '@plone-collective/techevent/types/registration';
 import { initialState as registrationInitial } from '@plone-collective/volto-techevent/reducers/registration/registration';
 
 export const eventRoot = 'http://localhost:3000/event';

@@ -9,7 +9,7 @@ import {
 import type {
   Registration,
   RegistrationStatus,
-} from '../../types/registration';
+} from '@plone-collective/techevent/types/registration';
 
 const status: RegistrationStatus = {
   '@id': 'http://example.org/event/@registration',

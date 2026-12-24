@@ -6,7 +6,7 @@ import UniversalLink from '@plone/volto/components/manage/UniversalLink/Universa
 import { useEventSettings } from '@plone-collective/volto-techevent/hooks/useEventSettings';
 import SponsorList from '@plone-collective/volto-techevent/components/Sponsors/SponsorList';
 import { useSponsors } from '@plone-collective/volto-techevent/hooks/useSponsors';
-import type { SponsorLevel as SponsorLevelType } from '@plone-collective/volto-techevent/types/sponsors';
+import type { SponsorLevel as SponsorLevelType } from '@plone-collective/techevent/types/sponsors';
 import type { BlockViewProps } from '@plone/types';
 import type { SponsorLevelBlockData } from '@plone-collective/volto-techevent/components/Sponsors/types';
 import messages from '@plone-collective/volto-techevent/messages';

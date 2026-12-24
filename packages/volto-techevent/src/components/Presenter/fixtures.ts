@@ -4,7 +4,7 @@
  * Each fixture carries only the keys the components read, so the casts go
  * through `unknown`.
  */
-import type { BrainSessionInfo } from '@plone-collective/volto-techevent/types/schedule';
+import type { BrainSessionInfo } from '@plone-collective/techevent/types/schedule';
 import type { PresenterActivityGroup } from './PresenterActivities';
 import type { PresenterItem } from './types';
 

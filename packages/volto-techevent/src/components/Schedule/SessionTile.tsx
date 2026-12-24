@@ -2,7 +2,7 @@ import React from 'react';
 import { Container } from '@plone/components';
 import UniversalLink from '@plone/volto/components/manage/UniversalLink/UniversalLink';
 import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
-import type { BrainSessionInfo } from '@plone-collective/volto-techevent/types/schedule';
+import type { BrainSessionInfo } from '@plone-collective/techevent/types/schedule';
 import SessionMetadata from '@plone-collective/volto-techevent/components/Schedule/SessionMetadata';
 import SessionTrack from '@plone-collective/volto-techevent/components/Schedule/SessionTrack';
 import SessionAudience from '@plone-collective/volto-techevent/components/Schedule/SessionAudience';

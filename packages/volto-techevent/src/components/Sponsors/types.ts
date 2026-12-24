@@ -1,6 +1,6 @@
 import type { BlocksFormData } from '@plone/types';
 import type { IntlShape } from 'react-intl';
-import type { SponsorInfo } from '@plone-collective/volto-techevent/types/sponsors';
+import type { SponsorInfo } from '@plone-collective/techevent/types/sponsors';
 
 /**
  * Arguments of a block schema function. Volto passes its `BlockSchemaArgs`,

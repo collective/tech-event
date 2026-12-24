@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container } from '@plone/components';
-import type { SponsorLevel as SponsorLevelType } from '@plone-collective/volto-techevent/types/sponsors';
+import type { SponsorLevel as SponsorLevelType } from '@plone-collective/techevent/types/sponsors';
 import SponsorList from './SponsorList';
 import { extractAlignment } from '@plone-collective/volto-techevent/helpers/styles';
 import type { SponsorsStyles } from './types';

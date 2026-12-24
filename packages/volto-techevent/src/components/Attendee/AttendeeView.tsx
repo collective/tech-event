@@ -3,7 +3,7 @@ import { useIntl } from 'react-intl';
 import { Container } from 'semantic-ui-react';
 import messages from '@plone-collective/volto-techevent/components/Registration/messages';
 import RegistrationStateLabel from '@plone-collective/volto-techevent/components/Registration/RegistrationStateLabel';
-import type { RegistrationState } from '@plone-collective/volto-techevent/types/registration';
+import type { RegistrationState } from '@plone-collective/techevent/types/registration';
 
 interface AttendeeContent {
   id: string;

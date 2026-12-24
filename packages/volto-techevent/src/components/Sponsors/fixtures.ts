@@ -2,7 +2,7 @@ import type {
   SponsorBenefit,
   SponsorInfo,
   SponsorLevel,
-} from '@plone-collective/volto-techevent/types/sponsors';
+} from '@plone-collective/techevent/types/sponsors';
 
 export const EVENT_ROOT = 'http://example.org/event';
 

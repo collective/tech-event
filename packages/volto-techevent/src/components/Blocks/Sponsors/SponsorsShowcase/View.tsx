@@ -4,7 +4,7 @@ import { Container } from '@plone/components';
 import { useEventSettings } from '@plone-collective/volto-techevent/hooks/useEventSettings';
 import SponsorLevel from '@plone-collective/volto-techevent/components/Sponsors/SponsorLevel';
 import { useSponsors } from '@plone-collective/volto-techevent/hooks/useSponsors';
-import type { SponsorLevel as SponsorLevelType } from '@plone-collective/volto-techevent/types/sponsors';
+import type { SponsorLevel as SponsorLevelType } from '@plone-collective/techevent/types/sponsors';
 import type { BlockViewProps } from '@plone/types';
 import type { SponsorsShowcaseBlockData } from '@plone-collective/volto-techevent/components/Sponsors/types';
 

@@ -13,7 +13,7 @@ import { useRegistration } from '@plone-collective/volto-techevent/hooks/useRegi
 import messages from '@plone-collective/volto-techevent/components/Registration/messages';
 import RegistrationModal from '@plone-collective/volto-techevent/components/Registration/RegistrationModal';
 import type { BlockViewProps } from '@plone/types';
-import type { RegistrationModalProps } from '@plone-collective/volto-techevent/types/registration';
+import type { RegistrationModalProps } from '@plone-collective/techevent/types/registration';
 
 interface RegistrationBlockData {
   title?: string;

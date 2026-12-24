@@ -11,7 +11,7 @@ import {
   registeredStatus,
   registrationStore,
 } from '../../Registration/fixtures';
-import type { RegistrationStatus } from '../../../types/registration';
+import type { RegistrationStatus } from '@plone-collective/techevent/types/registration';
 
 const meta = {
   title: 'Techevent/Registration/Blocks/Registration/View',

@@ -12,6 +12,8 @@ const repositoryRoot = path.resolve(packageDir, '../..');
 
 const addonAlias = {
   '@plone-collective/volto-techevent': path.resolve(packageDir, 'src'),
+  // The core is built to dist/ for the bundle; tests read its source.
+  '@plone-collective/techevent': path.resolve(packageDir, '../techevent/src'),
   '@plone/volto': path.resolve(packageDir, '../../volto/core/packages/volto/src'),
   // Volto resolves an addon's name to its `src` at build time; tests need the
   // same mapping for the social media components this add-on imports.

@@ -5,7 +5,7 @@
 
 import { LIST_ATTENDEES } from '@plone-collective/volto-techevent/constants/ActionTypes';
 import { errorMessage } from '@plone-collective/volto-techevent/reducers/registration/registration';
-import type { AttendeesListing } from '@plone-collective/volto-techevent/types/registration';
+import type { AttendeesListing } from '@plone-collective/techevent/types/registration';
 
 export interface AttendeesReducerState {
   data: AttendeesListing | null;

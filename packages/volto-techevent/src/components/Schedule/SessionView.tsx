@@ -3,7 +3,7 @@ import { Container } from '@plone/components';
 import type {
   SessionInfo,
   TrainingInfo,
-} from '@plone-collective/volto-techevent/types/schedule';
+} from '@plone-collective/techevent/types/schedule';
 import SessionMetadata from '@plone-collective/volto-techevent/components/Schedule/SessionMetadata';
 import SessionTrack from '@plone-collective/volto-techevent/components/Schedule/SessionTrack';
 import SessionAudience from '@plone-collective/volto-techevent/components/Schedule/SessionAudience';

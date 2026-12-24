@@ -11,7 +11,7 @@ import {
   attendeesStore,
   tickets,
 } from '../Registration/fixtures';
-import type { AttendeesListing } from '../../types/registration';
+import type { AttendeesListing } from '@plone-collective/techevent/types/registration';
 
 function renderDesk(
   data: AttendeesListing | null = attendeesListing,

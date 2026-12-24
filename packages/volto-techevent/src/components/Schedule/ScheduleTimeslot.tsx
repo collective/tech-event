@@ -3,7 +3,7 @@ import {
   getSlotRoomsClass,
   isSessionSlot,
 } from '@plone-collective/volto-techevent/helpers/schedule';
-import type { ScheduleSlot } from '@plone-collective/volto-techevent/types/schedule';
+import type { ScheduleSlot } from '@plone-collective/techevent/types/schedule';
 import SessionTile from './SessionTile';
 import SlotTile from './SlotTile';
 

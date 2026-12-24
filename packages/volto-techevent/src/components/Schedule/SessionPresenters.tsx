@@ -1,5 +1,5 @@
 import UniversalLink from '@plone/volto/components/manage/UniversalLink/UniversalLink';
-import type { BrainSessionInfo } from '@plone-collective/volto-techevent/types/schedule';
+import type { BrainSessionInfo } from '@plone-collective/techevent/types/schedule';
 
 interface SessionPresentersProps {
   item: BrainSessionInfo;

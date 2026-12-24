@@ -1,6 +1,6 @@
 import type { Image } from '@plone/types';
-import type { Term } from '@plone-collective/volto-techevent/types/common';
-import type { Presenter } from '@plone-collective/volto-techevent/types/presenter';
+import type { Term } from '@plone-collective/techevent/types/common';
+import type { Presenter } from '@plone-collective/techevent/types/presenter';
 
 /**
  * A presenter as the views receive it: the base type plus the fields the

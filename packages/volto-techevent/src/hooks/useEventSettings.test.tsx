@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { useEventSettings } from './useEventSettings';
-import type { EventSettings } from '../types/eventSettings';
+import type { EventSettings } from '@plone-collective/techevent/types/eventSettings';
 
 const KEY = 'collective.techevent.event_settings';
 

@@ -13,7 +13,7 @@ import {
 import type {
   Registration,
   RegistrationStatus,
-} from '@plone-collective/volto-techevent/types/registration';
+} from '@plone-collective/techevent/types/registration';
 
 export interface RegistrationReducerState {
   status: RegistrationStatus | null;

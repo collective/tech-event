@@ -7,7 +7,7 @@ import RegistrationModal, {
 import RegistrationForm from './RegistrationForm';
 import { memberStatus, openStatus, registeredStatus } from './fixtures';
 import { renderInVolto } from '../../testing/render';
-import type { RegistrationModalProps } from '../../types/registration';
+import type { RegistrationModalProps } from '@plone-collective/techevent/types/registration';
 
 function renderModal(overrides: Partial<RegistrationModalProps> = {}) {
   const handlers = {

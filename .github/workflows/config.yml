@@ -126,6 +126,7 @@ jobs:
               - 'frontend/**'
               - 'volto/**'
               - 'packages/volto-techevent/**'
+              - 'packages/techevent/**'
             backend:
               - 'backend/**'
               - 'packages/collective-techevent/**'
@@ -140,6 +141,7 @@ jobs:
               - 'frontend/**'
               - 'volto/**'
               - 'packages/volto-techevent/**'
+              - 'packages/techevent/**'
               - '.github/workflows/frontend*'
             changelog-backend:
               - 'backend/**'
@@ -148,6 +150,7 @@ jobs:
               - 'frontend/**'
               - 'volto/**'
               - 'packages/volto-techevent/**'
+              - 'packages/techevent/**'
             changelog-repository:
               - '.github/**'
               - '.vscode/**'

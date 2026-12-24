@@ -8,7 +8,7 @@ import type {
   SponsorBenefit,
   SponsorLevel,
   SponsorsLevels,
-} from '@plone-collective/volto-techevent/types/sponsors';
+} from '@plone-collective/techevent/types/sponsors';
 
 interface SponsorsState {
   benefits: SponsorBenefit[];

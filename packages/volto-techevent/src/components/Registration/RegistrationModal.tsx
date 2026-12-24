@@ -10,7 +10,7 @@ import RegistrationSummary from './RegistrationSummary';
 import type {
   RegistrationFormProps,
   RegistrationModalProps,
-} from '@plone-collective/volto-techevent/types/registration';
+} from '@plone-collective/techevent/types/registration';
 
 /**
  * The registration form registered as `TechEventRegistrationForm`, or the

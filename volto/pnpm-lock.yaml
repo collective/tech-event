@@ -113,7 +113,7 @@ importers:
     dependencies:
       '@kitconcept/volto-light-theme':
         specifier: ^8.0.0
-        version: 8.1.1(classnames@2.5.1)(embla-carousel@8.6.0)(lodash@4.18.1)(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react-router-dom@5.2.0(react@18.2.0))(react@18.2.0)
+        version: 8.1.1(classnames@2.5.1)(embla-carousel@8.6.0)(lodash@4.18.1)(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(@types/react@18.3.21)(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react-router-dom@5.2.0(react@18.2.0))(react@18.2.0)
       '@plone-collective/volto-techevent':
         specifier: workspace:*
         version: link:../packages/volto-techevent
@@ -128,6 +128,24 @@ importers:
         specifier: ^2.2.0
         version: 2.3.0
 
+  ../packages/techevent:
+    devDependencies:
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../volto/core/packages/types
+      react-intl:
+        specifier: 3.12.1
+        version: 3.12.1(@types/react@18.3.21)(react@18.2.0)
+      tsup:
+        specifier: ^8.5.0
+        version: 8.5.0(@microsoft/api-extractor@7.43.0(@types/node@24.19.2))(jiti@2.7.0)(postcss@8.5.30)(typescript@5.9.3)(yaml@2.8.0)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.2.4
+        version: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.32.0)(sass@1.89.0)(terser@5.51.3)(yaml@2.8.0)
+
   ../packages/volto-techevent:
     dependencies:
       '@dnd-kit/core':
@@ -139,12 +157,15 @@ importers:
       '@dnd-kit/utilities':
         specifier: 3.2.2
         version: 3.2.2(react@18.2.0)
+      '@plone-collective/techevent':
+        specifier: workspace:*
+        version: link:../techevent
       '@plone/components':
         specifier: workspace:*
         version: link:../../volto/core/packages/components
       '@plonegovbr/volto-social-media':
         specifier: 3.1.0
-        version: 3.1.0(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0)
+        version: 3.1.0(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(@types/react@18.3.21)(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0)
       classnames:
         specifier: 2.5.1
         version: 2.5.1
@@ -159,7 +180,7 @@ importers:
         version: 18.2.0(react@18.2.0)
       react-intl:
         specifier: '*'
-        version: 3.12.1(react@18.2.0)
+        version: 3.12.1(@types/react@18.3.21)(react@18.2.0)
       semantic-ui-react:
         specifier: '*'
         version: 2.1.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -338,7 +359,7 @@ importers:
         version: 18.2.0(react@18.2.0)
       react-intl:
         specifier: 3.12.1
-        version: 3.12.1(react@18.2.0)
+        version: 3.12.1(@types/react@18.3.21)(react@18.2.0)
       react-redux:
         specifier: 8.1.2
         version: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
@@ -692,10 +713,10 @@ importers:
         version: 11.0.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-intl:
         specifier: 3.12.1
-        version: 3.12.1(react@18.2.0)
+        version: 3.12.1(@types/react@18.3.21)(react@18.2.0)
       react-intl-redux:
         specifier: 2.3.0
-        version: 2.3.0(@babel/runtime@7.29.10)(prop-types@15.7.2)(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0)
+        version: 2.3.0(@babel/runtime@7.29.10)(prop-types@15.7.2)(react-intl@3.12.1(@types/react@18.3.21)(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0)
       react-popper:
         specifier: ^2.3.0
         version: 2.3.0(@popperjs/core@2.11.8)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -900,7 +921,7 @@ importers:
         version: 18.3.7(@types/react@18.3.21)
       '@types/react-intl-redux':
         specifier: ^0.1.19
-        version: 0.1.19(react@18.2.0)
+        version: 0.1.19(@types/react@18.3.21)(react@18.2.0)
       '@types/react-router-dom':
         specifier: ^5.3.3
         version: 5.3.3
@@ -1389,7 +1410,7 @@ importers:
         version: 11.0.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-intl:
         specifier: 3.12.1
-        version: 3.12.1(react@18.2.0)
+        version: 3.12.1(@types/react@18.3.21)(react@18.2.0)
       react-redux:
         specifier: 8.1.2
         version: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
@@ -10413,10 +10434,6 @@ packages:
     resolution: {integrity: sha512-94Bdh3cC2PKrbgSOUqTiGPWVZeSiXfKOVZNJniWoqrWrRkB1CJzBU3NEbiTsPcYy1lDsANA/THzS+9WBiy5nfQ==}
     engines: {node: '>= 10'}
 
-  sirv@3.0.1:
-    resolution: {integrity: sha512-FoqMu0NCGBLCcAkS1qA+XJIQTR6/JHfQXl+uGteNCQ76T91DMUjPa9xfmeqMY3z80nLSg9yQmNjK0Px6RWsH/A==}
-    engines: {node: '>=18'}
-
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
@@ -13921,7 +13938,7 @@ snapshots:
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
 
-  '@kitconcept/volto-light-theme@8.1.1(classnames@2.5.1)(embla-carousel@8.6.0)(lodash@4.18.1)(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react-router-dom@5.2.0(react@18.2.0))(react@18.2.0)':
+  '@kitconcept/volto-light-theme@8.1.1(classnames@2.5.1)(embla-carousel@8.6.0)(lodash@4.18.1)(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(@types/react@18.3.21)(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react-router-dom@5.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
       '@dnd-kit/core': 6.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@dnd-kit/sortable': 7.0.2(@dnd-kit/core@6.0.8(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)
@@ -13937,7 +13954,7 @@ snapshots:
       react-aria-components: 1.22.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-colorful: 5.6.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-dom: 18.2.0(react@18.2.0)
-      react-intl: 3.12.1(react@18.2.0)
+      react-intl: 3.12.1(@types/react@18.3.21)(react@18.2.0)
       react-redux: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
       react-router-dom: 5.2.0(react@18.2.0)
       uuid: 11.1.0
@@ -14322,13 +14339,13 @@ snapshots:
     optionalDependencies:
       react-dom: 18.2.0(react@18.2.0)
 
-  '@plonegovbr/volto-social-media@3.1.0(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0)':
+  '@plonegovbr/volto-social-media@3.1.0(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(@types/react@18.3.21)(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0)':
     dependencies:
       '@plone/components': 4.2.3(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       classnames: 2.5.1
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
-      react-intl: 3.12.1(react@18.2.0)
+      react-intl: 3.12.1(@types/react@18.3.21)(react@18.2.0)
       react-redux: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
 
   '@pmmmwh/react-refresh-webpack-plugin@0.5.16(react-refresh@0.14.2)(sockjs-client@1.4.0)(type-fest@2.19.0)(webpack-dev-server@5.2.6(webpack@5.105.4(esbuild@0.25.12)))(webpack-hot-middleware@2.26.1)(webpack@5.105.4(esbuild@0.25.12))':
@@ -15246,12 +15263,13 @@ snapshots:
     dependencies:
       '@types/react': 18.3.21
 
-  '@types/react-intl-redux@0.1.19(react@18.2.0)':
+  '@types/react-intl-redux@0.1.19(@types/react@18.3.21)(react@18.2.0)':
     dependencies:
       '@types/react-redux': 7.1.34
-      react-intl: 3.12.1(react@18.2.0)
+      react-intl: 3.12.1(@types/react@18.3.21)(react@18.2.0)
       redux: 4.2.1
     transitivePeerDependencies:
+      - '@types/react'
       - react
 
   '@types/react-redux@7.1.34':
@@ -15713,9 +15731,9 @@ snapshots:
     dependencies:
       '@vitest/utils': 3.2.7
       fflate: 0.8.2
-      flatted: 3.3.3
+      flatted: 3.6.1
       pathe: 2.0.3
-      sirv: 3.0.1
+      sirv: 3.0.2
       tinyglobby: 0.2.17
       tinyrainbow: 2.0.0
       vitest: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.2)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.32.0)(sass@1.89.0)(terser@5.51.3)(yaml@2.8.0)
@@ -21136,22 +21154,22 @@ snapshots:
     optionalDependencies:
       react-dom: 18.2.0(react@18.2.0)
 
-  react-intl-redux@2.3.0(@babel/runtime@7.29.10)(prop-types@15.7.2)(react-intl@3.12.1(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0):
+  react-intl-redux@2.3.0(@babel/runtime@7.29.10)(prop-types@15.7.2)(react-intl@3.12.1(@types/react@18.3.21)(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react@18.2.0):
     dependencies:
       '@babel/runtime': 7.29.10
       prop-types: 15.7.2
       react: 18.2.0
-      react-intl: 3.12.1(react@18.2.0)
+      react-intl: 3.12.1(@types/react@18.3.21)(react@18.2.0)
       react-redux: 8.1.2(@types/react-dom@18.3.7(@types/react@18.3.21))(@types/react@18.3.21)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1)
 
-  react-intl@3.12.1(react@18.2.0):
+  react-intl@3.12.1(@types/react@18.3.21)(react@18.2.0):
     dependencies:
       '@formatjs/intl-displaynames': 1.2.10
       '@formatjs/intl-listformat': 1.4.8
       '@formatjs/intl-relativetimeformat': 4.5.16
       '@formatjs/intl-unified-numberformat': 3.3.7
       '@formatjs/intl-utils': 2.3.0
-      '@types/hoist-non-react-statics': 3.3.6
+      '@types/hoist-non-react-statics': 3.3.7(@types/react@18.3.21)
       '@types/invariant': 2.2.37
       hoist-non-react-statics: 3.3.2
       intl-format-cache: 4.3.1
@@ -21159,6 +21177,8 @@ snapshots:
       intl-messageformat-parser: 3.6.4
       react: 18.2.0
       shallow-equal: 1.2.1
+    transitivePeerDependencies:
+      - '@types/react'
 
   react-is-mounted-hook@1.1.2(react-dom@18.2.0(react@18.2.0))(react@18.2.0):
     dependencies:
@@ -22008,13 +22028,6 @@ snapshots:
       '@polka/url': 1.0.0-next.29
       mrmime: 2.0.1
       totalist: 3.0.1
-
-  sirv@3.0.1:
-    dependencies:
-      '@polka/url': 1.0.0-next.29
-      mrmime: 2.0.1
-      totalist: 3.0.1
-    optional: true
 
   sirv@3.0.2:
     dependencies:

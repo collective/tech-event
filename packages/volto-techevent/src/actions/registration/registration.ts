@@ -10,7 +10,7 @@ import {
   POST_REGISTRATION,
   VERIFY_REGISTRATION,
 } from '@plone-collective/volto-techevent/constants/ActionTypes';
-import type { RegistrationData } from '@plone-collective/volto-techevent/types/registration';
+import type { RegistrationData } from '@plone-collective/techevent/types/registration';
 
 export interface GetRegistrationAction {
   type: typeof GET_REGISTRATION;

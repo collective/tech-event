@@ -4,7 +4,7 @@ import { Container } from '@plone/components';
 import { useEventSettings } from '@plone-collective/volto-techevent/hooks/useEventSettings';
 import { useSponsors } from '@plone-collective/volto-techevent/hooks/useSponsors';
 import type { BlockViewProps } from '@plone/types';
-import type { SponsorBenefit } from '@plone-collective/volto-techevent/types/sponsors';
+import type { SponsorBenefit } from '@plone-collective/techevent/types/sponsors';
 import type { LevelBenefitsBlockData } from '@plone-collective/volto-techevent/components/Sponsors/types';
 
 /** A benefit as the page stores it: a reference to a benefit and its value. */

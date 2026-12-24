@@ -1,7 +1,7 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
 import messages from './messages';
-import type { RegistrationState } from '@plone-collective/volto-techevent/types/registration';
+import type { RegistrationState } from '@plone-collective/techevent/types/registration';
 
 const LABELS = {
   pending: messages.statePending,

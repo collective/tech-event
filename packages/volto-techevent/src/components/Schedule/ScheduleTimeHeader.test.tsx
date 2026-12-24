@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import microphoneSVG from '@plone-collective/volto-techevent/icons/microphone.svg';
 import ScheduleTimeHeader from './ScheduleTimeHeader';
 import { renderInVolto } from '../../testing/render';
-import { formatHour } from '../../helpers/date';
+import { formatHour } from '@plone-collective/techevent/helpers/date';
 
 const start = '2026-10-13T09:00:00-03:00';
 const entry = {

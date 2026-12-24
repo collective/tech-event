@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container } from '@plone/components';
-import type { LightningTalksInfo } from '@plone-collective/volto-techevent/types/schedule';
+import type { LightningTalksInfo } from '@plone-collective/techevent/types/schedule';
 import SessionMetadata from '@plone-collective/volto-techevent/components/Schedule/SessionMetadata';
 import SessionMaterials from '@plone-collective/volto-techevent/components/Schedule/SessionMaterials';
 import Video from '@plone-collective/volto-techevent/components/Video/Video';

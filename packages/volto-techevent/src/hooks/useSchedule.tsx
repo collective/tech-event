@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import { listSchedule } from '@plone-collective/volto-techevent/actions/schedule/schedule';
-import type { DaySchedule } from '@plone-collective/volto-techevent/types/schedule';
+import type { DaySchedule } from '@plone-collective/techevent/types/schedule';
 
 interface UseScheduleResult {
   items: DaySchedule[];

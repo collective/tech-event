@@ -7,7 +7,7 @@ import { LIST_SCHEDULE } from '@plone-collective/volto-techevent/constants/Actio
 import type {
   DaySchedule,
   ScheduleActionResult,
-} from '@plone-collective/volto-techevent/types/schedule';
+} from '@plone-collective/techevent/types/schedule';
 
 interface ScheduleState {
   items: DaySchedule[];

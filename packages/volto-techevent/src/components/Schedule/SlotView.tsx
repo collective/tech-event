@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container } from '@plone/components';
-import type { ScheduleInfo } from '@plone-collective/volto-techevent/types/schedule';
+import type { ScheduleInfo } from '@plone-collective/techevent/types/schedule';
 import SessionMetadata from '@plone-collective/volto-techevent/components/Schedule/SessionMetadata';
 
 interface SlotViewProps {

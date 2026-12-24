@@ -76,6 +76,7 @@ core/packages/components/dist: $(shell find core/packages/components/src -type f
 
 .PHONY: build-deps
 build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
+	pnpm --filter @plone-collective/techevent build
 
 .PHONY: i18n
 i18n: ## Sync i18n

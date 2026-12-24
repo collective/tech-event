@@ -5,7 +5,7 @@ import messages from './messages';
 import type {
   RegistrationData,
   RegistrationFormProps,
-} from '@plone-collective/volto-techevent/types/registration';
+} from '@plone-collective/techevent/types/registration';
 
 const FIELDS = [
   { name: 'first_name', label: messages.firstName, type: 'text' },

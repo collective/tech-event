@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container } from '@plone/components';
 import SlotDate from '@plone-collective/volto-techevent/components/Schedule/SlotDate';
-import type { BrainSessionInfo } from '@plone-collective/volto-techevent/types/schedule';
+import type { BrainSessionInfo } from '@plone-collective/techevent/types/schedule';
 
 interface SlotTileProps {
   item: BrainSessionInfo;

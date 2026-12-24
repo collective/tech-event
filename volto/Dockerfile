@@ -3,6 +3,7 @@ ARG VOLTO_VERSION=latest
 FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 
 # Build from the root of the repository: the add-on lives in packages/
+COPY --chown=node packages/techevent /app/packages/techevent
 COPY --chown=node packages/volto-techevent /app/packages/volto-techevent
 COPY --chown=node volto/volto.config.js /app/
 COPY --chown=node volto/package.json /app/package.json.temp

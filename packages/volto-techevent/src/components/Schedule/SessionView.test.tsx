@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import SessionView from './SessionView';
 import { eventStore, sessionContent } from './fixtures';
 import { renderInVolto } from '../../testing/render';
-import type { TrainingInfo } from '@plone-collective/volto-techevent/types/schedule';
+import type { TrainingInfo } from '@plone-collective/techevent/types/schedule';
 
 // PresenterTile imports a social-media component path that the installed
 // package does not provide; these fixtures have no presenters, so a stub is enough.

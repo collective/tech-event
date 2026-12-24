@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container } from '@plone/components';
-import type { SponsorInfo } from '@plone-collective/volto-techevent/types/sponsors';
+import type { SponsorInfo } from '@plone-collective/techevent/types/sponsors';
 import SponsorTile from './SponsorTile';
 import type { SponsorsStyles } from './types';
 

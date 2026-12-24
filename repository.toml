@@ -46,6 +46,21 @@ apps = ["backend"]
 mode = "trusted"
 
 [[package]]
+type = "node"
+name = "@plone-collective/techevent"
+path = "packages/techevent"
+code_path = "src"
+changelog = "packages/techevent/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/techevent"
+towncrier.settings = "packages/techevent/towncrier.toml"
+apps = ["volto"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
 type = "node-volto"
 name = "@plone-collective/volto-techevent"
 path = "packages/volto-techevent"

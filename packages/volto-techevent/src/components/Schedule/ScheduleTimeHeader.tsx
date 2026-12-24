@@ -1,6 +1,6 @@
 import React from 'react';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
-import { formatHour } from '@plone-collective/volto-techevent/helpers/date';
+import { formatHour } from '@plone-collective/techevent/helpers/date';
 import type { TimeEntry } from '@plone-collective/volto-techevent/helpers/schedule';
 
 interface ScheduleTimeHeaderProps {

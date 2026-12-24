@@ -19,7 +19,7 @@ import { renderInVolto } from '../../../testing/render';
 import type {
   RegistrationFormProps,
   RegistrationModalProps,
-} from '../../../types/registration';
+} from '@plone-collective/techevent/types/registration';
 
 const props = (data: Record<string, unknown> = {}) =>
   blockViewProps({ type: 'eventRegistration', data });

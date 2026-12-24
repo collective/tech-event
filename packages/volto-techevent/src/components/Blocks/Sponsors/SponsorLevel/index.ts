@@ -2,7 +2,7 @@
 import SponsorLevelBlockEdit from '@plone-collective/volto-techevent/components/Blocks/Sponsors/SponsorLevel/Edit';
 import SponsorLevelBlockView from '@plone-collective/volto-techevent/components/Blocks/Sponsors/SponsorLevel/View';
 import { sponsorLevelSchema } from '@plone-collective/volto-techevent/components/Blocks/Sponsors/SponsorLevel/schema';
-import { sponsorLevelRestrict } from '@plone-collective/volto-techevent/helpers/blocks';
+import { sponsorLevelRestrict } from '@plone-collective/techevent/helpers/blocks';
 import listBulletSVG from '@plone/volto/icons/list-bullet.svg';
 import type { BlockConfigBase } from '@plone/types';
 

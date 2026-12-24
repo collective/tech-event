@@ -11,7 +11,7 @@ import type {
   ScheduleInfo,
   ScheduleSlot,
   SessionInfo,
-} from '@plone-collective/volto-techevent/types/schedule';
+} from '@plone-collective/techevent/types/schedule';
 
 const EVENT_ROOT = 'https://example.org/event';
 

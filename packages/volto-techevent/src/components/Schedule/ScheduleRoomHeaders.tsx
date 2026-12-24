@@ -1,7 +1,7 @@
 import React from 'react';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import roomSVG from '@plone/volto/icons/map.svg';
-import type { ScheduleRoom } from '@plone-collective/volto-techevent/types/schedule';
+import type { ScheduleRoom } from '@plone-collective/techevent/types/schedule';
 
 interface ScheduleRoomHeadersProps {
   rooms: ScheduleRoom[];

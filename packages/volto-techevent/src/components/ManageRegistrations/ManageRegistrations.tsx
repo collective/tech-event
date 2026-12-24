@@ -32,7 +32,7 @@ import type { AttendeesReducerState } from '@plone-collective/volto-techevent/re
 import type {
   AttendeeItem,
   RegistrationState,
-} from '@plone-collective/volto-techevent/types/registration';
+} from '@plone-collective/techevent/types/registration';
 
 const STATES: RegistrationState[] = [
   'pending',

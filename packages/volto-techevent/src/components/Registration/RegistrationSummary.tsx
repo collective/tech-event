@@ -3,7 +3,7 @@ import { useIntl } from 'react-intl';
 import { Button, Message } from 'semantic-ui-react';
 import messages from './messages';
 import RegistrationStateLabel from './RegistrationStateLabel';
-import type { Registration } from '@plone-collective/volto-techevent/types/registration';
+import type { Registration } from '@plone-collective/techevent/types/registration';
 
 const CANCELLABLE = ['pending', 'registered'];
 
