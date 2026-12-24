@@ -32,7 +32,7 @@ test = [
     "plone.restapi[test]",
     "pytest>=8.0.0",
     "pytest-cov",
-    "pytest-plone>=1.1.0",
+    "pytest-plone>=1.1.1",
 ]
 
 [build-system]
