@@ -1,4 +1,6 @@
 from demo import logger
+from zope.globalrequest import getRequest
+from zope.globalrequest import setRequest
 from pathlib import Path
 from plone import api
 from typing import Any
@@ -152,9 +154,19 @@ def create_example_content(portal_setup: SetupTool) -> None:
     :param portal_setup: The GenericSetup tool (unused).
     """
     portal = api.portal.get()
-    importer = importers.get_importer(portal)
-    for line in importer.import_site(EXAMPLE_CONTENT_FOLDER):
-        logger.info(line)
+    # The importer is an adapter of the request, and it keeps its import path in
+    # it: the robot server (the acceptance layer) has no global request, so the
+    # site's request is set first, and the previous state restored after.
+    previous = getRequest()
+    if previous is None:
+        setRequest(portal.REQUEST)
+    try:
+        importer = importers.get_importer(portal)
+        for line in importer.import_site(EXAMPLE_CONTENT_FOLDER):
+            logger.info(line)
+    finally:
+        if previous is None:
+            setRequest(None)
 
 
 def create_registration_desk(portal_setup: SetupTool) -> None:
