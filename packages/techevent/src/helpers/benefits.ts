@@ -39,3 +39,29 @@ export function benefitRows(
   }
   return rows;
 }
+
+/**
+ * What a benefit means for a sponsor level, as a cell of the comparison table:
+ * the value the event gives the level, a check mark when the value is empty but
+ * set, and nothing when the level has no value.
+ *
+ * @param benefit - The benefit, with the values of each level.
+ * @param levelId - The id of the sponsor level.
+ * @returns The text of the cell.
+ */
+export function benefitValue(benefit: SponsorBenefit, levelId: string): string {
+  const value = benefit.levels?.[levelId];
+  return value === undefined ? '' : value || '✅';
+}
+
+/**
+ * The levels that a comparison shows: the ones that the navigation doesn't hide.
+ *
+ * @param levels - The sponsor levels of the event.
+ * @returns The levels to show, in their order.
+ */
+export function navLevels<T extends { exclude_from_nav: boolean }>(
+  levels: T[] | null | undefined,
+): T[] {
+  return (levels ?? []).filter((level) => !level.exclude_from_nav);
+}
