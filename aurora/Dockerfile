@@ -18,7 +18,13 @@ RUN <<EOT
     set -e
     # Keep pnpm from asking to recreate `node_modules`: there's no TTY here.
     export CI=true
+    cd /app
+    # The builder image has a `node_modules` of its own: start the install
+    # without it, so the packages copied next to the app get linked, each
+    # with its devDependencies (the core's `tsup`, for one).
+    rm -rf node_modules
     pnpm install --frozen-lockfile
+    test -x /packages/techevent/node_modules/.bin/tsup
     # The app imports the core from its build.
     pnpm --filter @plone-collective/techevent build
     pnpm build
