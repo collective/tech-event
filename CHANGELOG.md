@@ -9,7 +9,7 @@
 <!-- towncrier release notes start -->
 ## 1.0.0b5 (2026-10-28)
 
-### Backend
+### collective.techevent
 
 
 #### Bug fixes:
@@ -18,7 +18,7 @@
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 
 #### Feature
@@ -49,7 +49,7 @@ No significant changes.
 
 ## 1.0.0b4 (2026-10-20)
 
-### Backend
+### collective.techevent
 
 
 #### Bug fixes:
@@ -58,7 +58,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 No significant changes.
 
@@ -74,7 +74,7 @@ No significant changes.
 
 ## 1.0.0b3 (2026-10-14)
 
-### Backend
+### collective.techevent
 
 
 #### Bug fixes:
@@ -83,7 +83,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 No significant changes.
 
@@ -99,7 +99,7 @@ No significant changes.
 
 ## 1.0.0b2 (2026-10-13)
 
-### Backend
+### collective.techevent
 
 
 #### Breaking changes:
@@ -136,7 +136,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 
 #### Breaking
@@ -192,7 +192,7 @@ No significant changes.
 
 ## 1.0.0b1 (2025-10-16)
 
-### Backend
+### collective.techevent
 
 
 #### Internal:
@@ -206,7 +206,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Internal
 
@@ -229,7 +229,7 @@ No significant changes.
 
 ## 1.0.0a23 (2025-10-08)
 
-### Backend
+### collective.techevent
 
 
 #### Internal:
@@ -239,7 +239,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 No significant changes.
 
@@ -255,14 +255,14 @@ No significant changes.
 
 ## 1.0.0a22 (2025-09-20)
 
-### Backend
+### collective.techevent
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Bugfix
 
@@ -279,14 +279,14 @@ No significant changes.
 
 ## 1.0.0a21 (2025-09-16)
 
-### Backend
+### collective.techevent
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -309,14 +309,14 @@ No significant changes.
 
 ## 1.0.0a20 (2025-09-15)
 
-### Backend
+### collective.techevent
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Bugfix
 
@@ -335,7 +335,7 @@ No significant changes.
 
 ## 1.0.0a19 (2025-09-09)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -344,7 +344,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -366,7 +366,7 @@ No significant changes.
 
 ## 1.0.0a18 (2025-08-27)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -381,7 +381,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -402,7 +402,7 @@ No significant changes.
 
 ## 1.0.0a17 (2025-08-21)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -417,7 +417,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 No significant changes.
 
@@ -431,7 +431,7 @@ No significant changes.
 
 ## 1.0.0a16 (2025-08-19)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -451,7 +451,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -468,7 +468,7 @@ No significant changes.
 
 ## 1.0.0a15 (2025-08-15)
 
-### Backend
+### collective.techevent
 
 
 #### Bug fixes:
@@ -477,7 +477,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 No significant changes.
 
@@ -491,7 +491,7 @@ No significant changes.
 
 ## 1.0.0a14 (2025-08-14)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -501,7 +501,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -518,7 +518,7 @@ No significant changes.
 
 ## 1.0.0a13 (2025-08-08)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -527,7 +527,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -548,7 +548,7 @@ No significant changes.
 
 ## 1.0.0a12 (2025-08-05)
 
-### Backend
+### collective.techevent
 
 
 #### Bug fixes:
@@ -558,7 +558,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Bugfix
 
@@ -576,7 +576,7 @@ No significant changes.
 
 ## 1.0.0a11 (2025-08-01)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -586,7 +586,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -605,14 +605,14 @@ No significant changes.
 
 ## 1.0.0a10 (2025-07-31)
 
-### Backend
+### collective.techevent
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Bugfix
 
@@ -629,7 +629,7 @@ No significant changes.
 
 ## 1.0.0a9 (2025-07-16)
 
-### Backend
+### collective.techevent
 
 
 #### Bug fixes:
@@ -638,7 +638,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -655,7 +655,7 @@ No significant changes.
 
 ## 1.0.0a8 (2025-07-16)
 
-### Backend
+### collective.techevent
 
 
 #### Bug fixes:
@@ -664,7 +664,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 No significant changes.
 
@@ -678,7 +678,7 @@ No significant changes.
 
 ## 1.0.0a7 (2025-07-16)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -692,7 +692,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Bugfix
 
@@ -716,7 +716,7 @@ No significant changes.
 
 ## 1.0.0a6 (2025-06-27)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -738,7 +738,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -757,7 +757,7 @@ No significant changes.
 
 ## 1.0.0a5 (2025-05-27)
 
-### Backend
+### collective.techevent
 
 
 #### Bug fixes:
@@ -766,7 +766,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 No significant changes.
 
@@ -780,7 +780,7 @@ No significant changes.
 
 ## 1.0.0a4 (2025-05-27)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -796,7 +796,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -818,7 +818,7 @@ No significant changes.
 
 ## 1.0.0a3 (2025-05-25)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -834,7 +834,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 
@@ -851,7 +851,7 @@ No significant changes.
 
 ## 1.0.0a2 (2025-05-23)
 
-### Backend
+### collective.techevent
 
 
 #### Tests
@@ -860,7 +860,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 No significant changes.
 
@@ -874,7 +874,7 @@ No significant changes.
 
 ## 1.0.0a1 (2025-05-23)
 
-### Backend
+### collective.techevent
 
 
 #### New features:
@@ -885,7 +885,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-techevent
 
 #### Feature
 

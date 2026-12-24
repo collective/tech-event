@@ -1,0 +1,53 @@
+{
+  "name": "@plone-collective/techevent",
+  "version": "1.0.0-alpha.0",
+  "description": "The types and helpers of a tech event (conference / symposium / seminar) site, shared by the Volto and Aurora add-ons of the Plone CMS.",
+  "license": "GPL-2.0-only",
+  "type": "module",
+  "keywords": [
+    "plone",
+    "tech-event",
+    "volto",
+    "aurora"
+  ],
+  "author": "PloneGov-BR",
+  "homepage": "https://github.com/collective/tech-event#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/tech-event.git",
+    "directory": "packages/techevent"
+  },
+  "bugs": {
+    "url": "https://github.com/collective/tech-event/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    "./types/*": {
+      "types": "./dist/types/*.d.ts",
+      "default": "./dist/types/*.js"
+    },
+    "./helpers/*": {
+      "types": "./dist/helpers/*.d.ts",
+      "default": "./dist/helpers/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest --run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,1 @@
+Move the add-on to `packages/collective-techevent`, with its own changelog and towncrier configuration, and `backend/` to a uv app that installs it. @ericof

@@ -1,0 +1,1 @@
+Publish the Python and Node packages through trusted publishing, with repoplone and the `release` environment, instead of stored tokens. The documentation and the Storybooks are one GitHub Pages site, deployed from one job. @ericof

@@ -28,6 +28,7 @@ rest-api
 control-panel
 vocabularies
 blocks-and-views
+components
 frontend-settings
 ```
 
@@ -74,6 +75,13 @@ The names, sources and values of the event's selection lists.
 :link-type: doc
 
 The blocks, views and listing templates of the Volto add-on.
+````
+
+````{grid-item-card} 🔀 Components, side by side
+:link: components
+:link-type: ref
+
+The blocks, listing items, views and registration of the Volto and Aurora add-ons, with screenshots of each one.
 ````
 
 ````{grid-item-card} 🎛️ Frontend settings

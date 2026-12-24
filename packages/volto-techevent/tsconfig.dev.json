@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@plone/volto/*": ["../../volto/core/packages/volto/src/*"],
+      "@plone-collective/volto-techevent/*": ["./src/*"],
+      "@plone-collective/techevent/*": ["../techevent/src/*"],
+      "@plonegovbr/volto-social-media/*": [
+        "./node_modules/@plonegovbr/volto-social-media/src/*"
+      ]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
+  "exclude": ["node_modules", "build", "public", "coverage"]
+}

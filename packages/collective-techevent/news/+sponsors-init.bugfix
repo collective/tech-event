@@ -1,0 +1,1 @@
+Rename the empty `__init__py` of the sponsors content package to `__init__.py`, so the package is a regular one. @ericof

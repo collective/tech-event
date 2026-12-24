@@ -16,7 +16,7 @@ It takes about twenty minutes.
 
 ## Before you start
 
-You need [uv](https://docs.astral.sh/uv/), Node.js 22 with `pnpm`, Make and Git.
+You need [uv](https://docs.astral.sh/uv/), Node.js 24 with `pnpm`, Make and Git.
 The [README](https://github.com/collective/tech-event#readme) lists the operating system requirements.
 
 ## Install the development environment
@@ -48,13 +48,17 @@ Leave this terminal open.
 make backend-start
 ```
 
-In a new terminal, start the frontend.
+In a new terminal, start the frontend you chose: the Volto frontend, or the Aurora frontend.
 
 ```shell
-make frontend-start
+make volto-start
 ```
 
-Open http://localhost:3000/ in your browser and log in as `admin`.
+```shell
+make aurora-start
+```
+
+Open the address that the frontend prints, on port 3000 for Volto by default, in your browser and log in as `admin`.
 You see the Plone site with its example content.
 
 ## Create a venue and a room

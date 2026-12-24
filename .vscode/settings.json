@@ -1,5 +1,5 @@
 {
-  "eslint.workingDirectories": ["./frontend"],
+  "eslint.workingDirectories": ["./volto", "./aurora"],
   "stylelint.enable": true,
   "css.validate": false,
   "less.validate": false,
@@ -14,11 +14,12 @@
   },
   "ruff.organizeImports": true,
   "python-envs.workspaceSearchPaths": [
-    "backend/.venv"
+    ".venv"
   ],
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
   "python.terminal.activateEnvironment": true,
   "python.testing.pytestArgs": [
-    "backend/tests"
+    "packages/collective-techevent/tests"
   ],
   "python.testing.unittestEnabled": false,
   "python.testing.pytestEnabled": true,

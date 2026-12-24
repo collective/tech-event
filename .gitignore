@@ -3,3 +3,7 @@ node_modules
 /core
 /public
 *.mo
+
+# Python environment of the repository, and the Plone constraints of the backend
+/.venv/
+/backend/constraints.txt

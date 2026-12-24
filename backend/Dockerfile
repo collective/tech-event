@@ -1,25 +1,21 @@
 # syntax=docker/dockerfile:1
-ARG PLONE_VERSION=6.2.2
+# Build from the root of the repository: make -C backend build-image
+ARG PLONE_VERSION=6.2.4
 FROM plone/server-builder:${PLONE_VERSION} AS builder
+ARG PLONE_VERSION
 
 WORKDIR /app
 
+# Add local code: the add-on, and the scripts of the app
+COPY packages/collective-techevent /app/packages/collective-techevent
+COPY backend/scripts /app/scripts
 
-# Add local code
-COPY scripts/ scripts/
-COPY . src
-
-# Install local requirements and pre-compile mo files
+# Install the add-on with the Plone constraints, and pre-compile mo files
 RUN <<EOT
     set -e
-    bin/pip install mxdev uv
-    sed -i 's/-e .\[test\]/./g' src/mx.ini
-    cd /app/src
-    # remove potentially existing virtualenv from local build
-    rm -rf .venv
-    ../bin/mxdev -c mx.ini
-    ../bin/uv pip install -r requirements-mxdev.txt
-    ../bin/python /compile_mo.py
+    bin/pip install uv
+    bin/uv pip install -c https://dist.plone.org/release/${PLONE_VERSION}/constraints.txt /app/packages/collective-techevent
+    bin/python /compile_mo.py
 EOT
 
 FROM plone/server-prod-config:${PLONE_VERSION}

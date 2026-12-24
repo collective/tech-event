@@ -1,127 +1,70 @@
-# Makefile for Sphinx documentation
-.DEFAULT_GOAL   = help
-SHELL           = bash
+# Makefile for the Sphinx documentation (Sphinx + MyST, Diataxis).
+#
+# The documentation has no pyproject.toml of its own: its requirements are in
+# docs/requirements.txt, installed into the root .venv, the one the backend
+# uses. Run the targets from the repository root with `make docs-<target>`, or
+# from this folder with `make <target>`.
+.DEFAULT_GOAL = help
+SHELL = bash
 
-# You can set these variables from the command line.
-SPHINXOPTS      ?=
-PAPER           ?=
+ROOT = $(abspath $(CURDIR)/..)
+VENV = $(ROOT)/.venv
+PYTHON = $(VENV)/bin/python
+SPHINXBUILD = $(VENV)/bin/sphinx-build
+SPHINXAUTOBUILD = $(VENV)/bin/sphinx-autobuild
 
-# Internal variables.
-GREEN=`tput setaf 2`
-RESET=`tput sgr0`
-SPHINXBUILD     = "$(realpath .venv/bin/sphinx-build)"
-DOCS_DIR        = ./docs/
-BUILDDIR        = ./_build
-PAPEROPT_a4     = -D latex_paper_size=a4
-PAPEROPT_letter = -D latex_paper_size=letter
-ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) $(DOCS_DIR)
-VALEFILES       := $(shell find $(DOCS_DIR) -type f -name "*.md" -print)
-VALEOPTS        ?=
-PYTHONVERSION   = 3.14
+SOURCEDIR = docs
+BUILDDIR = _build
+# Warnings are errors: the build is the check of the documentation
+SPHINXOPTS ?= -W --keep-going
+ALLSPHINXOPTS = -d $(BUILDDIR)/doctrees $(SPHINXOPTS) $(SOURCEDIR)
+VALEFILES := $(shell find $(SOURCEDIR) -type f -name "*.md" -print)
 
-# Add the following 'help' target to your Makefile
-# And add help text after each target name starting with '\#\#'
+GREEN = `tput setaf 2`
+RESET = `tput sgr0`
+
 .PHONY: help
-help:  # This help message
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
-
-
-# environment management
-.venv/bin/python:  ## Create Python virtual environment and install package requirements
-	@uv sync
+help:  ## Show this help
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
 .PHONY: install
-install:  .venv/bin/python ## Sync package requirements
+install:  ## Install the documentation requirements into the root .venv
+	@echo "$(GREEN)==> Install the documentation requirements into $(VENV)$(RESET)"
+	@test -x $(PYTHON) || uv venv $(VENV)
+	uv pip install --python $(PYTHON) -r $(CURDIR)/requirements.txt
 
+.PHONY: build
+build: html  ## Build the documentation in HTML format, warnings as errors
 
-.PHONY: init
-init: clean clean-python .venv/bin/python  ## Clean docs build directory and Python, and initialize Python virtual environment
-
-.PHONY: clean
-clean:  ## Clean docs build directory
-	@rm -rf $(BUILDDIR) .venv .*_cache *.egg-info
-
-.PHONY: clean-python
-clean-python: clean
-	@rm -rf .venv/
-	@rm -rf *.egg-info
-# /environment management
-
-
-# documentation builders
 .PHONY: html
-html: .venv/bin/python  ## Build html
-	@uv run sphinx-build -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
-	@echo
+html:  ## Build the HTML pages into _build/html
+	@test -x $(SPHINXBUILD) || (echo "Run make install first." && exit 1)
+	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
 
 .PHONY: livehtml
-livehtml: .venv/bin/python  ## Rebuild Sphinx documentation on changes, with live-reload in the browser
-	@uv run sphinx-autobuild \
-		--ignore "*.swp" \
-		--port 8050 \
-		-b html $(DOCS_DIR) "$(BUILDDIR)/html" $(SPHINXOPTS) $(O)
+livehtml:  ## Rebuild the documentation on changes, with live-reload, on port 8050
+	$(SPHINXAUTOBUILD) --ignore "*.swp" --port 8050 -b html $(SOURCEDIR) "$(BUILDDIR)/html" $(SPHINXOPTS)
 
-.PHONY: dirhtml
-dirhtml: .venv/bin/python
-	@uv run sphinx-build -b dirhtml $(ALLSPHINXOPTS) $(BUILDDIR)/dirhtml
-	@echo
-	@echo "Build finished. The HTML pages are in $(BUILDDIR)/dirhtml."
-
-.PHONY: singlehtml
-singlehtml: .venv/bin/python
-	@uv run sphinx-build -b singlehtml $(ALLSPHINXOPTS) $(BUILDDIR)/singlehtml
-	@echo
-	@echo "Build finished. The HTML page is in $(BUILDDIR)/singlehtml."
-
-.PHONY: text
-text: .venv/bin/python
-	@uv run sphinx-build -b text $(ALLSPHINXOPTS) $(BUILDDIR)/text
-	@echo
-	@echo "Build finished. The text files are in $(BUILDDIR)/text."
-
-.PHONY: changes
-changes: .venv/bin/python
-	@uv run sphinx-build -b changes $(ALLSPHINXOPTS) $(BUILDDIR)/changes
-	@echo
-	@echo "The overview file is in $(BUILDDIR)/changes."
-
-.PHONY: build
-build: html  ## Build documentation in HTML format
-
-# /documentation builders
-
-# test
 .PHONY: linkcheck
-linkcheck: .venv/bin/python  ## Run linkcheck
-	@uv run sphinx-build -b linkcheck $(ALLSPHINXOPTS) $(BUILDDIR)/linkcheck
-	@echo
-	@echo "Link check complete; look for any errors in the above output " \
-		"or in $(BUILDDIR)/linkcheck/ ."
+linkcheck:  ## Check every link, in the documentation and in its pages
+	$(SPHINXBUILD) -b linkcheck $(ALLSPHINXOPTS) $(BUILDDIR)/linkcheck
+	@echo "Link check complete; the report is in $(BUILDDIR)/linkcheck/output.txt."
 
 .PHONY: linkcheckbroken
-linkcheckbroken: .venv/bin/python  ## Run linkcheck and show only broken links
-	@uv run sphinx-build -b linkcheck $(ALLSPHINXOPTS) $(BUILDDIR)/linkcheck | GREP_COLORS='0;31' grep -wi "broken\|redirect" --color=always | GREP_COLORS='0;31' grep -vi "https://github.com/plone/volto/issues/" --color=always && if test $$? = 0; then exit 1; fi || test $$? = 1
-	@echo
-	@echo "Link check complete; look for any errors in the above output " \
-		"or in $(BUILDDIR)/linkcheck/ ."
-
-.PHONY: doctest
-doctest: .venv/bin/python  ## Test snippets in the documentation
-	@uv run sphinx-build -b doctest $(ALLSPHINXOPTS) $(BUILDDIR)/doctest
-	@echo "Testing of doctests in the sources finished, look at the " \
-	      "results in $(BUILDDIR)/doctest/output.txt."
+linkcheckbroken: linkcheck  ## Check the links, and fail on the broken ones
 
 .PHONY: vale
-vale: .venv/bin/python  ## Run Vale style, grammar, and spell checks
-	@uv run vale sync
-	@uv run vale --no-wrap $(VALEOPTS) $(VALEFILES)
-	@echo "Vale is finished; look for any errors in the above output."
-	@echo
+vale:  ## Run the Vale style checks, when the repository has a Vale configuration
+	@if [ -f .vale.ini ]; then \
+		test -x $(VENV)/bin/vale || (echo "Run make install first." && exit 1); \
+		$(VENV)/bin/vale sync; \
+		$(VENV)/bin/vale --no-wrap $(VALEFILES); \
+		echo "Vale is finished; look for any errors in the above output."; \
+	else \
+		echo "Vale is skipped: no .vale.ini in this folder."; \
+	fi
 
-.PHONY: test
-test: clean vale linkcheckbroken doctest  ## Clean docs build, then run vale, linkcheckbroken, and doctest
-
-.PHONY: all
-all: clean vale linkcheckbroken html  ## Clean docs build, then run linkcheckbroken, and build html
-# /test
+.PHONY: clean
+clean:  ## Remove the documentation build
+	@rm -rf $(BUILDDIR)

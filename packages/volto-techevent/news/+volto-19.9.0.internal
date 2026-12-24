@@ -1,0 +1,1 @@
+Upgrade Volto to 19.9.0, and keep webpack on Volto's catalog so Storybook builds with a single webpack. @ericof

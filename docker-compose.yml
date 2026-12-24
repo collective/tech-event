@@ -1,3 +1,12 @@
+# The local stack: one backend with the tech event and the Plone site, and the
+# Volto and Aurora frontends, each behind its profile:
+#   docker compose --profile volto --profile aurora up -d
+#
+# Hostnames: STACK_VOLTO_HOSTNAME (tech-event.localhost) for Volto, and
+# STACK_AURORA_HOSTNAME (aurora.tech-event.localhost) for Plone Aurora. Both
+# show the same site. The versions come from PLONE_VERSION, VOLTO_VERSION and
+# AURORA_VERSION, with the defaults below; each one is also the build argument
+# of its image.
 ---
 name: tech-event
 
@@ -11,10 +20,6 @@ services:
     labels:
       - traefik.enable=true
       - traefik.constraint-label=public
-      - traefik.http.routers.traefik-public-http.rule=Host(`traefik.tech-event.localhost`)
-      - traefik.http.routers.traefik-public-http.entrypoints=http
-      - traefik.http.routers.traefik-public-http.service=api@internal
-      - traefik.http.services.traefik-public.loadbalancer.server.port=8000
 
       # GENERIC MIDDLEWARES
       - traefik.http.middlewares.gzip.compress=true
@@ -31,11 +36,14 @@ services:
       - --accesslog
       - --log
       - --api
-  frontend:
+
+  volto:
+    profiles: ["volto"]
     build:
-      context: ./frontend
+      context: .
+      dockerfile: volto/Dockerfile
       args:
-        - VOLTO_VERSION=${VOLTO_VERSION}
+        - VOLTO_VERSION=${VOLTO_VERSION:-19.9.0}
     environment:
       RAZZLE_INTERNAL_API_PATH: http://backend:8080/Plone
     depends_on:
@@ -44,19 +52,43 @@ services:
       - traefik.enable=true
       - traefik.constraint-label=public
       # Service
-      - traefik.http.services.svc-frontend.loadbalancer.server.port=3000
+      - traefik.http.services.svc-volto.loadbalancer.server.port=3000
       # Routers
       ## /
-      - traefik.http.routers.rt-frontend.rule=Host(`tech-event.localhost`)
-      - traefik.http.routers.rt-frontend.entrypoints=http
-      - traefik.http.routers.rt-frontend.service=svc-frontend
-      - traefik.http.routers.rt-frontend.middlewares=gzip
+      - traefik.http.routers.rt-volto.rule=Host(`${STACK_VOLTO_HOSTNAME:-tech-event.localhost}`)
+      - traefik.http.routers.rt-volto.entrypoints=http
+      - traefik.http.routers.rt-volto.service=svc-volto
+      - traefik.http.routers.rt-volto.middlewares=gzip
+
+  aurora:
+    profiles: ["aurora"]
+    build:
+      context: .
+      dockerfile: aurora/Dockerfile
+      args:
+        - AURORA_VERSION=${AURORA_VERSION:-1.0.0-alpha.39}
+    environment:
+      PLONE_API_PATH: http://backend:8080/Plone
+    depends_on:
+      - backend
+    labels:
+      - traefik.enable=true
+      - traefik.constraint-label=public
+      # Service
+      - traefik.http.services.svc-aurora.loadbalancer.server.port=3000
+      # Routers
+      ## /
+      - traefik.http.routers.rt-aurora.rule=Host(`${STACK_AURORA_HOSTNAME:-aurora.tech-event.localhost}`)
+      - traefik.http.routers.rt-aurora.entrypoints=http
+      - traefik.http.routers.rt-aurora.service=svc-aurora
+      - traefik.http.routers.rt-aurora.middlewares=gzip
 
   backend:
     build:
-      context: ./backend
+      context: .
+      dockerfile: backend/Dockerfile
       args:
-        - PLONE_VERSION=${PLONE_VERSION}
+        - PLONE_VERSION=${PLONE_VERSION:-6.2.4}
     environment:
       RELSTORAGE_DSN: "dbname='${DB_NAME:-plone}' user='${DB_NAME:-plone}' host='${DB_HOST:-db}' password='${DB_PASSWORD:-vkqEADurDMHu}' port='${DB_PORT:-5432}'"
     depends_on:
@@ -70,11 +102,11 @@ services:
       # Middlewares
       ## VHM rewrite /++api++/
       - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.regex=^/\\+\\+api\\+\\+($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/tech-event.localhost/Plone/++api++/VirtualHostRoot$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-tech-event.localhost}/Plone/++api++/VirtualHostRoot$$1"
 
       ## VHM rewrite /ClassicUI/
       - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.regex=^/ClassicUI($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/tech-event.localhost/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-tech-event.localhost}/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
 
       ## Basic Authentication
       ### Note: all dollar signs in the hash need to be doubled for escaping.
@@ -84,12 +116,12 @@ services:
       - traefik.http.middlewares.mw-backend-auth.basicauth.headerField=X-Auth-ClassicUI
       - traefik.http.middlewares.mw-backend-auth.basicauth.users=admin:$$apr1$$uZPT5Fgu$$AmlIdamxT5ipBvPlsdfD70
       # Routers
-      - traefik.http.routers.rt-backend-api.rule=Host(`tech-event.localhost`) && (PathPrefix(`/++api++`))
+      - traefik.http.routers.rt-backend-api.rule=Host(`${STACK_VOLTO_HOSTNAME:-tech-event.localhost}`) && (PathPrefix(`/++api++`))
       - traefik.http.routers.rt-backend-api.entrypoints=http
       - traefik.http.routers.rt-backend-api.service=svc-backend
       - traefik.http.routers.rt-backend-api.middlewares=gzip,mw-backend-vhm-api
       ## /ClassicUI
-      - traefik.http.routers.rt-backend-classic.rule=Host(`tech-event.localhost`) && PathPrefix(`/ClassicUI`)
+      - traefik.http.routers.rt-backend-classic.rule=Host(`${STACK_VOLTO_HOSTNAME:-tech-event.localhost}`) && PathPrefix(`/ClassicUI`)
       - traefik.http.routers.rt-backend-classic.entrypoints=http
       - traefik.http.routers.rt-backend-classic.service=svc-backend
       - traefik.http.routers.rt-backend-classic.middlewares=gzip,mw-backend-auth,mw-backend-vhm-classic

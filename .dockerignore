@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+**/.venv
+**/node_modules
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/__pycache__
+**/instance/var
+**/var
+docs

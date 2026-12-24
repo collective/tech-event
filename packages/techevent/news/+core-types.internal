@@ -1,0 +1,1 @@
+Make the core package independent of `@plone/types`, which the Volto and Aurora frontends install in different versions. @ericof

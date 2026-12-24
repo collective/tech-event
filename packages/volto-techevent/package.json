@@ -1,0 +1,81 @@
+{
+  "name": "@plone-collective/volto-techevent",
+  "version": "1.0.0-beta.5",
+  "description": "Volto components to implement a tech event (conference / symposium / seminar) frontend for the Plone CMS.",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "author": "PloneGov-BR",
+  "homepage": "https://github.com/collective/tech-event#readme",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:collective/tech-event"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.*",
+    "!src/**/*.stories.*",
+    "!src/testing",
+    "!src/structure.test.ts",
+    "locales",
+    "tsconfig.json",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.dev.json",
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
+    "dry-release": "release-it --dry-run",
+    "release": "release-it",
+    "release-major-alpha": "release-it major --preRelease=alpha",
+    "release-alpha": "release-it --preRelease=alpha"
+  },
+  "addons": [
+    "@plonegovbr/volto-social-media"
+  ],
+  "theme": "",
+  "dependencies": {
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/sortable": "10.0.0",
+    "@dnd-kit/utilities": "3.2.2",
+    "@plone-collective/techevent": "workspace:*",
+    "@plone/components": "workspace:*",
+    "@plonegovbr/volto-social-media": "3.1.0",
+    "classnames": "2.5.1",
+    "react-animate-height": "2.0.17",
+    "uuid": "^14.0.0"
+  },
+  "peerDependencies": {
+    "react-intl": "*",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-aria-components": "*",
+    "react-redux": "^8.1.2",
+    "react-router-dom": "^5.2.0",
+    "semantic-ui-react": "*"
+  },
+  "devDependencies": {
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@types/react-redux": "^7.1.34",
+    "@types/react-router-dom": "^5.3.3",
+    "react-redux": "8.1.2",
+    "react-router-dom": "5.2.0",
+    "typescript": "^5.7.3",
+    "@storybook/react": "^8.0.4",
+    "@testing-library/react": "^16.2.0",
+    "react-aria-components": "^1.17.0",
+    "release-it": "^19.0.5",
+    "vitest": "^3.2.4"
+  }
+}

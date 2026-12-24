@@ -29,7 +29,7 @@ Start with the tutorial if you are new to the add-on, or go straight to the how-
 :link-type: doc
 
 Create your first tech event, step by step.
-+++
+
 Start here if the add-on is new to you.
 ````
 
@@ -38,7 +38,7 @@ Start here if the add-on is new to you.
 :link-type: doc
 
 Install the add-ons, set up the schedule, add sponsors, run several editions.
-+++
+
 Directions toward a result.
 ````
 
@@ -47,7 +47,7 @@ Directions toward a result.
 :link-type: doc
 
 What a tech event site is made of, and how the backend and frontend fit together.
-+++
+
 Understanding, away from the keyboard.
 ````
 
@@ -56,10 +56,40 @@ Understanding, away from the keyboard.
 :link-type: doc
 
 Content types, behaviors, REST endpoints, settings, vocabularies, blocks and views.
-+++
+
 Technical description of the machinery.
 ````
 `````
+
+## Choose a frontend
+
+The backend add-on serves the same content to either frontend.
+Pick the one that fits your project.
+
+`````{grid} 1 1 2 2
+:gutter: 3
+
+````{grid-item-card} ⚡ Volto
+:link: how-to-guides/install-the-add-on
+:link-type: doc
+
+The Volto add-on, `@plone-collective/volto-techevent`, on Volto 19, with Semantic UI and the Volto block editor.
+
+![The schedule in Volto](_static/screenshots/volto/schedule.png)
+````
+
+````{grid-item-card} 🌅 Aurora
+:link: how-to-guides/install-the-add-on
+:link-type: doc
+
+The Aurora add-on, `@plone-collective/aurora-techevent`, on Plone Aurora, with Quanta and `@plone/components`.
+
+![The schedule in Aurora](_static/screenshots/aurora/schedule.png)
+````
+`````
+
+Both frontends show the same pages, with the same data.
+See {doc}`reference/components` for each component, side by side.
 
 ```{toctree}
 :maxdepth: 2

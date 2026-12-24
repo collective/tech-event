@@ -1,0 +1,1 @@
+Move the example content to the demo project of the backend, and apply it with the `demo:volto` profile instead of `collective.techevent:demo`, which the add-on no longer ships. Sites that applied `collective.techevent:demo` must apply `demo:volto` from the demo project. @ericof
