@@ -1,3 +1,8 @@
+import {
+  EVENT_SETTINGS_BEHAVIOR,
+  getEventRoot,
+} from '@plone-collective/techevent/helpers/eventSettings';
+import type { WithComponents } from '@plone-collective/techevent/helpers/eventSettings';
 import type {
   AttendeesListing,
   Registration,
@@ -135,6 +140,27 @@ export async function transitionAttendee(
 }
 
 /** The endpoints, added to the Plone client of each request by `config/server.ts`. */
+/**
+ * The event root that a content item takes its event settings from: the item
+ * is read with the inherit expansion the Volto add-on asks for, on the server,
+ * so the browser never needs the REST API.
+ *
+ * @param this - The Plone client of the request.
+ * @param path - The content path, such as `/registration`.
+ * @returns The URL of the event root, or an empty string when the item has none.
+ */
+export async function getEventRootOf(
+  this: EndpointClient,
+  path: string,
+): Promise<EndpointResponse<{ eventRoot: string }>> {
+  const { data } = await callEndpoint<WithComponents>(
+    this,
+    'GET',
+    `${contentPath(path)}?expand=inherit&expand.inherit.behaviors=${EVENT_SETTINGS_BEHAVIOR}`,
+  );
+  return { status: 200, data: { eventRoot: getEventRoot(data) } };
+}
+
 export const clientEndpoints = {
   getRegistration,
   postRegistration,
@@ -142,4 +168,5 @@ export const clientEndpoints = {
   verifyRegistration,
   listAttendees,
   transitionAttendee,
+  getEventRootOf,
 };

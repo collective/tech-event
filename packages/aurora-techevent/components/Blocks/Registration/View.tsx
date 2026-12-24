@@ -3,9 +3,10 @@ import { useRouteLoaderData } from 'react-router';
 import type { BlockViewProps, RootLoaderData } from '@plone/types';
 import { Button, Container, Heading } from '@plone/quanta';
 import config from '@plone/registry';
-import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
+import type { WithComponents } from '@plone-collective/techevent/helpers/eventSettings';
 import type { RegistrationModalProps } from '@plone-collective/techevent/types/registration';
 import { REGISTRATION_MODAL } from '../../../constants/registration';
+import { useEventRoot } from '../../../hooks/useEventRoot';
 import { useRegistration } from '../../../hooks/useRegistration';
 import { toAppPath } from '../../../helpers/api';
 import { translate } from '../../../helpers/i18n';
@@ -39,11 +40,14 @@ export function registrationModalComponent(): React.ComponentType<RegistrationMo
 export const RegistrationBlockView: React.FC<BlockViewProps> = (props) => {
   const data = (props.data ?? {}) as RegistrationBlockData;
   const { title, buttonLabel } = data;
-  const eventRoot = toAppPath(getEventRoot(props.properties));
+  // The page being shown is the root route's content: the block sits on it
+  const root = useRouteLoaderData<RootLoaderData>('root');
+  const page = (root?.content ?? props.properties) as
+    | (WithComponents & { '@id'?: string })
+    | undefined;
+  const eventRoot = toAppPath(useEventRoot(page));
   const [open, setOpen] = useState(false);
-  const isLoggedIn = Boolean(
-    useRouteLoaderData<RootLoaderData>('root')?.isAuthenticated,
-  );
+  const isLoggedIn = Boolean(root?.isAuthenticated);
   const {
     status,
     loading,

@@ -19,6 +19,7 @@ describe('installRoutes', () => {
       '@techevent-registration',
       '@techevent-registration-cancel',
       '@techevent-registration-verify',
+      '@techevent-event-root',
       '@techevent-attendees',
       '@techevent-transition',
     ]);

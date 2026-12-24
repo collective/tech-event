@@ -9,6 +9,7 @@ import { RegistrationBlockView } from './View';
 vi.mock('react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react-router')>()),
   useRouteLoaderData: vi.fn(),
+  useLocation: () => ({ pathname: '/registration' }),
 }));
 
 const EVENT = 'http://localhost:8080/Plone/event';
@@ -171,11 +172,15 @@ describe('RegistrationBlockView', () => {
   });
 
   it('renders nothing without an event', () => {
-    const fetchMock = vi.fn();
+    const fetchMock = vi.fn(
+      async () => new Response(JSON.stringify({ eventRoot: '' }), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     const emptyProps = { data: {}, properties: {} } as unknown as BlockViewProps;
     const { container } = render(<RegistrationBlockView {...emptyProps} />);
     expect(container).toBeEmptyDOMElement();
-    expect(fetchMock).not.toHaveBeenCalled();
+    // Only the event root of the page is asked for, never the registration
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls.every((url) => url.includes('@techevent-event-root'))).toBe(true);
   });
 });

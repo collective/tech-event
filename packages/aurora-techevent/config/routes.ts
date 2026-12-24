@@ -55,6 +55,17 @@ export default function install(config: ConfigType) {
   });
   config.registerRoute({
     type: 'prefix',
+    path: REGISTRATION_ROUTES.eventRoot,
+    children: [
+      {
+        type: 'route',
+        path: '*',
+        file: `${PACKAGE}/routes/eventRoot.ts`,
+      },
+    ],
+  });
+  config.registerRoute({
+    type: 'prefix',
     path: REGISTRATION_ROUTES.attendees,
     children: [
       {

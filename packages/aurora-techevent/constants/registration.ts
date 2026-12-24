@@ -26,4 +26,6 @@ export const REGISTRATION_ROUTES = {
   attendees: '@techevent-attendees',
   /** `POST` a workflow transition of one registration. */
   transition: '@techevent-transition',
+  /** `GET` the event root that a page takes its event settings from. */
+  eventRoot: '@techevent-event-root',
 } as const;
