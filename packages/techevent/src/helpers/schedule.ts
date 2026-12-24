@@ -1,8 +1,5 @@
 import { slotIconKey } from './icons';
-import type {
-  ScheduleRoom,
-  ScheduleSlot,
-} from '@plone-collective/techevent/types/schedule';
+import type { ScheduleRoom, ScheduleSlot } from '../types/schedule';
 
 /** Room id the backend uses for slots without a room. */
 export const ALL_ROOMS = '_all_';
