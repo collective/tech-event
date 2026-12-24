@@ -29,6 +29,12 @@ type = "node-volto"
 path = "volto"
 changelog_package = "@plone-collective/volto-techevent"
 
+[[app]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plone-collective/aurora-techevent"
+
 # The packages, each in packages/, and the apps that install them
 [[package]]
 type = "python-plone"
@@ -70,6 +76,21 @@ changelog = "packages/volto-techevent/CHANGELOG.md"
 towncrier.section = "@plone-collective/volto-techevent"
 towncrier.settings = "packages/volto-techevent/towncrier.toml"
 apps = ["volto"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@plone-collective/aurora-techevent"
+path = "packages/aurora-techevent"
+code_path = "."
+changelog = "packages/aurora-techevent/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/aurora-techevent"
+towncrier.settings = "packages/aurora-techevent/towncrier.toml"
+apps = ["aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package

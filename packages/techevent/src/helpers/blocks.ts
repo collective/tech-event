@@ -1,7 +1,7 @@
-import type { Content } from '@plone/types';
+import type { Content } from '../types/common';
 
 interface RestrictProps {
-  properties: Content;
+  properties: Pick<Content, '@type'>;
 }
 
 export const sponsorLevelRestrict = ({

@@ -1,5 +1,4 @@
-import type { Content } from '@plone/types';
-import type { Brain, Link, RichText, Term } from './common';
+import type { Brain, Content, Link, RichText, Term } from './common';
 import type { Presenter } from './presenter';
 import type { Audience, Duration, Level, Track } from './eventSettings';
 

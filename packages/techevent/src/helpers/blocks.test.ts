@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { Content } from '@plone/types';
+import type { Content } from '../types/common';
 import { sponsorLevelRestrict } from './blocks';
 
 const item = (type: string) => ({ '@type': type }) as unknown as Content;

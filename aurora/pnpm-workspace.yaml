@@ -1,0 +1,28 @@
+packages:
+  # The packages of this repository that the Aurora app uses
+  - '../packages/techevent'
+  - '../packages/aurora-techevent'
+
+# Plone Aurora, and its pnpm catalog, which `.pnpmfile.cjs` loads: the versions
+# of the `@plone/*` packages, React, React Router and the tools that go with
+# this release. The packages use them with `catalog:`. To upgrade:
+#
+#   pnpm add --config @plone/aurora@<version>
+configDependencies:
+  '@plone/aurora': 1.0.0-alpha.39+sha512-tDo801FaXqeFVORDaH1vELWwGuHf1//aVCpISCl/jt5+lmH4Aiv1+RWGn9CQ1ZCl4Gn3/UeVxyjzNSYA/FhCHw==
+
+# pnpm waits a day before it installs a new release (`minimumReleaseAge`).
+# Install a Plone Aurora release, and the `@plone/*` packages that go with it,
+# as soon as it's out.
+minimumReleaseAgeExclude:
+  - '@plone/*'
+
+# The same overrides as Plone Aurora: one copy of React and Jotai.
+overrides:
+  react: ^19.2.7
+  react-dom: ^19.2.7
+  jotai: ^2.12.5
+
+# Packages whose build scripts pnpm runs on install (pnpm 10)
+onlyBuiltDependencies:
+  - esbuild

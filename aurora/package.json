@@ -1,0 +1,32 @@
+{
+  "name": "@plone-collective/aurora-techevent-dev",
+  "private": true,
+  "version": "1.0.0-alpha.0",
+  "description": "The Plone Aurora app of the tech event, to develop the Aurora add-on.",
+  "license": "GPL-2.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev",
+    "start": "react-router dev",
+    "build": "react-router build",
+    "typecheck": "react-router typegen && tsc",
+    "test": "pnpm --filter @plone-collective/aurora-techevent exec vitest --passWithNoTests"
+  },
+  "dependencies": {
+    "@plone-collective/aurora-techevent": "workspace:*",
+    "@plone-collective/techevent": "workspace:*",
+    "@plone/aurora": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "catalog:"
+  },
+  "devDependencies": {
+    "@react-router/dev": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "packageManager": "pnpm@10.20.0"
+}

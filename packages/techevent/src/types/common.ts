@@ -1,5 +1,33 @@
-import type { BlockEditProps, Brain as BaseBrain } from '@plone/types';
-import type { IntlShape } from 'react-intl';
+/**
+ * A Plone content object as plone.restapi serializes it: the fields that every
+ * item has. The fields of each type are added where the type is declared.
+ */
+export interface Content {
+  '@id': string;
+  '@type': string;
+  id: string;
+  title: string;
+  description: string;
+  review_state?: string;
+  /** The contents of a folderish or a collection item. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  items?: any[];
+  // Any other field of the item: the fields of a type are typed where it is declared.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+
+/** The fields that every catalog brain has, as the `@search` results serialize them. */
+export interface BaseBrain {
+  '@id': string;
+  Title: string;
+  Description: string;
+  UID: string;
+  portal_type: string;
+  // Any other field of the item: the fields of a type are typed where it is declared.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
 
 /**
  * A vocabulary term as the REST API serializes a field that refers to a
@@ -49,14 +77,4 @@ export interface ImageScales {
 export interface InheritedBehaviorFrom {
   '@id': string;
   title: string;
-}
-
-export interface BlockSchemaProps {
-  props: BlockEditProps;
-  intl: IntlShape;
-}
-export interface ScheduleBlockSchemaProps {
-  props: BlockEditProps;
-  intl: IntlShape;
-  days: string[];
 }

@@ -1,0 +1,50 @@
+{
+  "name": "@plone-collective/aurora-techevent",
+  "version": "1.0.0-alpha.0",
+  "description": "Aurora components to implement a tech event (conference / symposium / seminar) frontend for the Plone CMS.",
+  "license": "GPL-2.0-only",
+  "type": "module",
+  "main": "index.ts",
+  "keywords": [
+    "plone",
+    "aurora",
+    "aurora-addon",
+    "tech-event",
+    "react"
+  ],
+  "author": "PloneGov-BR",
+  "homepage": "https://github.com/collective/tech-event#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/tech-event.git",
+    "directory": "packages/aurora-techevent"
+  },
+  "bugs": {
+    "url": "https://github.com/collective/tech-event/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "components",
+    "config",
+    "helpers",
+    "locales",
+    "routes",
+    "!**/*.test.ts",
+    "!**/*.test.tsx",
+    "!**/*.stories.tsx",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "@plone-collective/techevent": "workspace:*"
+  },
+  "peerDependencies": {
+    "@plone/aurora": ">=1.0.0-alpha.39 <2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router": ">=8.5.0"
+  }
+}
