@@ -1,5 +1,7 @@
 import type { ConfigType } from '@plone/registry';
 import type { BlockConfigBase } from '@plone/types';
+import LevelBenefitsBlockInfo from '../components/Blocks/LevelBenefits';
+import SponsorLevelBlockInfo from '../components/Blocks/SponsorLevel';
 import SponsorsShowcaseBlockInfo from '../components/Blocks/SponsorsShowcase';
 
 /**
@@ -12,6 +14,12 @@ import SponsorsShowcaseBlockInfo from '../components/Blocks/SponsorsShowcase';
 export default function install(config: ConfigType) {
   config.blocks.blocksConfig.sponsorsShowcaseBlock =
     SponsorsShowcaseBlockInfo as unknown as BlockConfigBase;
+
+  config.blocks.blocksConfig.sponsorLevelBlock =
+    SponsorLevelBlockInfo as unknown as BlockConfigBase;
+
+  config.blocks.blocksConfig.levelBenefitsBlock =
+    LevelBenefitsBlockInfo as unknown as BlockConfigBase;
 
   return config;
 }

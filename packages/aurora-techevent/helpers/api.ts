@@ -32,3 +32,14 @@ export function toAppPath(url: string): string {
     return url;
   }
 }
+
+/**
+ * The href of a link to a content item or to an external address. A link to
+ * the backend's site becomes an app path, and any other address stays as it is.
+ *
+ * @param url - The URL of the link, as the content or the block stores it.
+ * @returns The href to render.
+ */
+export function toLinkHref(url: string): string {
+  return url.includes('/Plone/') || url.endsWith('/Plone') ? toAppPath(url) : url;
+}
