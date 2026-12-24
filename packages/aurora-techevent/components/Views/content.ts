@@ -66,7 +66,37 @@ export function useVocabularyColors(
 }
 
 /**
- * The inline style that paints a term with its color of the vocabulary.
+ * The text colour that reads on a background: black or white, whichever has
+ * the higher contrast (WCAG relative luminance). Only `#rgb` and `#rrggbb`
+ * colors are measured; for any other value the text keeps its own color.
+ *
+ * @param background - The background color, such as `#0000ff`.
+ * @returns `#000000` or `#ffffff`, or undefined when the color is not hex.
+ */
+export function readableText(background: string): string | undefined {
+  const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(background.trim());
+  if (!match) return undefined;
+  const hex =
+    match[1].length === 3
+      ? match[1]
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : match[1];
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  // Contrast against white is (1.05) / (L + 0.05); against black, (L + 0.05) / 0.05
+  return (1.05) / (luminance + 0.05) >= (luminance + 0.05) / 0.05
+    ? '#ffffff'
+    : '#000000';
+}
+
+/**
+ * The inline style that paints a term with its color of the vocabulary. The
+ * text takes the color that reads on it, so a dark color keeps its contrast.
  *
  * @param color - The color of the term, if the event settings have one.
  * @returns The style, or undefined when the term has no color.
@@ -74,7 +104,11 @@ export function useVocabularyColors(
 export function termStyle(
   color: string | undefined,
 ): CSSProperties | undefined {
-  return color ? { backgroundColor: color } : undefined;
+  if (!color) return undefined;
+  const text = readableText(color);
+  return text
+    ? { backgroundColor: color, color: text }
+    : { backgroundColor: color };
 }
 
 /**

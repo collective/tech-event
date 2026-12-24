@@ -118,8 +118,7 @@ export const LunchIcon = glyph(
 
 /** A mug of beer: the party slot category. */
 export const BeerIcon = glyph(
-  'M4 4h12v4h3a3 3 0 0 1 0 6h-3v4h-2v-4H6v4H4V4Zm2 2v12h8V6H6Zm11 2v2h1a1 1 0 0 0 0-2h-1Z',
-  'evenodd',
+  'M4 3h11v4H4V3Zm0 4h11v14H4V7Zm11 2h2.5a3 3 0 0 1 0 6H15v-2h2.5a1 1 0 0 0 0-2H15V9Z',
 );
 
 /**

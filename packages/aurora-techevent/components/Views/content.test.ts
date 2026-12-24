@@ -21,7 +21,10 @@ describe('vocabularyColors', () => {
 
 describe('termStyle', () => {
   it('paints a term with its color', () => {
-    expect(termStyle('#0000ff')).toEqual({ backgroundColor: '#0000ff' });
+    expect(termStyle('#0000ff')).toEqual({
+      backgroundColor: '#0000ff',
+      color: '#ffffff',
+    });
   });
 
   it('gives no style to a term without a color', () => {
