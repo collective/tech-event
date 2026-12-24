@@ -1,5 +1,6 @@
 {
   "Actions": "Ações",
+  "Add": "Adicionar",
   "All": "Todas",
   "Attended": "Presente",
   "Attendees": "Participantes",
@@ -39,6 +40,8 @@
   "Log in to register for this event.": "Entre para se inscrever neste evento.",
   "Manage registrations": "Gerenciar inscrições",
   "Materials": "Materiais",
+  "Move down": "Mover para baixo",
+  "Move up": "Mover para cima",
   "Name": "Nome",
   "No registrations.": "Nenhuma inscrição.",
   "No tickets are available.": "Nenhum ingresso disponível.",
@@ -56,6 +59,7 @@
   "Registration code": "Código de inscrição",
   "Registration is not open.": "As inscrições não estão abertas.",
   "Registration is open.": "As inscrições estão abertas.",
+  "Remove item": "Excluir item",
   "Requirements": "Requisitos",
   "Revert": "Reverter",
   "Schedule Block": "Bloco de Grade",
