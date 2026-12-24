@@ -9,8 +9,11 @@
     "dev": "react-router dev",
     "start": "react-router dev",
     "build": "react-router build",
-    "typecheck": "react-router typegen && tsc",
-    "test": "pnpm --filter @plone-collective/aurora-techevent exec vitest --passWithNoTests"
+    "typecheck": "react-router typegen && tsc && tsc -p .storybook",
+    "test": "pnpm --filter @plone-collective/aurora-techevent exec vitest --passWithNoTests",
+    "storybook": "storybook dev -p 6106",
+    "storybook-build": "storybook build -o .storybook-build",
+    "storybook-test": "node scripts/test-storybooks.mjs"
   },
   "dependencies": {
     "@plone-collective/aurora-techevent": "workspace:*",
@@ -21,10 +24,23 @@
     "react-router": "catalog:"
   },
   "devDependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@plone/agave": "catalog:",
+    "@plone/quanta": "catalog:",
+    "@plone/theming": "catalog:",
+    "@playwright/test": "catalog:",
     "@react-router/dev": "catalog:",
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/react-vite": "catalog:",
+    "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "axe-core": "catalog:",
+    "playwright": "catalog:",
+    "storybook": "catalog:",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"
   },

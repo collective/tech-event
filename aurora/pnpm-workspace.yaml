@@ -11,6 +11,16 @@ packages:
 configDependencies:
   '@plone/aurora': 1.0.0-alpha.39+sha512-tDo801FaXqeFVORDaH1vELWwGuHf1//aVCpISCl/jt5+lmH4Aiv1+RWGn9CQ1ZCl4Gn3/UeVxyjzNSYA/FhCHw==
 
+# Versions that Plone Aurora's catalog doesn't have: Storybook, for the app's
+# Storybook in `.storybook`, which also builds the stories of the add-on. Keep
+# `storybook` and every `@storybook/*` package at one exact version: a
+# Storybook that mixes versions fails to build.
+catalog:
+  '@storybook/addon-a11y': 10.4.0
+  '@storybook/addon-docs': 10.4.0
+  '@storybook/react-vite': 10.4.0
+  storybook: 10.4.0
+
 # pnpm waits a day before it installs a new release (`minimumReleaseAge`).
 # Install a Plone Aurora release, and the `@plone/*` packages that go with it,
 # as soon as it's out.
