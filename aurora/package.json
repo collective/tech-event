@@ -13,7 +13,9 @@
     "test": "pnpm --filter @plone-collective/aurora-techevent exec vitest --passWithNoTests",
     "storybook": "storybook dev -p 6106",
     "storybook-build": "storybook build -o .storybook-build",
-    "storybook-test": "node scripts/test-storybooks.mjs"
+    "storybook-test": "node scripts/test-storybooks.mjs",
+    "test:acceptance": "playwright test",
+    "test:acceptance:ui": "playwright test --ui"
   },
   "dependencies": {
     "@plone-collective/aurora-techevent": "workspace:*",
