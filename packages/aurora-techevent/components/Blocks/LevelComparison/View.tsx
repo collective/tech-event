@@ -4,6 +4,7 @@ import type { SponsorBenefit, SponsorLevel } from '@plone-collective/techevent/t
 import { benefitValue, navLevels } from '@plone-collective/techevent/helpers/benefits';
 import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
 import { useSponsors } from '../../../hooks/useSponsors';
+import { translate } from '../../../helpers/i18n';
 
 interface LevelComparisonData {
   title?: string;
@@ -23,7 +24,7 @@ export function LevelComparisonView(props: BlockViewProps) {
   return (
     <Container className={`block levelComparison ${props.className ?? ''}`.trim()}>
       {data.title && <Container className="levelComparison title">{data.title}</Container>}
-      {loading && <Text>Loading…</Text>}
+      {loading && <Text>{translate('Loading…')}</Text>}
       {hasTable && (
         <Container className="levelComparison tableContainer">
           <table className="table">

@@ -5,6 +5,7 @@ import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings'
 import { toLinkHref } from '../../../helpers/api';
 import { useSponsors } from '../../../hooks/useSponsors';
 import { SponsorTile } from '../../Sponsors/SponsorTile';
+import { translate } from '../../../helpers/i18n';
 
 interface SponsorLevelBlockData {
   title?: string;
@@ -40,7 +41,7 @@ export function SponsorLevelView(props: BlockViewProps) {
           {data.displayCTA && ctaHref && (
             <Container className="sponsorCTA">
               <Link href={toLinkHref(ctaHref)} className="cta">
-                {data.label || <Text>Sponsor</Text>}
+                {data.label || <Text>{translate('Sponsor')}</Text>}
               </Link>
             </Container>
           )}

@@ -1,4 +1,6 @@
 import type { JSONSchema } from '@plone/types';
+import { eventDayChoices } from '../../../helpers/eventDays';
+import { translate } from '../../../helpers/i18n';
 
 /**
  * The settings of the schedule block: its title, whether the days are
@@ -9,28 +11,29 @@ import type { JSONSchema } from '@plone/types';
  */
 export function scheduleSchema(): JSONSchema {
   return {
-    title: 'Schedule',
+    title: translate('Schedule Block'),
     fieldsets: [
       {
         id: 'default',
-        title: 'Default',
+        title: translate('Default'),
         fields: ['title', 'displayDayIndex', 'filterByDay'],
       },
     ],
     properties: {
       title: {
-        title: 'Title',
+        title: translate('Title'),
         default: '',
       },
       displayDayIndex: {
-        title: 'Show the number of each day',
+        title: translate('Display Headline?'),
         default: true,
         type: 'boolean',
       },
       filterByDay: {
-        title: 'Days to show (YYYY-MM-DD, empty for all)',
+        title: translate('Filter by Day'),
         isMulti: true,
         default: [],
+        choices: eventDayChoices(),
       },
     },
     required: [],

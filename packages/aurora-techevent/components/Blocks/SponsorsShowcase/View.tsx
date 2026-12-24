@@ -3,6 +3,7 @@ import { Container, Heading } from '@plone/quanta';
 import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
 import { SponsorLevel } from '../../Sponsors/SponsorLevel';
 import { useSponsors } from '../../../hooks/useSponsors';
+import { translate } from '../../../helpers/i18n';
 
 interface SponsorsShowcaseData {
   title?: string;
@@ -24,7 +25,7 @@ export function SponsorsShowcaseView(props: BlockViewProps) {
           {data.title}
         </Heading>
       )}
-      {loading && <p>Loading sponsors…</p>}
+      {loading && <p>{translate('Loading sponsors…')}</p>}
       {error && <p className="error">Error: {error}</p>}
       {levels.length > 0 && (
         <Container className="sponsor-levels">

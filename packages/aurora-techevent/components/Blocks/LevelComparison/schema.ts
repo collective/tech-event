@@ -1,4 +1,5 @@
 import type { JSONSchema } from '@plone/types';
+import { translate } from '../../../helpers/i18n';
 
 /**
  * The settings of the level comparison block: its heading and the title of its
@@ -8,20 +9,20 @@ import type { JSONSchema } from '@plone/types';
  */
 export function levelComparisonSchema(): JSONSchema {
   return {
-    title: 'Level comparison',
+    title: translate('Package Comparison'),
     fieldsets: [
       {
         id: 'default',
-        title: 'Default',
+        title: translate('Default'),
         fields: ['title', 'tableTitle'],
       },
     ],
     properties: {
       title: {
-        title: 'Heading',
+        title: translate('Heading'),
       },
       tableTitle: {
-        title: 'Title',
+        title: translate('Title'),
       },
     },
     required: [],

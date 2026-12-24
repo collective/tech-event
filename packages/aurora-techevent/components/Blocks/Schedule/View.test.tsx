@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BlockViewProps } from '@plone/types';
 import { ScheduleView } from './View';
+import { eventDayChoices } from '../../../helpers/eventDays';
 
 const eventRoot = 'http://localhost:8080/Plone/event';
 const properties = {
@@ -105,6 +106,33 @@ describe('ScheduleView', () => {
     expect(screen.getByText('Coffee break')).toBeInTheDocument();
   });
 
+  it('offers the days of the event settings as the choices of the day filter', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(response), { status: 200 })),
+    );
+    const withDays = {
+      ...properties,
+      '@components': {
+        inherit: {
+          'collective.techevent.event_settings': {
+            from: { '@id': eventRoot, title: 'Event' },
+            data: { days: ['2026-06-10', '2026-06-11'] },
+          },
+        },
+      },
+    };
+    render(<ScheduleView {...({ data: {}, content: {}, properties: withDays, className: '' } as unknown as BlockViewProps)} />);
+
+    await waitFor(() =>
+      expect(screen.getByRole('link', { name: 'Opening talk' })).toBeInTheDocument(),
+    );
+    expect(eventDayChoices()).toEqual([
+      ['2026-06-10', '2026-06-10'],
+      ['2026-06-11', '2026-06-11'],
+    ]);
+  });
+
   it('shows only the days picked in the block', async () => {
     vi.stubGlobal(
       'fetch',
@@ -119,14 +147,22 @@ describe('ScheduleView', () => {
   });
 
   it('shows nothing when the schedule cannot be loaded', async () => {
+    // The request stays pending until the test answers it with an error.
+    let answer: (response: Response) => void = () => undefined;
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => new Response('', { status: 500, statusText: 'Server Error' })),
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) => {
+            answer = resolve;
+          }),
+      ),
     );
     const { container } = render(<ScheduleView {...blockProps({})} />);
 
-    // The loading text is there first, and gone once the request has failed.
     expect(screen.getByText('Loading the schedule')).toBeInTheDocument();
+    answer(new Response('', { status: 500, statusText: 'Server Error' }));
+
     await waitFor(() =>
       expect(screen.queryByText('Loading the schedule')).not.toBeInTheDocument(),
     );

@@ -1,4 +1,5 @@
 import type { JSONSchema } from '@plone/types';
+import { translate } from '../../../helpers/i18n';
 
 /**
  * The settings of the sponsors showcase block, as the sidebar form shows them.
@@ -8,17 +9,17 @@ import type { JSONSchema } from '@plone/types';
  */
 export function sponsorsShowcaseSchema(): JSONSchema {
   return {
-    title: 'Packages and Sponsors',
+    title: translate('Packages & Sponsors'),
     fieldsets: [
       {
         id: 'default',
-        title: 'Default',
+        title: translate('Default'),
         fields: ['title'],
       },
     ],
     properties: {
       title: {
-        title: 'Title',
+        title: translate('Title'),
         default: '',
       },
     },

@@ -2,6 +2,7 @@ import React from 'react';
 import { Container, Heading } from '@plone/quanta';
 import type { DaySchedule as DayScheduleData } from '@plone-collective/techevent/types/schedule';
 import DaySchedule from './DaySchedule';
+import { translate } from '../../helpers/i18n';
 
 interface ScheduleProps {
   days: DayScheduleData[];
@@ -21,7 +22,7 @@ const Schedule: React.FC<ScheduleProps> = ({ days, displayDayIndex = false }) =>
       return (
         <Container key={day.id} className="schedule-day">
           <Heading level={3} className="day-label">
-            {displayDayIndex ? `Day ${index + 1}: ${label}` : label}
+            {displayDayIndex ? `${translate('Day')} ${index + 1}: ${label}` : label}
           </Heading>
           <DaySchedule day={day} />
         </Container>

@@ -1,4 +1,5 @@
 import type { JSONSchema } from '@plone/types';
+import { translate } from '../../../helpers/i18n';
 
 /**
  * The settings of the sponsor level block: the title of the level, and an
@@ -8,25 +9,25 @@ import type { JSONSchema } from '@plone/types';
  */
 export function sponsorLevelSchema(): JSONSchema {
   return {
-    title: 'Sponsor level',
+    title: translate('Sponsor Level'),
     fieldsets: [
       {
         id: 'default',
-        title: 'Default',
+        title: translate('Default'),
         fields: ['title'],
       },
       {
         id: 'cta',
-        title: 'CTA',
+        title: translate('CTA'),
         fields: ['displayCTA', 'href', 'label'],
       },
     ],
     properties: {
       title: {
-        title: 'Title',
+        title: translate('Title'),
       },
       href: {
-        title: 'Call to action link',
+        title: translate('Call to action link'),
         widget: 'object_browser',
         mode: 'link',
         selectedItemAttrs: [
@@ -41,11 +42,11 @@ export function sponsorLevelSchema(): JSONSchema {
         allowExternals: true,
       },
       displayCTA: {
-        title: 'Display the call to action',
+        title: translate('Display CTA?'),
         type: 'boolean',
       },
       label: {
-        title: 'Call to action label',
+        title: translate('CTA Label'),
       },
     },
     required: [],

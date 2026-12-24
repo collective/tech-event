@@ -1,4 +1,5 @@
 import type { JSONSchema } from '@plone/types';
+import { translate } from '../../../helpers/i18n';
 
 /**
  * The settings of the level benefits block: its heading and the title of its
@@ -8,20 +9,20 @@ import type { JSONSchema } from '@plone/types';
  */
 export function levelBenefitsSchema(): JSONSchema {
   return {
-    title: 'Level benefits',
+    title: translate('Package Benefits'),
     fieldsets: [
       {
         id: 'default',
-        title: 'Default',
+        title: translate('Default'),
         fields: ['title', 'tableTitle'],
       },
     ],
     properties: {
       title: {
-        title: 'Heading',
+        title: translate('Heading'),
       },
       tableTitle: {
-        title: 'Title',
+        title: translate('Title'),
       },
     },
     required: [],
