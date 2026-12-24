@@ -7,10 +7,18 @@ import {
   EVENT_PROPERTIES,
   OPEN_STATUS,
 } from '../../../.storybook/fixtures';
-import { EVENT_ROOT } from '../../Views/fixtures';
+import { EVENT_ROOT, eventSettingsBehavior } from '../../Views/fixtures';
 
 /** The page the block sits in: the programme of the event. */
-const page = { '@id': `${EVENT_ROOT}/programme`, '@type': 'Document', title: 'Programme' };
+const page = {
+  '@id': `${EVENT_ROOT}/programme`,
+  '@type': 'Document',
+  title: 'Programme',
+  // The event settings the page inherits, so the block needs no request for the root
+  '@components': {
+    inherit: { 'collective.techevent.event_settings': eventSettingsBehavior },
+  },
+};
 
 const meta = {
   title: 'Aurora add-on/Registration',
