@@ -1,6 +1,7 @@
 import type { ConfigType } from '@plone/registry';
 import { describe, expect, it } from 'vitest';
 import installViews from './views';
+import { AttendeeView } from '../components/Attendee/AttendeeView';
 import { LightningTalksView } from '../components/Views/LightningTalksView';
 import { PresenterView } from '../components/Views/PresenterView';
 import { SessionView } from '../components/Views/SessionView';
@@ -15,6 +16,7 @@ describe('installViews', () => {
     installViews(config);
     const views = config.views.contentTypesViews;
 
+    expect(views.Attendee).toBe(AttendeeView);
     expect(views.Presenter).toBe(PresenterView);
     expect(views.Sponsor).toBe(SponsorView);
     expect(views.LightningTalks).toBe(LightningTalksView);

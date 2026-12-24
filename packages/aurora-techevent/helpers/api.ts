@@ -18,6 +18,62 @@ export async function fetchJSON<T>(url: string, signal?: AbortSignal): Promise<T
   return (await response.json()) as T;
 }
 
+/** A request that the app's resource routes answered with an error. */
+export class RequestFailure extends Error {
+  /** The HTTP status of the answer. */
+  readonly status: number;
+
+  /**
+   * @param status - The HTTP status of the answer.
+   * @param message - The message of the answer, or its status text.
+   */
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = 'RequestFailure';
+    this.status = status;
+  }
+}
+
+/**
+ * Sends a JSON request to a resource route of the app, and reads its JSON.
+ * The routes answer errors with a `message`, which the failure carries.
+ *
+ * @param method - `GET` or `POST`.
+ * @param url - The app path of the resource route, such as
+ *   `/@techevent-registration/event`.
+ * @param body - The JSON body of a `POST`.
+ * @param signal - Aborts the request when the component unmounts.
+ * @returns The parsed JSON body.
+ * @throws {RequestFailure} When the route answers with an HTTP error.
+ */
+export async function requestJSON<T>(
+  method: 'GET' | 'POST',
+  url: string,
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
+  const response = await fetch(url, {
+    method,
+    headers: {
+      Accept: 'application/json',
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    signal,
+  });
+  const data = (await response.json().catch(() => null)) as {
+    message?: unknown;
+  } | null;
+  if (!response.ok) {
+    const message =
+      typeof data?.message === 'string'
+        ? data.message
+        : `${response.status} ${response.statusText}`.trim();
+    throw new RequestFailure(response.status, message);
+  }
+  return data as T;
+}
+
 /**
  * The backend URL of the site, without a trailing slash, as the registry
  * configures it (`apiPath`, for example `http://localhost:8080/Plone`).

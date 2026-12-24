@@ -1,0 +1,120 @@
+import { useCallback, useEffect, useState } from 'react';
+import type {
+  RegistrationData,
+  RegistrationStatus,
+} from '@plone-collective/techevent/types/registration';
+import { REGISTRATION_ROUTES } from '../constants/registration';
+import { RequestFailure, requestJSON } from '../helpers/api';
+import { resourceUrl } from '../helpers/registration';
+
+export interface RegistrationState {
+  /** The status of the event, or null when it has no registration. */
+  status: RegistrationStatus | null;
+  loading: boolean;
+  error: string | null;
+  submitting: boolean;
+  submitError: string | null;
+  register: (data: Partial<RegistrationData>) => Promise<void>;
+  cancel: () => Promise<void>;
+}
+
+/**
+ * The registration status of an event, and the current user's registration,
+ * with the actions to register and to cancel. Reads and writes go through
+ * the resource routes, so the user's token stays on the server.
+ *
+ * @param eventRoot - The app path of the event root. Nothing is loaded without it.
+ * @param isLoggedIn - Reloads the status when the user logs in or out.
+ * @returns The status, the loading and error state, and the actions.
+ */
+export function useRegistration(
+  eventRoot: string,
+  isLoggedIn = false,
+): RegistrationState {
+  const [status, setStatus] = useState<RegistrationStatus | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const load = useCallback(
+    async (signal?: AbortSignal) => {
+      const url = resourceUrl(REGISTRATION_ROUTES.registration, eventRoot);
+      try {
+        const data = await requestJSON<RegistrationStatus>(
+          'GET',
+          url,
+          undefined,
+          signal,
+        );
+        setStatus(data);
+        setError(null);
+      } catch (failure) {
+        if (signal?.aborted) return;
+        // An event without an Attendees container has no registration
+        if (failure instanceof RequestFailure && failure.status === 404) {
+          setStatus(null);
+          setError(null);
+          return;
+        }
+        setError(failure instanceof Error ? failure.message : String(failure));
+      }
+    },
+    [eventRoot],
+  );
+
+  useEffect(() => {
+    if (!eventRoot) {
+      setStatus(null);
+      return undefined;
+    }
+    const controller = new AbortController();
+    setLoading(true);
+    load(controller.signal).finally(() => {
+      if (!controller.signal.aborted) setLoading(false);
+    });
+    return () => controller.abort();
+  }, [eventRoot, isLoggedIn, load]);
+
+  const run = useCallback(
+    async (route: string, body?: unknown) => {
+      setSubmitting(true);
+      setSubmitError(null);
+      try {
+        await requestJSON(
+          'POST',
+          resourceUrl(route, eventRoot),
+          body ?? {},
+        );
+        await load();
+      } catch (failure) {
+        setSubmitError(
+          failure instanceof Error ? failure.message : String(failure),
+        );
+      } finally {
+        setSubmitting(false);
+      }
+    },
+    [eventRoot, load],
+  );
+
+  const register = useCallback(
+    (data: Partial<RegistrationData>) => run(REGISTRATION_ROUTES.registration, data),
+    [run],
+  );
+
+  const cancel = useCallback(
+    () => run(REGISTRATION_ROUTES.cancel),
+    [run],
+  );
+
+  return {
+    status,
+    loading,
+    error,
+    submitting,
+    submitError,
+    register,
+    cancel,
+  };
+}

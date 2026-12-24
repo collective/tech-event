@@ -27,9 +27,12 @@
   },
   "files": [
     "index.ts",
+    "client",
     "components",
     "config",
+    "constants",
     "helpers",
+    "hooks",
     "locales",
     "routes",
     "!**/*.test.ts",

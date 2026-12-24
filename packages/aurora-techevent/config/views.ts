@@ -1,4 +1,5 @@
 import type { ConfigType } from '@plone/registry';
+import { AttendeeView } from '../components/Attendee/AttendeeView';
 import { LightningTalksView } from '../components/Views/LightningTalksView';
 import { PresenterView } from '../components/Views/PresenterView';
 import { SessionView } from '../components/Views/SessionView';
@@ -15,6 +16,7 @@ import { SponsorView } from '../components/Views/SponsorView';
 export default function install(config: ConfigType) {
   config.views.contentTypesViews = {
     ...config.views.contentTypesViews,
+    Attendee: AttendeeView,
     Break: SlotView,
     Keynote: SessionView,
     LightningTalks: LightningTalksView,

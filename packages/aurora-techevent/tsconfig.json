@@ -14,6 +14,9 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
+    "paths": {
+      "@plone/aurora/app/middleware.server": ["./types/aurora-middleware.d.ts"]
+    },
     "types": ["vitest/globals", "@testing-library/jest-dom"]
   },
   "include": ["**/*.ts", "**/*.tsx", "vitest.config.mjs", "setupTesting.ts"],

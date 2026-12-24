@@ -1,6 +1,6 @@
 import config from '@plone/registry';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { toAppPath, toLinkHref } from './api';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { RequestFailure, requestJSON, toAppPath, toLinkHref } from './api';
 
 const apiPath = 'http://localhost:8080/Plone';
 
@@ -51,5 +51,55 @@ describe('toLinkHref', () => {
 
   it('keeps the URL when the app has no site URL configured', () => {
     expect(toLinkHref(`${apiPath}/schedule`)).toBe(`${apiPath}/schedule`);
+  });
+});
+
+describe('requestJSON', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('posts a JSON body and reads the JSON answer', async () => {
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ code: 'ABC' }), { status: 201 }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const data = await requestJSON('POST', '/@techevent-registration/event', {
+      email: 'a@b.org',
+    });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('/@techevent-registration/event');
+    expect(init.method).toBe('POST');
+    expect(init.headers).toMatchObject({ 'Content-Type': 'application/json' });
+    expect(JSON.parse(String(init.body))).toEqual({ email: 'a@b.org' });
+    expect(data).toEqual({ code: 'ABC' });
+  });
+
+  it('sends no body and no content type for a GET', async () => {
+    const fetchMock = vi.fn(async () => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    await requestJSON('GET', '/@techevent-attendees/event');
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(init.body).toBeUndefined();
+    expect(init.headers).not.toHaveProperty('Content-Type');
+  });
+
+  it('throws the message and the status of an error answer', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        new Response(JSON.stringify({ message: 'Token expired' }), { status: 400 }),
+      ),
+    );
+    const failure = await requestJSON('POST', '/x').catch((error) => error);
+    expect(failure).toBeInstanceOf(RequestFailure);
+    expect(failure).toMatchObject({ status: 400, message: 'Token expired' });
+  });
+
+  it('falls back to the status text when the answer has no message', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>', { status: 502 })));
+    const failure = await requestJSON('GET', '/x').catch((error) => error);
+    expect(failure).toMatchObject({ status: 502 });
+    expect((failure as Error).message).toMatch(/^502/);
   });
 });
