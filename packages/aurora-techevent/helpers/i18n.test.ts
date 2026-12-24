@@ -18,7 +18,9 @@ describe('translate', () => {
     });
     expect(translate('Packages & Sponsors')).toBe('Cotas e Apoiadores');
     // A message without a translation shows in English, as in Volto.
-    expect(translate('Loading the schedule')).toBe('Loading the schedule');
+    expect(translate('A message nobody translated yet')).toBe(
+      'A message nobody translated yet',
+    );
     // Messages with separators stay whole: a key is not a path or a namespace.
     expect(
       translate('Check your email: follow the link we sent to confirm your registration.'),

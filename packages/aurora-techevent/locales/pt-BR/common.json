@@ -81,5 +81,12 @@
   "Your email address is confirmed.": "Seu endereço de e-mail está confirmado.",
   "Your registration": "Sua inscrição",
   "Your registration code": "Seu código de inscrição",
-  "opens in a new tab": "abre em nova aba"
+  "opens in a new tab": "abre em nova aba",
+  "Call to action link": "Link de chamada para ação",
+  "CTA": "CTA",
+  "Default": "Padrão",
+  "Loading…": "Carregando…",
+  "Loading sponsors…": "Carregando patrocinadores…",
+  "Loading the schedule": "Carregando a programação",
+  "Sponsor": "Patrocinador"
 }

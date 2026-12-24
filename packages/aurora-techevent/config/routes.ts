@@ -76,31 +76,45 @@ export default function install(config: ConfigType) {
     ],
   });
 
-  // The pages: the verification link, and the desk
-  config.registerRoute({
-    type: 'route',
-    path: VERIFY_ROUTE.slice(1),
-    file: `${PACKAGE}/routes/verifyPage.tsx`,
-    options: { id: 'techevent-registration-verify' },
-  });
-  config.registerRoute({
-    type: 'route',
-    path: `:event${VERIFY_ROUTE}`,
-    file: `${PACKAGE}/routes/verifyPage.tsx`,
-    options: { id: 'techevent-registration-verify-event' },
-  });
-  config.registerRoute({
-    type: 'route',
-    path: MANAGE_ROUTE.slice(1),
-    file: `${PACKAGE}/routes/manageRegistrationsPage.tsx`,
-    options: { id: 'techevent-manage-registrations' },
-  });
-  config.registerRoute({
-    type: 'route',
-    path: `:container${MANAGE_ROUTE}`,
-    file: `${PACKAGE}/routes/manageRegistrationsPage.tsx`,
-    options: { id: 'techevent-manage-registrations-container' },
-  });
+  // The pages: the verification link, and the desk, at any depth below the
+  // site root (React Router only takes a splat at the end of a path, so each
+  // depth is its own route)
+  for (const page of pagePaths(VERIFY_ROUTE)) {
+    config.registerRoute({
+      type: 'route',
+      path: page.path,
+      file: `${PACKAGE}/routes/verifyPage.tsx`,
+      options: { id: `techevent-registration-verify-${page.depth}` },
+    });
+  }
+  for (const page of pagePaths(MANAGE_ROUTE)) {
+    config.registerRoute({
+      type: 'route',
+      path: page.path,
+      file: `${PACKAGE}/routes/manageRegistrationsPage.tsx`,
+      options: { id: `techevent-manage-registrations-${page.depth}` },
+    });
+  }
 
   return config;
+}
+
+/** The deepest event or container folder the pages are matched below. */
+export const MAX_PAGE_DEPTH = 5;
+
+/**
+ * The paths of a page below the site root, at each depth up to
+ * {@link MAX_PAGE_DEPTH}: `registration/verify`, `:level1/registration/verify`,
+ * `:level1/:level2/registration/verify`, and so on.
+ *
+ * @param route - The page's path, such as {@link VERIFY_ROUTE}.
+ * @returns The route path and the depth of each pattern.
+ */
+export function pagePaths(route: string): { path: string; depth: number }[] {
+  const paths: { path: string; depth: number }[] = [];
+  for (let depth = 0; depth <= MAX_PAGE_DEPTH; depth++) {
+    const params = Array.from({ length: depth }, (_, i) => `:level${i + 1}`);
+    paths.push({ path: [...params, route.slice(1)].join('/'), depth });
+  }
+  return paths;
 }

@@ -1,6 +1,6 @@
 import type { ConfigType } from '@plone/registry';
 import { describe, expect, it } from 'vitest';
-import installRoutes from './routes';
+import installRoutes, { MAX_PAGE_DEPTH } from './routes';
 
 /** The route entries that the install registers, in order. */
 function registeredRoutes() {
@@ -32,14 +32,24 @@ describe('installRoutes', () => {
     }
   });
 
-  it('registers the verification and desk pages at the Volto paths, with their own ids', () => {
+  it('registers the verification and desk pages at any depth up to the maximum', () => {
     const pages = registeredRoutes().filter((entry) => entry.type === 'route');
-    expect(pages.map((entry) => entry.path)).toEqual([
+    const verify = pages.filter((entry) =>
+      String(entry.path).endsWith('registration/verify'),
+    );
+    const manage = pages.filter((entry) =>
+      String(entry.path).endsWith('manage-registrations'),
+    );
+    expect(verify.map((entry) => entry.path)).toEqual([
       'registration/verify',
-      ':event/registration/verify',
-      'manage-registrations',
-      ':container/manage-registrations',
+      ':level1/registration/verify',
+      ':level1/:level2/registration/verify',
+      ':level1/:level2/:level3/registration/verify',
+      ':level1/:level2/:level3/:level4/registration/verify',
+      ':level1/:level2/:level3/:level4/:level5/registration/verify',
     ]);
+    expect(manage).toHaveLength(MAX_PAGE_DEPTH + 1);
+    expect(pages).toHaveLength(2 * (MAX_PAGE_DEPTH + 1));
     const ids = pages.map((entry) => (entry.options as { id: string }).id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const page of pages) {
