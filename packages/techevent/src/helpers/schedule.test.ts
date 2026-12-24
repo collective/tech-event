@@ -10,6 +10,8 @@ import {
   gridLabels,
   isSessionSlot,
   nextTimeSlot,
+  filterScheduleDays,
+  scheduleEndpoint,
 } from './schedule';
 
 /** A slot with only the keys the helpers read. */
@@ -221,5 +223,28 @@ describe('buildTimeline', () => {
 
   it('returns no entries for a day without slots', () => {
     expect(buildTimeline([])).toEqual([]);
+  });
+});
+
+describe('scheduleEndpoint', () => {
+  it('appends @schedule to the event root', () => {
+    expect(scheduleEndpoint('http://localhost/event/')).toBe('http://localhost/event/@schedule');
+  });
+});
+
+describe('filterScheduleDays', () => {
+  const days = [{ id: '2026-05-01T00:00:00' }, { id: '2026-05-02T00:00:00' }];
+
+  it('shows every day without a filter', () => {
+    expect(filterScheduleDays(days, [])).toEqual(days);
+    expect(filterScheduleDays(days, null)).toEqual(days);
+  });
+
+  it('shows the days of the filter, by their date', () => {
+    expect(filterScheduleDays(days, ['2026-05-02'])).toEqual([days[1]]);
+  });
+
+  it('returns no days without a schedule', () => {
+    expect(filterScheduleDays(null, [])).toEqual([]);
   });
 });
