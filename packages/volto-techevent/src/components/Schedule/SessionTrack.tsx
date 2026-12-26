@@ -1,4 +1,5 @@
 import React from 'react';
+import { trackStyle } from '@plone-collective/techevent/helpers/colors';
 import { useVocabularyColors } from '@plone-collective/volto-techevent/hooks/useVocabularyColors';
 import type { TermLike } from './fields';
 
@@ -14,17 +15,12 @@ const SessionTrack: React.FC<SessionTrackProps> = ({ item }) => {
       {tracks.map((track) => {
         const token = track?.token;
         const title = track?.title;
-        const value = (token && colors?.[token]) || 'unset';
         return (
           token && (
             <div
               key={token}
               className="sessionTrack"
-              style={
-                {
-                  ['--vocabulary-background-color' as any]: value,
-                } as React.CSSProperties
-              }
+              style={trackStyle(colors[token]) as React.CSSProperties}
             >
               <div className={`track ${token}`}>{title}</div>
             </div>

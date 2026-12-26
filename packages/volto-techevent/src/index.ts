@@ -7,7 +7,8 @@ import installSettings from './config/settings';
 import installToolbar from './config/toolbar';
 import installViews from './config/views';
 import installWidgets from './config/widgets';
-// The styles that the Aurora add-on uses too.
+// The styles that the Aurora add-on uses too. The shared values come first.
+import '@plone-collective/techevent/styles/tokens.css';
 import '@plone-collective/techevent/styles/schedule.css';
 import '@plone-collective/techevent/styles/sponsors.css';
 // The other styles, for a theme that doesn't load `theme/_main.scss` itself.

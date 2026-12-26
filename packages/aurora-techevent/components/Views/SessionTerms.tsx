@@ -1,4 +1,5 @@
-import { useVocabularyColors, termStyle, type VocabularyName } from './content';
+import type { VocabularyName } from '@plone-collective/techevent/helpers/colors';
+import { useVocabularyColors, termStyle } from './content';
 import type { TermLike } from './types';
 
 export interface TermListProps {
@@ -25,8 +26,8 @@ export function TermList({
   className,
   termClassName,
 }: TermListProps) {
-  const colors = useVocabularyColors(vocabulary);
   const shown = (terms ?? []).filter((term) => Boolean(term?.token));
+  const colors = useVocabularyColors(vocabulary, shown.length > 0);
   if (shown.length === 0) {
     return null;
   }

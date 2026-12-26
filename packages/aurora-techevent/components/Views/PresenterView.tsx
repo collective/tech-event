@@ -26,7 +26,7 @@ export function PresenterView() {
     <Container
       id="page-document"
       width="default"
-      className="view-wrapper presenter-view"
+      className="view-wrapper presenter-view techevent"
     >
       <Container width="default" className="wrapper has--align--left">
         <div className="profile">

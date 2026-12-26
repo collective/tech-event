@@ -1,23 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { imageSource, termStyle, vocabularyColors } from './content';
-import { withEventSettings } from './fixtures';
+import { imageSource, termStyle } from './content';
 import type { ImageItem } from './types';
-
-describe('vocabularyColors', () => {
-  it('gives the color of each term of a vocabulary, by its id', () => {
-    expect(vocabularyColors(withEventSettings, 'tracks')).toEqual({
-      plone: '#0000ff',
-    });
-    expect(vocabularyColors(withEventSettings, 'levels')).toEqual({
-      beginner: '#00ff00',
-    });
-  });
-
-  it('is empty without the event settings of the content', () => {
-    expect(vocabularyColors({}, 'audience')).toEqual({});
-    expect(vocabularyColors(undefined, 'audience')).toEqual({});
-  });
-});
 
 describe('termStyle', () => {
   it('paints a term with its color', () => {

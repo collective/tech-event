@@ -26,7 +26,9 @@ export function LevelBenefitsView(props: BlockViewProps) {
   const rows = benefitRows(localBenefits, benefits);
 
   return (
-    <Container className={`block benefits ${props.className ?? ''}`.trim()}>
+    <Container
+      className={`block benefits techevent ${props.className ?? ''}`.trim()}
+    >
       {data.title && (
         <Container className="benefits title">{data.title}</Container>
       )}

@@ -34,7 +34,7 @@ export function SessionTile({
 }: SessionTileProps) {
   return (
     <div
-      className={`sessionTile ${item['@type']} ${item.UID} state-${item.review_state}`}
+      className={`sessionTile techevent ${item['@type']} ${item.UID} state-${item.review_state}`}
     >
       <SessionTracks terms={item.session_track} />
       <SessionMetadata item={item} shortDate={shortDate} showRoom={showRoom} />

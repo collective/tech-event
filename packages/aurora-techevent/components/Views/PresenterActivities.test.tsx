@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter } from '../testing';
 import { PresenterActivities } from './PresenterActivities';
 import { activityGroups, withEventSettings } from './fixtures';
 
@@ -20,7 +21,7 @@ Element.prototype.getAnimations ??= () => [];
 
 describe('PresenterActivities', () => {
   it('shows one tab per group, and the sessions of the first one', () => {
-    render(<PresenterActivities activities={activityGroups} />);
+    renderInRouter(<PresenterActivities activities={activityGroups} />);
 
     expect(
       screen.getByRole('tablist', { name: 'Presenter Activities' }),
@@ -35,7 +36,7 @@ describe('PresenterActivities', () => {
   });
 
   it('shows the sessions of the group that is picked', () => {
-    render(<PresenterActivities activities={activityGroups} />);
+    renderInRouter(<PresenterActivities activities={activityGroups} />);
 
     fireEvent.click(screen.getByRole('tab', { name: 'Training' }));
     expect(
@@ -44,7 +45,9 @@ describe('PresenterActivities', () => {
   });
 
   it('shows nothing without activities', () => {
-    const { container } = render(<PresenterActivities activities={[]} />);
+    const { container } = renderInRouter(
+      <PresenterActivities activities={[]} />,
+    );
     expect(container).toBeEmptyDOMElement();
   });
 });

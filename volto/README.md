@@ -66,15 +66,15 @@ Override the CSS custom properties in your project's theme, for example in `src/
 
 ```css
 :root {
-  /* Schedule */
-  --techevent-schedule-color: rgb(1, 106, 173);
+  /* Every component */
+  --techevent-color-primary: rgb(1, 106, 173);
+  --techevent-color-on-primary: #fff;
+  --techevent-radius: 0.5rem;
 
-  /* Session tile */
-  --techevent-sessionTile-background-color: #ecebeb;
-  --techevent-sessionTile-color: #000;
+  /* Schedule */
+  --techevent-schedule-minute: 2.4px;
 
   /* Sponsor tile */
-  --techevent-radius: 0.5rem;
   --techevent-sponsor-padding: 7px;
 }
 ```

@@ -14,7 +14,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: var(--block-alignment, flex-start);
-  gap: calc(var(--techevent-space, 8px) * 2.5);
+  gap: calc(var(--te-space) * 2.5);
 }
 
 .sponsorTile {
@@ -26,8 +26,8 @@
   );
   max-width: 100%;
   box-sizing: border-box;
-  border: 1px solid var(--techevent-color-line, rgb(128 140 150 / 45%));
-  border-radius: var(--techevent-radius, 6px);
+  border: 1px solid var(--te-line);
+  border-radius: var(--te-radius);
   aspect-ratio: 4 / 3;
   background: var(
     --techevent-sponsor-background,
@@ -84,15 +84,11 @@
 }
 
 .sponsorTile:hover {
-  border-color: var(--techevent-color-primary, currentcolor);
+  border-color: var(--te-primary);
 }
 
 .sponsorTile .sponsorTile-link:focus-visible {
-  outline: 3px solid
-    var(
-      --techevent-color-primary,
-      var(--techevent-schedule-color, rgb(1, 106, 173))
-    );
+  outline: 3px solid var(--te-primary);
   outline-offset: 3px;
 }
 
@@ -147,5 +143,5 @@
 }
 
 .sponsor-view #sponsorLogo .sponsorTile:hover {
-  border-color: var(--techevent-color-line, rgb(128 140 150 / 45%));
+  border-color: var(--te-line);
 }

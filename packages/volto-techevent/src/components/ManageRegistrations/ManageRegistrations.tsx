@@ -151,7 +151,7 @@ const ManageRegistrations: React.FC = () => {
   return (
     <Container
       id="page-manage-registrations"
-      className="view-wrapper manage-registrations"
+      className="view-wrapper manage-registrations techevent"
     >
       <Helmet title={title} />
       {isClient && <DeskToolbar container={container} />}

@@ -20,7 +20,7 @@ export function SlotView() {
     <Container
       id="page-document"
       width="default"
-      className={`view-wrapper slot-view ${content['@type']}`}
+      className={`view-wrapper slot-view techevent ${content['@type']}`}
     >
       <Container width="default" className="wrapper">
         <SessionMetadata item={content} shortDate={false} />

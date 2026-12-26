@@ -19,7 +19,6 @@ const SessionMetadata: React.FC<SessionMetadataProps> = ({
       <SlotDate
         item={item}
         shortFormat={shortDate}
-        locale={'pt'}
         className={'sessionInfoItem'}
       />
       {showRoom && <SlotRoom item={item} className={'sessionInfoItem'} />}

@@ -18,7 +18,7 @@ export function SponsorLevel({
 }: SponsorLevelProps) {
   const heading = title || item.title;
   return (
-    <Container className={`sponsorLevel ${item.id}`}>
+    <Container className={`sponsorLevel techevent ${item.id}`}>
       <Heading level={3} className={`title ${align}`}>
         {heading}
       </Heading>

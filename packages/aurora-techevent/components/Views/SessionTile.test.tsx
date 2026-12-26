@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter } from '../testing';
 import { SessionTile } from './SessionTile';
 import { sessionTalk, withEventSettings } from './fixtures';
 
@@ -17,7 +18,7 @@ beforeEach(() => {
 
 describe('SessionTile', () => {
   it('shows the title, the date and room, the tracks and the presenters', () => {
-    const { container } = render(<SessionTile item={sessionTalk} />);
+    const { container } = renderInRouter(<SessionTile item={sessionTalk} />);
 
     expect(
       screen.getByRole('link', { name: 'Building with Volto' }),
@@ -34,7 +35,7 @@ describe('SessionTile', () => {
   });
 
   it('shows the description, the audience and the level only when asked', () => {
-    const { rerender } = render(<SessionTile item={sessionTalk} />);
+    const { rerender } = renderInRouter(<SessionTile item={sessionTalk} />);
     expect(
       screen.queryByText('A tour of the frontend'),
     ).not.toBeInTheDocument();
@@ -50,7 +51,7 @@ describe('SessionTile', () => {
   });
 
   it('hides the room when asked to', () => {
-    render(<SessionTile item={sessionTalk} showRoom={false} />);
+    renderInRouter(<SessionTile item={sessionTalk} showRoom={false} />);
     expect(screen.queryByText('Main room')).not.toBeInTheDocument();
   });
 });

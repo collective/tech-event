@@ -24,7 +24,7 @@ describe('ScheduleTile', () => {
   it('shows a talk with its track, its color and its presenters', () => {
     const tile = tileOf(scheduleTalk);
     expect(tile?.classList.contains('is-talk')).toBe(true);
-    expect(tile?.style.getPropertyValue('--schedule-track-color')).toBe(
+    expect(tile?.style.getPropertyValue('--techevent-track-color')).toBe(
       '#0000ff',
     );
     expect(tile?.querySelector('.scheduleTile-track')?.textContent).toBe('Web');

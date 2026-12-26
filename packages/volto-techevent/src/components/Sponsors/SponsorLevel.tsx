@@ -23,7 +23,7 @@ const SponsorLevel: React.FC<SponsorLevelProps> = ({
 
   return (
     sponsors && (
-      <Container className={`sponsorLevel ${levelId}`}>
+      <Container className={`sponsorLevel techevent ${levelId}`}>
         <h3 className={`title ${align}`}>
           <span className="sponsor_title">{title_}</span>
         </h3>

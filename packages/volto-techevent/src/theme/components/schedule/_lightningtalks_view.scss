@@ -42,14 +42,14 @@ body.contenttype-lightningtalks {
                   }
                 }
                 box-shadow:
-                  0 2px 0 0 var(--techevent-schedule-color),
-                  0 6px 0 0 var(--techevent-schedule-color),
-                  0 8px 0 0 var(--techevent-schedule-reverse-color),
-                  0 10px 0 0 var(--techevent-schedule-secondary-color),
-                  0 -2px 0 0 var(--techevent-schedule-color),
-                  0 -6px 0 0 var(--techevent-schedule-color),
-                  0 -8px 0 0 var(--techevent-schedule-reverse-color),
-                  0 -10px 0 0 var(--techevent-schedule-secondary-color);
+                  0 2px 0 0 var(--te-primary),
+                  0 6px 0 0 var(--te-primary),
+                  0 8px 0 0 var(--te-surface),
+                  0 10px 0 0 var(--te-line),
+                  0 -2px 0 0 var(--te-primary),
+                  0 -6px 0 0 var(--te-primary),
+                  0 -8px 0 0 var(--te-surface),
+                  0 -10px 0 0 var(--te-line);
               }
             }
           }

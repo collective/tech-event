@@ -55,7 +55,7 @@ const Schedule: React.FC<ScheduleProps> = ({
   };
 
   return (
-    <div className="techeventSchedule">
+    <div className="techeventSchedule techevent">
       {isEditMode && 'Schedule Edit Mode'}
       {days.length > 1 ? (
         <div

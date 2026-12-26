@@ -19,13 +19,12 @@ const SessionLevel: React.FC<SessionLevelProps> = ({ item }) => {
         <Icon name={levelSVG} className={'categoryIcon'} />
         {session_level.map((item, i) => {
           const { token } = item;
-          const color = (token && colors?.[token]) || 'unset';
           return (
             <SessionPill
               key={i}
               term={item}
               className={'sessionLevel'}
-              color={color}
+              color={colors[token ?? '']}
             />
           );
         })}

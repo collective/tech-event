@@ -1,10 +1,12 @@
 import React from 'react';
+import { trackStyle } from '@plone-collective/techevent/helpers/colors';
 import type { TermLike } from './fields';
 
 interface SessionPillProps {
   term: TermLike;
   className: string;
-  color: string;
+  /** The color of the term. Without one, the pill is grey. */
+  color?: string;
 }
 
 const SessionPill: React.FC<SessionPillProps> = ({
@@ -17,11 +19,7 @@ const SessionPill: React.FC<SessionPillProps> = ({
     term && (
       <div
         className={className}
-        style={
-          {
-            ['--vocabulary-background-color' as any]: color,
-          } as React.CSSProperties
-        }
+        style={trackStyle(color) as React.CSSProperties}
       >
         <div className={`audience ${token}`}>{title}</div>
       </div>

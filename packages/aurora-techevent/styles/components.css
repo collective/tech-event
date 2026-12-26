@@ -4,19 +4,46 @@
  * styles from the core package.
  *
  * Every selector is in `:where()`, so a theme's rule wins over it. The
- * properties are the ones the Volto theme reads, so one set of values
- * themes both frontends.
+ * `--te-*` properties are in `tokens.css`, which both add-ons load, so one set
+ * of values themes both frontends.
  */
+
+/* The old names of three shared properties. They go away in the next release */
+.sessionTile {
+  --te-quiet: var(
+    --techevent-color-quiet,
+    var(
+      --techevent-sessionTile-background-color,
+      color-mix(in srgb, var(--te-ink) 6%, var(--te-surface))
+    )
+  );
+}
+
+.sessionInfo {
+  --te-soft-ink: var(
+    --techevent-color-text-soft,
+    var(
+      --techevent-slotInfo-color,
+      color-mix(in srgb, var(--te-ink) 78%, var(--te-surface))
+    )
+  );
+}
+
+.presenterCategory {
+  --te-quiet: var(
+    --techevent-color-quiet,
+    var(
+      --techevent-presenter-category-background-color,
+      color-mix(in srgb, var(--te-ink) 6%, var(--te-surface))
+    )
+  );
+}
 
 /* Session tile: listings, and the activities of a presenter */
 :where(.sessionTile) {
   display: flex;
   flex-direction: column;
-  background: var(
-    --techevent-sessionTile-background-color,
-    color-mix(in srgb, var(--foreground) 8%, var(--background))
-  );
-  color: var(--techevent-sessionTile-color, inherit);
+  background: var(--te-quiet);
 }
 
 :where(
@@ -95,7 +122,7 @@
 :where(.sessionTracks .term) {
   display: block;
   padding: 10px 20px;
-  background: color-mix(in srgb, var(--foreground) 14%, var(--background));
+  background: var(--te-line);
   font-size: 18px;
   line-height: 24px;
 }
@@ -105,10 +132,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   padding: 10px 20px;
-  color: var(
-    --techevent-slotInfo-color,
-    color-mix(in srgb, var(--foreground) 72%, var(--background))
-  );
+  color: var(--te-soft-ink);
   font-size: 14px;
   gap: 4px 20px;
   line-height: 18px;
@@ -125,7 +149,7 @@
   display: inline-block;
   padding: 5px 10px;
   border-radius: 5px;
-  background: color-mix(in srgb, var(--foreground) 14%, var(--background));
+  background: var(--te-line);
   font-size: 14px;
   line-height: 18px;
 }
@@ -211,7 +235,7 @@
   .slot-view .sessionHeader .sessionDescription
 ) {
   margin: 10px 0;
-  color: color-mix(in srgb, var(--foreground) 72%, var(--background));
+  color: var(--te-soft-ink);
   font-size: 21px;
   line-height: 1.35;
 }
@@ -264,8 +288,8 @@
 :where(.presenterCategory) {
   padding: 5px 14px;
   border-radius: 100px;
-  background: var(--techevent-presenter-category-background-color, #ccc);
-  color: var(--techevent-presenter-category-color, #000);
+  background: var(--te-quiet);
+  color: var(--te-ink);
   font-size: 14px;
   line-height: 18px;
 }
@@ -432,6 +456,6 @@
 }
 
 :where(.attendee-email-status) {
-  color: color-mix(in srgb, var(--foreground) 72%, var(--background));
+  color: var(--te-soft-ink);
   font-size: 0.9em;
 }

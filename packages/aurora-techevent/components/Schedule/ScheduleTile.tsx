@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from '@plone/quanta';
+import { trackStyle } from '@plone-collective/techevent/helpers/colors';
 import { formatHour } from '@plone-collective/techevent/helpers/date';
 import {
   formatDuration,
@@ -7,7 +8,8 @@ import {
   type LayoutCell,
 } from '@plone-collective/techevent/helpers/scheduleLayout';
 import { toAppPath } from '../../helpers/api';
-import { slotIcon } from '../../helpers/icons';
+import { currentLanguage } from '../../helpers/i18n';
+import TechEventIcon from '../Icons/TechEventIcon';
 import { useVocabularyColors } from '../Views/content';
 
 interface ScheduleTileProps {
@@ -25,8 +27,9 @@ const ScheduleTile: React.FC<ScheduleTileProps> = ({
   showLanguage = false,
 }) => {
   const { slot, variant, density, minutes, isSession, isWide } = cell;
-  const colors = useVocabularyColors('tracks');
   const tracks = slot.session_track ?? [];
+  const colors = useVocabularyColors('tracks', tracks.length > 0);
+  const locale = currentLanguage();
   const color = colors[tracks[0]?.token ?? ''];
   const trackTitle = tracks.map((track) => track.title).join(', ');
   const room = slot.room?.[0]?.title;
@@ -37,11 +40,14 @@ const ScheduleTile: React.FC<ScheduleTileProps> = ({
   const time = (
     <span className="scheduleTile-time">
       <time dateTime={slot.start ?? undefined}>
-        {formatHour(new Date(slot.start ?? ''))}
+        {formatHour(new Date(slot.start ?? ''), locale)}
       </time>
       {slot.end && (
         <>
-          –<time dateTime={slot.end}>{formatHour(new Date(slot.end))}</time>
+          –
+          <time dateTime={slot.end}>
+            {formatHour(new Date(slot.end), locale)}
+          </time>
         </>
       )}
       {showLanguage && isSession && slotLanguage(slot) && (
@@ -51,7 +57,7 @@ const ScheduleTile: React.FC<ScheduleTileProps> = ({
   );
   const icon = (
     <span className="scheduleTile-icon" aria-hidden="true">
-      {React.createElement(slotIcon(cell.icon))}
+      <TechEventIcon name={cell.icon} size={22} />
     </span>
   );
   const names = presenters.length > 0 && (
@@ -77,11 +83,7 @@ const ScheduleTile: React.FC<ScheduleTileProps> = ({
       ]
         .filter(Boolean)
         .join(' ')}
-      style={
-        color
-          ? ({ '--schedule-track-color': color } as React.CSSProperties)
-          : undefined
-      }
+      style={trackStyle(color) as React.CSSProperties}
     >
       {(isKeynote || !isSession) && icon}
       {isSession && !isKeynote && !isShort && (

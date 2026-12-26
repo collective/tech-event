@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter } from '../testing';
 import { SessionAudience, SessionLevel, SessionTracks } from './SessionTerms';
 import { withEventSettings } from './fixtures';
 
@@ -18,7 +19,9 @@ beforeEach(() => {
 
 describe('SessionTracks', () => {
   it('shows each track, painted with its color of the event settings', () => {
-    render(<SessionTracks terms={[{ token: 'plone', title: 'Plone' }]} />);
+    renderInRouter(
+      <SessionTracks terms={[{ token: 'plone', title: 'Plone' }]} />,
+    );
 
     expect(screen.getByText('Plone').closest('.sessionTrack')).toHaveClass(
       'sessionTrack',
@@ -29,21 +32,21 @@ describe('SessionTracks', () => {
   });
 
   it('leaves out a term without a token', () => {
-    const { container } = render(
+    const { container } = renderInRouter(
       <SessionTracks terms={[{ title: 'Unknown' }]} />,
     );
     expect(container).toBeEmptyDOMElement();
   });
 
   it('shows nothing without tracks', () => {
-    const { container } = render(<SessionTracks terms={null} />);
+    const { container } = renderInRouter(<SessionTracks terms={null} />);
     expect(container).toBeEmptyDOMElement();
   });
 });
 
 describe('SessionAudience and SessionLevel', () => {
   it('lists the audiences and the levels in their own lists', () => {
-    const { container } = render(
+    const { container } = renderInRouter(
       <>
         <SessionAudience
           terms={[{ token: 'developers', title: 'Developers' }]}
@@ -63,7 +66,9 @@ describe('SessionAudience and SessionLevel', () => {
   });
 
   it('gives no color to a term that has none in the event settings', () => {
-    render(<SessionLevel terms={[{ token: 'expert', title: 'Expert' }]} />);
+    renderInRouter(
+      <SessionLevel terms={[{ token: 'expert', title: 'Expert' }]} />,
+    );
     expect(screen.getByText('Expert').getAttribute('style')).toBeNull();
   });
 });

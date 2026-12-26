@@ -57,7 +57,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({
       onClose={onClose}
       size="small"
       closeIcon
-      className="registration-modal"
+      className="registration-modal techevent"
     >
       <Modal.Header>{header}</Modal.Header>
       <Modal.Content>

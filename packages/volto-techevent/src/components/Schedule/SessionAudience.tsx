@@ -19,13 +19,12 @@ const SessionAudience: React.FC<SessionAudienceProps> = ({ item }) => {
         <Icon name={targetSVG} className={'categoryIcon'} />
         {session_audience.map((item, i) => {
           const { token } = item;
-          const color = (token && colors?.[token]) || 'unset';
           return (
             <SessionPill
               key={i}
               term={item}
               className={'sessionAudience'}
-              color={color}
+              color={colors[token ?? '']}
             />
           );
         })}

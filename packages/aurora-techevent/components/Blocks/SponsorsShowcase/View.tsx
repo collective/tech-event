@@ -19,7 +19,9 @@ export function SponsorsShowcaseView(props: BlockViewProps) {
   const { levels, loading, error } = useSponsors(eventRoot);
 
   return (
-    <Container className={`block sponsors ${props.className ?? ''}`.trim()}>
+    <Container
+      className={`block sponsors techevent ${props.className ?? ''}`.trim()}
+    >
       {data.title && (
         <Heading level={2} className="sponsors title">
           {data.title}

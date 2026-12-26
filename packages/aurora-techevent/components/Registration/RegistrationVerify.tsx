@@ -53,7 +53,10 @@ export const RegistrationVerify: React.FC<RegistrationVerifyProps> = ({
 
   const title = translate('Registration');
   return (
-    <Container className="registration-verify" id="page-registration-verify">
+    <Container
+      className="registration-verify techevent"
+      id="page-registration-verify"
+    >
       <Heading level={1}>{title}</Heading>
       {!token && (
         <p role="alert" className="registration-error">

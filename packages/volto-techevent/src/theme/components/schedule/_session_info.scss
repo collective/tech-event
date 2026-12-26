@@ -1,4 +1,13 @@
 .sessionInfo {
+  // The old name goes away in the next release
+  --te-soft-ink: var(
+    --techevent-color-text-soft,
+    var(
+      --techevent-slotInfo-color,
+      color-mix(in srgb, var(--te-ink) 78%, var(--te-surface))
+    )
+  );
+
   display: flex;
   width: 100%;
   min-height: 25px !important;
@@ -8,6 +17,6 @@
     @include add(size, xs);
     @include add(weight, light);
     @include add(height, s);
-    color: var(--techevent-slotInfo-color, #666);
+    color: var(--te-soft-ink);
   }
 }

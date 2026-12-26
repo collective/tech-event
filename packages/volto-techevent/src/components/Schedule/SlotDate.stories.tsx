@@ -23,9 +23,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Short: Story = {
-  args: { item: slotContent, shortFormat: true, locale: 'pt' },
+  args: { item: slotContent, shortFormat: true },
 };
 
 export const Long: Story = {
-  args: { item: slotContent, shortFormat: false, locale: 'pt' },
+  args: { item: slotContent, shortFormat: false },
 };

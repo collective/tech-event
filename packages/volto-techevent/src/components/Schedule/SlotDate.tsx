@@ -1,79 +1,48 @@
-import { formatDate } from '@plone/volto/helpers/Utils/Date';
+import { useIntl } from 'react-intl';
+import { formatSlotDate } from '@plone-collective/techevent/helpers/date';
 import type { TimeSpan } from './fields';
 
 interface SlotDateProps {
   item: TimeSpan;
+  /** Only the times, without the day. */
   shortFormat: boolean;
-  locale: string;
+  /** The language of the date. The one of the interface by default. */
+  locale?: string;
   className?: string;
 }
 
-interface FormatProps {
-  item: TimeSpan;
-  start: Date;
-  end: Date;
-  locale: string;
-}
-
-function formatHour(value: Date, locale: string): string {
-  return value.toLocaleTimeString(locale, {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
-const ShortFormat: React.FC<FormatProps> = ({ item, start, end, locale }) => (
-  <>
-    <time className="start" dateTime={item.start}>
-      {formatHour(start, locale)}
-    </time>{' '}
-    –{' '}
-    <time className="end" dateTime={item.end}>
-      {formatHour(end, locale)}
-    </time>
-  </>
-);
-
-const LongFormat: React.FC<FormatProps> = ({ item, start, end, locale }) => {
-  // Without `format`, formatDate returns a string; the parts array needs `formatToParts`.
-  const date = formatDate({
-    date: start,
-    locale: locale,
-    includeTime: false,
-  } as Parameters<typeof formatDate>[0]) as string;
-  return (
-    <>
-      <span className="date">{date}</span> –{' '}
-      <time className="start" dateTime={item.start}>
-        {formatHour(start, locale)}
-      </time>{' '}
-      –{' '}
-      <time className="end" dateTime={item.end}>
-        {formatHour(end, locale)}
-      </time>
-    </>
-  );
-};
-
+/**
+ * The start and the end of a slot, with its day unless the format is short.
+ * Nothing shows when the slot has no valid start and end.
+ */
 const SlotDate: React.FC<SlotDateProps> = ({
   item,
   shortFormat,
   className,
   locale,
 }) => {
-  const start = item.start !== null ? new Date(item.start) : null;
-  const end = item.end !== null ? new Date(item.end) : null;
-  const isValid = !isNaN(start?.getTime()) && !isNaN(end?.getTime());
+  const intl = useIntl();
+  const text = formatSlotDate(item, locale ?? intl.locale, {
+    showDay: !shortFormat,
+  });
 
   return (
     <div className={`slotDate ${className || ''}`.trim()}>
-      {isValid && (
+      {text && (
         <div className="wrapper">
-          {shortFormat ? (
-            <ShortFormat item={item} start={start} end={end} locale={locale} />
-          ) : (
-            <LongFormat item={item} start={start} end={end} locale={locale} />
+          {text.day && (
+            <>
+              <span className="date">{text.day}</span> –{' '}
+            </>
           )}
+          <time className="start" dateTime={item.start}>
+            {text.start}
+          </time>{' '}
+          –{' '}
+          <time className="end" dateTime={item.end}>
+            {text.endDay && `${text.endDay}, `}
+            {text.end}
+          </time>
         </div>
       )}
     </div>

@@ -23,7 +23,7 @@ export function PresenterTile({ item }: PresenterTileProps) {
   const portalType = item['@type'] ?? '';
 
   return (
-    <div className={`presenterTile ${portalType}`.trim()}>
+    <div className={`presenterTile techevent ${portalType}`.trim()}>
       {src && (
         <div className="imgWrapper">
           <a href={href} tabIndex={-1} aria-hidden="true">

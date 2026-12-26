@@ -62,12 +62,31 @@ The add-on reads these CSS properties, when your theme sets them on `:root` or o
 | --- | --- | --- |
 | `--theme-color` | Background | White |
 | `--theme-foreground-color` | Text and lines | Black |
-| `--theme-high-contrast-color` | Benefits in an accordion | Light grey |
+| `--theme-high-contrast-color` | Session cards, and benefits in an accordion | Light grey |
 | `--default-container-width` | Width of the blocks | The width of the page |
 | `--layout-container-width` | Width of the schedule and of the level comparison | 1440 pixels, and the width of the page |
 | `--narrow-container-width` | Width of the text of a sponsor | 620 pixels |
 
-The properties that start with `--techevent-` change the components one by one.
+The properties that start with `--techevent-` change the components of the add-on.
+Set them on `:root`, or on any element around a component.
+The Aurora add-on reads the same ones.
+
+| Property | Default | Used for |
+| --- | --- | --- |
+| `--techevent-color-primary` | `rgb(1, 106, 173)` | Selected tabs, keynotes and the focus ring |
+| `--techevent-color-on-primary` | `#fff` | Text on the primary color |
+| `--techevent-color-surface` | The background of the page | Background |
+| `--techevent-color-text` | The text color of the page | Text |
+| `--techevent-color-text-soft` | The text at 78% on the background | Dates, rooms and captions |
+| `--techevent-color-line` | The text at 16% on the background | Borders, and labels without a color |
+| `--techevent-color-quiet` | The text at 6% on the background | Session cards, breaks and roles |
+| `--techevent-font-size` | `16px` | The text size that the others derive from |
+| `--techevent-radius` | `6px` | Corners |
+| `--techevent-space` | `8px` | Gaps, which are multiples of it |
+| `--techevent-tint` | `13%` | How much of the color of its track a slot takes |
+
+The colors of the tracks, the levels and the audience come from the event settings.
+The add-on writes black or white on them, whichever reads better.
 
 Volto loads the add-ons before the theme.
 A rule of your theme with the same specificity as one of the add-on wins.

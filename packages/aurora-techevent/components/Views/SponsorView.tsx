@@ -32,7 +32,7 @@ export function SponsorView() {
     <Container
       id="page-document"
       width="default"
-      className="view-wrapper sponsor-view"
+      className="view-wrapper sponsor-view techevent"
     >
       {src && (
         <div id="sponsorLogo" className="block image align center">

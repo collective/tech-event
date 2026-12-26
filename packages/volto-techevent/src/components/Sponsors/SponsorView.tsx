@@ -40,7 +40,10 @@ const SponsorView: React.FC<SponsorViewProps> = ({ content }) => {
   const descriptionLines = description ? description.split('\n') : [];
 
   return (
-    <PageContainer id="page-document" className="view-wrapper sponsor-view">
+    <PageContainer
+      id="page-document"
+      className="view-wrapper sponsor-view techevent"
+    >
       {hasImage ? (
         <div id="sponsorLogo" className="block image align center">
           <div

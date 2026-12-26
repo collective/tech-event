@@ -56,7 +56,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       }}
       isDismissable
     >
-      <Dialog className="registration-modal">
+      <Dialog className="registration-modal techevent">
         {({ close }) => (
           <>
             <Heading slot="title" level={2}>

@@ -20,7 +20,7 @@ const SlotView: React.FC<SlotViewProps> = ({ content }) => {
   return (
     <PageContainer
       id="page-document"
-      className={`view-wrapper slot-view ${portal_type}`}
+      className={`view-wrapper slot-view techevent ${portal_type}`}
     >
       <Container className={'wrapper'}>
         <SessionMetadata item={content} shortDate={false} />

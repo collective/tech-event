@@ -1,24 +1,19 @@
 .presenterCategoryWrapper {
   margin-right: $spacing-xsmall;
   .presenterCategory {
+    // The old name goes away in the next release
+    --te-quiet: var(
+      --techevent-color-quiet,
+      var(
+        --techevent-presenter-category-background-color,
+        color-mix(in srgb, var(--te-ink) 6%, var(--te-surface))
+      )
+    );
+
     align-self: center;
     padding: $spacing-xsmall;
     border-radius: 100%;
-    &.pf-member {
-      background-color: var(--techevent-presenter-category-background-color);
-      color: var(--techevent-presenter-category-color);
-    }
-    &.keynote-speaker {
-      background-color: var(--techevent-presenter-category-background-color);
-      color: var(--techevent-presenter-category-color);
-    }
-    &.speaker {
-      background-color: var(--techevent-presenter-category-background-color);
-      color: var(--techevent-presenter-category-color);
-    }
-    &.instructor {
-      background-color: var(--techevent-presenter-category-background-color);
-      color: var(--techevent-presenter-category-color);
-    }
+    background-color: var(--te-quiet);
+    color: var(--te-ink);
   }
 }

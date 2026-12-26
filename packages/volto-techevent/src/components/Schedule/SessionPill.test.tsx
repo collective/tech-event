@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import SessionPill from './SessionPill';
 import { renderInVolto } from '../../testing/render';
 
-const VAR = '--vocabulary-background-color';
+const VAR = '--techevent-track-color';
+const TEXT = '--techevent-on-track-color';
 
 describe('SessionPill', () => {
   it('shows the term title with its class and color', () => {
@@ -15,21 +16,22 @@ describe('SessionPill', () => {
     );
     const pill = container.querySelector<HTMLElement>('.sessionAudience');
     expect(pill?.style.getPropertyValue(VAR)).toBe('#ff0000');
+    // Black has 5.3 to 1 on this red, and white 4 to 1
+    expect(pill?.style.getPropertyValue(TEXT)).toBe('#000000');
     expect(container.querySelector('.audience.developers')?.textContent).toBe(
       'Developers',
     );
   });
 
-  it('keeps the color it is given, including "unset"', () => {
+  it('leaves the property out without a color, so the fallback applies', () => {
     const { container } = renderInVolto(
       <SessionPill
         term={{ token: 'designers', title: 'Designers' }}
         className="sessionLevel"
-        color="unset"
       />,
     );
     const pill = container.querySelector<HTMLElement>('.sessionLevel');
-    expect(pill?.style.getPropertyValue(VAR)).toBe('unset');
+    expect(pill?.style.getPropertyValue(VAR)).toBe('');
     expect(container.querySelector('.audience.designers')?.textContent).toBe(
       'Designers',
     );

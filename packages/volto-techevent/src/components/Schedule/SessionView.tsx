@@ -34,7 +34,7 @@ const SessionView: React.FC<SessionViewProps> = ({ content }) => {
   return (
     <PageContainer
       id="page-document"
-      className={`view-wrapper session-view ${portal_type}`}
+      className={`view-wrapper session-view techevent ${portal_type}`}
     >
       <Container className={'wrapper'}>
         <SessionTrack item={content} />

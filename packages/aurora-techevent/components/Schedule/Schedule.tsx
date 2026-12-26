@@ -1,12 +1,10 @@
 import React from 'react';
-import i18next from 'i18next';
 import {
   formatDay,
   tabFromKey,
 } from '@plone-collective/techevent/helpers/scheduleLayout';
 import type { DaySchedule as DayScheduleData } from '@plone-collective/techevent/types/schedule';
-import { translate } from '../../helpers/i18n';
-import { DATE_LOCALE } from '../Views/SessionMetadata';
+import { currentLanguage, translate } from '../../helpers/i18n';
 import DaySchedule from './DaySchedule';
 
 interface ScheduleProps {
@@ -22,7 +20,7 @@ const Schedule: React.FC<ScheduleProps> = ({
   days,
   displayDayIndex = false,
 }) => {
-  const locale = i18next.language || DATE_LOCALE;
+  const locale = currentLanguage();
   const id = React.useId();
   const tabs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const [activeId, setActiveId] = React.useState('');
@@ -46,7 +44,7 @@ const Schedule: React.FC<ScheduleProps> = ({
   };
 
   return (
-    <div className="techeventSchedule">
+    <div className="techeventSchedule techevent">
       {days.length > 1 ? (
         <div
           className="scheduleTabs"

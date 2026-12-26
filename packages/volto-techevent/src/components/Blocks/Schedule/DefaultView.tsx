@@ -18,7 +18,10 @@ const View: React.FC<ScheduleViewProps> = ({
 }) => {
   const title = data.title as string | undefined;
   return (
-    <Container className={cx('block schedule', className)} style={style}>
+    <Container
+      className={cx('block schedule techevent', className)}
+      style={style}
+    >
       {title && <Container className="title">{title}</Container>}
       <Schedule
         filterByDay={data.filterByDay as string[] | undefined}

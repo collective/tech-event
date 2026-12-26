@@ -17,7 +17,7 @@ export function SponsorTile({ item }: SponsorTileProps) {
   return (
     <div
       id={item.id}
-      className={`sponsorTile ${item.level ?? ''} is-${background}`}
+      className={`sponsorTile techevent ${item.level ?? ''} is-${background}`}
     >
       <Link href={toAppPath(item['@id'])} className="sponsorTile-link">
         {src ? (

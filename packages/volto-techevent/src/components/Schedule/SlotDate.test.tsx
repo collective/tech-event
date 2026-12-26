@@ -29,8 +29,32 @@ describe('SlotDate', () => {
     const { container } = renderInVolto(
       <SlotDate item={slotContent} shortFormat={false} locale="pt" />,
     );
-    expect(container.querySelector('.date')?.textContent).not.toBe('');
+    expect(container.querySelector('.date')?.textContent).toBe(
+      '13 de out. de 2026',
+    );
     expect(container.querySelectorAll('time')).toHaveLength(2);
+  });
+
+  it('follows the language of the interface', () => {
+    const { container } = renderInVolto(
+      <SlotDate item={slotContent} shortFormat={false} />,
+    );
+    expect(container.querySelector('.date')?.textContent).toBe('Oct 13, 2026');
+    expect(container.querySelector('time.start')?.textContent).toMatch(
+      /^\d\d:\d\d [AP]M$/,
+    );
+  });
+
+  it('gives the day of the end when it is another one', () => {
+    const { container } = renderInVolto(
+      <SlotDate
+        item={{ ...slotContent, end: '2026-10-15T13:00:00-03:00' }}
+        shortFormat={false}
+      />,
+    );
+    expect(container.querySelector('time.end')?.textContent).toMatch(
+      /^Oct 15, 2026, /,
+    );
   });
 
   it('renders no times without a start', () => {

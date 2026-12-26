@@ -31,7 +31,7 @@ const SessionTile: React.FC<SessionTileProps> = ({
 
   return (
     <Container
-      className={`sessionTile ${type} ${uid} state-${item.review_state}`}
+      className={`sessionTile techevent ${type} ${uid} state-${item.review_state}`}
     >
       <SessionTrack item={item} />
       <SessionMetadata item={item} shortDate={shortDate} showRoom={showRoom} />

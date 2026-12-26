@@ -1,9 +1,22 @@
 .sessionTile {
+  // The old name goes away in the next release. Volto Light Theme paints the
+  // card around the tile, so the tile takes the color of the cards of a theme.
+  --te-quiet: var(
+    --techevent-color-quiet,
+    var(
+      --techevent-sessionTile-background-color,
+      var(
+        --theme-high-contrast-color,
+        color-mix(in srgb, var(--te-ink) 6%, var(--te-surface))
+      )
+    )
+  );
+
   display: flex;
   flex-direction: column;
   padding: $spacing-small;
-  background-color: var(--techevent-sessionTile-background-color, #ecebeb);
-  color: var(--techevent-sessionTile-color, #000);
+  background-color: var(--te-quiet);
+  color: var(--te-ink);
   .sessionData {
     display: flex;
     height: 100%;
@@ -35,7 +48,7 @@
         padding-top: $spacing-xsmall;
         border-top-width: 1px;
         border-top-style: solid;
-        border-top-color: var(--techevent-sessionTile-color, #000);
+        border-top-color: var(--te-ink);
         // The link color of plain Volto is too light for the tile
         .presenter {
           color: inherit;

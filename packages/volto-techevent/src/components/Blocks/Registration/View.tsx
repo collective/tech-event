@@ -132,7 +132,10 @@ const View: React.FC<BlockViewProps & { isEditMode?: boolean }> = ({
   const content = body();
   if (!content && !title) return null;
   return (
-    <Container className={cx('block registration', className)} style={style}>
+    <Container
+      className={cx('block registration techevent', className)}
+      style={style}
+    >
       {title && <h2 className="registration-title">{title}</h2>}
       {content}
     </Container>

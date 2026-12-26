@@ -7,6 +7,6 @@
     @include add(size, xs);
     @include add(weight, light);
     @include add(height, s);
-    color: var(--techevent-slotInfo-color, #666);
+    color: var(--te-soft-ink);
   }
 }

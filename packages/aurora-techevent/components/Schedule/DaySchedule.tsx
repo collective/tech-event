@@ -7,7 +7,7 @@ import {
   toggleRoom,
 } from '@plone-collective/techevent/helpers/scheduleLayout';
 import type { DaySchedule as DayScheduleData } from '@plone-collective/techevent/types/schedule';
-import { translate } from '../../helpers/i18n';
+import { currentLanguage, translate } from '../../helpers/i18n';
 import ScheduleTile from './ScheduleTile';
 
 interface DayScheduleProps {
@@ -109,7 +109,7 @@ const DaySchedule: React.FC<DayScheduleProps> = ({
                 style={{ gridRow: entry.gridRow, gridColumn: entry.gridColumn }}
               >
                 <time className="scheduleTime-label" dateTime={entry.start}>
-                  {formatHour(new Date(entry.start))}
+                  {formatHour(new Date(entry.start), currentLanguage())}
                 </time>
               </div>
             ) : (

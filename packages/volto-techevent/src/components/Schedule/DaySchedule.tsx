@@ -111,7 +111,7 @@ const DaySchedule: React.FC<DayScheduleProps> = ({
                 style={{ gridRow: entry.gridRow, gridColumn: entry.gridColumn }}
               >
                 <time className="scheduleTime-label" dateTime={entry.start}>
-                  {formatHour(new Date(entry.start))}
+                  {formatHour(new Date(entry.start), intl.locale)}
                 </time>
               </div>
             ) : (

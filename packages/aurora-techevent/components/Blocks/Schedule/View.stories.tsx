@@ -11,6 +11,8 @@ const meta = {
   component: ScheduleView,
   parameters: {
     layout: 'fullscreen',
+    // The page carries the settings, with the colors of the tracks
+    root: { content: EVENT_PROPERTIES },
     api: { '/@schedule': { body: { items: SCHEDULE_DAYS } } },
   },
   args: blockProps({

@@ -27,7 +27,10 @@ export const AttendeeView: React.FC = () => {
   if (!content) return null;
   const { id, title, email, email_verified, review_state, ticket } = content;
   return (
-    <Container className="view-wrapper attendee-view" id="page-attendee">
+    <Container
+      className="view-wrapper attendee-view techevent"
+      id="page-attendee"
+    >
       <Heading level={1}>{title}</Heading>
       <div className="registration-summary">
         <dl>

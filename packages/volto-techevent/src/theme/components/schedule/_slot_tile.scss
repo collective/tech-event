@@ -1,10 +1,10 @@
 .slotTile {
   min-height: 100px;
   padding: $spacing-xsmall $spacing-small;
-  background-color: var(--techevent-schedule-color);
-  color: var(--techevent-schedule-reverse-color);
+  background-color: var(--te-primary);
+  color: var(--te-on-primary);
   .slotDate .wrapper {
-    color: var(--techevent-schedule-reverse-color);
+    color: var(--te-on-primary);
   }
   .slotTitle {
     padding: $spacing-xsmall 0;

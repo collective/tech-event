@@ -61,7 +61,6 @@ const PresenterCategory = ({ label }: PresenterCategoryProps) => {
             <Icon
               name={icon}
               size={'20px'}
-              color={'#FFF'}
               className={`presenterCategory ${token}`}
             />
           )}

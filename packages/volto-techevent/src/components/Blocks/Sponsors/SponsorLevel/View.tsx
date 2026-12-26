@@ -39,7 +39,7 @@ const View: React.FC<BlockViewProps> = ({
 
   return (
     <Container
-      className={cx('block sponsorLevelBlock', className)}
+      className={cx('block sponsorLevelBlock techevent', className)}
       style={style}
     >
       {!loading && (

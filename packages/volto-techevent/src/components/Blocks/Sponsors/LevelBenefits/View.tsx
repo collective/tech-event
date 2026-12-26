@@ -58,7 +58,10 @@ const View: React.FC<BlockViewProps> = ({
     : [];
   const displayList = benefitsIds && benefitsIds.length > 0;
   return (
-    <Container className={cx('block benefits', className)} style={style}>
+    <Container
+      className={cx('block benefits techevent', className)}
+      style={style}
+    >
       {title && <Container className="benefits title">{title}</Container>}
       {displayList && (
         <Container className="benefits wrapper">

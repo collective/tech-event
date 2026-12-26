@@ -20,11 +20,10 @@ const SlotTile: React.FC<SlotTileProps> = ({
   const type = item['@type'];
 
   return (
-    <Container className={`slotTile ${type} ${uid}`}>
+    <Container className={`slotTile techevent ${type} ${uid}`}>
       <SlotDate
         item={item}
         shortFormat={shortDate}
-        locale={'pt'}
         className={'sessionInfoItem'}
       />
       <Container className="slotData">

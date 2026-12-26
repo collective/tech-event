@@ -27,7 +27,10 @@ const PresenterView: React.FC<PresenterViewProps> = ({ content }) => {
   const descriptionLines = description ? description.split('\n') : [];
 
   return (
-    <PageContainer id="page-document" className="view-wrapper presenter-view">
+    <PageContainer
+      id="page-document"
+      className="view-wrapper presenter-view techevent"
+    >
       <Container className={'wrapper has--align--left'}>
         <Card className="profile">
           <Card.Image {...imgProps} />

@@ -1,9 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PresenterView } from './PresenterView';
-import { activityGroups, presenterAda } from './fixtures';
+import { activityGroups, presenterAda, withEventSettings } from './fixtures';
 import { PHOTO_URL } from '../../.storybook/fixtures';
 
-const page = { ...presenterAda, activities: activityGroups };
+const page = {
+  ...presenterAda,
+  ...withEventSettings,
+  activities: activityGroups,
+};
 
 const meta = {
   title: 'Aurora add-on/Presenter View',

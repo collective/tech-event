@@ -26,7 +26,10 @@ const AttendeeView: React.FC<AttendeeViewProps> = ({ content }) => {
   const intl = useIntl();
   const { id, title, email, email_verified, review_state, ticket } = content;
   return (
-    <Container id="page-attendee" className="view-wrapper attendee-view">
+    <Container
+      id="page-attendee"
+      className="view-wrapper attendee-view techevent"
+    >
       <h1 className="documentFirstHeading">{title}</h1>
       <div className="registration-summary">
         <dl>

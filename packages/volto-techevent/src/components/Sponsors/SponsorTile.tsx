@@ -19,7 +19,7 @@ const SponsorTile: React.FC<SponsorTileProps> = ({ item }) => {
   return (
     <Container
       id={sponsorId}
-      className={`sponsorTile ${level} is-${background}`}
+      className={`sponsorTile techevent ${level} is-${background}`}
     >
       <UniversalLink
         href={flattenToAppURL(item['@id'])}

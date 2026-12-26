@@ -16,7 +16,10 @@ const View: React.FC<BlockViewProps> = ({ data, className, style }) => {
   const { levels, loading, error } = useSponsors(eventRoot ?? '');
 
   return (
-    <Container className={cx('block sponsors', className)} style={style}>
+    <Container
+      className={cx('block sponsors techevent', className)}
+      style={style}
+    >
       {title && <Container className="sponsors title">{title}</Container>}
 
       {loading && <p>Loading sponsors…</p>}

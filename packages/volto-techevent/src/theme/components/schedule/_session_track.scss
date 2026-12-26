@@ -1,9 +1,6 @@
 .sessionTrack {
-  background-color: var(
-    --techevent-session-track-background-color,
-    var(--vocabulary-background-color, #666)
-  );
-  color: var(--techevent-session-track-foreground-color);
+  background-color: var(--techevent-track-color, var(--te-line));
+  color: var(--techevent-on-track-color, var(--te-ink));
   .track {
     padding: $spacing-xsmall $spacing-small;
   }

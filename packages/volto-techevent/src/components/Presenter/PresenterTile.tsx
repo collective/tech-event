@@ -29,7 +29,7 @@ const PresenterTile: React.FC<PresenterTileProps> = ({ item }) => {
   const href = flattenToAppURL(item['@id']);
 
   return (
-    <Container className={`presenterTile ${portal_type}`}>
+    <Container className={`presenterTile techevent ${portal_type}`}>
       <Container className="imgWrapper">
         <UniversalLink href={href} {...duplicateLinkProps}>
           {hasImage ? (

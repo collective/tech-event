@@ -197,8 +197,8 @@ $spacing-xlarge: 80px !default;
   padding: $spacing-2xsmall $spacing-xsmall;
   border-radius: $spacing-2xsmall;
   margin-left: $spacing-xsmall;
-  background-color: var(--vocabulary-background-color, #666);
-  color: var(--techevent-vocabulary-foreground-color);
+  background-color: var(--techevent-track-color, var(--te-line));
+  color: var(--techevent-on-track-color, var(--te-ink));
 }
 
 @mixin description() {

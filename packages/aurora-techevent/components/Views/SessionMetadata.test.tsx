@@ -1,7 +1,14 @@
 import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import i18next from 'i18next';
+import { afterEach, describe, expect, it } from 'vitest';
 import { SessionMetadata, SlotDate } from './SessionMetadata';
 import { sessionContent, slotContent } from './fixtures';
+
+const { language } = i18next;
+
+afterEach(() => {
+  i18next.language = language;
+});
 
 describe('SlotDate', () => {
   it('shows the start and end times, without the day, in the short format', () => {
@@ -28,6 +35,30 @@ describe('SlotDate', () => {
     );
     expect(container.querySelector('.date')?.textContent).toMatch(/2026/);
     expect(container.querySelectorAll('time')).toHaveLength(2);
+  });
+
+  it('follows the language of the interface', () => {
+    const dateIn = (code: string) => {
+      i18next.language = code;
+      const { container } = render(
+        <SlotDate item={slotContent} shortFormat={false} />,
+      );
+      return container.querySelector('.date')?.textContent;
+    };
+    expect(dateIn('en')).toBe('Oct 13, 2026');
+    expect(dateIn('pt-br')).toBe('13 de out. de 2026');
+  });
+
+  it('gives the day of the end when it is another one', () => {
+    const { container } = render(
+      <SlotDate
+        item={{ ...slotContent, end: '2026-10-15T11:00:00-03:00' }}
+        shortFormat={false}
+      />,
+    );
+    expect(container.querySelector('time.end')?.textContent).toMatch(
+      /^Oct 15, 2026, /,
+    );
   });
 
   it('shows no times without a start and an end', () => {

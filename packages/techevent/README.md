@@ -24,7 +24,8 @@ pnpm add @plone-collective/techevent
 ## Subpath exports
 
 - `@plone-collective/techevent/types/*`: the types of the schedule, the sponsors, the presenters, the registration and the event settings.
-- `@plone-collective/techevent/helpers/*`: the date and block helpers.
+- `@plone-collective/techevent/helpers/*`: the helpers of the dates, the colors, the icons, the schedule, the sponsors and the blocks.
+- `@plone-collective/techevent/styles/tokens.css`: the CSS properties that every component shares. Load it before the other styles.
 - `@plone-collective/techevent/styles/schedule.css`: the styles of the schedule block, which both add-ons load.
 
 ## Documentation

@@ -33,7 +33,7 @@ export function SponsorLevelView(props: BlockViewProps) {
 
   return (
     <Container
-      className={`block sponsorLevelBlock ${props.className ?? ''}`.trim()}
+      className={`block sponsorLevelBlock techevent ${props.className ?? ''}`.trim()}
     >
       {!loading && (
         <Container className="level wrapper">

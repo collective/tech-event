@@ -31,7 +31,7 @@ export function LevelComparisonView(props: BlockViewProps) {
 
   return (
     <Container
-      className={`block levelComparison ${props.className ?? ''}`.trim()}
+      className={`block levelComparison techevent ${props.className ?? ''}`.trim()}
     >
       {data.title && (
         <Container className="levelComparison title">{data.title}</Container>

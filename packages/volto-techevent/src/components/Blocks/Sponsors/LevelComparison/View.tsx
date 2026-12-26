@@ -89,7 +89,10 @@ const View: React.FC<BlockViewProps> = ({ data, className, style }) => {
   const benefitsIds = benefits ? benefits.map((benefit) => benefit.id) : [];
   const displayTable = benefitsIds && benefitsIds.length > 0 && displayLevels;
   return (
-    <Container className={cx('block levelComparison', className)} style={style}>
+    <Container
+      className={cx('block levelComparison techevent', className)}
+      style={style}
+    >
       {title && (
         <Container className="levelComparison title">{title}</Container>
       )}

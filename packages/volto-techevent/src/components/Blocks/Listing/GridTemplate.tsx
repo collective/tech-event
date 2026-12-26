@@ -25,7 +25,7 @@ const GridTemplate: React.FC<GridTemplateProps> = ({
   const href = linkHref?.[0]?.['@id'] ?? '';
   return (
     <>
-      <ul className="techeventGrid">
+      <ul className="techeventGrid techevent">
         {items.map((item) => {
           const ItemTemplate = config.getComponent({
             name: 'GridListingItemTemplate',

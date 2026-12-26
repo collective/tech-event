@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter } from '../testing';
 import { PresenterView } from './PresenterView';
 import { activityGroups, presenterAda } from './fixtures';
 
@@ -18,7 +19,7 @@ beforeEach(() => {
 
 describe('PresenterView', () => {
   it('shows the name as the page heading, and each line of the description', () => {
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Ada Lovelace' }),
@@ -31,7 +32,7 @@ describe('PresenterView', () => {
   });
 
   it('shows the categories as a list of labels', () => {
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
 
     const labels = container.querySelectorAll('ul.presenter-labels > li');
     expect(Array.from(labels).map((label) => label.textContent)).toEqual([
@@ -41,7 +42,7 @@ describe('PresenterView', () => {
   });
 
   it('shows the biography and the social networks', () => {
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
 
     expect(container.querySelector('.presenterText')).toHaveTextContent(
       'She wrote the first program.',
@@ -53,7 +54,7 @@ describe('PresenterView', () => {
   });
 
   it('shows the tabs of the activities', () => {
-    render(<PresenterView />);
+    renderInRouter(<PresenterView />);
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
       'Talks',
       'Training',
@@ -67,7 +68,7 @@ describe('PresenterView', () => {
       social_links: null,
       categories: [],
     });
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
 
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
     expect(container.querySelector('.social-networks')).toBeNull();
@@ -77,7 +78,7 @@ describe('PresenterView', () => {
 
   it('renders nothing outside of the root route', () => {
     showContent(undefined);
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
     expect(container).toBeEmptyDOMElement();
   });
 });

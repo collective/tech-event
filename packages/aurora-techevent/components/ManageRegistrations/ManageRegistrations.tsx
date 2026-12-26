@@ -155,7 +155,7 @@ export const ManageRegistrations: React.FC<ManageRegistrationsProps> = ({
 
   if (errorStatus === 404) {
     return (
-      <Container className="manage-registrations">
+      <Container className="manage-registrations techevent">
         <Heading level={1}>{title}</Heading>
         <p role="alert">
           {translate('This event does not take registrations.')}
@@ -165,7 +165,7 @@ export const ManageRegistrations: React.FC<ManageRegistrationsProps> = ({
   }
   if (errorStatus === 401 || errorStatus === 403) {
     return (
-      <Container className="manage-registrations">
+      <Container className="manage-registrations techevent">
         <Heading level={1}>{title}</Heading>
         <p role="alert">
           {translate('You are not allowed to manage these registrations.')}
@@ -191,7 +191,7 @@ export const ManageRegistrations: React.FC<ManageRegistrationsProps> = ({
   );
 
   return (
-    <Container className="view-wrapper manage-registrations">
+    <Container className="view-wrapper manage-registrations techevent">
       <Link href={container}>{translate('Back')}</Link>
       <Heading level={1}>{title}</Heading>
       {data && (

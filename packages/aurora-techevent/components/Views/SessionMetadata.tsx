@@ -1,29 +1,6 @@
+import { formatSlotDate } from '@plone-collective/techevent/helpers/date';
+import { currentLanguage } from '../../helpers/i18n';
 import type { TermField, TermLike, SessionMetadataItem } from './types';
-
-/**
- * The locale of the dates and times of the programme. Volto formats them in
- * Portuguese whatever the language of the interface, and so does Aurora.
- */
-export const DATE_LOCALE = 'pt';
-
-const SHORT_DATE: Intl.DateTimeFormatOptions = {
-  year: 'numeric',
-  month: 'numeric',
-  day: 'numeric',
-};
-
-const TIME: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
-
-function formatHour(value: Date): string {
-  return value.toLocaleTimeString(DATE_LOCALE, TIME);
-}
-
-function formatDay(value: Date): string {
-  // Some engines put a narrow no-break space in the date; a plain space reads the same.
-  return new Intl.DateTimeFormat(DATE_LOCALE, SHORT_DATE)
-    .format(value)
-    .replace(' ', ' ');
-}
 
 export interface SlotDateProps {
   item: { start: string | null; end: string | null };
@@ -40,30 +17,27 @@ export interface SlotDateProps {
  * @returns The date and times, as `time` elements.
  */
 export function SlotDate({ item, shortFormat, className }: SlotDateProps) {
-  const start = item.start !== null ? new Date(item.start) : null;
-  const end = item.end !== null ? new Date(item.end) : null;
-  const isValid =
-    start !== null &&
-    end !== null &&
-    !isNaN(start.getTime()) &&
-    !isNaN(end.getTime());
+  const text = formatSlotDate(item, currentLanguage(), {
+    showDay: !shortFormat,
+  });
   const classes = ['slotDate', className].filter(Boolean).join(' ');
 
   return (
     <div className={classes}>
-      {isValid && (
+      {text && (
         <div className="wrapper">
-          {!shortFormat && (
+          {text.day && (
             <>
-              <span className="date">{formatDay(start)}</span> –{' '}
+              <span className="date">{text.day}</span> –{' '}
             </>
           )}
           <time className="start" dateTime={item.start ?? undefined}>
-            {formatHour(start)}
+            {text.start}
           </time>{' '}
           –{' '}
           <time className="end" dateTime={item.end ?? undefined}>
-            {formatHour(end)}
+            {text.endDay && `${text.endDay}, `}
+            {text.end}
           </time>
         </div>
       )}

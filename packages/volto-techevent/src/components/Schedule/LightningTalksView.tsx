@@ -26,7 +26,7 @@ const LightningTalksView: React.FC<LightningTalksViewProps> = ({ content }) => {
   return (
     <PageContainer
       id="page-document"
-      className={`view-wrapper session-view ${portal_type}`}
+      className={`view-wrapper session-view techevent ${portal_type}`}
     >
       <Container className={'wrapper'}>
         <SessionMetadata item={content} shortDate={false} showRoom />

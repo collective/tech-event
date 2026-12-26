@@ -33,7 +33,7 @@ const RegistrationVerify: React.FC = () => {
 
   const title = intl.formatMessage(messages.verifyTitle);
   return (
-    <Container id="page-registration-verify">
+    <Container id="page-registration-verify" className="techevent">
       <Helmet title={title} />
       <h1 className="documentFirstHeading">{title}</h1>
       {!token && (

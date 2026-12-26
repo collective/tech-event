@@ -70,8 +70,3 @@ export const slotCategoryIcons: Record<string, string> = Object.fromEntries(
 export function getSlotIcon(slot: IconSlot): string {
   return svgOf(slotIconKey(slot));
 }
-
-/** The SVG of an icon key of the core package, such as `clock`. */
-export function iconSvg(key: string): string {
-  return svgOf(key);
-}

@@ -3,7 +3,8 @@ import SessionTrack from './SessionTrack';
 import { eventStore } from './fixtures';
 import { renderInVolto } from '../../testing/render';
 
-const VAR = '--vocabulary-background-color';
+const VAR = '--techevent-track-color';
+const TEXT = '--techevent-on-track-color';
 
 describe('SessionTrack', () => {
   it('shows each track with its vocabulary color', () => {
@@ -15,10 +16,11 @@ describe('SessionTrack', () => {
     );
     const track = container.querySelector<HTMLElement>('.sessionTrack');
     expect(track?.style.getPropertyValue(VAR)).toBe('#0000ff');
+    expect(track?.style.getPropertyValue(TEXT)).toBe('#ffffff');
     expect(container.querySelector('.track.web')?.textContent).toBe('Web');
   });
 
-  it('falls back to "unset" for a track without a color', () => {
+  it('leaves the property out for a track without a color', () => {
     const { container } = renderInVolto(
       <SessionTrack
         item={{ session_track: [{ token: 'mobile', title: 'Mobile' }] }}
@@ -26,7 +28,7 @@ describe('SessionTrack', () => {
       eventStore,
     );
     const track = container.querySelector<HTMLElement>('.sessionTrack');
-    expect(track?.style.getPropertyValue(VAR)).toBe('unset');
+    expect(track?.style.getPropertyValue(VAR)).toBe('');
   });
 
   it('renders nothing when the session has no tracks', () => {

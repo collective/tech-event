@@ -6,15 +6,17 @@ import {
   getEventSettingsBehavior,
   type WithComponents,
 } from '@plone-collective/techevent/helpers/eventSettings';
-import type { EventSettings } from '@plone-collective/techevent/types/eventSettings';
+import {
+  readableText,
+  vocabularyColors,
+  type VocabularyName,
+} from '@plone-collective/techevent/helpers/colors';
 import type {
   Content,
   ImageScales,
 } from '@plone-collective/techevent/types/common';
+import { useEventRootRequest } from '../../hooks/useEventRoot';
 import type { ImageItem } from './types';
-
-/** The vocabularies of the event settings that the views color their terms with. */
-export type VocabularyName = 'audience' | 'levels' | 'tracks';
 
 /**
  * The content at the current path, as the root route loader of the app gives
@@ -30,68 +32,27 @@ export function useViewContent<T = Content>(): T | undefined {
 }
 
 /**
- * The color of each term of a vocabulary of the event settings, by its id.
- *
- * @param content - The content item, with the event settings it inherits.
- * @param vocabulary - The vocabulary: `audience`, `levels` or `tracks`.
- * @returns The colors, keyed by the term id. Empty without event settings.
- */
-export function vocabularyColors(
-  content: WithComponents | null | undefined,
-  vocabulary: VocabularyName,
-): Record<string, string> {
-  const settings: Partial<EventSettings> | undefined =
-    getEventSettingsBehavior(content)?.data;
-  const entries = settings?.[vocabulary] ?? [];
-  return entries.reduce<Record<string, string>>((colors, entry) => {
-    colors[entry.id] = entry.color;
-    return colors;
-  }, {});
-}
-
-/**
- * The colors of a vocabulary, from the event settings of the current content.
+ * The colors of a vocabulary, from the event settings that the current content
+ * inherits. Aurora may serve a page without them: the server is then asked,
+ * once for all the terms of the page.
  *
  * @param vocabulary - The vocabulary: `audience`, `levels` or `tracks`.
- * @returns The colors, keyed by the term id.
+ * @param isNeeded - Whether there is a term to color. Without one, the server
+ *   isn't asked.
+ * @returns The colors, keyed by the term id. Empty while they are asked for.
  */
 export function useVocabularyColors(
   vocabulary: VocabularyName,
+  isNeeded = true,
 ): Record<string, string> {
   const content = useViewContent<WithComponents & Content>();
+  const isCarried = Boolean(getEventSettingsBehavior(content));
+  const { colors } = useEventRootRequest(isNeeded && !isCarried);
   return useMemo(
-    () => vocabularyColors(content, vocabulary),
-    [content, vocabulary],
+    () =>
+      isCarried ? vocabularyColors(content, vocabulary) : colors[vocabulary],
+    [content, colors, isCarried, vocabulary],
   );
-}
-
-/**
- * The text colour that reads on a background: black or white, whichever has
- * the higher contrast (WCAG relative luminance). Only `#rgb` and `#rrggbb`
- * colors are measured; for any other value the text keeps its own color.
- *
- * @param background - The background color, such as `#0000ff`.
- * @returns `#000000` or `#ffffff`, or undefined when the color is not hex.
- */
-export function readableText(background: string): string | undefined {
-  const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(background.trim());
-  if (!match) return undefined;
-  const hex =
-    match[1].length === 3
-      ? match[1]
-          .split('')
-          .map((c) => c + c)
-          .join('')
-      : match[1];
-  const [r, g, b] = [0, 2, 4].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  // Contrast against white is (1.05) / (L + 0.05); against black, (L + 0.05) / 0.05
-  return 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.05
-    ? '#ffffff'
-    : '#000000';
 }
 
 /**

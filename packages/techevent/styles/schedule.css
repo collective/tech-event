@@ -2,38 +2,52 @@
  * The schedule block, for the Volto and the Aurora add-ons. Both render the
  * same elements and classes, so this file is the only place for its styles.
  *
- * A theme changes the block with the `--techevent-schedule-*` properties, on
- * `:root` or on any element around it. The colours of the page come from the
- * theme: `--theme-color` and `--theme-foreground-color` in Volto,
- * `--background` and `--foreground` in Aurora. So dark modes work too.
+ * A theme changes the block with the `--techevent-*` properties, on `:root` or
+ * on any element around it. `tokens.css` has the ones that every component
+ * shares, and the colours of the page, so dark modes work too.
  */
 .techeventSchedule {
-  --schedule-surface: var(
-    --techevent-schedule-surface-color,
-    var(--theme-color, var(--background, #fff))
+  /*
+   * The old names of the shared properties. They work here, and nowhere else,
+   * until the next release. The class `techevent` is on the same element, so
+   * the colours that derive from these follow them.
+   */
+  --te-surface: var(
+    --techevent-color-surface,
+    var(
+      --techevent-schedule-surface-color,
+      var(--theme-color, var(--background, #fff))
+    )
   );
-  --schedule-ink: var(
-    --techevent-schedule-text-color,
-    var(--theme-foreground-color, var(--foreground, #16191a))
+  --te-ink: var(
+    --techevent-color-text,
+    var(
+      --techevent-schedule-text-color,
+      var(--theme-foreground-color, var(--foreground, #16191a))
+    )
   );
-  --schedule-primary: var(--techevent-schedule-color, rgb(1, 106, 173));
-  --schedule-on-primary: var(--techevent-schedule-reverse-color, #fff);
-  --schedule-soft-ink: color-mix(
-    in srgb,
-    var(--schedule-ink) 78%,
-    var(--schedule-surface)
+  --te-primary: var(
+    --techevent-color-primary,
+    var(--techevent-schedule-color, rgb(1, 106, 173))
   );
-  --schedule-line: color-mix(
-    in srgb,
-    var(--schedule-ink) 16%,
-    var(--schedule-surface)
+  --te-on-primary: var(
+    --techevent-color-on-primary,
+    var(--techevent-schedule-reverse-color, #fff)
   );
-  --schedule-quiet: color-mix(
-    in srgb,
-    var(--schedule-ink) 6%,
-    var(--schedule-surface)
+  --te-font-size: var(
+    --techevent-font-size,
+    var(--techevent-schedule-font-size, 16px)
   );
-  --schedule-radius: var(--techevent-schedule-radius, 6px);
+  --te-radius: var(--techevent-radius, var(--techevent-schedule-radius, 6px));
+
+  --schedule-surface: var(--te-surface);
+  --schedule-ink: var(--te-ink);
+  --schedule-primary: var(--te-primary);
+  --schedule-on-primary: var(--te-on-primary);
+  --schedule-soft-ink: var(--te-soft-ink);
+  --schedule-line: var(--te-line);
+  --schedule-quiet: var(--te-quiet);
+  --schedule-radius: var(--te-radius);
   --schedule-column-gap: var(--techevent-schedule-column-gap, 8px);
   --schedule-times-width: var(--techevent-schedule-times-width, 56px);
   --schedule-room-min-width: var(--techevent-schedule-room-min-width, 200px);
@@ -42,7 +56,7 @@
 
   color: var(--schedule-ink);
   container: techevent-schedule / inline-size;
-  font-size: var(--techevent-schedule-font-size, 16px);
+  font-size: var(--te-font-size);
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
   text-align: start;
@@ -231,7 +245,7 @@
 
 .techeventSchedule .scheduleTile {
   --schedule-tile-color: var(
-    --schedule-track-color,
+    --techevent-track-color,
     color-mix(in srgb, var(--schedule-ink) 60%, var(--schedule-surface))
   );
 
@@ -246,7 +260,7 @@
   border-radius: var(--schedule-radius);
   background: color-mix(
     in srgb,
-    var(--schedule-tile-color) 13%,
+    var(--schedule-tile-color) var(--te-tint),
     var(--schedule-surface)
   );
   gap: 4px;
@@ -349,14 +363,13 @@
 
 .techeventSchedule .scheduleTile-icon svg {
   display: block;
-  width: 22px !important;
-  height: 22px !important;
-  fill: currentColor;
+  width: 22px;
+  height: 22px;
 }
 
 .techeventSchedule .scheduleTile-details .scheduleTile-icon svg {
-  width: 16px !important;
-  height: 16px !important;
+  width: 16px;
+  height: 16px;
 }
 
 /* The column says the room; a list, a wide slot and a screen reader need it */

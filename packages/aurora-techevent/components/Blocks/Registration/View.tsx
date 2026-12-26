@@ -117,7 +117,9 @@ export const RegistrationBlockView: React.FC<BlockViewProps> = (props) => {
   const content = body();
   if (!content && !title) return null;
   return (
-    <Container className={`block registration ${props.className ?? ''}`.trim()}>
+    <Container
+      className={`block registration techevent ${props.className ?? ''}`.trim()}
+    >
       {title && <Heading level={2}>{title}</Heading>}
       {content}
     </Container>
