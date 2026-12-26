@@ -1,19 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { imageSource, termStyle } from './content';
+import { imageSource } from './content';
 import type { ImageItem } from './types';
-
-describe('termStyle', () => {
-  it('paints a term with its color', () => {
-    expect(termStyle('#0000ff')).toEqual({
-      backgroundColor: '#0000ff',
-      color: '#ffffff',
-    });
-  });
-
-  it('gives no style to a term without a color', () => {
-    expect(termStyle(undefined)).toBeUndefined();
-  });
-});
 
 describe('imageSource', () => {
   it('takes the preview scale of an image of a catalog brain', () => {

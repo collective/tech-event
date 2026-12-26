@@ -77,16 +77,18 @@ The Aurora add-on reads the same ones.
 | `--techevent-color-on-primary` | `#fff` | Text on the primary color |
 | `--techevent-color-surface` | The background of the page | Background |
 | `--techevent-color-text` | The text color of the page | Text |
-| `--techevent-color-text-soft` | The text at 78% on the background | Dates, rooms and captions |
+| `--techevent-color-text-soft` | The text at 78% on the background | The type of a session, and captions |
 | `--techevent-color-line` | The text at 16% on the background | Borders, and labels without a color |
 | `--techevent-color-quiet` | The text at 6% on the background | Session cards, breaks and roles |
 | `--techevent-font-size` | `16px` | The text size that the others derive from |
 | `--techevent-radius` | `6px` | Corners |
 | `--techevent-space` | `8px` | Gaps, which are multiples of it |
-| `--techevent-tint` | `13%` | How much of the color of its track a slot takes |
+| `--techevent-tint` | `13%` | How much of the color of its track a slot, a session card and the header of a session take |
+| `--techevent-session-card-min-width` | `300px` | The width from which one more card fits in a row of the **Grid** variation. Volto Light Theme sets the columns itself |
 
 The colors of the tracks, the levels and the audience come from the event settings.
-The add-on writes black or white on them, whichever reads better.
+A session shows the color of its track in a small square and as a light tint, and the colors of its levels and audience in a dot.
+The text is never on the color itself, so any color works.
 
 Volto loads the add-ons before the theme.
 A rule of your theme with the same specificity as one of the add-on wins.

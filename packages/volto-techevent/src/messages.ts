@@ -113,6 +113,22 @@ const messages = defineMessages({
     id: 'Presentations',
     defaultMessage: 'Presentations',
   },
+  presenter: {
+    id: 'Presenter',
+    defaultMessage: 'Presenter',
+  },
+  presenters: {
+    id: 'Presenters',
+    defaultMessage: 'Presenters',
+  },
+  audience: {
+    id: 'Audience',
+    defaultMessage: 'Audience',
+  },
+  level: {
+    id: 'Level',
+    defaultMessage: 'Level',
+  },
 });
 
 export default messages;

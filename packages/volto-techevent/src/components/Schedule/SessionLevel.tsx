@@ -1,35 +1,37 @@
 import React from 'react';
+import { useIntl } from 'react-intl';
+import {
+  termList,
+  type TermValues,
+} from '@plone-collective/techevent/helpers/sessions';
 import { useVocabularyColors } from '@plone-collective/volto-techevent/hooks/useVocabularyColors';
-import type { TermLike } from './fields';
-import Icon from '@plone/volto/components/theme/Icon/Icon';
-import levelSVG from '@plone/volto/icons/vertical.svg';
+import messages from '@plone-collective/volto-techevent/messages';
 import SessionPill from './SessionPill';
 
 interface SessionLevelProps {
-  item: { session_level?: TermLike[] | null };
+  item: { session_level?: TermValues };
 }
 
+/** The levels of a session, as a list of labels. */
 const SessionLevel: React.FC<SessionLevelProps> = ({ item }) => {
-  const session_level =
-    item.session_level?.length > 0 ? item.session_level : null;
+  const intl = useIntl();
   const colors = useVocabularyColors('levels');
+  const terms = termList(item.session_level);
+  if (terms.length === 0) return null;
   return (
-    session_level && (
-      <div className="sessionLevels">
-        <Icon name={levelSVG} className={'categoryIcon'} />
-        {session_level.map((item, i) => {
-          const { token } = item;
-          return (
-            <SessionPill
-              key={i}
-              term={item}
-              className={'sessionLevel'}
-              color={colors[token ?? '']}
-            />
-          );
-        })}
-      </div>
-    )
+    <ul
+      className="sessionLevels"
+      aria-label={intl.formatMessage(messages.level)}
+    >
+      {terms.map((term) => (
+        <SessionPill
+          key={term.token}
+          term={term}
+          className="sessionLevel"
+          color={colors[term.token]}
+        />
+      ))}
+    </ul>
   );
 };
 

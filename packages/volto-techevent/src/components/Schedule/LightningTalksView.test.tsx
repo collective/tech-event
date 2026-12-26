@@ -10,10 +10,10 @@ describe('LightningTalksView', () => {
       eventStore,
     );
     const titles = Array.from(
-      container.querySelectorAll('.talksList .sessionTitle .title'),
+      container.querySelectorAll('ol.talksList > li.talk > h3.sessionTitle'),
     ).map((el) => el.textContent);
     const presenters = Array.from(
-      container.querySelectorAll('.talksList .presenters span'),
+      container.querySelectorAll('.talksList .presenters'),
     ).map((el) => el.textContent);
     expect(titles).toEqual(['Fast forms', 'Fast search']);
     expect(presenters).toEqual(['Ada Lovelace', 'Grace Hopper']);

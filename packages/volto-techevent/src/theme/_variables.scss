@@ -184,23 +184,6 @@ $spacing-xlarge: 80px !default;
   }
 }
 
-// Pill
-@mixin pillText() {
-  display: inline;
-  @include add(size, xs);
-  @include add(weight, light);
-  @include add(height, s);
-}
-
-@mixin pill() {
-  @include pillText();
-  padding: $spacing-2xsmall $spacing-xsmall;
-  border-radius: $spacing-2xsmall;
-  margin-left: $spacing-xsmall;
-  background-color: var(--techevent-track-color, var(--te-line));
-  color: var(--techevent-on-track-color, var(--te-ink));
-}
-
 @mixin description() {
   @include add(size, m);
   @include add(height, m);

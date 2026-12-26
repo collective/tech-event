@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderInRouter } from '../testing';
+import { renderInRouter, trackColor } from '../testing';
 import { SessionAudience, SessionLevel, SessionTracks } from './SessionTerms';
 import { withEventSettings } from './fixtures';
 
@@ -18,7 +18,7 @@ beforeEach(() => {
 });
 
 describe('SessionTracks', () => {
-  it('shows each track, painted with its color of the event settings', () => {
+  it('shows each track with its color of the event settings', () => {
     renderInRouter(
       <SessionTracks terms={[{ token: 'plone', title: 'Plone' }]} />,
     );
@@ -26,9 +26,7 @@ describe('SessionTracks', () => {
     expect(screen.getByText('Plone').closest('.sessionTrack')).toHaveClass(
       'sessionTrack',
     );
-    expect(screen.getByText('Plone')).toHaveStyle({
-      backgroundColor: '#0000ff',
-    });
+    expect(trackColor('Plone')).toBe('#0000ff');
   });
 
   it('leaves out a term without a token', () => {
@@ -60,9 +58,7 @@ describe('SessionAudience and SessionLevel', () => {
     expect(container.querySelector('ul.sessionLevels')).toHaveTextContent(
       'Beginner',
     );
-    expect(screen.getByText('Beginner')).toHaveStyle({
-      backgroundColor: '#00ff00',
-    });
+    expect(trackColor('Beginner')).toBe('#00ff00');
   });
 
   it('gives no color to a term that has none in the event settings', () => {

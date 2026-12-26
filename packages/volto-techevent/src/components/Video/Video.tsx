@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container } from '@plone/components';
 import { Embed } from 'semantic-ui-react';
+import { youtubeId } from '@plone-collective/techevent/helpers/sessions';
 
 interface VideoProps {
   url: string;
@@ -15,9 +16,8 @@ interface VideoProps {
 const Video: React.FC<VideoProps> = ({ url }) => {
   // Only support YouTube links for now
   const videoSource = 'youtube';
-  const videoId = url.match(/.be\//)
-    ? url.match(/^.*\.be\/(.*)/)[1]
-    : url.match(/^.*\?v=(.*)$/)[1];
+  const videoId = youtubeId(url);
+  if (!videoId) return null;
   return (
     <Container className="video embed">
       <Embed

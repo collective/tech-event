@@ -48,6 +48,7 @@ export function PresenterActivities({ activities }: PresenterActivitiesProps) {
                     showAudience
                     showLevel
                     shortDate={false}
+                    headingLevel={2}
                   />
                 </li>
               ))}

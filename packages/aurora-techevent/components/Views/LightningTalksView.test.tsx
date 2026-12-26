@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter } from '../testing';
 import { LightningTalksView } from './LightningTalksView';
 import { slotContent } from './fixtures';
 
@@ -35,7 +36,7 @@ beforeEach(() => {
 
 describe('LightningTalksView', () => {
   it('shows the title as the page heading, and the talks with their presenters', () => {
-    const { container } = render(<LightningTalksView />);
+    const { container } = renderInRouter(<LightningTalksView />);
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Lightning talks' }),
@@ -46,7 +47,7 @@ describe('LightningTalksView', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Presentations' }),
     ).toBeInTheDocument();
-    const talks = container.querySelectorAll('ul.talksList > li');
+    const talks = container.querySelectorAll('ol.talksList > li');
     expect(talks).toHaveLength(2);
     expect(talks[0]).toHaveTextContent('Plone in five minutes');
     expect(talks[0]).toHaveTextContent('Ada Lovelace');
@@ -55,7 +56,7 @@ describe('LightningTalksView', () => {
 
   it('leaves out the presentations, the video and the materials when there are none', () => {
     showContent({ ...lightningTalks, talks: [] });
-    render(<LightningTalksView />);
+    renderInRouter(<LightningTalksView />);
 
     expect(
       screen.queryByRole('heading', { name: 'Presentations' }),
@@ -73,7 +74,7 @@ describe('LightningTalksView', () => {
       ...lightningTalks,
       session_video: 'https://youtu.be/abc123',
     });
-    const { container } = render(<LightningTalksView />);
+    const { container } = renderInRouter(<LightningTalksView />);
 
     expect(
       screen.getByRole('heading', { level: 2, name: 'Video' }),
@@ -86,7 +87,7 @@ describe('LightningTalksView', () => {
 
   it('renders nothing outside of the root route', () => {
     showContent(undefined);
-    const { container } = render(<LightningTalksView />);
+    const { container } = renderInRouter(<LightningTalksView />);
     expect(container).toBeEmptyDOMElement();
   });
 });

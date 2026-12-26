@@ -13,9 +13,9 @@ describe('SessionAudience', () => {
     );
     const pill = container.querySelector<HTMLElement>('.sessionAudience');
     expect(pill?.style.getPropertyValue(VAR)).toBe('#ff0000');
-    expect(container.querySelector('.audience.developers')?.textContent).toBe(
-      'Developers',
-    );
+    expect(
+      container.querySelector('.sessionAudience.developers')?.textContent,
+    ).toBe('Developers');
     expect(
       container.querySelectorAll('.sessionAudiences .sessionAudience'),
     ).toHaveLength(1);

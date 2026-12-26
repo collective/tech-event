@@ -1,0 +1,546 @@
+/*
+ * The sessions and the slots of the schedule, for the Volto and the Aurora
+ * add-ons: the card of the listings and of the presenter page, and the pages.
+ * Both add-ons render the same elements and classes.
+ *
+ * The rules of a card have two classes or more, as a theme styles the headings,
+ * the links and the paragraphs of its blocks. `!important` is mostly for the
+ * links: the utility classes of Plone Aurora are in a later layer.
+ */
+
+/* The card, in the color of its track */
+.techevent.sessionTile {
+  /*
+   * The old name goes away in the next release. Volto Light Theme has a color
+   * for the cards on a block, so a card without a track takes it.
+   */
+  --te-quiet: var(
+    --techevent-color-quiet,
+    var(
+      --techevent-sessionTile-background-color,
+      var(
+        --theme-high-contrast-color,
+        color-mix(in srgb, var(--te-ink) 6%, var(--te-surface))
+      )
+    )
+  );
+
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--te-line);
+  border-radius: var(--te-radius);
+  background: var(--te-quiet);
+  gap: 14px;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.techevent.sessionTile.has-track {
+  border-color: color-mix(
+    in srgb,
+    var(--techevent-track-color) 34%,
+    var(--te-surface)
+  );
+  background: color-mix(
+    in srgb,
+    var(--techevent-track-color) var(--te-tint),
+    var(--te-surface)
+  );
+}
+
+/* A keynote stands out, as in the schedule, whatever its track */
+.techevent.sessionTile.Keynote {
+  border-color: var(--te-primary);
+  background: var(--te-primary);
+  color: var(--te-on-primary);
+}
+
+.techevent.sessionTile :is(h2, h3, h4, h5, h6).sessionTitle {
+  margin: 0;
+  color: inherit;
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.techevent.sessionTile .sessionTitle a.title {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  color: inherit !important;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-decoration: none !important;
+}
+
+.techevent.sessionTile .sessionTitle a.title:hover {
+  text-decoration: underline !important;
+}
+
+.techevent.sessionTile p.sessionDescription {
+  margin: 0;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.techevent.sessionTile a:focus-visible {
+  outline-color: currentColor;
+}
+
+/* The last of the card, so the names line up in a row of cards */
+.techevent.sessionTile p.presenters {
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  margin: auto 0 0;
+}
+
+/* The track and the type */
+.techevent .sessionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.875em;
+  gap: 4px 14px;
+  line-height: 20px;
+}
+
+.techevent.sessionTile .sessionHead .sessionType:not(:first-child) {
+  margin-inline-start: auto;
+}
+
+.sessionTrack,
+.sessionAudience,
+.sessionLevel {
+  /* Its own color, and not the one of the card around it */
+  --techevent-track-color: initial;
+}
+
+.sessionTrack {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  gap: 7px;
+}
+
+.sessionTrack::before {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--techevent-track-color, currentColor);
+  content: '';
+}
+
+.sessionType {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.techevent.sessionTile:not(.Keynote) .sessionType {
+  color: var(--te-soft-ink);
+}
+
+.sessionType svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* The date, the room and the language */
+.techevent ul.sessionInfo {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  /* The old name goes away in the next release */
+  color: var(--techevent-slotInfo-color, inherit);
+  font-size: 0.9375em;
+  gap: 4px 14px;
+  line-height: 22px;
+  list-style: none;
+}
+
+.techevent ul.sessionInfo > li.sessionInfoItem {
+  display: inline-flex;
+  align-items: flex-start;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  gap: 7px;
+  line-height: inherit;
+}
+
+/* Volto Light Theme styles a `.title` in a listing, with an important margin */
+.techevent .sessionInfo > .sessionInfoItem:is(.slotDate, .slotRoom, .sessionLanguage)
+  > span {
+  display: inline;
+  margin: 0 !important;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.techevent .sessionInfo svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 2px 0;
+}
+
+/* The room and the language go below the date, whatever the width */
+.techevent.sessionTile .sessionInfo .slotDate {
+  flex-basis: 100%;
+}
+
+/* The audience and the level: the color is only in the dot and the border */
+.techevent .sessionTerms,
+.techevent .sessionTerms ul {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  gap: 8px;
+  list-style: none;
+}
+
+.techevent .sessionTerms li {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--techevent-track-color, var(--te-ink)) 45%,
+      var(--te-surface)
+    );
+  border-radius: var(--te-radius);
+  margin: 0;
+  background: var(--te-surface);
+  color: var(--te-ink);
+  font-size: 0.875em;
+  gap: 7px;
+  line-height: 18px;
+}
+
+.techevent .sessionTerms li::before {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--techevent-track-color, var(--te-soft-ink));
+  content: '';
+}
+
+/* The presenters, in a sentence */
+.techevent p.presenters {
+  margin: 0;
+  color: inherit;
+  font-size: 0.9375em;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.techevent p.presenters a.presenter {
+  display: inline;
+  color: inherit !important;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+/* The cards of a listing. The grid is of the theme, or of the add-on */
+.card-container.session,
+.card-container.session > .item {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+}
+
+/* The pages: one layout for the sessions, the slots and the lightning talks */
+.session-view,
+.slot-view {
+  margin-top: 40px;
+}
+
+.session-view > .wrapper,
+.slot-view > .wrapper {
+  /* The page has no margin of its own in Plone Aurora and Volto Light Theme */
+  --session-gutter: 16px;
+
+  display: flex;
+  width: min(
+    100% - 2 * var(--session-gutter),
+    var(--default-container-width, 1040px)
+  );
+  box-sizing: border-box;
+  flex-direction: column;
+  margin-right: auto;
+  margin-left: auto;
+  gap: 40px;
+}
+
+.techevent .sessionHeader {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: var(--te-radius);
+  background: var(--te-quiet);
+  color: var(--te-ink);
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+
+.techevent .sessionHeader.has-track {
+  background: color-mix(
+    in srgb,
+    var(--techevent-track-color) var(--te-tint),
+    var(--te-surface)
+  );
+}
+
+.techevent .sessionHeader .sessionHead {
+  font-size: 0.9375em;
+  gap: 4px 18px;
+}
+
+.techevent .sessionHeader .sessionType svg {
+  width: 18px;
+  height: 18px;
+}
+
+.techevent .sessionHeader h1.sessionTitle {
+  max-width: 20em;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.techevent .sessionHeader p.sessionDescription {
+  max-width: 40em;
+  margin: 0;
+  color: inherit;
+  font-size: 1.1875em;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.techevent .sessionHeader ul.sessionInfo {
+  font-size: 1em;
+  gap: 8px 20px;
+}
+
+/* The container of plain Volto has one */
+.ui.container:is(.session-view, .slot-view) > .wrapper {
+  --session-gutter: 0px;
+}
+
+/* The presenters go beside the text while both fit, and below it if not */
+.sessionWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px 48px;
+}
+
+.sessionWrapper > .sessionData {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 412px;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sessionWrapper > .sessionPresenters {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 300px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.techevent :is(.sessionSection, .sessionPresenters) > h2 {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  color: inherit;
+  font-size: 1.625em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.techevent .sessionPresenters > h2 {
+  font-size: 1.25em;
+}
+
+.techevent .sessionSection > h2 {
+  margin-bottom: 12px;
+}
+
+/* The text of the editor. A theme may have reset its lists and its links */
+.techevent .sessionText {
+  max-width: 75ch;
+  font-size: 1.0625em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.techevent .sessionText :is(p, ul, ol) {
+  margin: 0 0 12px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.techevent .sessionText > :last-child {
+  margin-bottom: 0;
+}
+
+.techevent .sessionText :is(ul, ol) {
+  padding-inline-start: 22px;
+}
+
+.techevent .sessionText ul {
+  list-style: disc;
+}
+
+.techevent .sessionText ol {
+  list-style: decimal;
+}
+
+.techevent .sessionText li {
+  display: list-item;
+  margin: 4px 0;
+}
+
+.techevent .sessionText a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* The video */
+.sessionVideo .video {
+  width: 100%;
+  border-radius: var(--te-radius);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.sessionVideo .video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* The materials */
+.techevent ul.session-materials-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  gap: 8px;
+  list-style: none;
+}
+
+.techevent li.session-material-item {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--te-line);
+  border-radius: var(--te-radius);
+  margin: 0;
+  gap: 14px;
+  line-height: 1.5;
+}
+
+.techevent li.session-material-item:hover {
+  border-color: currentColor;
+}
+
+.session-material-item svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.techevent .session-material-item a {
+  min-width: 0;
+  flex: 1;
+  color: inherit !important;
+  overflow-wrap: anywhere;
+  text-decoration: none !important;
+}
+
+/* The whole row opens the material */
+.session-material-item a::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+}
+
+/* The lightning talks: a number, the title and who gives it */
+.techevent ol.talksList {
+  padding: 0;
+  margin: 0;
+  counter-reset: talk;
+  list-style: none;
+}
+
+.techevent .talksList > li.talk {
+  display: grid;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--te-line);
+  margin: 0;
+  counter-increment: talk;
+  gap: 2px 16px;
+  grid-template-columns: minmax(30px, max-content) minmax(0, 1fr);
+}
+
+.talksList > li.talk::before {
+  color: var(--te-soft-ink);
+  content: counter(talk);
+  font-size: 1.1875em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  grid-row: 1 / span 2;
+  line-height: 1.4;
+}
+
+.techevent .talk h3.sessionTitle {
+  margin: 0;
+  color: inherit;
+  font-size: 1.1875em;
+  font-weight: 700;
+  grid-column: 2;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.techevent .talk p.presenters {
+  color: var(--te-soft-ink);
+  grid-column: 2;
+  line-height: 1.5;
+}

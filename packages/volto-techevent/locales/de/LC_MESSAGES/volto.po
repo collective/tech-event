@@ -46,6 +46,11 @@ msgstr ""
 msgid "Attendees"
 msgstr ""
 
+#. Default: "Audience"
+#: messages
+msgid "Audience"
+msgstr "Zielgruppe"
+
 #. Default: "Back"
 #: components/Registration/messages
 msgid "Back"
@@ -134,7 +139,7 @@ msgstr ""
 #. Default: "Details"
 #: messages
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 #. Default: "Display CTA?"
 #: messages
@@ -196,6 +201,11 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#. Default: "Level"
+#: messages
+msgid "Level"
+msgstr "Niveau"
+
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
@@ -219,7 +229,7 @@ msgstr ""
 #. Default: "Materials"
 #: messages
 msgid "Materials"
-msgstr ""
+msgstr "Materialien"
 
 #. Default: "Name"
 #: components/Registration/messages
@@ -259,7 +269,17 @@ msgstr ""
 #. Default: "Presentations"
 #: messages
 msgid "Presentations"
-msgstr ""
+msgstr "Vorträge"
+
+#. Default: "Presenter"
+#: messages
+msgid "Presenter"
+msgstr "Vortragende Person"
+
+#. Default: "Presenters"
+#: messages
+msgid "Presenters"
+msgstr "Vortragende"
 
 #. Default: "Register"
 #: components/Registration/messages
@@ -304,7 +324,7 @@ msgstr ""
 #. Default: "Requirements"
 #: messages
 msgid "Requirements"
-msgstr ""
+msgstr "Voraussetzungen"
 
 #. Default: "Revert"
 #: components/Registration/messages
@@ -405,7 +425,7 @@ msgstr ""
 #. Default: "Video"
 #: messages
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #. Default: "Yes, cancel it"
 #: components/Registration/messages

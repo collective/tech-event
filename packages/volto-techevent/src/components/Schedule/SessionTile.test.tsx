@@ -21,12 +21,12 @@ describe('SessionTile', () => {
       'Room A',
     );
     expect(
-      container.querySelector('.sessionAudience .audience')?.textContent,
+      container.querySelector('.sessionAudience.developers')?.textContent,
     ).toBe('Developers');
-    expect(
-      container.querySelector('.sessionLevel .audience')?.textContent,
-    ).toBe('Beginner');
-    expect(container.querySelector('.sessionTrack .track')?.textContent).toBe(
+    expect(container.querySelector('.sessionLevel.beginner')?.textContent).toBe(
+      'Beginner',
+    );
+    expect(container.querySelector('.sessionTrack.web')?.textContent).toBe(
       'Web',
     );
     expect(
@@ -51,8 +51,34 @@ describe('SessionTile', () => {
     expect(container.querySelector('.sessionAudiences')).toBeNull();
     expect(container.querySelector('.sessionLevels')).toBeNull();
     expect(container.querySelector('.slotRoom')).toBeNull();
-    expect(container.querySelector('.sessionTrack .track')?.textContent).toBe(
+    expect(container.querySelector('.sessionTrack.web')?.textContent).toBe(
       'Web',
     );
+  });
+
+  it('takes the color of its track, and none without one', () => {
+    const cardOf = (item: typeof brainSession) =>
+      renderInVolto(
+        <SessionTile item={item} />,
+        eventStore,
+      ).container.querySelector<HTMLElement>('.sessionTile');
+    const withTrack = cardOf(brainSession);
+    expect(withTrack?.classList.contains('has-track')).toBe(true);
+    expect(withTrack?.style.getPropertyValue('--techevent-track-color')).toBe(
+      '#0000ff',
+    );
+    const without = cardOf({ ...brainSession, session_track: [] });
+    expect(without?.classList.contains('has-track')).toBe(false);
+    expect(without?.getAttribute('style')).toBeNull();
+  });
+
+  it('has the heading level that the page needs', () => {
+    const { getByRole } = renderInVolto(
+      <SessionTile item={brainSession} headingLevel={4} />,
+      eventStore,
+    );
+    expect(
+      getByRole('heading', { level: 4, name: 'Building with Volto' }),
+    ).toBeTruthy();
   });
 });

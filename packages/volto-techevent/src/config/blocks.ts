@@ -115,6 +115,11 @@ export default function install(config: ConfigType) {
   config.registerComponent({
     name: 'GridListingItemTemplate',
     component: SessionGridItem,
+    dependencies: 'OpenSpace',
+  });
+  config.registerComponent({
+    name: 'GridListingItemTemplate',
+    component: SessionGridItem,
     dependencies: 'Talk',
   });
   config.registerComponent({

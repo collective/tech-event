@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useRouteLoaderData } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { trackColor } from '../testing';
 import { useEventRoot } from '../../hooks/useEventRoot';
 import { SessionAudience, SessionLevel, SessionTracks } from './SessionTerms';
 import { withEventSettings } from './fixtures';
@@ -61,22 +62,10 @@ afterEach(() => {
 describe('useVocabularyColors', () => {
   it('asks the server for the colors that the page does not carry', async () => {
     renderPage({ '@id': '/schedule' });
-    await waitFor(() =>
-      expect(screen.getByText('Plone')).toHaveStyle({
-        backgroundColor: '#0000ff',
-        color: '#ffffff',
-      }),
-    );
-    expect(screen.getByText('Community')).toHaveStyle({
-      backgroundColor: '#f7921e',
-      color: '#000000',
-    });
-    expect(screen.getByText('Developers')).toHaveStyle({
-      backgroundColor: '#ff0000',
-    });
-    expect(screen.getByText('Beginner')).toHaveStyle({
-      backgroundColor: '#00ff00',
-    });
+    await waitFor(() => expect(trackColor('Plone')).toBe('#0000ff'));
+    expect(trackColor('Community')).toBe('#f7921e');
+    expect(trackColor('Developers')).toBe('#ff0000');
+    expect(trackColor('Beginner')).toBe('#00ff00');
   });
 
   it('asks once for every component of the page', async () => {
@@ -94,19 +83,13 @@ describe('useVocabularyColors', () => {
       <SessionTracks key={token} terms={[{ token, title: token }]} />
     );
     const { rerender } = renderPage({ '@id': '/schedule' }, day('plone'));
-    await waitFor(() =>
-      expect(screen.getByText('plone')).toHaveStyle({
-        backgroundColor: '#0000ff',
-      }),
-    );
+    await waitFor(() => expect(trackColor('plone')).toBe('#0000ff'));
     rerender(
       <MemoryRouter initialEntries={['/schedule']}>
         {day('community')}
       </MemoryRouter>,
     );
-    expect(screen.getByText('community')).toHaveStyle({
-      backgroundColor: '#f7921e',
-    });
+    expect(trackColor('community')).toBe('#f7921e');
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -115,9 +98,7 @@ describe('useVocabularyColors', () => {
       withEventSettings,
       <SessionTracks terms={[{ token: 'plone', title: 'Plone' }]} />,
     );
-    expect(screen.getByText('Plone')).toHaveStyle({
-      backgroundColor: '#0000ff',
-    });
+    expect(trackColor('Plone')).toBe('#0000ff');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

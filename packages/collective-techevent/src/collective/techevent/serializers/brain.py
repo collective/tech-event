@@ -1,5 +1,6 @@
 """Serializers for catalog brains."""
 
+from Acquisition import aq_base
 from collections.abc import Callable
 from collective.techevent.interfaces import IBrowserLayer
 from collective.techevent.utils.vocabularies import get_vocabulary_for_attr
@@ -25,6 +26,7 @@ class JSONSummarySerializer(DefaultJSONSummarySerializer):
         "Sponsor",
         "Presenter",
         "Keynote",
+        "OpenSpace",
         "Talk",
         "Training",
     )
@@ -145,7 +147,8 @@ class BrainSessionSerializer(DefaultJSONSummarySerializer):
             context = self.context.getObject()
             # Every attribute listed here has a vocabulary in ATTRIBUTE_VOCABULARY.
             vocabulary = cast(IVocabulary, get_vocabulary_for_attr(field_id, context))
-            value = getattr(context, field_id)
+            # An open space has a room, and none of the other fields.
+            value = getattr(aq_base(context), field_id, None)
             value = {value} if isinstance(value, str) else value
             response = []
             if not value:

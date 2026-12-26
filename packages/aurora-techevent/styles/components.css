@@ -8,27 +8,7 @@
  * of values themes both frontends.
  */
 
-/* The old names of three shared properties. They go away in the next release */
-.sessionTile {
-  --te-quiet: var(
-    --techevent-color-quiet,
-    var(
-      --techevent-sessionTile-background-color,
-      color-mix(in srgb, var(--te-ink) 6%, var(--te-surface))
-    )
-  );
-}
-
-.sessionInfo {
-  --te-soft-ink: var(
-    --techevent-color-text-soft,
-    var(
-      --techevent-slotInfo-color,
-      color-mix(in srgb, var(--te-ink) 78%, var(--te-surface))
-    )
-  );
-}
-
+/* The old name of a shared property. It goes away in the next release */
 .presenterCategory {
   --te-quiet: var(
     --techevent-color-quiet,
@@ -39,119 +19,14 @@
   );
 }
 
-/* Session tile: listings, and the activities of a presenter */
-:where(.sessionTile) {
-  display: flex;
-  flex-direction: column;
-  background: var(--te-quiet);
-}
-
 :where(
-  .card-container.session,
-  .card-container.session .item,
-  .card-container.session .sessionTile
-) {
-  height: 100%;
-}
-
-:where(.card-container.session .sessionTile) {
-  min-height: 300px;
-}
-
-:where(.sessionTile .sessionData) {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 0 20px 20px;
-}
-
-:where(.sessionTile .sessionTitle) {
-  margin-bottom: 20px;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 30px;
-}
-
-:where(.sessionTile .sessionTitle a) {
-  color: inherit;
-  text-decoration: none;
-}
-
-:where(.sessionTile .sessionTitle a:hover) {
-  text-decoration: underline;
-}
-
-:where(.sessionTile .sessionDescription) {
-  margin-bottom: 10px;
-  font-size: 18px;
-  line-height: 24px;
-}
-
-:where(.sessionTile .sessionBody) {
-  padding-top: 10px;
-  margin-top: auto;
-}
-
-:where(.sessionTile .presenters) {
-  padding-top: 10px;
-  border-top: 1px solid currentColor;
-}
-
-/* The link color of Aurora is too light for the tile, and its utility classes
-   are in a later layer: only `!important` wins over them */
-.sessionTile .presenters a {
-  color: inherit !important;
-  text-decoration: underline;
-}
-
-:where(
-  .sessionTracks,
-  .sessionAudiences,
-  .sessionLevels,
   .presenter-labels,
   .activityItems,
-  .talksList,
   .social-networks
 ) {
   padding: 0;
   margin: 0;
   list-style: none;
-}
-
-/* The track paints a band across the top, with its colour of the settings */
-:where(.sessionTracks .term) {
-  display: block;
-  padding: 10px 20px;
-  background: var(--te-line);
-  font-size: 18px;
-  line-height: 24px;
-}
-
-:where(.sessionInfo) {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 10px 20px;
-  color: var(--te-soft-ink);
-  font-size: 14px;
-  gap: 4px 20px;
-  line-height: 18px;
-}
-
-:where(.sessionAudiences, .sessionLevels) {
-  display: flex;
-  flex-wrap: wrap;
-  padding: 5px 0;
-  gap: 10px;
-}
-
-:where(.sessionAudiences .term, .sessionLevels .term) {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 5px;
-  background: var(--te-line);
-  font-size: 14px;
-  line-height: 18px;
 }
 
 /* Presenter tile */
@@ -202,59 +77,11 @@
   justify-content: center;
 }
 
-/* Session, slot and lightning talks views */
-:where(.session-view, .slot-view, .presenter-view) {
-  margin-top: 40px;
-}
-
-:where(.sessionWrapper) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px;
-}
-
-:where(.sessionWrapper > .sessionData) {
-  min-width: min(100%, 320px);
-  flex: 7 1 0;
-  padding: 0 20px;
-}
-
-:where(.sessionWrapper > .sessionPresenters) {
-  display: flex;
-  flex: 3 1 200px;
-  flex-direction: column;
-  gap: 40px;
-}
-
-:where(.sessionWrapper > .sessionPresenters:empty) {
-  display: none;
-}
-
-:where(
-  .session-view .sessionHeader .sessionDescription,
-  .slot-view .sessionHeader .sessionDescription
-) {
-  margin: 10px 0;
-  color: var(--te-soft-ink);
-  font-size: 21px;
-  line-height: 1.35;
-}
-
-:where(.sessionSection) {
-  margin-top: 40px;
-}
-
-:where(.talksList) {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-:where(.talksList .sessionData) {
-  padding: 20px;
-}
-
 /* Presenter view */
+:where(.presenter-view) {
+  margin-top: 40px;
+}
+
 :where(.presenter-view .profile) {
   display: flex;
   flex-wrap: wrap;
@@ -343,6 +170,11 @@
   color: var(--background);
   font-weight: 700;
   text-decoration: none;
+}
+
+/* The color of a link in Aurora is in a later layer, and doesn't read here */
+.sponsorCTA .cta {
+  color: var(--background) !important;
 }
 
 :where(.block.benefits .list) {

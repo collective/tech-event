@@ -94,7 +94,8 @@ It is `PresenterGridItem` in Volto.
 
 ### Session grid item
 
-The session grid item shows a keynote, a talk or a training in the listing of a schedule day.
+The session grid item shows a keynote, a talk, a training or an open space as a card, in the listing of a schedule day.
+The card has the color of the track, and the primary color for a keynote.
 It is `SessionGridItem` in Volto.
 
 | Volto | Aurora |
@@ -116,7 +117,9 @@ It is `PresenterView` in Volto.
 
 ### Session view
 
-The session view shows one keynote, talk, training or open space: its track, room, time, description and speakers.
+The session view shows one keynote, talk, training or open space.
+A header in the color of the track has the title, the description, the time, the room, the language, the audience and the level.
+The details, the requirements, the video and the materials follow, with the presenters beside them.
 It is `SessionView` in Volto, used for Keynote, OpenSpace, Talk and Training.
 
 | Session | Volto | Aurora |
@@ -128,6 +131,7 @@ It is `SessionView` in Volto, used for Keynote, OpenSpace, Talk and Training.
 ### Slot view
 
 The slot view shows a slot that is not a session: a break, a meeting or a general slot.
+It has the header of the session view, without a track.
 It is `SlotView` in Volto, used for Break, Meeting and Slot.
 
 | Slot | Volto | Aurora |
@@ -137,7 +141,7 @@ It is `SlotView` in Volto, used for Break, Meeting and Slot.
 
 ### Lightning talks view
 
-The lightning talks view shows the short talks of one lightning talks slot, one after the other.
+The lightning talks view shows the short talks of one lightning talks slot, as a numbered list.
 It is `LightningTalksView` in Volto.
 The demo content has no lightning talks, so this page has no screenshots yet.
 

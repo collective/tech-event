@@ -1,46 +1,45 @@
-import type { VocabularyName } from '@plone-collective/techevent/helpers/colors';
-import { useVocabularyColors, termStyle } from './content';
-import type { TermLike } from './types';
+import type { CSSProperties } from 'react';
+import {
+  trackStyle,
+  type VocabularyName,
+} from '@plone-collective/techevent/helpers/colors';
+import {
+  termList,
+  type TermValues,
+} from '@plone-collective/techevent/helpers/sessions';
+import { translate } from '../../helpers/i18n';
+import { useVocabularyColors } from './content';
 
-export interface TermListProps {
+interface TermListProps {
   /** The terms to list, in order. */
-  terms?: TermLike[] | null;
-  /** The vocabulary whose colors paint the terms. */
+  terms?: TermValues;
+  /** The vocabulary with the color of each term. */
   vocabulary: VocabularyName;
-  /** The class of the list. */
+  /** The class of each term, next to its token. The list has its plural. */
   className: string;
-  /** The class of each term, next to its token. */
-  termClassName: string;
+  /** What the list holds, for assistive technology. */
+  label: string;
 }
 
 /**
- * A list of vocabulary terms, each painted with its color of the event
- * settings. Terms without a token are left out, as Volto leaves them out.
- *
- * @param props - The terms, their vocabulary and the classes of the list.
- * @returns The list, or nothing when there is no term.
+ * A list of labels. The color of each term is in its border and in a dot, and
+ * never behind the text. Terms without a token are left out.
  */
-export function TermList({
-  terms,
-  vocabulary,
-  className,
-  termClassName,
-}: TermListProps) {
-  const shown = (terms ?? []).filter((term) => Boolean(term?.token));
+function TermList({ terms, vocabulary, className, label }: TermListProps) {
+  const shown = termList(terms);
   const colors = useVocabularyColors(vocabulary, shown.length > 0);
   if (shown.length === 0) {
     return null;
   }
   return (
-    <ul className={className}>
-      {shown.map((term) => (
-        <li key={term.token} className={`${termClassName} ${term.token}`}>
-          <span
-            className={`term ${term.token}`}
-            style={termStyle(colors[term.token ?? ''])}
-          >
-            {term.title}
-          </span>
+    <ul className={`${className}s`} aria-label={label}>
+      {shown.map(({ token, title }) => (
+        <li
+          key={token}
+          className={`${className} ${token}`}
+          style={trackStyle(colors[token]) as CSSProperties}
+        >
+          {title}
         </li>
       ))}
     </ul>
@@ -48,19 +47,26 @@ export function TermList({
 }
 
 /**
- * The tracks of a session, as the colored labels that Volto shows above it.
+ * The tracks of a session: the color of each in a square, then its name.
  *
  * @param props - The tracks of the session.
- * @returns The list of tracks, or nothing.
+ * @returns The tracks, or nothing.
  */
-export function SessionTracks({ terms }: { terms?: TermLike[] | null }) {
+export function SessionTracks({ terms }: { terms?: TermValues }) {
+  const shown = termList(terms);
+  const colors = useVocabularyColors('tracks', shown.length > 0);
   return (
-    <TermList
-      terms={terms}
-      vocabulary="tracks"
-      className="sessionTracks"
-      termClassName="sessionTrack"
-    />
+    <>
+      {shown.map(({ token, title }) => (
+        <span
+          key={token}
+          className={`sessionTrack ${token}`}
+          style={trackStyle(colors[token]) as CSSProperties}
+        >
+          {title}
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -70,13 +76,13 @@ export function SessionTracks({ terms }: { terms?: TermLike[] | null }) {
  * @param props - The audience terms of the session.
  * @returns The list of audiences, or nothing.
  */
-export function SessionAudience({ terms }: { terms?: TermLike[] | null }) {
+export function SessionAudience({ terms }: { terms?: TermValues }) {
   return (
     <TermList
       terms={terms}
       vocabulary="audience"
-      className="sessionAudiences"
-      termClassName="sessionAudience"
+      className="sessionAudience"
+      label={translate('Audience')}
     />
   );
 }
@@ -87,13 +93,43 @@ export function SessionAudience({ terms }: { terms?: TermLike[] | null }) {
  * @param props - The level terms of the session.
  * @returns The list of levels, or nothing.
  */
-export function SessionLevel({ terms }: { terms?: TermLike[] | null }) {
+export function SessionLevel({ terms }: { terms?: TermValues }) {
   return (
     <TermList
       terms={terms}
       vocabulary="levels"
-      className="sessionLevels"
-      termClassName="sessionLevel"
+      className="sessionLevel"
+      label={translate('Level')}
     />
+  );
+}
+
+export interface SessionTermsProps {
+  item: { session_audience?: TermValues; session_level?: TermValues };
+  showAudience?: boolean;
+  showLevel?: boolean;
+}
+
+/**
+ * The labels of a session: its audience, then its level.
+ *
+ * @param props - The session, and which labels to show.
+ * @returns The labels, or nothing without any.
+ */
+export function SessionTerms({
+  item,
+  showAudience = true,
+  showLevel = true,
+}: SessionTermsProps) {
+  const audience = showAudience ? termList(item.session_audience) : [];
+  const level = showLevel ? termList(item.session_level) : [];
+  if (audience.length === 0 && level.length === 0) {
+    return null;
+  }
+  return (
+    <div className="sessionTerms">
+      <SessionAudience terms={audience} />
+      <SessionLevel terms={level} />
+    </div>
   );
 }

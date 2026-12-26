@@ -264,3 +264,21 @@ The answer has the keys of the registration status, and these:
 | `items_total` | The number of registrations listed. |
 | `counts` | The number of registrations in each state. |
 | `can_review` | Whether the current user can change the state of the registrations. |
+
+## Sessions in listings
+
+The summary of a keynote, a talk, a training or an open space, as `@search` and a Listing block return it, has more keys than the summary of other content.
+A key without a value is left out.
+
+| Key | Description |
+| --- | --- |
+| `presenters` | The presenters of the session. |
+| `room` | The room, as a list of terms. |
+| `session_audience` | The target audience, as a list of terms. |
+| `session_language` | The language, as a list of one term. |
+| `session_level` | The level, as a list of terms. |
+| `session_track` | The tracks, as a list of terms. |
+
+Each term has a `token` and a `title`.
+An open space has only `presenters` and `room`.
+The `start` and the `end` need `metadata_fields=_all`.

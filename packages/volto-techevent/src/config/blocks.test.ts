@@ -68,7 +68,7 @@ describe('installBlocks', () => {
       component: PresenterGridItem,
       dependencies: 'Presenter',
     });
-    for (const dependencies of ['Keynote', 'Talk', 'Training']) {
+    for (const dependencies of ['Keynote', 'OpenSpace', 'Talk', 'Training']) {
       expect(config.registerComponent).toHaveBeenCalledWith({
         name: 'GridListingItemTemplate',
         component: SessionGridItem,
@@ -120,7 +120,7 @@ describe('installBlocks', () => {
       name: 'TechEventRegistrationForm',
       component: RegistrationForm,
     });
-    expect(config.registerComponent).toHaveBeenCalledTimes(6);
+    expect(config.registerComponent).toHaveBeenCalledTimes(7);
   });
 
   it('starts an Attendees page with a title and the registration block', () => {

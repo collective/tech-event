@@ -1,4 +1,6 @@
+import { materialIconKey } from '@plone-collective/techevent/helpers/sessions';
 import { toLinkHref } from '../../helpers/api';
+import { TechEventIcon } from '../Icons/TechEventIcon';
 import { ExternalLink } from './ExternalLink';
 import type { MaterialItem } from './types';
 
@@ -37,7 +39,9 @@ export function SessionMaterials({ items }: SessionMaterialsProps) {
     <ul className="session-materials-list">
       {list.map((item) => (
         <li key={item['@id']} className="session-material-item">
+          <TechEventIcon name={materialIconKey(item)} size={20} />
           <ExternalLink href={materialHref(item)}>{item.title}</ExternalLink>
+          <TechEventIcon name="external" size={20} />
         </li>
       ))}
     </ul>

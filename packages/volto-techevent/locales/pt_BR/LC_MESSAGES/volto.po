@@ -51,6 +51,11 @@ msgstr "Presente"
 msgid "Attendees"
 msgstr "Participantes"
 
+#. Default: "Audience"
+#: messages
+msgid "Audience"
+msgstr "Público"
+
 #. Default: "Back"
 #: components/Registration/messages
 msgid "Back"
@@ -201,6 +206,11 @@ msgstr "Manter minha inscrição"
 msgid "Last name"
 msgstr "Sobrenome"
 
+#. Default: "Level"
+#: messages
+msgid "Level"
+msgstr "Nível"
+
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
@@ -224,7 +234,7 @@ msgstr "Gerenciar inscrições"
 #. Default: "Materials"
 #: messages
 msgid "Materials"
-msgstr ""
+msgstr "Materiais"
 
 #. Default: "Name"
 #: components/Registration/messages
@@ -264,7 +274,17 @@ msgstr "Pendente"
 #. Default: "Presentations"
 #: messages
 msgid "Presentations"
-msgstr ""
+msgstr "Apresentações"
+
+#. Default: "Presenter"
+#: messages
+msgid "Presenter"
+msgstr "Palestrante"
+
+#. Default: "Presenters"
+#: messages
+msgid "Presenters"
+msgstr "Palestrantes"
 
 #. Default: "Register"
 #: components/Registration/messages
@@ -410,7 +430,7 @@ msgstr "Desfazer check-in"
 #. Default: "Video"
 #: messages
 msgid "Video"
-msgstr ""
+msgstr "Vídeo"
 
 #. Default: "Yes, cancel it"
 #: components/Registration/messages

@@ -13,7 +13,7 @@ describe('SessionLevel', () => {
     );
     const pill = container.querySelector<HTMLElement>('.sessionLevel');
     expect(pill?.style.getPropertyValue(VAR)).toBe('#00ff00');
-    expect(container.querySelector('.audience.beginner')?.textContent).toBe(
+    expect(container.querySelector('.sessionLevel.beginner')?.textContent).toBe(
       'Beginner',
     );
   });

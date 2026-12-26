@@ -18,9 +18,9 @@ describe('SessionPill', () => {
     expect(pill?.style.getPropertyValue(VAR)).toBe('#ff0000');
     // Black has 5.3 to 1 on this red, and white 4 to 1
     expect(pill?.style.getPropertyValue(TEXT)).toBe('#000000');
-    expect(container.querySelector('.audience.developers')?.textContent).toBe(
-      'Developers',
-    );
+    expect(
+      container.querySelector('.sessionAudience.developers')?.textContent,
+    ).toBe('Developers');
   });
 
   it('leaves the property out without a color, so the fallback applies', () => {
@@ -32,8 +32,8 @@ describe('SessionPill', () => {
     );
     const pill = container.querySelector<HTMLElement>('.sessionLevel');
     expect(pill?.style.getPropertyValue(VAR)).toBe('');
-    expect(container.querySelector('.audience.designers')?.textContent).toBe(
-      'Designers',
-    );
+    expect(
+      container.querySelector('.sessionLevel.designers')?.textContent,
+    ).toBe('Designers');
   });
 });

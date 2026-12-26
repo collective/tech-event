@@ -4,5 +4,6 @@
  */
 @import '@plone-collective/techevent/styles/tokens.css';
 @import '@plone-collective/techevent/styles/schedule.css';
+@import '@plone-collective/techevent/styles/sessions.css';
 @import '@plone-collective/techevent/styles/sponsors.css';
 @import './components.css';

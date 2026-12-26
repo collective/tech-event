@@ -7,7 +7,6 @@ import {
   type WithComponents,
 } from '@plone-collective/techevent/helpers/eventSettings';
 import {
-  readableText,
   vocabularyColors,
   type VocabularyName,
 } from '@plone-collective/techevent/helpers/colors';
@@ -53,23 +52,6 @@ export function useVocabularyColors(
       isCarried ? vocabularyColors(content, vocabulary) : colors[vocabulary],
     [content, colors, isCarried, vocabulary],
   );
-}
-
-/**
- * The inline style that paints a term with its color of the vocabulary. The
- * text takes the color that reads on it, so a dark color keeps its contrast.
- *
- * @param color - The color of the term, if the event settings have one.
- * @returns The style, or undefined when the term has no color.
- */
-export function termStyle(
-  color: string | undefined,
-): CSSProperties | undefined {
-  if (!color) return undefined;
-  const text = readableText(color);
-  return text
-    ? { backgroundColor: color, color: text }
-    : { backgroundColor: color };
 }
 
 /**

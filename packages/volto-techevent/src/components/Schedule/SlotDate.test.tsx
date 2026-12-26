@@ -57,7 +57,7 @@ describe('SlotDate', () => {
     );
   });
 
-  it('renders no times without a start', () => {
+  it('renders nothing without a start', () => {
     const { container } = renderInVolto(
       <SlotDate
         item={{ ...slotContent, start: null, end: null }}
@@ -65,7 +65,7 @@ describe('SlotDate', () => {
         locale="pt"
       />,
     );
-    expect(container.querySelector('.wrapper')).toBeNull();
+    expect(container.querySelector('.slotDate')).toBeNull();
     expect(container.querySelectorAll('time')).toHaveLength(0);
   });
 });

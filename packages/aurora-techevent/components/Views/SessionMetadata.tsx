@@ -1,6 +1,12 @@
 import { formatSlotDate } from '@plone-collective/techevent/helpers/date';
+import {
+  languageName,
+  roomTitle,
+  termList,
+} from '@plone-collective/techevent/helpers/sessions';
 import { currentLanguage } from '../../helpers/i18n';
-import type { TermField, TermLike, SessionMetadataItem } from './types';
+import { TechEventIcon } from '../Icons/TechEventIcon';
+import type { SessionMetadataItem } from './types';
 
 export interface SlotDateProps {
   item: { start: string | null; end: string | null };
@@ -10,75 +16,40 @@ export interface SlotDateProps {
 }
 
 /**
- * The start and end times of a slot, with its day unless the format is short.
- * Nothing shows when the slot has no valid start and end.
+ * The start and end times of a slot, with its day unless the format is short,
+ * as an item of the list of facts. Nothing shows when the slot has no valid
+ * start and end.
  *
- * @param props - The slot, the format, and the class of the wrapper.
+ * @param props - The slot, the format, and the class of the item.
  * @returns The date and times, as `time` elements.
  */
 export function SlotDate({ item, shortFormat, className }: SlotDateProps) {
   const text = formatSlotDate(item, currentLanguage(), {
     showDay: !shortFormat,
   });
-  const classes = ['slotDate', className].filter(Boolean).join(' ');
-
-  return (
-    <div className={classes}>
-      {text && (
-        <div className="wrapper">
-          {text.day && (
-            <>
-              <span className="date">{text.day}</span> –{' '}
-            </>
-          )}
-          <time className="start" dateTime={item.start ?? undefined}>
-            {text.start}
-          </time>{' '}
-          –{' '}
-          <time className="end" dateTime={item.end ?? undefined}>
-            {text.endDay && `${text.endDay}, `}
-            {text.end}
-          </time>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** The room of a slot: its first room, when it has one. */
-function SlotRoom({
-  room,
-  className,
-}: {
-  room?: TermLike[] | null;
-  className: string;
-}) {
-  const first = room && room.length > 0 ? room[0] : null;
-  if (!first) {
+  if (!text) {
     return null;
   }
   return (
-    <div className={`slotRoom ${first.token ?? ''} ${className}`.trim()}>
-      <span className="title">{first.title}</span>
-    </div>
+    <li className={['slotDate', className].filter(Boolean).join(' ')}>
+      <TechEventIcon name="calendar" size={18} />
+      <span className="wrapper">
+        {text.day && (
+          <>
+            <span className="date">{text.day}</span>,{' '}
+          </>
+        )}
+        <time className="start" dateTime={item.start ?? undefined}>
+          {text.start}
+        </time>
+        –
+        <time className="end" dateTime={item.end ?? undefined}>
+          {text.endDay && `${text.endDay}, `}
+          {text.end}
+        </time>
+      </span>
+    </li>
   );
-}
-
-/**
- * The language of a session, as its token. Volto shows the token, not the
- * title, and so does Aurora.
- *
- * @param value - The language, as a term, a token, or a list of them.
- * @returns The token, or an empty string.
- */
-export function languageToken(
-  value: TermField | TermField[] | null | undefined,
-): string {
-  const language = Array.isArray(value) ? value[0] : value;
-  if (!language) {
-    return '';
-  }
-  return typeof language === 'string' ? language : (language.token ?? '');
 }
 
 export interface SessionMetadataProps {
@@ -88,31 +59,49 @@ export interface SessionMetadataProps {
 }
 
 /**
- * The date, the room and the language of a session or a slot.
+ * The facts of a session or a slot: the date, the room and the language.
  *
  * @param props - The item, the date format, and whether to show the room.
- * @returns The metadata of the session.
+ * @returns The list of facts, or nothing without any.
  */
 export function SessionMetadata({
   item,
   shortDate,
   showRoom = true,
 }: SessionMetadataProps) {
-  const language = languageToken(item.session_language);
+  const locale = currentLanguage();
+  const room = showRoom ? roomTitle(item.room) : '';
+  const language = languageName(item.session_language, locale);
+  if (!formatSlotDate(item, locale) && !room && !language) {
+    return null;
+  }
+  const classes = (...names: (string | undefined)[]) =>
+    [...names, 'sessionInfoItem'].filter(Boolean).join(' ');
   return (
-    <div className="sessionInfo">
+    <ul className="sessionInfo">
       <SlotDate
         item={item}
         shortFormat={shortDate}
         className="sessionInfoItem"
       />
-      {showRoom && <SlotRoom room={item.room} className="sessionInfoItem" />}
-      {language && (
-        <div className={`sessionLanguage ${language} sessionInfoItem`}>
-          <span className="token">{language}</span>
-        </div>
+      {room && (
+        <li className={classes('slotRoom', item.room?.[0]?.token)}>
+          <TechEventIcon name="pin" size={18} />
+          <span className="title">{room}</span>
+        </li>
       )}
-    </div>
+      {language && (
+        <li
+          className={classes(
+            'sessionLanguage',
+            termList(item.session_language)[0]?.token,
+          )}
+        >
+          <TechEventIcon name="language" size={18} />
+          <span className="title">{language}</span>
+        </li>
+      )}
+    </ul>
   );
 }
 

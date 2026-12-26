@@ -3,19 +3,17 @@
   display: grid;
   padding: 0;
   margin: 0;
-  gap: $spacing-small;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 20px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--techevent-session-card-min-width, 300px), 100%), 1fr)
+  );
   list-style: none;
 
   .techeventGrid-item {
+    display: flex;
     min-width: 0;
-
-    .card-container,
-    .card-container .item,
-    .sessionTile {
-      height: 100%;
-      box-sizing: border-box;
-    }
+    flex-direction: column;
   }
 
   .techeventGrid-link {
@@ -43,38 +41,11 @@
     &.presenter {
       background-color: unset !important;
     }
-    &.presenter,
-    &.session {
+    &.presenter {
       min-height: 300px;
       max-height: 100% !important;
       .item {
         margin-top: unset !important;
-        .sessionData {
-          display: flex;
-          min-height: 300px;
-          flex-direction: column;
-          flex-grow: 1;
-          justify-content: space-between;
-        }
-        .sessionHeader {
-          display: flex;
-          flex-direction: column;
-          flex-grow: 1;
-        }
-        .sessionTile {
-          padding: $spacing-2xsmall 0 $spacing-small 0;
-
-          .sessionTitle .title {
-            display: flex;
-            flex-direction: column;
-            justify-content: left;
-            padding: $spacing-2xsmall 0;
-            margin-bottom: $spacing-small;
-            text-decoration: none;
-            @include add(size, m);
-            @include add(weight, bold);
-          }
-        }
         .presenterTile {
           display: flex;
           flex-direction: column;
@@ -109,5 +80,22 @@
         }
       }
     }
+  }
+}
+
+// Volto Light Theme puts each item in a card of its own, with a background and
+// a space below. The card of a session has both, so the outer one gets out of
+// the way, and the cards of a row are as tall as each other.
+.block.listing
+  .listing-item
+  .card:has(> .card-inner > .card-container.session) {
+  display: flex;
+  background: none;
+
+  > .card-inner:has(> .card-container.session) {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    padding-bottom: 0 !important;
   }
 }

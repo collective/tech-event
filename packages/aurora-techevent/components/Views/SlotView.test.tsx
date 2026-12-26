@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter } from '../testing';
 import { SlotView } from './SlotView';
 import { slotContent } from './fixtures';
 
@@ -18,7 +19,7 @@ beforeEach(() => {
 
 describe('SlotView', () => {
   it('shows the title as the page heading, with the description and the times', () => {
-    const { container } = render(<SlotView />);
+    const { container } = renderInRouter(<SlotView />);
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Coffee break' }),
@@ -33,19 +34,19 @@ describe('SlotView', () => {
   });
 
   it('shows no room for a slot without one', () => {
-    const { container } = render(<SlotView />);
+    const { container } = renderInRouter(<SlotView />);
     expect(container.querySelector('.slotRoom')).toBeNull();
   });
 
   it('shows no sections, and no link, for a slot', () => {
-    render(<SlotView />);
+    renderInRouter(<SlotView />);
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
   });
 
   it('renders nothing outside of the root route', () => {
     showContent(undefined);
-    const { container } = render(<SlotView />);
+    const { container } = renderInRouter(<SlotView />);
     expect(container).toBeEmptyDOMElement();
   });
 });

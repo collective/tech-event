@@ -46,6 +46,11 @@ msgstr ""
 msgid "Attendees"
 msgstr ""
 
+#. Default: "Audience"
+#: messages
+msgid "Audience"
+msgstr ""
+
 #. Default: "Back"
 #: components/Registration/messages
 msgid "Back"
@@ -196,6 +201,11 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#. Default: "Level"
+#: messages
+msgid "Level"
+msgstr ""
+
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
@@ -259,6 +269,16 @@ msgstr ""
 #. Default: "Presentations"
 #: messages
 msgid "Presentations"
+msgstr ""
+
+#. Default: "Presenter"
+#: messages
+msgid "Presenter"
+msgstr ""
+
+#. Default: "Presenters"
+#: messages
+msgid "Presenters"
 msgstr ""
 
 #. Default: "Register"

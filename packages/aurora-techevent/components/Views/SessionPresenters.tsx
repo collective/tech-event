@@ -1,5 +1,7 @@
 import { Link } from '@plone/quanta';
+import { listParts } from '@plone-collective/techevent/helpers/sessions';
 import { toLinkHref } from '../../helpers/api';
+import { currentLanguage } from '../../helpers/i18n';
 import type { ItemRef } from './types';
 
 export interface SessionPresentersProps {
@@ -9,7 +11,7 @@ export interface SessionPresentersProps {
 
 /**
  * The names of the presenters of a session, each linked to its page, joined
- * as Volto joins them: "A, B & C".
+ * by the rules of the language of the interface.
  *
  * @param props - The presenters of the session.
  * @returns The names, or nothing without presenters.
@@ -19,29 +21,23 @@ export function SessionPresenters({ presenters }: SessionPresentersProps) {
   if (list.length === 0) {
     return null;
   }
-  // The last presenter follows an ampersand, so the others come first.
-  const last = list.length > 1 ? list[list.length - 1] : undefined;
-  const others = last ? list.slice(0, -1) : list;
-
+  const names = list.map(({ title }) => title);
   return (
-    <div className="presenters">
-      {others.map((presenter, index) => (
-        <span key={presenter['@id']}>
-          <Link href={toLinkHref(presenter['@id'])} className="presenter">
-            {presenter.title}
+    <p className="presenters">
+      {listParts(names, currentLanguage()).map((part) =>
+        part.type === 'element' ? (
+          <Link
+            key={list[part.index]['@id']}
+            href={toLinkHref(list[part.index]['@id'])}
+            className="presenter"
+          >
+            {names[part.index]}
           </Link>
-          {index < others.length - 1 && ', '}
-        </span>
-      ))}
-      {last && (
-        <span key={last['@id']}>
-          {' & '}
-          <Link href={toLinkHref(last['@id'])} className="presenter">
-            {last.title}
-          </Link>
-        </span>
+        ) : (
+          part.value
+        ),
       )}
-    </div>
+    </p>
   );
 }
 

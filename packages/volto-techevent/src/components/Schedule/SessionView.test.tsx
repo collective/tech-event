@@ -1,8 +1,16 @@
 import { describe, it, expect, vi } from 'vitest';
 import SessionView from './SessionView';
-import { eventStore, sessionContent } from './fixtures';
+import {
+  eventStore,
+  presenterAda,
+  presenterGrace,
+  sessionContent,
+} from './fixtures';
 import { renderInVolto } from '../../testing/render';
-import type { TrainingInfo } from '@plone-collective/techevent/types/schedule';
+import type {
+  SessionInfo,
+  TrainingInfo,
+} from '@plone-collective/techevent/types/schedule';
 
 // PresenterTile imports a social-media component path that the installed
 // package does not provide; these fixtures have no presenters, so a stub is enough.
@@ -77,6 +85,40 @@ describe('SessionView', () => {
       eventStore,
     );
     expect(container.querySelector('.sessionText')).toBeNull();
+    expect(container.querySelector('.sessionVideo')).toBeNull();
+  });
+
+  it('has one h1, the title, and an h2 for each section', () => {
+    const { getAllByRole } = renderInVolto(
+      <SessionView content={withText} />,
+      eventStore,
+    );
+    expect(
+      getAllByRole('heading', { level: 1 }).map((el) => el.textContent),
+    ).toEqual(['Building with Volto']);
+    expect(
+      getAllByRole('heading', { level: 2 }).map((el) => el.textContent),
+    ).toEqual(['Details']);
+  });
+
+  it('has an aside only with presenters, and says how many', () => {
+    const headingOf = (presenters: unknown[]) =>
+      renderInVolto(
+        <SessionView content={{ ...withText, presenters } as SessionInfo} />,
+        eventStore,
+      ).container.querySelector('aside.sessionPresenters h2')?.textContent;
+    expect(headingOf([])).toBeUndefined();
+    expect(headingOf([presenterAda])).toBe('Presenter');
+    expect(headingOf([presenterAda, presenterGrace])).toBe('Presenters');
+  });
+
+  it('leaves the video out when its address is not of one', () => {
+    const { container } = renderInVolto(
+      <SessionView
+        content={{ ...withText, session_video: 'https://example.org/video' }}
+      />,
+      eventStore,
+    );
     expect(container.querySelector('.sessionVideo')).toBeNull();
   });
 });

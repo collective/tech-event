@@ -41,6 +41,10 @@
       />
   <adapter
       factory=".brain.BrainSessionSerializer"
+      name="OpenSpace"
+      />
+  <adapter
+      factory=".brain.BrainSessionSerializer"
       name="Talk"
       />
   <adapter

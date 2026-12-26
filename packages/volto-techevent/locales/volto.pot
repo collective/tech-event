@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-10-30T22:03:02.559Z\n"
+"POT-Creation-Date: 2026-12-26T21:15:29.462Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -46,6 +46,11 @@ msgstr ""
 #. Default: "Attendees"
 #: components/Registration/messages
 msgid "Attendees"
+msgstr ""
+
+#. Default: "Audience"
+#: messages
+msgid "Audience"
 msgstr ""
 
 #. Default: "Back"
@@ -198,6 +203,11 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#. Default: "Level"
+#: messages
+msgid "Level"
+msgstr ""
+
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
@@ -261,6 +271,16 @@ msgstr ""
 #. Default: "Presentations"
 #: messages
 msgid "Presentations"
+msgstr ""
+
+#. Default: "Presenter"
+#: messages
+msgid "Presenter"
+msgstr ""
+
+#. Default: "Presenters"
+#: messages
+msgid "Presenters"
 msgstr ""
 
 #. Default: "Register"

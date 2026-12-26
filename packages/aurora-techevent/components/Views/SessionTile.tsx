@@ -1,9 +1,16 @@
+import type { CSSProperties } from 'react';
 import { Link } from '@plone/quanta';
+import {
+  sessionTone,
+  termList,
+} from '@plone-collective/techevent/helpers/sessions';
 import type { BrainSessionInfo } from '@plone-collective/techevent/types/schedule';
 import { toLinkHref } from '../../helpers/api';
+import { useVocabularyColors } from './content';
+import { SessionHead } from './SessionHead';
 import { SessionMetadata } from './SessionMetadata';
-import { SessionAudience, SessionLevel, SessionTracks } from './SessionTerms';
 import { SessionPresenters } from './SessionPresenters';
+import { SessionTerms } from './SessionTerms';
 
 export interface SessionTileProps {
   /** The session, as a catalog brain. */
@@ -14,15 +21,16 @@ export interface SessionTileProps {
   /** Show the day with the times only when false. */
   shortDate?: boolean;
   showRoom?: boolean;
+  /** The level of the title, one below the heading that the card is under. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
 /**
- * A session as a tile: its tracks, its date and room, its title as a link,
- * and, when asked, its description, audience and level. Its presenters come
- * last.
+ * The card of a session. The Volto add-on renders the same elements and
+ * classes, which `@plone-collective/techevent/styles/sessions.css` styles.
  *
  * @param props - The session and what to show of it.
- * @returns The tile.
+ * @returns The card.
  */
 export function SessionTile({
   item,
@@ -31,31 +39,47 @@ export function SessionTile({
   showLevel = false,
   shortDate = false,
   showRoom = true,
+  headingLevel = 3,
 }: SessionTileProps) {
+  const hasTrack = termList(item.session_track).length > 0;
+  const tone = sessionTone(
+    item.session_track,
+    useVocabularyColors('tracks', hasTrack),
+  );
+  const Heading = `h${headingLevel}` as 'h3';
+  const description = item.description?.trim();
+
   return (
-    <div
-      className={`sessionTile techevent ${item['@type']} ${item.UID} state-${item.review_state}`}
+    <article
+      className={[
+        'techevent',
+        'sessionTile',
+        item['@type'],
+        item.UID,
+        `state-${item.review_state}`,
+        tone.className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      style={tone.style as CSSProperties}
     >
-      <SessionTracks terms={item.session_track} />
+      <SessionHead item={item} />
+      <Heading className="sessionTitle">
+        <Link href={toLinkHref(item['@id'])} className="title">
+          {item.title}
+        </Link>
+      </Heading>
+      {showDescription && description && (
+        <p className="sessionDescription">{description}</p>
+      )}
       <SessionMetadata item={item} shortDate={shortDate} showRoom={showRoom} />
-      <div className="sessionData">
-        <div className="sessionHeader">
-          <div className="sessionTitle">
-            <Link href={toLinkHref(item['@id'])} className="title">
-              {item.title}
-            </Link>
-          </div>
-          {showDescription && (
-            <div className="sessionDescription">{item.description}</div>
-          )}
-          {showAudience && <SessionAudience terms={item.session_audience} />}
-          {showLevel && <SessionLevel terms={item.session_level} />}
-        </div>
-        <div className="sessionBody">
-          <SessionPresenters presenters={item.presenters} />
-        </div>
-      </div>
-    </div>
+      <SessionTerms
+        item={item}
+        showAudience={showAudience}
+        showLevel={showLevel}
+      />
+      <SessionPresenters presenters={item.presenters} />
+    </article>
   );
 }
 

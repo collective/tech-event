@@ -17,7 +17,9 @@ describe('SessionTrack', () => {
     const track = container.querySelector<HTMLElement>('.sessionTrack');
     expect(track?.style.getPropertyValue(VAR)).toBe('#0000ff');
     expect(track?.style.getPropertyValue(TEXT)).toBe('#ffffff');
-    expect(container.querySelector('.track.web')?.textContent).toBe('Web');
+    expect(container.querySelector('.sessionTrack.web')?.textContent).toBe(
+      'Web',
+    );
   });
 
   it('leaves the property out for a track without a color', () => {

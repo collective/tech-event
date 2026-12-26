@@ -65,13 +65,13 @@ describe('SlotDate', () => {
     const { container } = render(
       <SlotDate item={{ start: null, end: null }} shortFormat />,
     );
-    expect(container.querySelector('.wrapper')).toBeNull();
+    expect(container.querySelector('.slotDate')).toBeNull();
     expect(container.querySelectorAll('time')).toHaveLength(0);
   });
 });
 
 describe('SessionMetadata', () => {
-  it('shows the first room and the language token of a session', () => {
+  it('shows the first room and the name of the language of a session', () => {
     const { container } = render(
       <SessionMetadata item={sessionContent} shortDate={false} />,
     );
@@ -79,8 +79,8 @@ describe('SessionMetadata', () => {
       'Main room',
     );
     expect(
-      container.querySelector('.sessionLanguage .token')?.textContent,
-    ).toBe('en');
+      container.querySelector('.sessionLanguage .title')?.textContent,
+    ).toBe('English');
   });
 
   it('leaves out the room when the block turns it off', () => {
@@ -105,7 +105,7 @@ describe('SessionMetadata', () => {
     expect(container.querySelector('.sessionLanguage')).toBeNull();
   });
 
-  it('takes the token of the first language of a list', () => {
+  it('takes the first language of a list', () => {
     const { container } = render(
       <SessionMetadata
         item={{
@@ -116,7 +116,7 @@ describe('SessionMetadata', () => {
       />,
     );
     expect(
-      container.querySelector('.sessionLanguage .token')?.textContent,
-    ).toBe('pt-br');
+      container.querySelector('.sessionLanguage .title')?.textContent,
+    ).toBe('Português');
   });
 });

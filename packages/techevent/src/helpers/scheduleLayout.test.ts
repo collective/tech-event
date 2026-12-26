@@ -52,6 +52,44 @@ const cells = (schedule: DaySchedule, selected?: string[]) =>
   );
 
 describe('layoutDay', () => {
+  it('keeps the minutes of a keynote whose rows the backend rounds', () => {
+    // The backend has rows of 15 minutes: 11:25 becomes 11:30, which makes the
+    // 50 minutes of the keynote 45.
+    const schedule = day(
+      [
+        slot('talk', '10:40', '11:20', 'a', {
+          gridRow: 'time-1045 / time-1115',
+          gridColumn: 'room-1',
+          gridHeight: 2,
+        }),
+        slot('keynote', '11:25', '12:15', 'a', {
+          '@type': 'Keynote',
+          gridRow: 'time-1130 / time-1215',
+          gridColumn: 'room-1 / room-all',
+          gridHeight: 3,
+        }),
+        slot('photo', '12:15', '12:30', null, { '@type': 'Slot' }),
+        slot('lunch', '12:30', '14:00', null, { '@type': 'Break' }),
+      ],
+      ['a'],
+    );
+    const { talk, keynote, photo, lunch } = cells(schedule);
+    expect(talk.minutes).toBe(40);
+    expect(keynote.minutes).toBe(50);
+    expect(photo.minutes).toBe(15);
+    expect(lunch.minutes).toBe(90);
+    // The periods: the talk, a pause of 5 minutes, the keynote, and the others
+    expect(layoutDay(schedule).gridTemplateRows.match(/\d+(?= \*)/g)).toEqual([
+      '40',
+      '5',
+      '50',
+      '15',
+      '90',
+    ]);
+    expect(keynote.gridRow).toBe('3 / 4');
+    expect(photo.gridRow).toBe('4 / 5');
+  });
+
   it('gives each period its minutes, to the minute', () => {
     const { gridTemplateRows } = layoutDay(
       day([
