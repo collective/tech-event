@@ -1,6 +1,8 @@
 """Upgrade of the users profile to version 1001: registration without Membrane."""
 
+from collective.techevent.utils import find_event_root
 from plone import api
+from plone.dexterity.schema import SCHEMA_CACHE
 from Products.GenericSetup.tool import SetupTool
 
 import pytest
@@ -64,6 +66,27 @@ class TestUpgrade:
         """The prefix comes from the event root's id: here, the site's."""
         self._upgrade()
         assert self.container.registration_prefix == "PLONE"
+
+    @pytest.fixture
+    def multiple_events(self, _setup):
+        """Turn on several events, so the site is no longer an event root."""
+        with api.env.adopt_roles(["Manager"]):
+            api.portal.set_registry_record(
+                "collective.techevent.settings.support_multiple_events", True
+            )
+        # The cache is process-wide, and holds the behaviors of the Plone Site
+        SCHEMA_CACHE.invalidate("Plone Site")
+        yield
+        SCHEMA_CACHE.invalidate("Plone Site")
+
+    def test_prefix_without_event_root(self, multiple_events):
+        """With several events, 1000 kept the container outside of all of them."""
+        assert find_event_root(self.container) is None
+        self._upgrade()
+        # The id of its parent, here the site
+        assert self.container.registration_prefix == "PLONE"
+        assert api.content.get_state(self.container) == "closed"
+        assert api.content.get_state(self.registered) == "registered"
 
     def test_states_kept(self):
         self._upgrade()
