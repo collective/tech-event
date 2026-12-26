@@ -75,7 +75,7 @@
 }
 
 /* The social networks: icons in Volto, and names in Aurora */
-.techevent .presenterLinks ul.social-networks {
+.techevent :is(.presenterLinks, .sponsorLinks) ul.social-networks {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -86,18 +86,18 @@
   list-style: none;
 }
 
-.techevent .presenterLinks li.item {
+.techevent :is(.presenterLinks, .sponsorLinks) li.item {
   display: block;
   padding: 0;
   margin: 0;
   line-height: inherit;
 }
 
-.techevent .presenterLinks li.item::before {
+.techevent :is(.presenterLinks, .sponsorLinks) li.item::before {
   content: none;
 }
 
-.techevent .presenterLinks li.item > a {
+.techevent :is(.presenterLinks, .sponsorLinks) li.item > a {
   display: inline-flex !important;
   min-width: 44px;
   min-height: 44px;
@@ -107,7 +107,7 @@
   text-decoration: underline;
 }
 
-.techevent .presenterLinks svg {
+.techevent :is(.presenterLinks, .sponsorLinks) svg {
   --social-network-icon-color-main: currentColor;
   --social-network-icon-color-hover: currentColor;
 

@@ -28,22 +28,30 @@ describe('SponsorView', () => {
     expect(logo).toHaveAttribute('title', 'Acme logo');
   });
 
-  it('keeps the name of the sponsor as a heading next to its logo', () => {
-    render(<SponsorView />);
-
-    const heading = screen.getByRole('heading', { level: 1, name: 'Acme Ltd' });
-    expect(heading).toHaveStyle({ position: 'absolute' });
-  });
-
-  it('shows the title as the visible heading when there is no logo', () => {
-    showContent(sponsorWithoutLogo);
-    const { container } = render(<SponsorView />);
-
+  it('has the name of the sponsor as its heading, with a logo and without', () => {
+    const { container, unmount } = render(<SponsorView />);
     expect(
       screen.getByRole('heading', { level: 1, name: 'Acme Ltd' }),
-    ).toHaveClass('documentFirstHeading');
+    ).toBeVisible();
+    expect(container.querySelector('#sponsorLogo')).not.toBeNull();
+    unmount();
+
+    showContent(sponsorWithoutLogo);
+    const bare = render(<SponsorView />);
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Acme Ltd' }),
+    ).toBeVisible();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    expect(container.querySelector('#sponsorLogo')).toBeNull();
+    expect(bare.container.querySelector('#sponsorLogo')).toBeNull();
+  });
+
+  it('names the level that the sponsor is in', () => {
+    showContent({
+      ...sponsorWithLogo,
+      parent: { '@type': 'SponsorLevel', title: 'Gold' },
+    });
+    render(<SponsorView />);
+    expect(screen.getByText('Gold')).toHaveClass('sponsorLevelName');
   });
 
   it('shows the description of the sponsor', () => {

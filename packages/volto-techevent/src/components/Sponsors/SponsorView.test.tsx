@@ -26,12 +26,11 @@ describe('SponsorView', () => {
     ).toBe('Acme Corp');
   });
 
-  it('shows one line per line of the description', () => {
+  it('keeps the lines of the description', () => {
     const { container } = renderInVolto(<SponsorView content={content} />);
-    const lines = Array.from(
-      container.querySelectorAll('.documentDescription span'),
-    ).map((span) => span.textContent);
-    expect(lines).toEqual(['Makes everything', 'For everyone']);
+    expect(container.querySelector('.sponsorDescription')?.textContent).toBe(
+      'Makes everything\nFor everyone',
+    );
   });
 
   it('renders the HTML text', () => {
@@ -46,8 +45,8 @@ describe('SponsorView', () => {
     expect(container.querySelector('.sponsorLinks')).toBeNull();
   });
 
-  it('shows the logo instead of the title when there is an image', () => {
-    const { container } = renderInVolto(
+  it('has the name as its only h1 beside the logo', () => {
+    const { container, getAllByRole } = renderInVolto(
       <SponsorView
         content={{
           ...content,
@@ -56,7 +55,26 @@ describe('SponsorView', () => {
         }}
       />,
     );
-    expect(container.querySelector('h1')).toBeNull();
-    expect(container.querySelector('#sponsorLogo')).not.toBeNull();
+    expect(
+      getAllByRole('heading', { level: 1 }).map((title) => title.textContent),
+    ).toEqual(['Acme Corp']);
+    expect(
+      container.querySelector('#sponsorLogo img')?.getAttribute('alt'),
+    ).toBe('Acme logo');
+  });
+
+  it('names the level only when the sponsor is in one', () => {
+    const levelOf = (type: string) => {
+      const { container, unmount } = renderInVolto(
+        <SponsorView
+          content={{ ...content, parent: { '@type': type, title: 'Gold' } }}
+        />,
+      );
+      const level = container.querySelector('.sponsorLevelName')?.textContent;
+      unmount();
+      return level;
+    };
+    expect(levelOf('SponsorLevel')).toBe('Gold');
+    expect(levelOf('Document')).toBeUndefined();
   });
 });

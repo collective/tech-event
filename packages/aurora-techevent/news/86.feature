@@ -1,0 +1,1 @@
+Add three layouts to the Sponsors Showcase block: a wall, the first level featured, and a strip of logos, with the settings, the markup and the styles of the Volto block. Add the `sponsorLevels` widget, which chooses the levels to show. @ericof

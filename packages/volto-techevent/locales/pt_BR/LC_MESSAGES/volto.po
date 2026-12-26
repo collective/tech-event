@@ -16,6 +16,11 @@ msgstr ""
 "Preferred-Encodings: utf-8\n"
 "Domain: volto\n"
 
+#. Default: "About {name}"
+#: messages
+msgid "About {name}"
+msgstr "Sobre {name}"
+
 #. Default: "Actions"
 #: components/Registration/messages
 msgid "Actions"
@@ -46,6 +51,11 @@ msgstr "Todas"
 msgid "All rooms"
 msgstr "Todas as salas"
 
+#. Default: "All sponsors"
+#: messages
+msgid "All sponsors"
+msgstr "Todos os apoiadores"
+
 #. Default: "Attended"
 #: components/Registration/messages
 msgid "Attended"
@@ -66,10 +76,10 @@ msgstr "Público"
 msgid "Back"
 msgstr "Voltar"
 
-#. Default: "Be the first!"
+#. Default: "Become a sponsor"
 #: messages
-msgid "Be the first!"
-msgstr "Seja o primeiro!"
+msgid "Become a sponsor"
+msgstr "Seja um apoiador"
 
 #. Default: "Benefit"
 #: messages
@@ -186,6 +196,11 @@ msgstr "Lista vazia"
 msgid "Event Registration"
 msgstr "Inscrição no evento"
 
+#. Default: "Featured: the top level with its description"
+#: messages
+msgid "Featured: the top level with its description"
+msgstr "Destaque: a cota principal com sua descrição"
+
 #. Default: "Filter by Day"
 #: messages
 msgid "Filter by Day"
@@ -201,6 +216,11 @@ msgstr "Nome"
 msgid "Heading"
 msgstr "Cabeçalho"
 
+#. Default: "Included"
+#: messages
+msgid "Included"
+msgstr "Incluído"
+
 #. Default: "Keep my registration"
 #: components/Registration/messages
 msgid "Keep my registration"
@@ -211,15 +231,40 @@ msgstr "Manter minha inscrição"
 msgid "Last name"
 msgstr "Sobrenome"
 
+#. Default: "Layout"
+#: messages
+msgid "Layout"
+msgstr "Layout"
+
 #. Default: "Level"
 #: messages
 msgid "Level"
 msgstr "Nível"
 
+#. Default: "Levels to show"
+#: messages
+msgid "Levels to show"
+msgstr "Cotas a exibir"
+
+#. Default: "Link target"
+#: messages
+msgid "Link target"
+msgstr "Destino do link"
+
+#. Default: "Link text"
+#: messages
+msgid "Link text"
+msgstr "Texto do link"
+
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
 msgstr "Carregando inscrição…"
+
+#. Default: "Loading sponsors…"
+#: messages
+msgid "Loading sponsors…"
+msgstr "Carregando apoiadores…"
 
 #. Default: "Log in"
 #: components/Registration/messages
@@ -246,6 +291,16 @@ msgstr "Materiais"
 msgid "Name"
 msgstr "Nome"
 
+#. Default: "No benefits listed yet."
+#: messages
+msgid "No benefits listed yet."
+msgstr "Nenhum benefício listado ainda."
+
+#. Default: "No level has a published sponsor. Add one below a sponsor level."
+#: messages
+msgid "No level has a published sponsor. Add one below a sponsor level."
+msgstr "Nenhuma cota tem um apoiador publicado. Adicione um dentro de uma cota."
+
 #. Default: "No registrations."
 #: components/Registration/messages
 msgid "No registrations."
@@ -255,6 +310,16 @@ msgstr "Nenhuma inscrição."
 #: components/Registration/messages
 msgid "No tickets are available."
 msgstr "Nenhum ingresso disponível."
+
+#. Default: "Not given"
+#: messages
+msgid "Not given"
+msgstr "Não informado"
+
+#. Default: "Not included"
+#: messages
+msgid "Not included"
+msgstr "Não incluído"
 
 #. Default: "Package Benefits"
 #: messages
@@ -295,6 +360,11 @@ msgstr "Atividades do palestrante"
 #: messages
 msgid "Presenters"
 msgstr "Palestrantes"
+
+#. Default: "Price"
+#: messages
+msgid "Price"
+msgstr "Preço"
 
 #. Default: "Register"
 #: components/Registration/messages
@@ -401,6 +471,11 @@ msgstr "Formulário de patrocínio"
 msgid "Status"
 msgstr "Situação"
 
+#. Default: "Strip: logos only"
+#: messages
+msgid "Strip: logos only"
+msgstr "Faixa: somente logotipos"
+
 #. Default: "The organizers will confirm your registration."
 #: components/Registration/messages
 msgid "The organizers will confirm your registration."
@@ -410,6 +485,11 @@ msgstr "A organização vai confirmar sua inscrição."
 #: components/Registration/messages
 msgid "The registration deadline has passed."
 msgstr "O prazo de inscrição terminou."
+
+#. Default: "The sponsors can’t be shown right now."
+#: messages
+msgid "The sponsors can’t be shown right now."
+msgstr "Os apoiadores não podem ser exibidos agora."
 
 #. Default: "This event does not take registrations."
 #: components/Registration/messages
@@ -441,6 +521,21 @@ msgstr "Desfazer check-in"
 #: messages
 msgid "Video"
 msgstr "Vídeo"
+
+#. Default: "Wall: a row for each level"
+#: messages
+msgid "Wall: a row for each level"
+msgstr "Mural: uma linha para cada cota"
+
+#. Default: "Without a choice, every level shows."
+#: messages
+msgid "Without a choice, every level shows."
+msgstr "Sem uma escolha, todas as cotas são exibidas."
+
+#. Default: "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+#: messages
+msgid "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+msgstr "Sem um texto: “Seja um apoiador”, ou “Todos os apoiadores” na faixa."
 
 #. Default: "Yes, cancel it"
 #: components/Registration/messages

@@ -1,68 +1,53 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import cx from 'classnames';
 import { useIntl } from 'react-intl';
-import { Container } from '@plone/components';
 import UniversalLink from '@plone/volto/components/manage/UniversalLink/UniversalLink';
-import { useEventSettings } from '@plone-collective/volto-techevent/hooks/useEventSettings';
-import SponsorList from '@plone-collective/volto-techevent/components/Sponsors/SponsorList';
-import { useSponsors } from '@plone-collective/volto-techevent/hooks/useSponsors';
-import type { SponsorLevel as SponsorLevelType } from '@plone-collective/techevent/types/sponsors';
 import type { BlockViewProps } from '@plone/types';
+import SponsorList from '@plone-collective/volto-techevent/components/Sponsors/SponsorList';
+import SponsorsStatus from '@plone-collective/volto-techevent/components/Sponsors/SponsorsStatus';
 import type { SponsorLevelBlockData } from '@plone-collective/volto-techevent/components/Sponsors/types';
+import { useEventSettings } from '@plone-collective/volto-techevent/hooks/useEventSettings';
+import { useSponsors } from '@plone-collective/volto-techevent/hooks/useSponsors';
 import messages from '@plone-collective/volto-techevent/messages';
 
-const View: React.FC<BlockViewProps> = ({
-  data,
-  content,
-  properties,
-  className,
-  style,
-}) => {
-  const { title, href, label, displayCTA, styles } =
-    data as SponsorLevelBlockData;
+/**
+ * The level that holds the block: its price with the call to action, and then
+ * its sponsors. The Aurora add-on renders the same elements and classes.
+ */
+const View: React.FC<BlockViewProps> = (props) => {
+  const { content, properties, className, style } = props;
+  const data = props.data as SponsorLevelBlockData;
   const intl = useIntl();
-  const level_id = content.id || properties.id;
+  const levelId = content?.id || properties?.id;
   const eventRoot = useEventSettings()?.eventRoot;
-  const { levels, loading } = useSponsors(eventRoot ?? '');
-  const [level, setLevel] = useState<SponsorLevelType>();
-
-  useEffect(() => {
-    if (levels) {
-      const level = levels.filter((item) => item.id === level_id);
-      if (level.length === 1) {
-        setLevel(level[0]);
-      }
-    }
-  }, [level_id, levels, setLevel]);
-  const ctaAction = href?.[0]?.['@id'];
-  const hasSponsors = level?.has_sponsors || false;
+  const { levels, loading, error } = useSponsors(eventRoot ?? '');
+  const level = levels.find((item) => item.id === levelId);
+  const price = level?.price?.trim();
+  const ctaHref = data.displayCTA ? data.href?.[0]?.['@id'] : undefined;
 
   return (
-    <Container
+    <div
       className={cx('block sponsorLevelBlock techevent', className)}
       style={style}
     >
-      {!loading && (
-        <Container className={'level wrapper'}>
-          {title && <Container className="title">{title}</Container>}
-          {hasSponsors && (
-            <SponsorList sponsors={level.items} styles={styles} />
-          )}
-
-          {displayCTA && ctaAction && (
-            <Container className="sponsorCTA">
-              <UniversalLink
-                href={ctaAction}
-                title={intl.formatMessage(messages.sponsor)}
-                className={'cta'}
-              >
-                {label ? label : intl.formatMessage(messages.ctaLabelFallback)}
-              </UniversalLink>
-            </Container>
-          )}
-        </Container>
-      )}
-    </Container>
+      <div className="level wrapper">
+        {(price || ctaHref) && (
+          <div className="sponsorPanel">
+            {price && <p className="sponsorPrice">{price}</p>}
+            {ctaHref && (
+              <div className="sponsorCTA">
+                <UniversalLink href={ctaHref} className="cta">
+                  {data.label || intl.formatMessage(messages.sponsor)}
+                </UniversalLink>
+              </div>
+            )}
+          </div>
+        )}
+        {data.title && <h2 className="title">{data.title}</h2>}
+        <SponsorsStatus loading={loading} error={error} />
+        {level?.has_sponsors && <SponsorList sponsors={level.items} />}
+      </div>
+    </div>
   );
 };
 

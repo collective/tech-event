@@ -119,6 +119,9 @@ Each level in `items` has these keys:
 | `price` | The investment for the level, as text. |
 | `image_scales` | The image scales of the level. |
 
+Anyone can read this answer, prices included.
+It also has the levels with `exclude_from_nav`, which the level comparison block leaves out.
+
 Each sponsor has a `sponsor_logo`, or `null` when it has no image.
 A logo that the site can't measure, such as an SVG file, has only the `background`:
 
@@ -136,7 +139,7 @@ Each benefit in `benefits` has these keys:
 | `id` | ID of the benefit. |
 | `title` | Title of the benefit. |
 | `description` | Description of the benefit. |
-| `levels` | An object that maps the ID of each level to the value of the benefit for that level. |
+| `levels` | An object that maps the ID of each level to the value of the benefit for that level. An empty value or `null` means that the level includes the benefit. A level that doesn't have it is not in the object. |
 
 The following example shows the structure of the response, with one level and one benefit.
 

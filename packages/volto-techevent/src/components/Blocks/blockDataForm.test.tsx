@@ -7,6 +7,7 @@ import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { renderInVolto } from '../../testing/render';
 import { eventStore } from '../Schedule/fixtures';
+import { sponsorsStore } from '../Sponsors/fixtures';
 import scheduleBlock from './Schedule';
 import ScheduleData from './Schedule/Data';
 import sponsorsShowcaseBlock from './Sponsors/SponsorsShowcase';
@@ -26,6 +27,8 @@ vi.mock('@plone/volto/components/manage/Form/BlockDataForm', () => ({
     return null;
   },
 }));
+
+const store = { ...sponsorsStore, ...eventStore };
 
 const cases = [
   { name: 'scheduleBlock', block: scheduleBlock, Data: ScheduleData },
@@ -69,7 +72,7 @@ describe.each(cases)('sidebar form of $name', ({ name, block, Data }) => {
         blocksErrors={blocksErrors}
         {...extra}
       />,
-      eventStore,
+      store,
     );
     const props = captured.at(-1);
     expect(props).toBeTruthy();
@@ -100,7 +103,7 @@ describe.each(cases)('sidebar form of $name', ({ name, block, Data }) => {
         onChangeBlock={vi.fn()}
         blocksConfig={blocksConfig}
       />,
-      eventStore,
+      store,
     );
     expect(captured.at(-1)?.schema.properties).toHaveProperty('custom');
   });

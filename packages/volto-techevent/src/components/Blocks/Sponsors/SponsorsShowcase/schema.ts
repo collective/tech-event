@@ -1,20 +1,25 @@
-import { addStyling } from '@plone/volto/helpers/Extensions/withBlockSchemaEnhancer';
 import messages from '@plone-collective/volto-techevent/messages';
 import type { SponsorsSchemaArgs } from '@plone-collective/volto-techevent/components/Sponsors/types';
+import type { SponsorLevel } from '@plone-collective/techevent/types/sponsors';
 import type { JSONSchema } from '@plone/types';
 
-export const sponsorsShowcaseSchema = (
-  props: SponsorsSchemaArgs,
-): JSONSchema => {
-  const { intl } = props;
+/** The arguments of the schema: `Data.tsx` adds the levels of the event. */
+export type SponsorsShowcaseSchemaArgs = SponsorsSchemaArgs & {
+  levels?: SponsorLevel[];
+};
 
-  const schema: JSONSchema = {
+export const sponsorsShowcaseSchema = (
+  props: SponsorsShowcaseSchemaArgs,
+): JSONSchema => {
+  const { intl, levels = [] } = props;
+
+  return {
     title: intl.formatMessage(messages.sponsorsShowcaseBlockTitle),
     fieldsets: [
       {
         id: 'default',
         title: 'Default',
-        fields: ['title'],
+        fields: ['title', 'layout', 'levels', 'href', 'label'],
       },
     ],
     properties: {
@@ -22,21 +27,35 @@ export const sponsorsShowcaseSchema = (
         title: intl.formatMessage(messages.title),
         default: '',
       },
+      layout: {
+        title: intl.formatMessage(messages.layout),
+        choices: [
+          ['wall', intl.formatMessage(messages.layoutWall)],
+          ['featured', intl.formatMessage(messages.layoutFeatured)],
+          ['strip', intl.formatMessage(messages.layoutStrip)],
+        ],
+        default: 'wall',
+        noValueOption: false,
+      },
+      levels: {
+        title: intl.formatMessage(messages.levelsToShow),
+        description: intl.formatMessage(messages.levelsToShowHelp),
+        isMulti: true,
+        default: [],
+        choices: levels.map(({ id, title }) => [id, title]),
+      },
+      href: {
+        title: intl.formatMessage(messages.linkTarget),
+        widget: 'object_browser',
+        mode: 'link',
+        selectedItemAttrs: ['Title', 'Description', '@type'],
+        allowExternals: true,
+      },
+      label: {
+        title: intl.formatMessage(messages.linkText),
+        description: intl.formatMessage(messages.linkTextHelp),
+      },
     },
     required: [],
   };
-
-  addStyling({ schema, intl });
-
-  // Add alignment option under styles
-  if (schema.properties.styles?.schema) {
-    schema.properties.styles.schema.properties['align:noprefix'] = {
-      widget: 'blockAlignment',
-      title: intl.formatMessage(messages.align),
-      default: 'left',
-    };
-    schema.properties.styles.schema.fieldsets[0].fields = ['align:noprefix'];
-  }
-
-  return schema;
 };

@@ -3,10 +3,10 @@ import type { Decorator, Meta, StoryObj } from '@storybook/react';
 import Wrapper from '@plone/volto/storybook';
 import View from './View';
 import { blockViewProps } from '../fixtures';
-import { sponsorsStore } from '../../../Sponsors/fixtures';
+import { allSponsorsStore } from '../../../../testing/sponsorsStore';
 
 const withWrapper: Decorator = (Story) => (
-  <Wrapper anonymous customStore={sponsorsStore}>
+  <Wrapper anonymous customStore={allSponsorsStore}>
     <div style={{ padding: 24, maxWidth: 720 }}>
       <Story />
     </div>
@@ -29,4 +29,9 @@ export const Default: Story = {
     data: { title: 'Our Packages', tableTitle: 'Compare' },
     content: {},
   }),
+};
+
+/** Without a title, and with a level that has no benefits and no price. */
+export const WithoutTitle: Story = {
+  args: blockViewProps({ type: 'levelComparisonBlock', data: {} }),
 };

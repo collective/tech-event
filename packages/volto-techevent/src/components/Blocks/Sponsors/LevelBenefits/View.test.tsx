@@ -32,11 +32,11 @@ describe('LevelBenefits view', () => {
     );
     expect(rowsOf(container)).toEqual([
       ['Logo', 'Yes'],
-      ['Booth', ''],
+      ['Booth', 'Included'],
     ]);
   });
 
-  it('shows a check mark for a benefit included without a value', () => {
+  it('says that a benefit without a value is included', () => {
     const { container } = renderInVolto(
       <View
         {...blockViewProps({
@@ -45,7 +45,7 @@ describe('LevelBenefits view', () => {
       />,
       sponsorsStore,
     );
-    expect(rowsOf(container)).toEqual([['Logo', '✅']]);
+    expect(rowsOf(container)).toEqual([['Logo', 'Included']]);
   });
 
   it('uses the benefits of the properties when the content has none', () => {
@@ -84,6 +84,6 @@ describe('LevelBenefits view', () => {
       <View {...blockViewProps({ content: { benefits: [] } })} />,
       sponsorsStore,
     );
-    expect(container.querySelector('.benefits.wrapper')).toBeNull();
+    expect(container.querySelector('.benefitsList')).toBeNull();
   });
 });

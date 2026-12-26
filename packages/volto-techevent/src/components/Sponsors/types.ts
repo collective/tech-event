@@ -1,5 +1,6 @@
 import type { BlocksFormData } from '@plone/types';
 import type { IntlShape } from 'react-intl';
+import type { ShowcaseSettings } from '@plone-collective/techevent/helpers/sponsorsShowcase';
 import type { SponsorInfo } from '@plone-collective/techevent/types/sponsors';
 
 /**
@@ -32,10 +33,12 @@ export type SponsorLevelBlockData = BlocksFormData & {
 };
 
 /** The data of the sponsors showcase block. */
-export type SponsorsShowcaseBlockData = BlocksFormData & {
-  title?: string;
-  styles?: SponsorsStyles;
-};
+export type SponsorsShowcaseBlockData = BlocksFormData &
+  ShowcaseSettings & {
+    title?: string;
+    href?: Array<{ '@id': string }>;
+    label?: string;
+  };
 
 /** The data of the package benefits block. */
 export type LevelBenefitsBlockData = BlocksFormData & {

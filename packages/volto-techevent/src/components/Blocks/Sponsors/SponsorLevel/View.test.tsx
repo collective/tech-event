@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import View from './View';
 import { blockViewProps } from '../fixtures';
 import {
+  goldLevel,
   sponsorAcme,
   sponsorBeta,
   sponsorsStore,
@@ -64,7 +65,7 @@ describe('SponsorLevel block view', () => {
       />,
       sponsorsStore,
     );
-    expect(container.querySelector('a.cta')?.textContent).toBe('Be the first!');
+    expect(container.querySelector('a.cta')?.textContent).toBe('Sponsor Us');
   });
 
   it('hides the call to action when it is not displayed', () => {
@@ -79,6 +80,40 @@ describe('SponsorLevel block view', () => {
       sponsorsStore,
     );
     expect(container.querySelector('.sponsorCTA')).toBeNull();
+  });
+
+  it('shows the price of the level as the editor wrote it', () => {
+    const store = {
+      ...sponsorsStore,
+      sponsors: {
+        ...sponsorsStore.sponsors,
+        levels: [{ ...goldLevel, price: 'From USD 500 ' }],
+      },
+    };
+    const props = blockViewProps({
+      type: 'sponsorLevelBlock',
+      data: {},
+      content: { id: 'gold' },
+    });
+    const { container } = renderInVolto(<View {...props} />, store);
+    expect(container.querySelector('.sponsorPrice')?.textContent).toBe(
+      'From USD 500',
+    );
+    expect(container.querySelector('.sponsorCTA')).toBeNull();
+  });
+
+  it('has no panel without a price and a call to action', () => {
+    const { container } = renderInVolto(
+      <View
+        {...blockViewProps({
+          type: 'sponsorLevelBlock',
+          data: { title: 'Our Top Partners' },
+          content: { id: 'gold' },
+        })}
+      />,
+      sponsorsStore,
+    );
+    expect(container.querySelector('.sponsorPanel')).toBeNull();
   });
 
   it('shows no sponsors for a level without any', () => {

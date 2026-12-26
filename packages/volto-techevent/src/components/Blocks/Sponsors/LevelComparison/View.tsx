@@ -1,128 +1,164 @@
 import React from 'react';
 import cx from 'classnames';
 import { useIntl } from 'react-intl';
-import { Container } from '@plone/components';
-import Image from '@plone/volto/components/theme/Image/Image';
+import type { BlockViewProps } from '@plone/types';
+import { levelComparison } from '@plone-collective/techevent/helpers/benefits';
+import BenefitText from '@plone-collective/volto-techevent/components/Sponsors/BenefitText';
+import SponsorsStatus from '@plone-collective/volto-techevent/components/Sponsors/SponsorsStatus';
+import type { LevelComparisonBlockData } from '@plone-collective/volto-techevent/components/Sponsors/types';
 import { useEventSettings } from '@plone-collective/volto-techevent/hooks/useEventSettings';
 import { useSponsors } from '@plone-collective/volto-techevent/hooks/useSponsors';
-import type { BlockViewProps } from '@plone/types';
-import type {
-  SponsorBenefit,
-  SponsorLevel,
-} from '@plone-collective/techevent/types/sponsors';
-import type { LevelComparisonBlockData } from '@plone-collective/volto-techevent/components/Sponsors/types';
 import messages from '@plone-collective/volto-techevent/messages';
 
-const BenefitHeaderRow = ({
-  title,
-  displayLevels,
-}: {
-  title: string;
-  displayLevels: SponsorLevel[];
-}) => {
-  return (
-    <tr className={'benefitHead'}>
-      <th className={'benefitCol cell'}>
-        <span className={'header'}>{title}</span>
-      </th>
-      {displayLevels.map((level, idx) => (
-        <th key={idx} className={'benefitPlanCol cell level'}>
-          <div className={'wrapper'}>
-            <div className={'header'}>
-              <span>{level.title}</span>
-            </div>
-            <Image
-              item={level}
-              imageField={'preview_image_link'}
-              responsive={true}
-            />
-          </div>
-        </th>
-      ))}
-    </tr>
-  );
-};
-
-const BenefitRow = ({
-  benefit,
-  displayLevels,
-}: {
-  benefit: SponsorBenefit;
-  displayLevels: SponsorLevel[];
-}) => {
-  return (
-    <tr className={'benefitRow'}>
-      <td className={'benefitTitle cell'}>
-        <span className={'title'}>{benefit.title}</span>
-        <br />
-        <span className={'description'}>{benefit.description}</span>
-      </td>
-      {displayLevels.map((level, idx) => {
-        const value = benefit.levels?.[level.id];
-        const displayValue = value === undefined ? '' : value || '✅';
-        return (
-          <td key={idx} className={'benefitValue cell level'}>
-            <span className={'value'}>{displayValue}</span>
-          </td>
-        );
-      })}
-    </tr>
-  );
-};
-
-const View: React.FC<BlockViewProps> = ({ data, className, style }) => {
-  const { title, tableTitle } = data as LevelComparisonBlockData;
+/**
+ * The levels of the event side by side: a table, or a card for each level where
+ * the table doesn't fit. Both have the same rows, and `sponsors.css` shows one
+ * of them. The Aurora add-on renders the same elements and classes.
+ */
+const View: React.FC<BlockViewProps> = (props) => {
+  const { className, style } = props;
+  const data = props.data as LevelComparisonBlockData;
   const intl = useIntl();
-
-  // Use hook only if eventRoot exists
   const eventRoot = useEventSettings()?.eventRoot;
-  const { benefits, levels } = useSponsors(eventRoot ?? '');
-  const allBenefits =
-    benefits &&
-    benefits.reduce<Record<string, SponsorBenefit>>((obj, benefit) => {
-      obj[benefit.id] = benefit;
-      return obj;
-    }, {});
-  const displayLevels = levels
-    ? levels.filter((level) => !level.exclude_from_nav)
-    : [];
-  const benefitsIds = benefits ? benefits.map((benefit) => benefit.id) : [];
-  const displayTable = benefitsIds && benefitsIds.length > 0 && displayLevels;
+  const sponsors = useSponsors(eventRoot ?? '');
+  const { loading, error } = sponsors;
+  const comparison = levelComparison(sponsors.levels, sponsors.benefits);
+  const Heading = data.title ? 'h3' : 'h2';
+
   return (
-    <Container
+    <div
       className={cx('block levelComparison techevent', className)}
       style={style}
     >
-      {title && (
-        <Container className="levelComparison title">{title}</Container>
+      {data.title && <h2 className="levelComparison title">{data.title}</h2>}
+      <SponsorsStatus loading={loading} error={error} />
+      {comparison && (
+        <>
+          {/* The levels that don't fit scroll, so the keyboard needs the focus */}
+          <div
+            className="tableContainer"
+            role="region"
+            aria-label={
+              data.title ||
+              intl.formatMessage(messages.levelComparisonBlockTitle)
+            }
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+            tabIndex={0}
+          >
+            <table
+              className="table"
+              style={
+                { '--levels': comparison.levels.length } as React.CSSProperties
+              }
+            >
+              {data.title && (
+                <caption className="techeventHidden">{data.title}</caption>
+              )}
+              <thead className="tableHeader">
+                <tr className="benefitHead">
+                  <th scope="col" className="benefitCol cell">
+                    {data.tableTitle || intl.formatMessage(messages.benefit)}
+                  </th>
+                  {comparison.levels.map((level) => (
+                    <th
+                      key={level.id}
+                      scope="col"
+                      className="benefitPlanCol cell level"
+                    >
+                      {level.title}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comparison.rows.map(({ benefit, values }) => (
+                  <tr key={benefit.id} className="benefitRow">
+                    <th scope="row" className="benefitTitle cell">
+                      <span className="title">{benefit.title}</span>
+                      {benefit.description && (
+                        <span className="description">
+                          {benefit.description}
+                        </span>
+                      )}
+                    </th>
+                    {values.map((value, index) => (
+                      <td
+                        key={comparison.levels[index].id}
+                        className="benefitValue cell level"
+                      >
+                        <BenefitText value={value} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+              {comparison.prices && (
+                <tfoot>
+                  <tr className="priceRow">
+                    <th scope="row" className="benefitTitle cell">
+                      <span className="title">
+                        {intl.formatMessage(messages.price)}
+                      </span>
+                    </th>
+                    {comparison.prices.map((price, index) => (
+                      <td
+                        key={comparison.levels[index].id}
+                        className="cell level"
+                      >
+                        {price ? (
+                          <span className="levelPrice">{price}</span>
+                        ) : (
+                          <>
+                            <span aria-hidden="true">–</span>
+                            <span className="techeventHidden">
+                              {intl.formatMessage(messages.notGiven)}
+                            </span>
+                          </>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                </tfoot>
+              )}
+            </table>
+          </div>
+          <div className="comparisonCards">
+            {comparison.levels.map((level, index) => {
+              const price = comparison.prices?.[index];
+              const benefits = comparison.rows.filter(
+                ({ values }) => values[index].kind !== 'missing',
+              );
+              return (
+                <section key={level.id} className="comparisonCard">
+                  <div className="comparisonCard-head">
+                    <Heading className="comparisonCard-title">
+                      {level.title}
+                    </Heading>
+                    {price && <p className="levelPrice">{price}</p>}
+                  </div>
+                  {benefits.length > 0 ? (
+                    <ul className="benefitsList">
+                      {benefits.map(({ benefit, values }) => (
+                        <li key={benefit.id} className="benefit item">
+                          <span className="title">{benefit.title}</span>
+                          <span className="value">
+                            <BenefitText value={values[index]} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="comparisonCard-empty">
+                      {intl.formatMessage(messages.noBenefits)}
+                    </p>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        </>
       )}
-      {displayTable && (
-        <Container className="levelComparison tableContainer">
-          <table className={'table'}>
-            <thead className={'tableHeader'}>
-              <BenefitHeaderRow
-                title={tableTitle || intl.formatMessage(messages.benefit)}
-                displayLevels={displayLevels}
-              />
-            </thead>
-            <tbody>
-              {benefitsIds.map((benefitId, idy) => {
-                const benefit = allBenefits[benefitId];
-                return (
-                  benefit && (
-                    <BenefitRow
-                      key={idy}
-                      benefit={benefit}
-                      displayLevels={displayLevels}
-                    />
-                  )
-                );
-              })}
-            </tbody>
-          </table>
-        </Container>
-      )}
-    </Container>
+    </div>
   );
 };
 

@@ -34,10 +34,13 @@ For each level, fill in these fields:
 
 -   **Color**, which the level uses in the page.
 -   **Investment**, the price of the level as text.
+    It is public: it shows on the page of the level and in the comparison of the levels.
+    Leave it empty to keep it to yourself.
 -   **Benefits**, with one row for each benefit of the level.
     Choose the benefit, and add extra information if the benefit needs it.
 
-A benefit that the level does not list is not shown as included in that level.
+The page of the level shows a benefit without extra information as **Included**.
+The comparison shows a benefit that the level does not list as **Not included**.
 
 ## Add the sponsors
 
@@ -64,9 +67,31 @@ The sponsors endpoint returns only the published sponsors.
 
 Add a page and add one of these blocks, from the **Event Sponsors** group:
 
--   **Sponsors Showcase**, to show the sponsors of all levels.
--   **Sponsor Level**, to show the sponsors of one level.
--   **Level Benefits**, to show the benefits of one level.
--   **Level Comparison**, to show a table that compares the levels.
+-   **Sponsors Showcase**, to show the sponsors of all levels, or of the levels you choose.
+-   **Sponsor Level**, on the page of a level, to show its price, a button and its sponsors.
+-   **Level Benefits**, on the page of a level, to show its benefits.
+-   **Level Comparison**, to compare the levels, their benefits and their prices.
+    It leaves out the levels that are excluded from navigation.
+
+### Choose the layout of the showcase
+
+The **Sponsors Showcase** block has three layouts:
+
+| Layout | Use it for | What it shows |
+| --- | --- | --- |
+| Wall | The page of the sponsors | A row for each level. The logos get smaller as the levels go down. |
+| Featured | An event with one main sponsor | The sponsors of the first level with their summary and a link, and the other levels as a wall. |
+| Strip | The front page | The logos of all the sponsors, without the names of the levels. |
+
+The order of the levels in the sponsors database sets the size of the logos.
+When each level has one sponsor, the levels stand side by side.
+
+The block has these other settings:
+
+-   **Levels to show** limits the block to the levels that you check.
+    Without a choice, every level with sponsors shows.
+-   **Link target** adds a link beside the title, for example to the page that explains how to become a sponsor.
+-   **Link text** is the text of that link.
+    Without it, the link says **Become a sponsor**, or **All sponsors** in the strip.
 
 See {doc}`/reference/rest-api` for the data that the sponsors endpoint returns.

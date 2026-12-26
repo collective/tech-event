@@ -107,18 +107,6 @@ $line-heights: (
   margin-left: auto;
 }
 
-@mixin layout-container-width() {
-  max-width: var(--layout-container-width, none);
-  margin-right: auto;
-  margin-left: auto;
-}
-
-@mixin narrow-container-width() {
-  max-width: var(--narrow-container-width, 620px);
-  margin-right: auto;
-  margin-left: auto;
-}
-
 // Spacing
 $spacing-2xsmall: 5px !default;
 $spacing-xsmall: 10px !default;
@@ -126,63 +114,6 @@ $spacing-small: 20px !default;
 $spacing-medium: 40px !default;
 $spacing-large: 60px !default;
 $spacing-xlarge: 80px !default;
-
-@mixin group-divider() {
-  .title {
-    position: relative;
-    padding: var(--techevent-sponsorlevel-title-padding);
-    border-bottom-width: var(
-      --techevent-sponsorlevel-title-border-bottom-width
-    );
-    border-bottom-style: var(
-      --techevent-sponsorlevel-title-border-bottom-style
-    );
-    border-bottom-color: var(--techevent-sponsorlevel-border-color, $ink);
-    margin: var(--techevent-sponsorlevel-title-margin);
-    color: var(--techevent-sponsorlevel-title-color, $ink);
-    text-align: var(--block-alignment);
-    @include add(size, m);
-
-    &::before {
-      position: absolute;
-      bottom: -1px;
-      width: var(--techevent-sponsorlevel-title-before-width);
-      max-width: 100%;
-      height: var(--techevent-sponsorlevel-title-before-height);
-      margin: 0 auto;
-      background: var(--techevent-sponsorlevel-before-background, $ink);
-      content: '';
-    }
-    &.left::before {
-      left: 0;
-    }
-    &.center::before {
-      right: 0;
-      left: 0;
-    }
-    &.right::before {
-      right: 0;
-    }
-  }
-}
-
-@mixin ctaButton() {
-  padding: $spacing-xsmall $spacing-medium;
-  border: 1px solid $ink;
-  border-radius: $spacing-xsmall;
-  margin-left: $spacing-small;
-  background-color: $ink;
-  color: $paper !important;
-  text-decoration: none !important;
-  @include add(size, m);
-  @include add(weight, bold);
-  &.active {
-    color: $paper !important;
-  }
-  &:hover {
-    color: $paper !important;
-  }
-}
 
 @mixin description() {
   @include add(size, m);

@@ -107,6 +107,8 @@ export interface LightningTalksContent extends SlotContent {
 export interface SponsorContent extends Content, ImageItem {
   image_caption?: string;
   sponsor_logo?: SponsorLogo | null;
+  /** The folder of the sponsor, which is its level. */
+  parent?: { '@type'?: string; title?: string };
   social_links?: SocialLink[] | null;
   text?: RichText | null;
 }

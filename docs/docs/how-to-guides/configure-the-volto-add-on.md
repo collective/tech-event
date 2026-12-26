@@ -62,10 +62,9 @@ The add-on reads these CSS properties, when your theme sets them on `:root` or o
 | --- | --- | --- |
 | `--theme-color` | Background | White |
 | `--theme-foreground-color` | Text and lines | Black |
-| `--theme-high-contrast-color` | Session cards, and benefits in an accordion | Light grey |
+| `--theme-high-contrast-color` | Session cards | Light grey |
 | `--default-container-width` | Width of the blocks | The width of the page |
-| `--layout-container-width` | Width of the schedule and of the level comparison | 1440 pixels, and the width of the page |
-| `--narrow-container-width` | Width of the text of a sponsor | 620 pixels |
+| `--layout-container-width` | Width of the schedule | 1440 pixels, and the width of the page |
 
 The properties that start with `--techevent-` change the components of the add-on.
 Set them on `:root`, or on any element around a component.
@@ -73,7 +72,8 @@ The Aurora add-on reads the same ones.
 
 | Property | Default | Used for |
 | --- | --- | --- |
-| `--techevent-color-primary` | `rgb(1, 106, 173)` | Selected tabs, keynotes and the focus ring |
+| `--techevent-color-primary` | `rgb(1, 106, 173)` | Selected tabs, keynotes, the focus ring, and the button and the links of the sponsors |
+| `--techevent-color-success` | `#0f5132` | The benefits that a sponsor level includes. It takes some of the text color, so it reads on a dark page too |
 | `--techevent-color-on-primary` | `#fff` | Text on the primary color |
 | `--techevent-color-surface` | The background of the page | Background |
 | `--techevent-color-text` | The text color of the page | Text |
@@ -86,6 +86,9 @@ The Aurora add-on reads the same ones.
 | `--techevent-tint` | `13%` | How much of the color of its track a slot, a session card and the header of a session take |
 | `--techevent-session-card-min-width` | `300px` | The width from which one more card fits in a row of the **Grid** variation. Volto Light Theme sets the columns itself |
 | `--techevent-presenter-photo-width` | `200px` | The widest that the photo of a presenter gets in a listing |
+| `--techevent-sponsor-width` | `180px` | The width of the tile of a sponsor, outside the showcase |
+| `--techevent-sponsor-background` | White, grey or black | The background of the tile of a sponsor. By default, the one that the logo reads on |
+| `--techevent-sponsor-padding` | `6% 8%` | The space around the logo |
 
 The colors of the tracks, the levels and the audience come from the event settings.
 A session shows the color of its track in a small square and as a light tint, and the colors of its levels and audience in a dot.

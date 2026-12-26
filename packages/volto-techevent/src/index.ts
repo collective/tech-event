@@ -14,6 +14,8 @@ import '@plone-collective/techevent/styles/sessions.css';
 import '@plone-collective/techevent/styles/presenters.css';
 import '@plone-collective/techevent/styles/listing.css';
 import '@plone-collective/techevent/styles/sponsors.css';
+import '@plone-collective/techevent/styles/showcase.css';
+import '@plone-collective/techevent/styles/editor.css';
 // The other styles, for a theme that doesn't load `theme/_main.scss` itself.
 import './theme/standalone.scss';
 

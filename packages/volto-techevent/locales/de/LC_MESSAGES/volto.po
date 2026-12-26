@@ -11,6 +11,11 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#. Default: "About {name}"
+#: messages
+msgid "About {name}"
+msgstr "Über {name}"
+
 #. Default: "Actions"
 #: components/Registration/messages
 msgid "Actions"
@@ -41,6 +46,11 @@ msgstr ""
 msgid "All rooms"
 msgstr ""
 
+#. Default: "All sponsors"
+#: messages
+msgid "All sponsors"
+msgstr "Alle Sponsoren"
+
 #. Default: "Attended"
 #: components/Registration/messages
 msgid "Attended"
@@ -61,10 +71,10 @@ msgstr "Zielgruppe"
 msgid "Back"
 msgstr ""
 
-#. Default: "Be the first!"
+#. Default: "Become a sponsor"
 #: messages
-msgid "Be the first!"
-msgstr ""
+msgid "Become a sponsor"
+msgstr "Sponsor werden"
 
 #. Default: "Benefit"
 #: messages
@@ -181,6 +191,11 @@ msgstr ""
 msgid "Event Registration"
 msgstr ""
 
+#. Default: "Featured: the top level with its description"
+#: messages
+msgid "Featured: the top level with its description"
+msgstr "Hervorgehoben: die oberste Stufe mit ihrer Beschreibung"
+
 #. Default: "Filter by Day"
 #: messages
 msgid "Filter by Day"
@@ -196,6 +211,11 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
+#. Default: "Included"
+#: messages
+msgid "Included"
+msgstr "Enthalten"
+
 #. Default: "Keep my registration"
 #: components/Registration/messages
 msgid "Keep my registration"
@@ -206,15 +226,40 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#. Default: "Layout"
+#: messages
+msgid "Layout"
+msgstr "Layout"
+
 #. Default: "Level"
 #: messages
 msgid "Level"
 msgstr "Niveau"
 
+#. Default: "Levels to show"
+#: messages
+msgid "Levels to show"
+msgstr "Angezeigte Stufen"
+
+#. Default: "Link target"
+#: messages
+msgid "Link target"
+msgstr "Linkziel"
+
+#. Default: "Link text"
+#: messages
+msgid "Link text"
+msgstr "Linktext"
+
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
 msgstr ""
+
+#. Default: "Loading sponsors…"
+#: messages
+msgid "Loading sponsors…"
+msgstr "Sponsoren werden geladen …"
 
 #. Default: "Log in"
 #: components/Registration/messages
@@ -241,6 +286,16 @@ msgstr "Materialien"
 msgid "Name"
 msgstr ""
 
+#. Default: "No benefits listed yet."
+#: messages
+msgid "No benefits listed yet."
+msgstr "Noch keine Vorteile aufgeführt."
+
+#. Default: "No level has a published sponsor. Add one below a sponsor level."
+#: messages
+msgid "No level has a published sponsor. Add one below a sponsor level."
+msgstr "Keine Stufe hat einen veröffentlichten Sponsor. Fügen Sie einen unter einer Sponsorenstufe hinzu."
+
 #. Default: "No registrations."
 #: components/Registration/messages
 msgid "No registrations."
@@ -250,6 +305,16 @@ msgstr ""
 #: components/Registration/messages
 msgid "No tickets are available."
 msgstr ""
+
+#. Default: "Not given"
+#: messages
+msgid "Not given"
+msgstr "Nicht angegeben"
+
+#. Default: "Not included"
+#: messages
+msgid "Not included"
+msgstr "Nicht enthalten"
 
 #. Default: "Package Benefits"
 #: messages
@@ -290,6 +355,11 @@ msgstr "Aktivitäten der vortragenden Person"
 #: messages
 msgid "Presenters"
 msgstr "Vortragende"
+
+#. Default: "Price"
+#: messages
+msgid "Price"
+msgstr "Preis"
 
 #. Default: "Register"
 #: components/Registration/messages
@@ -396,6 +466,11 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+#. Default: "Strip: logos only"
+#: messages
+msgid "Strip: logos only"
+msgstr "Leiste: nur Logos"
+
 #. Default: "The organizers will confirm your registration."
 #: components/Registration/messages
 msgid "The organizers will confirm your registration."
@@ -405,6 +480,11 @@ msgstr ""
 #: components/Registration/messages
 msgid "The registration deadline has passed."
 msgstr ""
+
+#. Default: "The sponsors can’t be shown right now."
+#: messages
+msgid "The sponsors can’t be shown right now."
+msgstr "Die Sponsoren können gerade nicht angezeigt werden."
 
 #. Default: "This event does not take registrations."
 #: components/Registration/messages
@@ -436,6 +516,21 @@ msgstr ""
 #: messages
 msgid "Video"
 msgstr "Video"
+
+#. Default: "Wall: a row for each level"
+#: messages
+msgid "Wall: a row for each level"
+msgstr "Wand: eine Zeile je Stufe"
+
+#. Default: "Without a choice, every level shows."
+#: messages
+msgid "Without a choice, every level shows."
+msgstr "Ohne Auswahl werden alle Stufen angezeigt."
+
+#. Default: "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+#: messages
+msgid "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+msgstr "Ohne Text: „Sponsor werden“, oder „Alle Sponsoren“ in der Leiste."
 
 #. Default: "Yes, cancel it"
 #: components/Registration/messages

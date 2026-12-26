@@ -34,6 +34,7 @@ It is the `scheduleBlock` of the Volto add-on, and the schedule block of the Aur
 ### Sponsors showcase block
 
 The sponsors showcase block shows the sponsors, grouped by sponsorship level.
+It has three layouts: a wall, the first level featured, or a strip of logos.
 It is `sponsorsShowcaseBlock` in Volto.
 
 | Volto | Aurora |
@@ -42,7 +43,8 @@ It is `sponsorsShowcaseBlock` in Volto.
 
 ### Level comparison block
 
-The level comparison block compares the benefits of the sponsorship levels in a table.
+The level comparison block compares the benefits and the prices of the sponsorship levels in a table.
+On a narrow page, it shows a card for each level.
 It is `levelComparisonBlock` in Volto.
 The demo site shows it on the **Sponsor Us** page, with the sponsors showcase.
 
@@ -52,7 +54,7 @@ The demo site shows it on the **Sponsor Us** page, with the sponsors showcase.
 
 ### Sponsor level block
 
-The sponsor level block shows the sponsors of one level.
+The sponsor level block shows the price of one level, a button and its sponsors.
 It is `sponsorLevelBlock` in Volto.
 
 | Volto | Aurora |
@@ -149,7 +151,7 @@ The demo content has no lightning talks, so this page has no screenshots yet.
 
 ### Sponsor view
 
-The sponsor view shows one sponsor, with its details.
+The sponsor view shows one sponsor: its logo, and beside it the level, the name, the summary, the text and the links.
 It is `SponsorView` in Volto.
 
 | Volto | Aurora |

@@ -35,6 +35,7 @@ const response = {
       title: 'Hidden',
       has_sponsors: false,
       exclude_from_nav: true,
+      price: 'USD 1',
       items: [],
     },
   ],
@@ -71,13 +72,25 @@ describe('LevelComparisonView', () => {
         } as unknown as BlockViewProps)}
       />,
     );
-    expect(await screen.findByText('Booth')).toBeInTheDocument();
-    expect(screen.getByText('3x3')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('rowheader', { name: /Booth/ }),
+    ).toBeInTheDocument();
+    // In the table, and in the card of a phone
+    expect(screen.getAllByText('3x3')).toHaveLength(2);
     expect(
       screen.getByRole('columnheader', { name: /Gold/ }),
     ).toBeInTheDocument();
     expect(screen.queryByText('Hidden')).not.toBeInTheDocument();
-    expect(screen.getByText('Compare')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Compare' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Compare' })).toHaveAttribute(
+      'tabindex',
+      '0',
+    );
+    // The hidden level has the only price
+    expect(screen.queryByText('Price')).not.toBeInTheDocument();
+    expect(screen.queryByText('USD 1')).not.toBeInTheDocument();
     expect(screen.getByText('Benefits')).toBeInTheDocument();
   });
 });

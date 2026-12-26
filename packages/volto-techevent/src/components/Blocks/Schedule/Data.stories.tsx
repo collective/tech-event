@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Decorator, Meta, StoryObj } from '@storybook/react';
-import Wrapper from '@plone/volto/storybook';
+import { RealStoreWrapper as Wrapper } from '@plone/volto/storybook';
 import Data from './Data';
 import { eventStore } from '../../Schedule/fixtures';
 
@@ -17,6 +17,12 @@ const meta = {
   component: Data,
   decorators: [withWrapper],
   tags: ['autodocs'],
+  parameters: {
+    a11y: {
+      // The widgets of Volto's form: the placeholder of a select is too light
+      config: { rules: [{ id: 'color-contrast', enabled: false }] },
+    },
+  },
 } satisfies Meta<typeof Data>;
 
 export default meta;

@@ -1,0 +1,251 @@
+/*
+ * The sponsors showcase block, for the Volto and the Aurora add-ons. The tiles
+ * come from `sponsors.css`, and the values from `tokens.css`.
+ *
+ * `!important` is for the links: the utility classes of Plone Aurora are in a
+ * later layer.
+ */
+.techeventShowcase {
+  container: techevent-showcase / inline-size;
+  line-height: 1.4;
+}
+
+.techeventShowcase .showcaseHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 calc(var(--te-space) * 3);
+  gap: calc(var(--te-space) * 1.5) calc(var(--te-space) * 3);
+}
+
+.techeventShowcase .showcaseTitle {
+  margin: 0;
+  color: inherit;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.techeventShowcase .showcaseLink {
+  display: inline-flex;
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 0 calc(var(--te-space) * 2.5);
+  border-radius: var(--te-radius);
+  background: var(--te-primary);
+  color: var(--te-on-primary) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.techeventShowcase .showcaseLink:hover {
+  text-decoration: underline !important;
+}
+
+/* A level: its name on the left, its tiles on the right, one above the other
+   when there is no room */
+.techeventShowcase .showcaseLevel {
+  display: flex;
+  flex-wrap: wrap;
+  padding: calc(var(--te-space) * 3) 0;
+  border-top: 1px solid var(--te-line);
+  gap: 14px calc(var(--te-space) * 4);
+}
+
+.techeventShowcase .showcaseLevel .showcaseLevelTitle {
+  flex: 1 0 150px;
+  margin: 0;
+  color: inherit;
+  font-size: 1.125em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.techeventShowcase .showcaseLevel.rank-1 .showcaseLevelTitle {
+  font-size: 1.625em;
+}
+
+.techeventShowcase .showcaseLevel.rank-2 .showcaseLevelTitle {
+  font-size: 1.375em;
+}
+
+.techeventShowcase .showcaseTiles {
+  --showcase-tile: 120px;
+
+  display: grid;
+  min-width: 0;
+  flex: 999 1 min(480px, 100%);
+  padding: 0;
+  margin: 0;
+  gap: 12px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--showcase-tile), 100%), 1fr)
+  );
+  list-style: none;
+}
+
+.techeventShowcase .rank-1 .showcaseTiles {
+  --showcase-tile: 340px;
+}
+
+.techeventShowcase .rank-2 .showcaseTiles {
+  --showcase-tile: 230px;
+}
+
+.techeventShowcase .rank-3 .showcaseTiles {
+  --showcase-tile: 170px;
+}
+
+.techeventShowcase .showcaseTiles > li {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* The width of a tile comes from its column here, not from its level */
+.techeventShowcase .sponsorTile.sponsorTile {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.techeventShowcase .sponsorTile .sponsorTile-link {
+  padding: 5% 8%;
+}
+
+/* Levels with one sponsor each stand side by side */
+.techeventShowcase .showcaseLevels.is-shared {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding-top: calc(var(--te-space) * 3);
+  border-top: 1px solid var(--te-line);
+  gap: calc(var(--te-space) * 3);
+}
+
+.techeventShowcase .is-shared .showcaseLevel {
+  min-width: 0;
+  max-width: 200px;
+  flex: 1 1 140px;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  padding: 0;
+  border: 0;
+}
+
+.techeventShowcase .is-shared .showcaseLevel.rank-1 {
+  max-width: 460px;
+  flex: 4 1 min(360px, 100%);
+}
+
+.techeventShowcase .is-shared .showcaseLevel.rank-2 {
+  max-width: 360px;
+  flex: 3 1 min(270px, 100%);
+}
+
+.techeventShowcase .is-shared .showcaseLevel.rank-3 {
+  max-width: 260px;
+  flex: 2 1 180px;
+}
+
+.techeventShowcase .is-shared .showcaseLevel .showcaseLevelTitle {
+  flex: none;
+  font-size: 1.125em;
+}
+
+.techeventShowcase .is-shared .showcaseTiles {
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The top level, with its words */
+.techeventShowcase .showcaseFeatured {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: calc(var(--te-space) * 3);
+  border-radius: var(--te-radius);
+  margin: 0 0 calc(var(--te-space) * 3);
+  background: var(--te-quiet);
+  gap: calc(var(--te-space) * 3) calc(var(--te-space) * 5);
+}
+
+.techeventShowcase .showcaseFeatured > * {
+  min-width: 0;
+  flex: 1 1 min(300px, 100%);
+}
+
+.techeventShowcase .showcaseFeatured-level {
+  margin: 0;
+  color: var(--te-soft-ink);
+  font-weight: 600;
+}
+
+.techeventShowcase .showcaseFeatured-name {
+  margin: 10px 0;
+  color: inherit;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.techeventShowcase .showcaseFeatured-text {
+  margin: 0 0 10px;
+  font-size: 1.1875em;
+  white-space: pre-line;
+}
+
+.techeventShowcase .showcaseFeatured-more {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: inherit !important;
+  text-decoration: underline !important;
+}
+
+/* Logos only */
+.techeventShowcase.is-strip .showcaseTitle {
+  font-size: 1.375em;
+}
+
+.techeventShowcase.is-strip .showcaseLink {
+  padding: 0;
+  background: none;
+  color: inherit !important;
+  font-weight: 400;
+  text-decoration: underline !important;
+}
+
+.techeventShowcase.is-strip .showcaseTiles {
+  --showcase-tile: 140px;
+
+  gap: var(--te-space);
+}
+
+.techeventShowcase.is-strip .sponsorTile {
+  border-color: transparent;
+}
+
+.techeventShowcase.is-strip .sponsorTile:hover {
+  border-color: var(--te-primary);
+}
+
+/* On a phone: one, two, two and three tiles in a row */
+@container techevent-showcase (max-width: 480px) {
+  .techeventShowcase .showcaseTiles {
+    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .techeventShowcase :is(.rank-2, .rank-3) .showcaseTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .techeventShowcase .rank-1 .showcaseTiles,
+  .techeventShowcase .is-shared .showcaseTiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

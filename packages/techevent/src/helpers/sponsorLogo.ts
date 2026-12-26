@@ -3,8 +3,8 @@ import type { SponsorLogo } from '../types/sponsors';
 /** The backgrounds that a logo can have, one per class of `sponsors.css`. */
 const BACKGROUNDS = ['light', 'mid', 'dark'];
 
-/** The height of the space for a logo, for a width of 1: tiles are 4 by 3. */
-const SPACE_HEIGHT = 3 / 4;
+/** The shape of a tile, width by height, when a list doesn't say otherwise. */
+const TILE_RATIO = 4 / 3;
 
 /** How much of that space a logo covers, when its shape lets it. */
 const COVERAGE = 1 / 2;
@@ -34,9 +34,15 @@ const percent = (value: number): string =>
  * never larger than its file, so a small one stays sharp.
  *
  * @param logo - The `sponsor_logo` of the sponsor.
+ * @param tileRatio - The width of the tile divided by its height.
  * @returns The background, and the style of the frame.
  */
-export function logoFrame(logo: SponsorLogo | null | undefined): LogoFrame {
+export function logoFrame(
+  logo: SponsorLogo | null | undefined,
+  tileRatio: number = TILE_RATIO,
+): LogoFrame {
+  // The height of the space for the logo, for a width of 1
+  const spaceHeight = 1 / tileRatio;
   const background =
     logo?.background && BACKGROUNDS.includes(logo.background)
       ? logo.background
@@ -48,8 +54,8 @@ export function logoFrame(logo: SponsorLogo | null | undefined): LogoFrame {
   const [left, top, boxWidth, boxHeight] = box;
   const frameWidth = Math.min(
     1,
-    SPACE_HEIGHT * ratio,
-    Math.sqrt(COVERAGE * SPACE_HEIGHT * ratio),
+    spaceHeight * ratio,
+    Math.sqrt(COVERAGE * spaceHeight * ratio),
   );
   return {
     background,

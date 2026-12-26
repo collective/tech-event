@@ -9,6 +9,8 @@ export interface SponsorLogoProps {
   logo?: SponsorLogoInfo | null;
   alt?: string;
   title?: string;
+  /** The shape of the tile, width by height. */
+  ratio?: number;
 }
 
 /**
@@ -16,8 +18,14 @@ export interface SponsorLogoProps {
  * renders the same elements and classes, which
  * `@plone-collective/techevent/styles/sponsors.css` styles.
  */
-export function SponsorLogo({ src, logo, alt, title }: SponsorLogoProps) {
-  const { isMeasured, style } = logoFrame(logo);
+export function SponsorLogo({
+  src,
+  logo,
+  alt,
+  title,
+  ratio,
+}: SponsorLogoProps) {
+  const { isMeasured, style } = logoFrame(logo, ratio);
   return (
     <span
       className={`sponsorTile-frame${isMeasured ? ' is-measured' : ''}`}

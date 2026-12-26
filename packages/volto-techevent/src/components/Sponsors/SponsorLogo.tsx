@@ -8,6 +8,8 @@ interface SponsorLogoProps {
   item: { sponsor_logo?: SponsorLogoInfo | null } & Record<string, any>;
   alt?: string;
   title?: string;
+  /** The shape of the tile, width by height. */
+  ratio?: number;
 }
 
 /**
@@ -15,8 +17,13 @@ interface SponsorLogoProps {
  * renders the same elements and classes, which
  * `@plone-collective/techevent/styles/sponsors.css` styles.
  */
-const SponsorLogo: React.FC<SponsorLogoProps> = ({ item, alt, title }) => {
-  const { isMeasured, style } = logoFrame(item.sponsor_logo);
+const SponsorLogo: React.FC<SponsorLogoProps> = ({
+  item,
+  alt,
+  title,
+  ratio,
+}) => {
+  const { isMeasured, style } = logoFrame(item.sponsor_logo, ratio);
   return (
     <span
       className={`sponsorTile-frame${isMeasured ? ' is-measured' : ''}`}
@@ -27,7 +34,6 @@ const SponsorLogo: React.FC<SponsorLogoProps> = ({ item, alt, title }) => {
         imageField="image"
         alt={alt}
         title={title}
-        responsive={true}
         className="sponsorTile-logo"
       />
     </span>

@@ -270,17 +270,19 @@
 }
 
 /* The pages: one layout for the sessions, the slots and the lightning talks.
-   The page of a presenter has the same width and margins */
+   The pages of a presenter and of a sponsor have the same width and margins */
 .session-view,
 .slot-view,
-.presenter-view {
+.presenter-view,
+.sponsor-view {
   margin-top: 40px;
   margin-bottom: 40px;
 }
 
 .session-view > .wrapper,
 .slot-view > .wrapper,
-.presenter-view > .wrapper {
+.presenter-view > .wrapper,
+.sponsor-view > .wrapper {
   /* The page has no margin of its own in Plone Aurora and Volto Light Theme */
   --session-gutter: 16px;
 
@@ -354,7 +356,8 @@
 }
 
 /* The container of plain Volto has one */
-.ui.container:is(.session-view, .slot-view, .presenter-view) > .wrapper {
+.ui.container:is(.session-view, .slot-view, .presenter-view, .sponsor-view)
+  > .wrapper {
   --session-gutter: 0px;
 }
 
@@ -402,41 +405,41 @@
 }
 
 /* The text of the editor. A theme may have reset its lists and its links */
-.techevent :is(.sessionText, .presenterText) {
+.techevent :is(.sessionText, .presenterText, .sponsorText) {
   max-width: 75ch;
   font-size: 1.0625em;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
-.techevent :is(.sessionText, .presenterText) :is(p, ul, ol) {
+.techevent :is(.sessionText, .presenterText, .sponsorText) :is(p, ul, ol) {
   margin: 0 0 12px;
   font-size: inherit;
   line-height: inherit;
 }
 
-.techevent :is(.sessionText, .presenterText) > :last-child {
+.techevent :is(.sessionText, .presenterText, .sponsorText) > :last-child {
   margin-bottom: 0;
 }
 
-.techevent :is(.sessionText, .presenterText) :is(ul, ol) {
+.techevent :is(.sessionText, .presenterText, .sponsorText) :is(ul, ol) {
   padding-inline-start: 22px;
 }
 
-.techevent :is(.sessionText, .presenterText) ul {
+.techevent :is(.sessionText, .presenterText, .sponsorText) ul {
   list-style: disc;
 }
 
-.techevent :is(.sessionText, .presenterText) ol {
+.techevent :is(.sessionText, .presenterText, .sponsorText) ol {
   list-style: decimal;
 }
 
-.techevent :is(.sessionText, .presenterText) li {
+.techevent :is(.sessionText, .presenterText, .sponsorText) li {
   display: list-item;
   margin: 4px 0;
 }
 
-.techevent :is(.sessionText, .presenterText) a {
+.techevent :is(.sessionText, .presenterText, .sponsorText) a {
   color: inherit;
   text-decoration: underline;
 }

@@ -57,7 +57,7 @@ export const benefits: SponsorBenefit[] = [
     id: 'logo',
     title: 'Logo',
     description: 'Logo on the site',
-    levels: { gold: '✅' },
+    levels: { gold: '' },
   },
   {
     id: 'booth',

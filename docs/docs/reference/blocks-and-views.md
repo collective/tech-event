@@ -23,10 +23,10 @@ The blocks are in two groups: **Event** and **Event Sponsors**.
 | --- | --- | --- | --- |
 | Schedule | Event | `scheduleBlock` | Shows the schedule from the `@schedule` endpoint. Options: title, show the day index, filter by day. |
 | Event Registration | Event | `eventRegistration` | Shows a button that opens the registration form, or the visitor's registration, in a modal, from the `@registration` endpoint. Options: title, button label. |
-| Sponsors Showcase | Event Sponsors | `sponsorsShowcaseBlock` | Shows the sponsors of all levels. |
-| Sponsor Level | Event Sponsors | `sponsorLevelBlock` | Shows the sponsors of one level. |
+| Sponsors Showcase | Event Sponsors | `sponsorsShowcaseBlock` | Shows the sponsors by level, as a wall, with the first level featured, or as a strip of logos. |
+| Sponsor Level | Event Sponsors | `sponsorLevelBlock` | Shows the price of one level, a button and its sponsors. |
 | Level Benefits | Event Sponsors | `levelBenefitsBlock` | Shows the benefits of one level. |
-| Level Comparison | Event Sponsors | `levelComparisonBlock` | Shows a table that compares the levels and their benefits. |
+| Level Comparison | Event Sponsors | `levelComparisonBlock` | Compares the levels, their benefits and their prices, in a table or, on a narrow page, in cards. |
 
 The sponsor blocks read the data from the `@sponsors` endpoint.
 The Schedule block reads the data from the `@schedule` endpoint.

@@ -1,3 +1,5 @@
+from collections.abc import Iterator
+from contextlib import contextmanager
 from demo import logger
 from zope.globalrequest import getRequest
 from zope.globalrequest import setRequest
@@ -5,10 +7,32 @@ from pathlib import Path
 from plone import api
 from typing import Any
 from plone.exportimport import importers  # type: ignore[attr-defined]  # plone-stubs does not ship plone.exportimport.importers
+from Products.CMFCore.indexing import processQueue
 from Products.GenericSetup.tool import SetupTool
 
 
 EXAMPLE_CONTENT_FOLDER = Path(__file__).parent / "examplecontent"
+
+
+@contextmanager
+def site_request(portal: Any) -> Iterator[None]:
+    """Set the request of the site as the global one, when there is none.
+
+    The robot server, the acceptance layer, has no global request. The importer
+    needs one, and so does the catalog: without it, an item that is indexed
+    loses its image scales.
+
+    :param portal: The Plone site.
+    """
+    if getRequest() is not None:
+        yield
+        return
+    setRequest(portal.REQUEST)
+    try:
+        yield
+        processQueue()
+    finally:
+        setRequest(None)
 
 
 ATTENDEES_ID = "registration"
@@ -144,8 +168,9 @@ def create_aurora_site(portal_setup: SetupTool) -> None:
 
     :param portal_setup: The GenericSetup tool.
     """
-    create_example_content(portal_setup)
-    create_aurora_content(portal_setup)
+    with site_request(api.portal.get()):
+        create_example_content(portal_setup)
+        create_aurora_content(portal_setup)
 
 
 def create_example_content(portal_setup: SetupTool) -> None:
@@ -154,19 +179,11 @@ def create_example_content(portal_setup: SetupTool) -> None:
     :param portal_setup: The GenericSetup tool (unused).
     """
     portal = api.portal.get()
-    # The importer is an adapter of the request, and it keeps its import path in
-    # it: the robot server (the acceptance layer) has no global request, so the
-    # site's request is set first, and the previous state restored after.
-    previous = getRequest()
-    if previous is None:
-        setRequest(portal.REQUEST)
-    try:
+    # The importer is an adapter of the request, and it keeps its import path in it
+    with site_request(portal):
         importer = importers.get_importer(portal)
         for line in importer.import_site(EXAMPLE_CONTENT_FOLDER):
             logger.info(line)
-    finally:
-        if previous is None:
-            setRequest(None)
 
 
 def create_registration_desk(portal_setup: SetupTool) -> None:

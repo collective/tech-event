@@ -1,0 +1,32 @@
+/*
+ * What only an editor sees, for the Volto and the Aurora add-ons.
+ */
+
+/* A block that has nothing to show yet, and why */
+.techevent.techeventEmpty {
+  display: flex;
+  box-sizing: border-box;
+  align-items: flex-start;
+  padding: calc(var(--te-space) * 3) calc(var(--te-space) * 4);
+  border: 1px dashed var(--te-soft-ink);
+  border-radius: var(--te-radius);
+  gap: calc(var(--te-space) * 2.5);
+}
+
+.techeventEmpty svg {
+  flex: none;
+}
+
+.techevent.techeventEmpty p {
+  margin: 0;
+  color: var(--te-soft-ink);
+  font-size: 0.9375em;
+  line-height: 1.6;
+}
+
+.techevent.techeventEmpty p.techeventEmpty-title {
+  color: var(--te-ink);
+  font-size: 1.125em;
+  font-weight: 700;
+  line-height: 1.3;
+}

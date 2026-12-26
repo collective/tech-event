@@ -2,7 +2,7 @@
 block: levelBenefitsBlock
 ---
 
-Shows the benefits of the sponsorship packages of the event as a list, with the benefits each package includes. The block stores only its title and the field for its comparison table. The benefits are read from the event when the block renders, so to change what it shows, change the benefits.
+Shows the benefits of the sponsorship package of the page it is placed on as a list, each with its value, or with “Included” when it has none. The block stores only its title and the field for its comparison table. The benefits are read from the package and from the event when the block renders, so to change what it shows, change the benefits.
 
 ### Fields
 

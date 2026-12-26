@@ -26,6 +26,15 @@ describe('logoFrame', () => {
     expect(logoFrame(logo(0.2)).style['--sponsor-logo-width']).toBe('15%');
   });
 
+  it('covers the same share of a tile of 3 by 2', () => {
+    const width = (ratio: number, tile?: number) =>
+      parseFloat(logoFrame(logo(ratio), tile).style['--sponsor-logo-width']);
+    // Half of a space of 1 by 2/3
+    expect((width(1, 3 / 2) / 100) ** 2).toBeCloseTo(1 / 3, 3);
+    expect(width(1, 4 / 3)).toBe(width(1));
+    expect(width(0.2, 3 / 2)).toBeCloseTo(13.33, 2);
+  });
+
   it('cuts the margins of the file off', () => {
     const { style } = logoFrame(logo(4, [0.25, 0.25, 0.5, 0.25], 200));
     expect(style['--sponsor-logo-image-width']).toBe('200%');

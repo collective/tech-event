@@ -271,6 +271,7 @@ const level = (
   id: string,
   title: string,
   items: SponsorInfo[],
+  price = '',
 ): SponsorLevel => ({
   '@id': `${EVENT_ROOT}/sponsors#${id}`,
   id,
@@ -278,6 +279,7 @@ const level = (
   items,
   has_sponsors: items.length > 0,
   exclude_from_nav: false,
+  price,
   image_scales: null,
 });
 
@@ -285,10 +287,15 @@ const level = (
 export const SPONSORS: SponsorsLevels = {
   '@id': `${EVENT_ROOT}/@sponsors`,
   items: [
-    level('gold', 'Gold', [
-      sponsor('Acme', 'Makers of tools'),
-      sponsor('Initech', 'Software for offices'),
-    ]),
+    level(
+      'gold',
+      'Gold',
+      [
+        sponsor('Acme', 'Makers of tools'),
+        sponsor('Initech', 'Software for offices'),
+      ],
+      'USD 500',
+    ),
     level('silver', 'Silver', [sponsor('Globex', 'Plant safety')]),
     level('bronze', 'Bronze', []),
   ],

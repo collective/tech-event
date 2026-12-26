@@ -1,8 +1,8 @@
 import { render, waitFor } from '@testing-library/react';
 import type { ComponentType } from 'react';
-import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BlockViewProps } from '@plone/types';
+import { PageRouter } from '../../testing/PageRouter';
 import { LevelBenefitsView } from './LevelBenefits/View';
 import { LevelComparisonView } from './LevelComparison/View';
 import { SponsorLevelView } from './SponsorLevel/View';
@@ -31,14 +31,14 @@ describe('A sponsor block on a page without its event settings', () => {
     );
     vi.stubGlobal('fetch', fetchMock);
     render(
-      <MemoryRouter initialEntries={['/event/sponsors']}>
+      <PageRouter path="/event/sponsors">
         <View
           {...({
             data: {},
             properties: { '@id': '/event/sponsors' },
           } as unknown as BlockViewProps)}
         />
-      </MemoryRouter>,
+      </PageRouter>,
     );
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(

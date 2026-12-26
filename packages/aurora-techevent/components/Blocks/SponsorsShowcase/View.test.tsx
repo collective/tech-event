@@ -137,7 +137,8 @@ describe('SponsorsShowcaseView', () => {
     );
   });
 
-  it('shows the error of a failed request', async () => {
+  it('says that the sponsors did not load, and logs the reason', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.stubGlobal(
       'fetch',
       vi.fn(
@@ -147,7 +148,62 @@ describe('SponsorsShowcaseView', () => {
     );
     renderBlock(<SponsorsShowcaseView {...props({})} />);
     expect(
-      await screen.findByText(/Error: 500 Server Error/),
+      await screen.findByText('The sponsors can’t be shown right now.'),
+    ).toHaveAttribute('role', 'status');
+    expect(screen.queryByText(/500/)).not.toBeInTheDocument();
+    expect(log).toHaveBeenCalledWith(
+      expect.stringContaining('500 Server Error'),
+    );
+    log.mockRestore();
+  });
+
+  /** The block, once it has the answer of the endpoint. */
+  const show = async (
+    data: Record<string, unknown>,
+    items: unknown[] = sponsorsResponse.items,
+    extra: Record<string, unknown> = {},
+  ) => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ items, benefits: [] }))),
+    );
+    const view = renderBlock(
+      <SponsorsShowcaseView {...props(data)} {...extra} />,
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole('status')).not.toBeInTheDocument(),
+    );
+    return view;
+  };
+
+  it('has one link to each sponsor of the top level', async () => {
+    await show({ layout: 'featured' });
+    expect(await screen.findByText('The Acme company')).toBeInTheDocument();
+    const [link, ...others] = screen.getAllByRole('link');
+    expect(link).toHaveTextContent('About Acme Ltd');
+    expect(others).toEqual([]);
+  });
+
+  it('links to the target, with the text of the layout', async () => {
+    const href = [{ '@id': 'https://example.org/join' }];
+    const { unmount } = await show({ href });
+    expect(
+      await screen.findByRole('link', { name: 'Become a sponsor' }),
+    ).toHaveAttribute('href', 'https://example.org/join');
+    unmount();
+    await show({ href, layout: 'strip' });
+    expect(
+      await screen.findByRole('link', { name: 'All sponsors' }),
+    ).toBeInTheDocument();
+  });
+
+  it('shows nothing to a visitor and a message to an editor without sponsors', async () => {
+    const visitor = await show({ title: 'Our sponsors' }, []);
+    await waitFor(() => expect(visitor.container).toBeEmptyDOMElement());
+    visitor.unmount();
+    await show({ title: 'Our sponsors' }, [], { isEditMode: true });
+    expect(
+      await screen.findByText(/No level has a published sponsor/),
     ).toBeInTheDocument();
   });
 });

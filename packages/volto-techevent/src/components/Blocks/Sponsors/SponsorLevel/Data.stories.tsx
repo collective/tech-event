@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Decorator, Meta, StoryObj } from '@storybook/react';
-import Wrapper from '@plone/volto/storybook';
+import { RealStoreWrapper as Wrapper } from '@plone/volto/storybook';
 import Data from './Data';
 import { blockEditProps } from '../fixtures';
 
@@ -17,6 +17,12 @@ const meta = {
   component: Data,
   decorators: [withWrapper],
   tags: ['autodocs'],
+  parameters: {
+    a11y: {
+      // The widgets of Volto's form: the link field has no name
+      config: { rules: [{ id: 'aria-input-field-name', enabled: false }] },
+    },
+  },
 } satisfies Meta<typeof Data>;
 
 export default meta;

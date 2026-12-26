@@ -20,14 +20,19 @@ const meta = {
   component: SponsorView,
   parameters: {
     layout: 'fullscreen',
-    root: { content: logoOf(sponsorWithLogo) },
+    root: {
+      content: {
+        ...logoOf(sponsorWithLogo),
+        parent: { '@type': 'SponsorLevel', title: 'Gold' },
+      },
+    },
   },
 } satisfies Meta<typeof SponsorView>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A sponsor with its logo, and its name for the assistive technology. */
+/** A sponsor with its logo beside its level, its name and its description. */
 export const Default: Story = {};
 
 /** A sponsor without a logo: its name is the visible heading. */

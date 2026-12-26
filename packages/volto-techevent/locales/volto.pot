@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-26T21:43:28.283Z\n"
+"POT-Creation-Date: 2026-12-26T22:22:11.521Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -12,6 +12,11 @@ msgstr ""
 "Language-Name: English\n"
 "Preferred-Encodings: utf-8\n"
 "Domain: volto\n"
+
+#. Default: "About {name}"
+#: messages
+msgid "About {name}"
+msgstr ""
 
 #. Default: "Actions"
 #: components/Registration/messages
@@ -43,6 +48,11 @@ msgstr ""
 msgid "All rooms"
 msgstr ""
 
+#. Default: "All sponsors"
+#: messages
+msgid "All sponsors"
+msgstr ""
+
 #. Default: "Attended"
 #: components/Registration/messages
 msgid "Attended"
@@ -63,9 +73,9 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#. Default: "Be the first!"
+#. Default: "Become a sponsor"
 #: messages
-msgid "Be the first!"
+msgid "Become a sponsor"
 msgstr ""
 
 #. Default: "Benefit"
@@ -183,6 +193,11 @@ msgstr ""
 msgid "Event Registration"
 msgstr ""
 
+#. Default: "Featured: the top level with its description"
+#: messages
+msgid "Featured: the top level with its description"
+msgstr ""
+
 #. Default: "Filter by Day"
 #: messages
 msgid "Filter by Day"
@@ -198,6 +213,11 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
+#. Default: "Included"
+#: messages
+msgid "Included"
+msgstr ""
+
 #. Default: "Keep my registration"
 #: components/Registration/messages
 msgid "Keep my registration"
@@ -208,14 +228,39 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#. Default: "Layout"
+#: messages
+msgid "Layout"
+msgstr ""
+
 #. Default: "Level"
 #: messages
 msgid "Level"
 msgstr ""
 
+#. Default: "Levels to show"
+#: messages
+msgid "Levels to show"
+msgstr ""
+
+#. Default: "Link target"
+#: messages
+msgid "Link target"
+msgstr ""
+
+#. Default: "Link text"
+#: messages
+msgid "Link text"
+msgstr ""
+
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
+msgstr ""
+
+#. Default: "Loading sponsors…"
+#: messages
+msgid "Loading sponsors…"
 msgstr ""
 
 #. Default: "Log in"
@@ -243,6 +288,16 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
+#. Default: "No benefits listed yet."
+#: messages
+msgid "No benefits listed yet."
+msgstr ""
+
+#. Default: "No level has a published sponsor. Add one below a sponsor level."
+#: messages
+msgid "No level has a published sponsor. Add one below a sponsor level."
+msgstr ""
+
 #. Default: "No registrations."
 #: components/Registration/messages
 msgid "No registrations."
@@ -251,6 +306,16 @@ msgstr ""
 #. Default: "No tickets are available."
 #: components/Registration/messages
 msgid "No tickets are available."
+msgstr ""
+
+#. Default: "Not given"
+#: messages
+msgid "Not given"
+msgstr ""
+
+#. Default: "Not included"
+#: messages
+msgid "Not included"
 msgstr ""
 
 #. Default: "Package Benefits"
@@ -291,6 +356,11 @@ msgstr ""
 #. Default: "Presenters"
 #: messages
 msgid "Presenters"
+msgstr ""
+
+#. Default: "Price"
+#: messages
+msgid "Price"
 msgstr ""
 
 #. Default: "Register"
@@ -398,6 +468,11 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+#. Default: "Strip: logos only"
+#: messages
+msgid "Strip: logos only"
+msgstr ""
+
 #. Default: "The organizers will confirm your registration."
 #: components/Registration/messages
 msgid "The organizers will confirm your registration."
@@ -406,6 +481,11 @@ msgstr ""
 #. Default: "The registration deadline has passed."
 #: components/Registration/messages
 msgid "The registration deadline has passed."
+msgstr ""
+
+#. Default: "The sponsors can’t be shown right now."
+#: messages
+msgid "The sponsors can’t be shown right now."
 msgstr ""
 
 #. Default: "This event does not take registrations."
@@ -437,6 +517,21 @@ msgstr ""
 #. Default: "Video"
 #: messages
 msgid "Video"
+msgstr ""
+
+#. Default: "Wall: a row for each level"
+#: messages
+msgid "Wall: a row for each level"
+msgstr ""
+
+#. Default: "Without a choice, every level shows."
+#: messages
+msgid "Without a choice, every level shows."
+msgstr ""
+
+#. Default: "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+#: messages
+msgid "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
 msgstr ""
 
 #. Default: "Yes, cancel it"
