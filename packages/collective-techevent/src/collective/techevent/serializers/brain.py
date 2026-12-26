@@ -117,7 +117,8 @@ class BrainPresenterSerializer(DefaultJSONSummarySerializer):
         """
         # Without a value before the upgrade to 1011, which adds the column
         tokens = getattr(self.context, "presenter_categories", None) or ()
-        vocabulary = get_vocabulary(
+        # zope-stubs declare no __iter__ on IVocabulary
+        vocabulary: Any = get_vocabulary(
             "collective.techevent.vocabularies.presenter_labels", api.portal.get()
         )
         titles = {term.token: term.title for term in vocabulary}
