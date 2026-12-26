@@ -1,5 +1,6 @@
 import type { BlockConfigBase } from '@plone/types';
 import { WorldIcon } from '@plone/icons';
+import { sponsorLevelRestrict } from '@plone-collective/techevent/helpers/blocks';
 import { SponsorLevelView } from './View';
 import { sponsorLevelSchema } from './schema';
 import { translate } from '../../../helpers/i18n';
@@ -15,7 +16,7 @@ const SponsorLevelBlockInfo = {
   icon: WorldIcon,
   view: SponsorLevelView,
   blockSchema: sponsorLevelSchema,
-  restricted: false,
+  restricted: sponsorLevelRestrict as BlockConfigBase['restricted'],
   mostUsed: false,
   sidebarTab: 1,
   blockHasOwnFocusManagement: false,

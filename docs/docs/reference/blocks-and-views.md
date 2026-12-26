@@ -33,6 +33,16 @@ The Schedule block reads the data from the `@schedule` endpoint.
 
 The Event Registration block takes its modal and its form from the component registry, as `TechEventRegistrationModal` and `TechEventRegistrationForm`, so another add-on can replace them.
 
+### Descriptions for agents and tools
+
+Volto and Plone Aurora describe the blocks of a site at `/@blocks-schema`, for agents and other tools that write pages.
+Both add-ons document their blocks there: what each block shows, the data it stores, and examples.
+The **Grid** variation of the Listing block has a description too.
+
+The endpoint needs a logged-in user.
+On the path of a content item, it lists only the blocks that suit the item, so Sponsor Level and Level Benefits show only for a sponsor level.
+See [the reference of the endpoint](https://6.docs.plone.org/volto/reference/blocks-schema-endpoint.html) in the Volto documentation.
+
 ## Views
 
 The Attendees type is a page with blocks, and uses the default view.

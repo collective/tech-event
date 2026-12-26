@@ -2,7 +2,7 @@
 block: sponsorLevelBlock
 ---
 
-Shows the price of the sponsorship package of the page it is placed on, with a call to action, and the sponsors of the package below them. The block stores only its title, the call to action and how it is shown. The package is the one of the content item the block is on. Its price and its sponsors are read from the event when the block renders, so to change them, change the package.
+Shows the price of the sponsorship package of the page it is placed on, with a call to action, and the sponsors of the package below them. The block stores only its title, the call to action and how it is shown. The package is the one of the content item the block is on. Its price and its sponsors are read from the event when the block renders, so to change them, change the package. On any other type of content, the block has no price or sponsors to show.
 
 ### Fields
 

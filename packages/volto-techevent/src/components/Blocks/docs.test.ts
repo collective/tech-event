@@ -1,85 +1,126 @@
 /**
- * The docs of each block (`docs.block.md`) are served by `@blocks-schema`
- * next to its schema. These tests keep the two from drifting apart.
+ * The docs of each block (`*.block.md`) are served by `@blocks-schema` next to
+ * its schema. These tests keep the two from drifting apart.
  */
-import { describe, it, expect } from 'vitest';
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { BlockConfigBase } from '@plone/types';
-import eventRegistrationBlock from './Registration';
-import scheduleBlock from './Schedule';
-import sponsorsShowcaseBlock from './Sponsors/SponsorsShowcase';
-import sponsorLevelBlock from './Sponsors/SponsorLevel';
-import levelBenefitsBlock from './Sponsors/LevelBenefits';
-import levelComparisonBlock from './Sponsors/LevelComparison';
+import { describe, expect, it, vi } from 'vitest';
+import type { ConfigType } from '@plone/registry';
+import install from '../../config/blocks';
+import {
+  BLOCK_FIELDS,
+  VOLTO_ONLY_FIELDS,
+  documentedFields,
+  placeholders,
+  readBlockDocs,
+  type BlockDocs,
+} from '../../../../techevent/testing/blockDocs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
+// See views.test.ts: the social networks import is stubbed for this project.
+vi.mock(
+  '@plonegovbr/volto-social-media/components/SocialNetworks/SocialNetworks',
+  () => ({ default: () => null }),
+);
 
-const blocks: Array<{ block: BlockConfigBase; folder: string }> = [
-  { block: eventRegistrationBlock, folder: 'Registration' },
-  { block: scheduleBlock, folder: 'Schedule' },
-  { block: sponsorsShowcaseBlock, folder: 'Sponsors/SponsorsShowcase' },
-  { block: sponsorLevelBlock, folder: 'Sponsors/SponsorLevel' },
-  { block: levelBenefitsBlock, folder: 'Sponsors/LevelBenefits' },
-  { block: levelComparisonBlock, folder: 'Sponsors/LevelComparison' },
-];
-
-// The endpoint calls blockSchema with intl and data only.
 const intl = {
   formatMessage: (descriptor: { defaultMessage?: string }) =>
     descriptor?.defaultMessage ?? '',
-} as any;
+};
+const here = path.dirname(fileURLToPath(import.meta.url));
 
-describe.each(blocks)('docs of $block.id', ({ block, folder }) => {
-  const markdown = fs.readFileSync(
-    path.join(here, folder, 'docs.block.md'),
-    'utf8',
-  );
-  const frontmatter = markdown.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
-  const body = markdown.replace(/^---\n[\s\S]*?\n---\n/, '');
-  const data = { '@type': block.id };
-  const schema = (block.blockSchema as any)({ data, intl, props: { data } });
-  const examples = [...body.matchAll(/```json\n([\s\S]*?)\n```/g)].map(
-    ([, json]) => JSON.parse(json),
-  );
+// The registry decides, so a new block without docs fails here
+const { blocksConfig } = install({
+  settings: {},
+  blocks: {
+    groupBlocksOrder: [],
+    blocksConfig: { listing: { id: 'listing', variations: [] } },
+  },
+  registerComponent: vi.fn(),
+} as unknown as ConfigType).blocks as unknown as {
+  blocksConfig: Record<string, any>;
+};
+const { listing, ...ownBlocks } = blocksConfig;
+const docs = readBlockDocs(here);
 
-  it('resolves its schema from intl and data alone', () => {
-    expect(schema.properties).toBeTruthy();
-  });
-
-  it('names the block by the id it is registered with', () => {
-    expect(frontmatter).toBe(`block: ${block.id}`);
-  });
-
-  it('explains every field of the schema', () => {
-    for (const field of Object.keys(schema.properties)) {
-      expect(body).toContain(`- \`${field}\`: `);
-    }
-  });
-
-  it('uses no heading above ###', () => {
-    expect(body).not.toMatch(/^#{1,2} /m);
-  });
-
-  it('has examples that are data for this block', () => {
-    expect(examples.length).toBeGreaterThan(0);
-    const known = ['@type', ...Object.keys(schema.properties)];
-    for (const example of examples) {
-      expect(example['@type']).toBe(block.id);
-      for (const key of Object.keys(example)) {
-        expect(known).toContain(key);
-      }
-    }
-  });
-
-  it('uses each field in at least one example', () => {
-    // `styles` is the shared styling widget, documented but not exemplified.
-    const fields = Object.keys(schema.properties).filter(
-      (field) => field !== 'styles',
+describe('the docs of the blocks', () => {
+  it('has one file for each block and for the grid of the Listing', () => {
+    const names = docs.map(({ block, variation }) =>
+      [block, variation].filter(Boolean).join('/'),
     );
-    for (const field of fields) {
-      expect(examples.some((example) => field in example)).toBe(true);
+    const expected = [
+      ...Object.keys(ownBlocks),
+      ...listing.variations.map(({ id }: { id: string }) => `listing/${id}`),
+    ];
+    expect(names.sort()).toEqual(expected.sort());
+    expect(expected).toContain('listing/grid');
+  });
+
+  it('covers the same blocks in both add-ons', () => {
+    expect(Object.keys(ownBlocks).sort()).toEqual(
+      Object.keys(BLOCK_FIELDS).sort(),
+    );
+  });
+
+  it.each(docs)('$file is Markdown that the endpoint can use', (file) => {
+    // The first paragraph is the description in the list of blocks
+    expect(file.body).toMatch(/^[A-Z]/);
+    // The endpoint puts each block under a level 2 heading
+    expect(file.body).not.toMatch(/^#{1,2} /m);
+    expect(file.examples.length).toBeGreaterThan(0);
+    for (const example of file.examples) {
+      expect(example['@type']).toBe(file.block);
+      expect(example.variation).toBe(file.variation);
     }
+    for (const key of placeholders(file)) {
+      expect(blocksConfig[file.block as string]).toHaveProperty(key);
+    }
+  });
+});
+
+describe.each(Object.entries(ownBlocks))('the block %s', (key, block) => {
+  const data = { '@type': key };
+  // The arguments of the endpoint, which has no editor
+  const schema = block.blockSchema({ data, intl, props: { data } });
+  const fields = Object.keys(schema.properties);
+  const file = docs.find((item) => item.block === key) as BlockDocs;
+
+  it('has the id of its key in the registry, and a title', () => {
+    expect(block.id).toBe(key);
+    expect(typeof block.title).toBe('string');
+    expect(block.title).not.toBe('');
+  });
+
+  it('has the fields that both add-ons share', () => {
+    expect([...fields].sort()).toEqual(
+      [...BLOCK_FIELDS[key], ...(VOLTO_ONLY_FIELDS[key] ?? [])].sort(),
+    );
+    const shown = schema.fieldsets.flatMap(
+      (fieldset: { fields: string[] }) => fieldset.fields,
+    );
+    expect(shown.sort()).toEqual([...fields].sort());
+  });
+
+  it('has docs for each field, and for no other', () => {
+    expect(documentedFields(file).sort()).toEqual([...fields].sort());
+  });
+
+  it('uses each field in an example, and no other', () => {
+    const used = new Set(file.examples.flatMap(Object.keys));
+    used.delete('@type');
+    // The styling widget decides the content of `styles`
+    const own = fields.filter((field) => field !== 'styles');
+    expect([...used].sort()).toEqual(own.sort());
+  });
+
+  it('is only offered where it has something to show', () => {
+    const isRestricted = (type: string) =>
+      typeof block.restricted === 'function'
+        ? block.restricted({ properties: { '@type': type } })
+        : block.restricted;
+    const needsLevel = ['sponsorLevelBlock', 'levelBenefitsBlock'].includes(
+      key,
+    );
+    expect(isRestricted('Document')).toBe(needsLevel);
+    expect(isRestricted('SponsorLevel')).toBe(false);
   });
 });
