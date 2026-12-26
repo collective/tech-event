@@ -1,31 +1,39 @@
 import React from 'react';
-import Image from '@plone/volto/components/theme/Image/Image';
 import { Container } from '@plone/components';
 import UniversalLink from '@plone/volto/components/manage/UniversalLink/UniversalLink';
 import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
+import { logoFrame } from '@plone-collective/techevent/helpers/sponsorLogo';
+import SponsorLogo from './SponsorLogo';
 import type { SponsorTileItem } from './types';
 
 interface SponsorTileProps {
   item: SponsorTileItem;
 }
 
+/** A sponsor, as the logo that links to the sponsor's page, or as its name. */
 const SponsorTile: React.FC<SponsorTileProps> = ({ item }) => {
   const sponsorId = item.id;
   const level = item.level;
+  const hasImage = Boolean(item.image_scales?.image ?? item.image);
+  const { background } = logoFrame(item.sponsor_logo);
   return (
-    <Container id={sponsorId} className={`sponsorTile ${level}`}>
+    <Container
+      id={sponsorId}
+      className={`sponsorTile ${level} is-${background}`}
+    >
       <UniversalLink
         href={flattenToAppURL(item['@id'])}
         className="sponsorTile-link"
       >
-        <Image
-          item={item}
-          imageField="image"
-          alt={item.description || item.title}
-          title={item.title}
-          responsive={true}
-          className="sponsorTile-logo"
-        />
+        {hasImage ? (
+          <SponsorLogo
+            item={item}
+            alt={item.description || item.title}
+            title={item.title}
+          />
+        ) : (
+          item.title
+        )}
       </UniversalLink>
     </Container>
   );

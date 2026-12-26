@@ -10,6 +10,7 @@ import ScheduleBlockInfo from '../components/Blocks/Schedule';
 import RegistrationBlockInfo from '../components/Blocks/Registration';
 import SessionGridItem from '../components/Blocks/Listing/SessionGridItem';
 import PresenterGridItem from '../components/Blocks/Listing/PresenterGridItem';
+import GridTemplate from '../components/Blocks/Listing/GridTemplate';
 import RegistrationForm from '../components/Registration/RegistrationForm';
 import RegistrationModal from '../components/Registration/RegistrationModal';
 
@@ -74,6 +75,39 @@ describe('installBlocks', () => {
         dependencies,
       });
     }
+  });
+
+  describe('the grid of the Listing block', () => {
+    const install = (
+      variations: Array<{ id: string }>,
+      addonsInfo: Array<{ name: string }> = [],
+    ) => {
+      const config = makeConfig();
+      Object.assign(config, { settings: { addonsInfo } });
+      Object.assign(config.blocks.blocksConfig, { listing: { variations } });
+      return installBlocks(config).blocks.blocksConfig.listing.variations;
+    };
+
+    it('is added on plain Volto', () => {
+      expect(install([{ id: 'default' }])).toEqual([
+        { id: 'default' },
+        { id: 'grid', title: 'Grid', template: GridTemplate },
+      ]);
+    });
+
+    it('is left to the theme that has one', () => {
+      const grid = { id: 'grid' };
+      expect(install([grid])).toEqual([grid]);
+    });
+
+    it('is left to Volto Light Theme when it runs later', () => {
+      expect(
+        install(
+          [{ id: 'default' }],
+          [{ name: '@kitconcept/volto-light-theme' }],
+        ),
+      ).toEqual([{ id: 'default' }]);
+    });
   });
 
   it('registers the registration modal and form, to be replaced', () => {

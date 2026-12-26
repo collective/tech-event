@@ -11,6 +11,9 @@
   <adapter factory=".presenter.PresenterJSONSerializer" />
   <adapter factory=".presenter.PresenterJSONSummarySerializer" />
 
+  <!-- Sponsor -->
+  <adapter factory=".sponsor.SponsorJSONSerializer" />
+
   <!-- Slot -->
   <adapter factory=".schedule.SlotJSONSummarySerializer" />
 

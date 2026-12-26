@@ -1,0 +1,151 @@
+/*
+ * The tiles of the sponsors, for the Volto and the Aurora add-ons. Both render
+ * the same elements and classes.
+ *
+ * A tile has a background of its own, on every page: a logo that reads on
+ * white wouldn't on a dark page. The backend measures each logo, and
+ * `helpers/sponsorLogo` turns the measures into the `--sponsor-logo-*`
+ * properties of the frame.
+ *
+ * The names after `--techevent-sponsortile-` are the ones of the releases
+ * before; they go away in the next one.
+ */
+.sponsorList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: var(--block-alignment, flex-start);
+  gap: calc(var(--techevent-space, 8px) * 2.5);
+}
+
+.sponsorTile {
+  --sponsor-width: 180px;
+
+  width: var(
+    --techevent-sponsor-width,
+    var(--techevent-sponsortile-max-width, var(--sponsor-width))
+  );
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--techevent-color-line, rgb(128 140 150 / 45%));
+  border-radius: var(--techevent-radius, 6px);
+  aspect-ratio: 4 / 3;
+  background: var(
+    --techevent-sponsor-background,
+    var(--techevent-sponsortile-background-main, #fff)
+  );
+  color: #16191a;
+}
+
+.sponsorTile.silver {
+  --sponsor-width: 260px;
+}
+
+.sponsorTile.gold {
+  --sponsor-width: 320px;
+}
+
+.sponsorTile:is(.platinum, .organizer) {
+  --sponsor-width: 400px;
+}
+
+.sponsorTile.diamond {
+  --sponsor-width: 480px;
+}
+
+/* Keep these two in sync with `BACKGROUNDS`, in `utils/logo.py` */
+.sponsorTile.is-mid {
+  background: #6b7680;
+  color: #fff;
+}
+
+.sponsorTile.is-dark {
+  background: #16191a;
+  color: #fff;
+}
+
+.sponsorTile .sponsorTile-link {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  /* In these percentages, the space that is left is 4 by 3 too */
+  padding: var(
+    --techevent-sponsor-padding,
+    var(--techevent-sponsortile-padding, 6% 8%)
+  );
+  border-radius: inherit;
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sponsorTile:hover {
+  border-color: var(--techevent-color-primary, currentcolor);
+}
+
+.sponsorTile .sponsorTile-link:focus-visible {
+  outline: 3px solid
+    var(
+      --techevent-color-primary,
+      var(--techevent-schedule-color, rgb(1, 106, 173))
+    );
+  outline-offset: 3px;
+}
+
+/* A logo without measures: all of the image, as large as it fits */
+.sponsorTile .sponsorTile-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sponsorTile .sponsorTile-frame img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  /* A theme may crop every image of a page, as Volto Light Theme does */
+  object-fit: contain !important;
+  object-position: center;
+}
+
+/* A measured logo: the frame is the artwork, and the image goes over it */
+.sponsorTile .sponsorTile-frame.is-measured {
+  position: relative;
+  overflow: hidden;
+  width: var(--sponsor-logo-width);
+  max-width: var(--sponsor-logo-max-width);
+  height: auto;
+  aspect-ratio: var(--sponsor-logo-ratio);
+}
+
+.sponsorTile .sponsorTile-frame.is-measured img {
+  position: absolute;
+  top: var(--sponsor-logo-top);
+  left: var(--sponsor-logo-left);
+  width: var(--sponsor-logo-image-width);
+  height: var(--sponsor-logo-image-height);
+  object-fit: fill !important;
+}
+
+/* The page of a sponsor */
+.sponsor-view #sponsorLogo {
+  padding: 0;
+  margin: 0 auto 40px;
+}
+
+.sponsor-view #sponsorLogo .sponsorTile {
+  --sponsor-width: 480px;
+
+  margin: 0 auto;
+}
+
+.sponsor-view #sponsorLogo .sponsorTile:hover {
+  border-color: var(--techevent-color-line, rgb(128 140 150 / 45%));
+}

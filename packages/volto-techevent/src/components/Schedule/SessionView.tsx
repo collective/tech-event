@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container } from '@plone/components';
+import PageContainer from '@plone-collective/volto-techevent/components/primitives/PageContainer/PageContainer';
 import type {
   SessionInfo,
   TrainingInfo,
@@ -31,7 +32,7 @@ const SessionView: React.FC<SessionViewProps> = ({ content }) => {
   const intl = useIntl();
 
   return (
-    <Container
+    <PageContainer
       id="page-document"
       className={`view-wrapper session-view ${portal_type}`}
     >
@@ -89,7 +90,7 @@ const SessionView: React.FC<SessionViewProps> = ({ content }) => {
           </Container>
         </Container>
       </Container>
-    </Container>
+    </PageContainer>
   );
 };
 

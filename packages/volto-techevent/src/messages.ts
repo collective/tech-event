@@ -17,6 +17,26 @@ const messages = defineMessages({
     id: 'Filter by Day',
     defaultMessage: 'Filter by Day',
   },
+  day: {
+    id: 'Day',
+    defaultMessage: 'Day',
+  },
+  days: {
+    id: 'Days',
+    defaultMessage: 'Days',
+  },
+  rooms: {
+    id: 'Rooms',
+    defaultMessage: 'Rooms',
+  },
+  allRooms: {
+    id: 'All rooms',
+    defaultMessage: 'All rooms',
+  },
+  schedule: {
+    id: 'Schedule',
+    defaultMessage: 'Schedule',
+  },
   sponsorLevelBlockTitle: {
     id: 'Sponsor Level',
     defaultMessage: 'Sponsor Level',

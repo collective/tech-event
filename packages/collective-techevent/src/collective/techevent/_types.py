@@ -21,6 +21,13 @@ APIImageScales = TypedDict(
 )
 
 
+class APISponsorLogo(TypedDict, total=False):
+    box: list[float]
+    width: int
+    ratio: float
+    background: str
+
+
 APISponsorInfo = TypedDict(
     "APISponsorInfo",
     {
@@ -33,6 +40,7 @@ APISponsorInfo = TypedDict(
         "level": str,
         "nav_title": str,
         "review_state": str,
+        "sponsor_logo": APISponsorLogo | None,
         "title": str,
     },
 )
@@ -46,6 +54,7 @@ APISponsorLevel = TypedDict(
         "items": list[APISponsorInfo],
         "has_sponsors": bool,
         "exclude_from_nav": bool,
+        "price": str,
         "image_scales": dict[str, APIImageScales] | None,
     },
 )

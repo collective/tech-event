@@ -1,7 +1,7 @@
 .sessionTrack {
   background-color: var(
     --techevent-session-track-background-color,
-    var(--vocabulary-background-color)
+    var(--vocabulary-background-color, #666)
   );
   color: var(--techevent-session-track-foreground-color);
   .track {

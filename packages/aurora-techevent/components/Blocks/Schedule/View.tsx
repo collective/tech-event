@@ -36,8 +36,12 @@ export const ScheduleView: React.FC<BlockViewProps> = (props) => {
   }
 
   return (
-    <Container className={`schedule-block ${props.className ?? ''}`}>
-      {data.title && <Heading level={2}>{data.title}</Heading>}
+    <Container className={`block schedule ${props.className ?? ''}`.trim()}>
+      {data.title && (
+        <Heading level={2} className="title">
+          {data.title}
+        </Heading>
+      )}
       {loading && (
         <p className="loading">{translate('Loading the schedule')}</p>
       )}

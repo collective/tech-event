@@ -73,8 +73,8 @@ Add the add-on to the `addons` list in the project's `package.json`.
 }
 ```
 
-Your project also brings its own theme.
-See {doc}`configure-the-volto-add-on` for the theme that the add-on is tested with.
+The add-on works on plain Volto, so a theme is optional.
+See {doc}`configure-the-volto-add-on` to use it with Volto Light Theme or with your own theme.
 
 ## Install the Aurora add-on
 

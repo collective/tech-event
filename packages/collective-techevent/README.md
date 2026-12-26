@@ -58,7 +58,7 @@ The demo package is not installed with this package: it lives in the backend app
 ## Frontend
 
 Install the frontend add-on that your project uses.
-The Volto add-on needs the Volto theme of your project, and it is tested with `@kitconcept/volto-light-theme` version 8.0.0.
+The Volto add-on works on plain Volto, and with `@kitconcept/volto-light-theme` version 8.
 
 Volto, with the Volto add-on:
 

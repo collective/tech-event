@@ -9,6 +9,7 @@ import type {
   SocialLink,
   Term,
 } from '@plone-collective/techevent/types/common';
+import type { SponsorLogo } from '@plone-collective/techevent/types/sponsors';
 
 /** A term as a field of a content item sends it: a full term or its token. */
 export type TermField = Term | string;
@@ -105,6 +106,7 @@ export interface LightningTalksContent extends SlotContent {
 /** A sponsor, as its own content item. */
 export interface SponsorContent extends Content, ImageItem {
   image_caption?: string;
+  sponsor_logo?: SponsorLogo | null;
   social_links?: SocialLink[] | null;
   text?: RichText | null;
 }

@@ -8,7 +8,7 @@ import {
   benefitValue,
   navLevels,
 } from '@plone-collective/techevent/helpers/benefits';
-import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
+import { useEventRootUrl } from '../../../hooks/useEventRoot';
 import { useSponsors } from '../../../hooks/useSponsors';
 import { translate } from '../../../helpers/i18n';
 
@@ -24,7 +24,7 @@ interface LevelComparisonData {
 export function LevelComparisonView(props: BlockViewProps) {
   const data = (props.data ?? {}) as LevelComparisonData;
   const { benefits, levels, loading } = useSponsors(
-    getEventRoot(props.properties),
+    useEventRootUrl(props.properties),
   );
   const displayLevels: SponsorLevel[] = navLevels(levels);
   const hasTable = benefits.length > 0 && displayLevels.length > 0;

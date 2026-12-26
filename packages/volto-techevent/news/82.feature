@@ -1,0 +1,1 @@
+Support plain Volto: the add-on loads its own styles, uses the page container of the theme or of Volto, and adds the `grid` variation of the Listing block when the theme has none. Volto Light Theme is optional, and still supported. @ericof

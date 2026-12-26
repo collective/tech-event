@@ -1,8 +1,8 @@
 import type { BlockViewProps } from '@plone/types';
 import { Container, Link, Text } from '@plone/quanta';
 import type { SponsorLevel as SponsorLevelType } from '@plone-collective/techevent/types/sponsors';
-import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
 import { toLinkHref } from '../../../helpers/api';
+import { useEventRootUrl } from '../../../hooks/useEventRoot';
 import { useSponsors } from '../../../hooks/useSponsors';
 import { SponsorTile } from '../../Sponsors/SponsorTile';
 import { translate } from '../../../helpers/i18n';
@@ -24,7 +24,7 @@ export function SponsorLevelView(props: BlockViewProps) {
     (props.content?.id as string | undefined) ||
     (props.properties?.id as string | undefined) ||
     '';
-  const eventRoot = getEventRoot(props.properties);
+  const eventRoot = useEventRootUrl(props.properties);
   const { levels, loading } = useSponsors(eventRoot);
   const level: SponsorLevelType | undefined = levels.find(
     (item) => item.id === levelId,

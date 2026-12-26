@@ -67,6 +67,7 @@ class BrainSponsorSerializer(DefaultJSONSummarySerializer):
             "image_field",
             "image_scales",
             "social_links",
+            "sponsor_logo",
         }
 
     def metadata_fields(self) -> set[str]:

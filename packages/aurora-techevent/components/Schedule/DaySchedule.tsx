@@ -1,84 +1,133 @@
 import React from 'react';
-import { Container } from '@plone/quanta';
 import { formatHour } from '@plone-collective/techevent/helpers/date';
+import { getDayRooms } from '@plone-collective/techevent/helpers/schedule';
 import {
-  buildTimeline,
-  getDayRooms,
-  getGridTemplate,
-  getSlotRoomsClass,
-  isSessionSlot,
-} from '@plone-collective/techevent/helpers/schedule';
+  layoutDay,
+  ROOM_FILTER_MIN,
+  toggleRoom,
+} from '@plone-collective/techevent/helpers/scheduleLayout';
 import type { DaySchedule as DayScheduleData } from '@plone-collective/techevent/types/schedule';
-import { slotIcon } from '../../helpers/icons';
-import SessionTile from './SessionTile';
-import SlotTile from './SlotTile';
+import { translate } from '../../helpers/i18n';
+import ScheduleTile from './ScheduleTile';
 
 interface DayScheduleProps {
   day: DayScheduleData;
+  /** The ids of the rooms to show; empty shows them all. */
+  selectedRooms?: string[];
+  /** Without it, the room filter doesn't show. */
+  onSelectRooms?: (rooms: string[]) => void;
 }
 
 /**
- * One day of the schedule, laid out as a grid: a column of start times, then
- * one column per room, with a row for every 15 minutes.
+ * One day of the schedule: the room filter, then a grid with a column per
+ * room, where the height of each slot follows its duration.
  */
-const DaySchedule: React.FC<DayScheduleProps> = ({ day }) => {
-  const rooms = getDayRooms(day.rooms);
-  const gridTemplate = React.useMemo(
-    () => getGridTemplate(day.items),
-    [day.items],
-  );
-  const timeline = React.useMemo(() => buildTimeline(day.items), [day.items]);
+const DaySchedule: React.FC<DayScheduleProps> = ({
+  day,
+  selectedRooms = [],
+  onSelectRooms,
+}) => {
+  const head = React.useRef<HTMLDivElement>(null);
+  const roomIds = getDayRooms(day.rooms).map(([id]) => id);
+  // A day with a few rooms has no filter, so it can't keep the one of another day
+  const hasFilter = roomIds.length >= ROOM_FILTER_MIN;
+  const selected = hasFilter
+    ? selectedRooms.filter((id) => roomIds.includes(id))
+    : [];
+  const layout = layoutDay(day, selected);
+  const { gridTemplateColumns, gridTemplateRows, minWidth } = layout;
 
   return (
-    <Container
-      className={`scheduleDay ${day.id} rooms rooms-${rooms.length}`}
-      style={gridTemplate}
-    >
-      <div
-        className="day-header"
-        style={{ gridColumn: 'times', gridRow: 'rooms' }}
-      />
-      {rooms.map(([id, label], index) => (
+    <div className={`scheduleDay ${day.id}`}>
+      {onSelectRooms && hasFilter && (
         <div
-          className={`room-header ${id} room-${index}`}
-          key={id}
-          style={{ gridColumn: `room-${index + 1}`, gridRow: 'rooms' }}
+          className="scheduleRooms"
+          role="group"
+          aria-label={translate('Rooms')}
         >
-          <span className="room-label">{label || id}</span>
+          <button
+            type="button"
+            className="scheduleRoom"
+            aria-pressed={selected.length === 0}
+            onClick={() => onSelectRooms([])}
+          >
+            {translate('All rooms')}
+          </button>
+          {getDayRooms(day.rooms).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className="scheduleRoom"
+              aria-pressed={selected.includes(id)}
+              onClick={() => onSelectRooms(toggleRoom(selected, id, roomIds))}
+            >
+              {label || id}
+            </button>
+          ))}
         </div>
-      ))}
-      {timeline.map((entry, index) =>
-        entry.kind === 'time' ? (
-          <div
-            className="row-header"
-            key={`time-${index}`}
-            style={{ gridColumn: 'times', gridRow: entry.gridRow }}
-          >
-            <span className="time-indication">
-              {React.createElement(slotIcon(entry.icon), {
-                'aria-hidden': true,
-              })}
-              {formatHour(new Date(entry.start ?? ''))}
-            </span>
-          </div>
-        ) : (
-          <div
-            key={`slot-${index}`}
-            className={`timeslot ${getSlotRoomsClass(entry.slot.gridColumn)} rows-${entry.slot.gridHeight}`}
-            style={{
-              gridColumn: entry.slot.gridColumn,
-              gridRow: entry.slot.gridRow,
-            }}
-          >
-            {isSessionSlot(entry.slot) ? (
-              <SessionTile item={entry.slot} />
-            ) : (
-              <SlotTile item={entry.slot} />
-            )}
-          </div>
-        ),
       )}
-    </Container>
+      <div className="scheduleHead" ref={head}>
+        <div
+          className="scheduleHead-grid"
+          style={{ gridTemplateColumns, minWidth }}
+        >
+          <div className="scheduleHead-corner" />
+          {layout.rooms.map((room) => (
+            <div
+              key={room.id}
+              className="scheduleHead-room"
+              style={{ gridColumn: room.gridColumn }}
+            >
+              {room.label}
+            </div>
+          ))}
+        </div>
+      </div>
+      {/* The keyboard scrolls the rooms that don't fit, so it takes the focus */}
+      <div
+        className="scheduleScroller"
+        role="region"
+        aria-label={translate('Schedule')}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        onScroll={(event) => {
+          if (head.current) {
+            head.current.scrollLeft = event.currentTarget.scrollLeft;
+          }
+        }}
+      >
+        <div
+          className="scheduleGrid"
+          style={{ gridTemplateColumns, gridTemplateRows, minWidth }}
+        >
+          <div className="scheduleGrid-corner" aria-hidden="true" />
+          {layout.entries.map((entry) =>
+            entry.kind === 'time' ? (
+              <div
+                key={entry.key}
+                className="scheduleTime"
+                style={{ gridRow: entry.gridRow, gridColumn: entry.gridColumn }}
+              >
+                <time className="scheduleTime-label" dateTime={entry.start}>
+                  {formatHour(new Date(entry.start))}
+                </time>
+              </div>
+            ) : (
+              <div
+                key={entry.key}
+                className="scheduleCell"
+                style={{ gridRow: entry.gridRow, gridColumn: entry.gridColumn }}
+              >
+                <ScheduleTile
+                  cell={entry}
+                  showLanguage={layout.isMultilingual}
+                />
+              </div>
+            ),
+          )}
+        </div>
+      </div>
+    </div>
   );
 };
 

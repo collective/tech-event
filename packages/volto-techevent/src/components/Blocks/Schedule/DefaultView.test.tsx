@@ -25,7 +25,7 @@ describe('Schedule block DefaultView', () => {
     expect(
       container.querySelector('.block.schedule > .title')?.textContent,
     ).toBe('Programme');
-    expect(container.querySelectorAll('.day-label')).toHaveLength(1);
+    expect(container.querySelectorAll('.scheduleDayTitle')).toHaveLength(1);
   });
 
   it('omits the title when the block has none', () => {
@@ -44,7 +44,9 @@ describe('Schedule block DefaultView', () => {
       eventStore,
     );
     expect(container.querySelector('.block.schedule > .title')).toBeNull();
-    expect(container.querySelector('.block.schedule .schedule')).not.toBeNull();
+    expect(
+      container.querySelector('.block.schedule .techeventSchedule'),
+    ).not.toBeNull();
   });
 
   it('shows edit mode when the editor passes isEditMode', () => {

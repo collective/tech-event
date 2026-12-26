@@ -1,0 +1,7 @@
+/*
+ * The styles of the add-on. Plone Aurora loads this file in the Public UI and
+ * in the CMS UI, in its `plone-content` cascade layer.
+ */
+@import '@plone-collective/techevent/styles/schedule.css';
+@import '@plone-collective/techevent/styles/sponsors.css';
+@import './components.css';

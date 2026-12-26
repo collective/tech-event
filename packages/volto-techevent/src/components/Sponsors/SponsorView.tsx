@@ -1,7 +1,10 @@
 import React from 'react';
-import Image from '@plone/volto/components/theme/Image/Image';
 import SocialNetworks from '@plonegovbr/volto-social-media/components/SocialNetworks/SocialNetworks';
 import { Container } from '@plone/components';
+import PageContainer from '@plone-collective/volto-techevent/components/primitives/PageContainer/PageContainer';
+import { logoFrame } from '@plone-collective/techevent/helpers/sponsorLogo';
+import type { SponsorLogo as SponsorLogoInfo } from '@plone-collective/techevent/types/sponsors';
+import SponsorLogo from './SponsorLogo';
 import type { SocialLink } from '@plone-collective/techevent/types/common';
 
 /**
@@ -15,6 +18,7 @@ interface SponsorContent {
   };
   image?: any; // Adjust if you have specific typing for image
   image_caption?: string;
+  sponsor_logo?: SponsorLogoInfo | null;
   links?: Record<string, string>; // Adjust to match SocialNetworks prop shape
   social_links?: SocialLink[] | null;
 }
@@ -36,16 +40,20 @@ const SponsorView: React.FC<SponsorViewProps> = ({ content }) => {
   const descriptionLines = description ? description.split('\n') : [];
 
   return (
-    <Container id="page-document" className="view-wrapper sponsor-view">
+    <PageContainer id="page-document" className="view-wrapper sponsor-view">
       {hasImage ? (
         <div id="sponsorLogo" className="block image align center">
-          <Image
-            item={content}
-            imageField="image"
-            alt={caption || title}
-            title={caption}
-            responsive={true}
-          />
+          <div
+            className={`sponsorTile is-${logoFrame(content.sponsor_logo).background}`}
+          >
+            <span className="sponsorTile-link">
+              <SponsorLogo
+                item={content}
+                alt={caption || title}
+                title={caption}
+              />
+            </span>
+          </div>
         </div>
       ) : (
         <h1 className="documentFirstHeading">{title}</h1>
@@ -79,7 +87,7 @@ const SponsorView: React.FC<SponsorViewProps> = ({ content }) => {
           <SocialNetworks networks={social_links} />
         </Container>
       )}
-    </Container>
+    </PageContainer>
   );
 };
 

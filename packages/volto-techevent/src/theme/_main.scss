@@ -1,5 +1,5 @@
-// The theme works with or without the Volto light theme. Its variables are
-// `!default`, so the light theme's values win when it is loaded first.
+// Volto Light Theme loads this file last, and its Sass variables win over the
+// `!default` ones here. Every other theme gets it through `standalone.scss`.
 @import 'variables';
 @import 'root';
 @import 'components/card';
@@ -18,8 +18,6 @@
 @import 'components/schedule/slot_view';
 @import 'components/search';
 @import 'components/sponsorlevel';
-@import 'components/sponsorlist';
-@import 'components/sponsortile';
 @import 'components/sponsor_view';
 @import 'components/presenter/presenter_activities';
 @import 'components/presenter/presenter_category';

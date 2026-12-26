@@ -23,7 +23,7 @@ describe('SponsorView', () => {
     const logo = screen.getByRole('img', { name: 'Acme logo' });
     expect(logo).toHaveAttribute(
       'src',
-      'http://localhost:8080/Plone/event/sponsors/acme/@@images/image-400.png',
+      'http://localhost:8080/Plone/event/sponsors/acme/@@images/image-800.png',
     );
     expect(logo).toHaveAttribute('title', 'Acme logo');
   });

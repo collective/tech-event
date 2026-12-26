@@ -36,6 +36,11 @@
         border-top-width: 1px;
         border-top-style: solid;
         border-top-color: var(--techevent-sessionTile-color, #000);
+        // The link color of plain Volto is too light for the tile
+        .presenter {
+          color: inherit;
+          text-decoration: underline;
+        }
       }
     }
   }

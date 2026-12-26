@@ -45,6 +45,18 @@ Add a **Sponsor** inside the sponsorship level that the sponsor pays for.
 Give the sponsor a title, a summary and a text.
 The summary appears in the listings, and the text appears on the sponsor page.
 
+Add the logo in the **Image** field.
+Upload the file as you got it: you don't need to add margins or to resize it.
+When you save the sponsor, the site measures the logo:
+
+-   It leaves the transparent and the white margins of the file out, and gives every logo of a level the same area, whatever its shape.
+-   It shows the logo on white, on grey or on black, whichever the logo reads on.
+-   It never enlarges a logo beyond the size of its file.
+    A file at least 800 pixels wide is sharp in every level.
+
+The site can't measure an SVG file, so it shows all of it, on white.
+If a logo doesn't read well, choose its **Logo background** by hand.
+
 Publish each sponsor that should appear on the event site.
 The sponsors endpoint returns only the published sponsors.
 

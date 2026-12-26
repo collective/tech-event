@@ -21,8 +21,8 @@ const View: React.FC<ScheduleViewProps> = ({
     <Container className={cx('block schedule', className)} style={style}>
       {title && <Container className="title">{title}</Container>}
       <Schedule
-        filterByDay={data.filterByDay}
-        displayDayIndex={data.displayDayIndex}
+        filterByDay={data.filterByDay as string[] | undefined}
+        displayDayIndex={Boolean(data.displayDayIndex)}
         isEditMode={Boolean(isEditMode || data.isEditMode)}
         items={items}
       />

@@ -28,7 +28,7 @@ describe('Schedule block View', () => {
     expect(
       container.querySelector('.block.schedule > .title')?.textContent,
     ).toBe('Programme');
-    expect(container.querySelectorAll('.day-label')).toHaveLength(1);
+    expect(container.querySelectorAll('.scheduleDayTitle')).toHaveLength(1);
   });
 
   it('shows nothing until the schedule has loaded', () => {

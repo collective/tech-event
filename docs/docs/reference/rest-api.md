@@ -116,7 +116,18 @@ Each level in `items` has these keys:
 | `items` | The published sponsors of the level, as summaries. |
 | `has_sponsors` | `true` when the level has at least one published sponsor. |
 | `exclude_from_nav` | Whether the level is excluded from navigation. |
+| `price` | The investment for the level, as text. |
 | `image_scales` | The image scales of the level. |
+
+Each sponsor has a `sponsor_logo`, or `null` when it has no image.
+A logo that the site can't measure, such as an SVG file, has only the `background`:
+
+| Key | Description |
+| --- | --- |
+| `background` | The background that the logo reads on: `light`, `mid` or `dark`. |
+| `box` | Left, top, width and height of the artwork, as fractions of the image. |
+| `ratio` | Width of the artwork divided by its height. |
+| `width` | Width of the artwork in the file, in pixels. |
 
 Each benefit in `benefits` has these keys:
 
@@ -140,6 +151,7 @@ The following example shows the structure of the response, with one level and on
       "items": [],
       "has_sponsors": false,
       "exclude_from_nav": false,
+      "price": "USD 500",
       "image_scales": {}
     }
   ],

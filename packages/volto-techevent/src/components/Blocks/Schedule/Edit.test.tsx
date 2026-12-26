@@ -26,7 +26,7 @@ describe('Schedule block Edit', () => {
     );
     // The edit label reads `data.isEditMode`, which Edit does not set, so
     // the preview is checked through the schedule itself.
-    expect(container.querySelectorAll('.day-label')).toHaveLength(1);
+    expect(container.querySelectorAll('.scheduleDayTitle')).toHaveLength(1);
     expect(
       container.querySelector('.block.schedule > .title')?.textContent,
     ).toBe('Programme');

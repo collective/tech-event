@@ -31,7 +31,7 @@ body.contenttype-lightningtalks {
             --block-alignment: center;
             .presenterTitle {
               .title {
-                color: var(--secondary-color);
+                color: var(--secondary-color, inherit);
               }
             }
           }

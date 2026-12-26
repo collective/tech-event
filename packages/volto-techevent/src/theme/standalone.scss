@@ -1,0 +1,9 @@
+// The styles of the add-on on their own, for any theme. `src/index.ts` imports
+// this file, so plain Volto has them too: it doesn't load `_main.scss`.
+//
+// Volto Light Theme does load `_main.scss`, after its own styles and with its
+// own Sass variables, so there those rules win over the ones of this file.
+//
+// Volto loads the add-ons before the theme. Keep a class in every selector, so
+// these rules win over the theme's rules for plain elements.
+@import 'main';

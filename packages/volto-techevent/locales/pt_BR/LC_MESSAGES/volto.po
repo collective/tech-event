@@ -36,6 +36,11 @@ msgstr "Alinhamento"
 msgid "All"
 msgstr "Todas"
 
+#. Default: "All rooms"
+#: messages
+msgid "All rooms"
+msgstr "Todas as salas"
+
 #. Default: "Attended"
 #: components/Registration/messages
 msgid "Attended"
@@ -122,9 +127,14 @@ msgid "Confirming your email address…"
 msgstr "Confirmando seu endereço de e-mail…"
 
 #. Default: "Day"
-#: components/Schedule/Schedule
+#: messages
 msgid "Day"
 msgstr "Dia"
+
+#. Default: "Days"
+#: messages
+msgid "Days"
+msgstr "Dias"
 
 #. Default: "Details"
 #: messages
@@ -305,6 +315,16 @@ msgstr "Requisitos"
 #: components/Registration/messages
 msgid "Revert"
 msgstr "Reverter"
+
+#. Default: "Rooms"
+#: messages
+msgid "Rooms"
+msgstr "Salas"
+
+#. Default: "Schedule"
+#: messages
+msgid "Schedule"
+msgstr "Programação"
 
 #. Default: "Schedule Block"
 #: messages

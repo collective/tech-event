@@ -1,8 +1,13 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router';
 import type { BlockViewProps } from '@plone/types';
+import config from '@plone/registry';
 import { LevelBenefitsView } from './View';
 
+// The app's site URL, which the event root is below
+config.settings.apiPath = 'http://localhost:8080/Plone';
 const eventRoot = 'http://localhost:8080/Plone/event';
 const properties = {
   '@components': {
@@ -28,6 +33,10 @@ const response = {
   ],
 };
 
+/** Renders a block on a page of the app. */
+const renderBlock = (block: ReactElement) =>
+  render(block, { wrapper: MemoryRouter });
+
 afterEach(() => vi.unstubAllGlobals());
 
 describe('LevelBenefitsView', () => {
@@ -38,7 +47,7 @@ describe('LevelBenefitsView', () => {
         async () => new Response(JSON.stringify(response), { status: 200 }),
       ),
     );
-    render(
+    renderBlock(
       <LevelBenefitsView
         {...({
           data: { title: 'Benefits' },
@@ -62,7 +71,7 @@ describe('LevelBenefitsView', () => {
         async () => new Response(JSON.stringify(response), { status: 200 }),
       ),
     );
-    render(
+    renderBlock(
       <LevelBenefitsView
         {...({
           data: {},

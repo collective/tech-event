@@ -1,10 +1,9 @@
-const addons = [
-  '@kitconcept/volto-light-theme',
-  '@plone-collective/volto-techevent',
-];
-const theme = '@kitconcept/volto-light-theme';
+// The add-on works on plain Volto and with Volto Light Theme. This project
+// develops it with the light theme; `PLAIN_VOLTO=1` leaves the theme out.
+const lightTheme = '@kitconcept/volto-light-theme';
+const plain = process.env.PLAIN_VOLTO === '1';
 
 module.exports = {
-  addons,
-  theme,
+  addons: [...(plain ? [] : [lightTheme]), '@plone-collective/volto-techevent'],
+  ...(plain ? {} : { theme: lightTheme }),
 };

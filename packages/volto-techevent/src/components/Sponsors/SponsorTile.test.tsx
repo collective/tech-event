@@ -31,6 +31,24 @@ describe('SponsorTile', () => {
     );
   });
 
+  it('shows the name of a sponsor without a logo', () => {
+    const { getByRole } = renderInVolto(
+      <SponsorTile item={{ ...sponsorAcme, image_scales: null }} />,
+    );
+    expect(getByRole('link').textContent).toBe(sponsorAcme.title);
+  });
+
+  it('has the background that the logo reads on', () => {
+    const { container } = renderInVolto(
+      <SponsorTile
+        item={{ ...sponsorAcme, sponsor_logo: { background: 'dark' } }}
+      />,
+    );
+    expect(
+      container.querySelector('.sponsorTile')?.classList.contains('is-dark'),
+    ).toBe(true);
+  });
+
   it('uses the id sent by the API as the tile id', () => {
     const { container } = renderInVolto(
       <SponsorTile item={{ ...sponsorAcme, id: 'acme-tile' }} />,

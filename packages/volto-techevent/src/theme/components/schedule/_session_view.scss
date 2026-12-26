@@ -34,7 +34,7 @@ body.contenttype-training {
             --block-alignment: center;
             .presenterTitle {
               .title {
-                color: var(--secondary-foreground-color);
+                color: var(--secondary-foreground-color, inherit);
               }
             }
           }

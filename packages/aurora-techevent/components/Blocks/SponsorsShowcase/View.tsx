@@ -1,7 +1,7 @@
 import type { BlockViewProps } from '@plone/types';
 import { Container, Heading } from '@plone/quanta';
-import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
 import { SponsorLevel } from '../../Sponsors/SponsorLevel';
+import { useEventRootUrl } from '../../../hooks/useEventRoot';
 import { useSponsors } from '../../../hooks/useSponsors';
 import { translate } from '../../../helpers/i18n';
 
@@ -15,7 +15,7 @@ interface SponsorsShowcaseData {
  */
 export function SponsorsShowcaseView(props: BlockViewProps) {
   const data = (props.data ?? {}) as SponsorsShowcaseData;
-  const eventRoot = getEventRoot(props.properties);
+  const eventRoot = useEventRootUrl(props.properties);
   const { levels, loading, error } = useSponsors(eventRoot);
 
   return (

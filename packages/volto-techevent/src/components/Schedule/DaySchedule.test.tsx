@@ -1,67 +1,90 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { fireEvent, screen } from '@testing-library/react';
 import DaySchedule from './DaySchedule';
 import { day, emptyDay, eventStore, fullDay } from './fixtures';
 import { renderInVolto } from '../../testing/render';
 
+const roomLabels = (container: HTMLElement) =>
+  Array.from(container.querySelectorAll('.scheduleHead-room')).map(
+    (el) => el.textContent,
+  );
+
+/** The day with enough rooms for the filter to show. */
+const manyRooms = {
+  ...day,
+  rooms: ['a', 'b', 'c', 'd'].map((id): [string, string] => [
+    `room-${id}`,
+    `Room ${id.toUpperCase()}`,
+  ]),
+};
+
 describe('DaySchedule', () => {
-  it('labels each room column and places the talks in them', () => {
-    const { container } = renderInVolto(<DaySchedule day={day} />, eventStore);
-    const rooms = Array.from(
-      container.querySelectorAll('.room-header .room-label'),
-    ).map((el) => el.textContent);
-    expect(rooms).toEqual(['Room A', 'Room B']);
-    expect(
-      container.querySelectorAll('.timeslot-session .sessionTile'),
-    ).toHaveLength(1);
-    expect(container.querySelector('.sessionTitle .title')?.textContent).toBe(
-      'Building with Volto',
-    );
-  });
-
-  it('lays out the grid from the slots of the day', () => {
+  it('labels each room, by its id when it has no label', () => {
     const { container } = renderInVolto(
       <DaySchedule day={fullDay} />,
       eventStore,
     );
-    const grid = container.querySelector<HTMLElement>('.tab-content');
-    expect(grid?.className).toBe('tab-content 2026-10-13 rooms rooms-2');
-    expect(grid?.style.gridTemplateColumns).toBe(
-      '[times] 5rem [room-1] 1fr [room-all]',
-    );
-    expect(grid?.style.gridTemplateRows.split('\n')[0]).toBe('[rooms] auto');
+    expect(roomLabels(container)).toEqual(['Room A', 'room-b']);
   });
 
-  it('skips the "every room" entry and labels rooms without a label', () => {
+  it('places the slots by their times and rooms', () => {
     const { container } = renderInVolto(
       <DaySchedule day={fullDay} />,
       eventStore,
     );
-    const rooms = Array.from(
-      container.querySelectorAll('.room-header .room-label'),
-    ).map((el) => el.textContent);
-    expect(rooms).toEqual(['Room A', 'room-b']);
+    const placed = Array.from(
+      container.querySelectorAll<HTMLElement>('.scheduleCell'),
+    ).map((el) => [el.style.gridRow, el.style.gridColumn]);
+    expect(placed).toEqual([
+      ['1 / 2', '2 / 3'],
+      ['3 / 4', '2 / 4'],
+    ]);
   });
 
-  it('adds a row header for each start time', () => {
+  it('adds a time for each start', () => {
     const { container } = renderInVolto(
       <DaySchedule day={fullDay} />,
       eventStore,
     );
-    const rows = Array.from(
-      container.querySelectorAll<HTMLElement>('.row-header'),
-    ).map((el) => el.style.gridRow);
-    expect(rows).toEqual(['time-0900', 'time-1200']);
-    expect(container.querySelectorAll('.timeslot')).toHaveLength(2);
-    expect(container.querySelector('.timeslot-slot .slotTile')).not.toBeNull();
+    expect(container.querySelectorAll('.scheduleTime-label')).toHaveLength(2);
   });
 
-  it('renders the headers but no slots for a day without talks', () => {
+  it('renders a day without slots', () => {
     const { container } = renderInVolto(
       <DaySchedule day={emptyDay} />,
       eventStore,
     );
-    expect(container.querySelectorAll('.timeslot')).toHaveLength(0);
-    expect(container.querySelectorAll('.room-header')).toHaveLength(0);
-    expect(container.querySelector('.day-header')).not.toBeNull();
+    expect(container.querySelectorAll('.scheduleTile')).toHaveLength(0);
+  });
+
+  it('filters the rooms of a day with four or more', () => {
+    const onSelectRooms = vi.fn();
+    renderInVolto(
+      <DaySchedule day={manyRooms} onSelectRooms={onSelectRooms} />,
+      eventStore,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Room B' }));
+    expect(onSelectRooms).toHaveBeenCalledWith(['room-b']);
+  });
+
+  it('shows only the selected rooms', () => {
+    const { container } = renderInVolto(
+      <DaySchedule day={manyRooms} selectedRooms={['room-c']} />,
+      eventStore,
+    );
+    expect(roomLabels(container)).toEqual(['Room C']);
+  });
+
+  it('has no filter for a few rooms, and drops the one of another day', () => {
+    const { container } = renderInVolto(
+      <DaySchedule
+        day={fullDay}
+        selectedRooms={['room-a']}
+        onSelectRooms={() => undefined}
+      />,
+      eventStore,
+    );
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(roomLabels(container)).toHaveLength(2);
   });
 });

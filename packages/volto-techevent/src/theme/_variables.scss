@@ -6,7 +6,10 @@
 $grey: #666 !default;
 $tablet-breakpoint: 769px !default;
 $largest-mobile-screen: 768px !default;
-$aspect-ratio: calc(16 / 9) !default;
+
+// The colors of the page: the theme's, or black on white, as plain Volto
+$ink: var(--theme-foreground-color, #000) !default;
+$paper: var(--theme-color, #fff) !default;
 
 $font-weights: (
   thin: 100,
@@ -98,26 +101,20 @@ $line-heights: (
 }
 
 @mixin default-container-width() {
-  max-width: var(--default-container-width);
+  // Without a value from the theme, as wide as the page
+  max-width: var(--default-container-width, none);
   margin-right: auto;
   margin-left: auto;
-
-  // This is mostly cosmetics if you don't want to "see" the jump
-  // but a nice animation instead - PoC (WIP)
-  // @media only screen and (max-width: #{$default-container-width + 5px}) {
-  //   margin-right: 5px;
-  //   margin-left: 5px;
-  // }
 }
 
 @mixin layout-container-width() {
-  max-width: var(--layout-container-width);
+  max-width: var(--layout-container-width, none);
   margin-right: auto;
   margin-left: auto;
 }
 
 @mixin narrow-container-width() {
-  max-width: var(--narrow-container-width);
+  max-width: var(--narrow-container-width, 620px);
   margin-right: auto;
   margin-left: auto;
 }
@@ -140,15 +137,9 @@ $spacing-xlarge: 80px !default;
     border-bottom-style: var(
       --techevent-sponsorlevel-title-border-bottom-style
     );
-    border-bottom-color: var(
-      --techevent-sponsorlevel-border-color,
-      var(--theme-foreground-color)
-    );
+    border-bottom-color: var(--techevent-sponsorlevel-border-color, $ink);
     margin: var(--techevent-sponsorlevel-title-margin);
-    color: var(
-      --techevent-sponsorlevel-title-color,
-      var(--theme-foreground-color)
-    );
+    color: var(--techevent-sponsorlevel-title-color, $ink);
     text-align: var(--block-alignment);
     @include add(size, m);
 
@@ -156,12 +147,10 @@ $spacing-xlarge: 80px !default;
       position: absolute;
       bottom: -1px;
       width: var(--techevent-sponsorlevel-title-before-width);
+      max-width: 100%;
       height: var(--techevent-sponsorlevel-title-before-height);
       margin: 0 auto;
-      background: var(
-        --techevent-sponsorlevel-before-background,
-        var(--theme-foreground-color)
-      );
+      background: var(--techevent-sponsorlevel-before-background, $ink);
       content: '';
     }
     &.left::before {
@@ -177,49 +166,21 @@ $spacing-xlarge: 80px !default;
   }
 }
 
-@mixin sponsor-size-01() {
-  max-width: 600px;
-  max-height: 450px;
-}
-
-@mixin sponsor-size-02() {
-  max-width: 480px;
-  max-height: 360px;
-}
-
-@mixin sponsor-size-03() {
-  max-width: 400px;
-  max-height: 300px;
-}
-
-@mixin sponsor-size-04() {
-  max-width: 320px;
-  max-height: 240px;
-}
-@mixin sponsor-size-05() {
-  max-width: 260px;
-  max-height: 195px;
-}
-@mixin sponsor-size-06() {
-  max-width: 180px;
-  max-height: 135px;
-}
-
 @mixin ctaButton() {
   padding: $spacing-xsmall $spacing-medium;
-  border: 1px solid var(--theme-foreground-color);
+  border: 1px solid $ink;
   border-radius: $spacing-xsmall;
   margin-left: $spacing-small;
-  background-color: var(--theme-foreground-color);
-  color: var(--theme-color) !important;
+  background-color: $ink;
+  color: $paper !important;
   text-decoration: none !important;
   @include add(size, m);
   @include add(weight, bold);
   &.active {
-    color: var(--theme-color) !important;
+    color: $paper !important;
   }
   &:hover {
-    color: var(--theme-color) !important;
+    color: $paper !important;
   }
 }
 
@@ -236,7 +197,7 @@ $spacing-xlarge: 80px !default;
   padding: $spacing-2xsmall $spacing-xsmall;
   border-radius: $spacing-2xsmall;
   margin-left: $spacing-xsmall;
-  background-color: var(--vocabulary-background-color);
+  background-color: var(--vocabulary-background-color, #666);
   color: var(--techevent-vocabulary-foreground-color);
 }
 

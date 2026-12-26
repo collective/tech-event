@@ -1,25 +1,12 @@
-:root {
-  // SponsorTile
-  --techevent-sponsortile-background-main: transparent;
-  --techevent-sponsortile-min-width: 200px;
-  --techevent-sponsortile-max-width: 400px;
-  --techevent-sponsortile-align-items: center;
-  --techevent-sponsortile-justify-content: center;
-  --techevent-sponsortile-border-width: 1px;
-  --techevent-sponsortile-border-style: solid;
-  //--techevent-sponsortile-border-color: ;
-  --techevent-sponsortile-border-radius: #{$spacing-small};
-  --techevent-sponsortile-margin: #{$spacing-small};
-  //--techevent-sponsortile-box-shadow: 0px 3px 16px 0px #000;
-  --techevent-sponsortile-padding: 7px;
-  /// hover
-  --techevent-sponsortile-hover-border-width: 1px;
-  --techevent-sponsortile-hover-border-style: solid;
-  //--techevent-sponsortile-hover-border-color: ;
-  --techevent-sponsortile-hover-border-radius: #{$spacing-small};
-  --techevent-sponsortile-hover-margin: #{$spacing-small};
-  //--techevent-sponsortile-hover-box-shadow: 0px 3px 16px 0px #000;
+// Values that Volto's alignment widget refers to, and that only some themes
+// define. Without specificity, so the ones of a theme win.
+:where(:root) {
+  --align-left: start;
+  --align-center: center;
+  --align-right: end;
+}
 
+:root {
   // SponsorLevel
   /// Title
   //--techevent-sponsorlevel-title-color: ;
@@ -47,7 +34,6 @@
   --techevent-schedule-room-color: #000;
   --techevent-schedule-secondary-color: #ccc;
   --techevent-schedule-reverse-color: #fff;
-  --techevent-schedule-gap: 2px;
 
   // SessionTile
   --techevent-sessionTile-background-color: #ecebeb;

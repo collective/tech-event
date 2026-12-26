@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
 import { Container, Heading } from '@plone/quanta';
+import { logoFrame } from '@plone-collective/techevent/helpers/sponsorLogo';
+import { SponsorLogo } from '../Sponsors/SponsorLogo';
 import { SocialLinks } from './SocialLinks';
 import { imageSource, useViewContent, visuallyHidden } from './content';
 import type { SponsorContent } from './types';
@@ -15,8 +17,15 @@ export function SponsorView() {
   if (!content) {
     return null;
   }
-  const { title, description, text, social_links, image_caption } = content;
-  const src = imageSource(content, 'image');
+  const {
+    title,
+    description,
+    text,
+    social_links,
+    image_caption,
+    sponsor_logo,
+  } = content;
+  const src = imageSource(content, 'image', 'large');
   const descriptionLines = description ? description.split('\n') : [];
 
   return (
@@ -27,11 +36,18 @@ export function SponsorView() {
     >
       {src && (
         <div id="sponsorLogo" className="block image align center">
-          <img
-            src={src}
-            alt={image_caption || title}
-            title={image_caption || undefined}
-          />
+          <div
+            className={`sponsorTile is-${logoFrame(sponsor_logo).background}`}
+          >
+            <span className="sponsorTile-link">
+              <SponsorLogo
+                src={src}
+                logo={sponsor_logo}
+                alt={image_caption || title}
+                title={image_caption || undefined}
+              />
+            </span>
+          </div>
         </div>
       )}
       {/* The logo carries the name when there is one, so the heading only speaks for it. */}

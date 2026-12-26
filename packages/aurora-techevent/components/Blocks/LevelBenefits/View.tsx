@@ -4,7 +4,7 @@ import {
   benefitRows,
   type LocalBenefit,
 } from '@plone-collective/techevent/helpers/benefits';
-import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
+import { useEventRootUrl } from '../../../hooks/useEventRoot';
 import { useSponsors } from '../../../hooks/useSponsors';
 
 interface LevelBenefitsData {
@@ -22,7 +22,7 @@ export function LevelBenefitsView(props: BlockViewProps) {
       (props.properties as { benefits?: LocalBenefit[] } | undefined)
         ?.benefits) ??
     [];
-  const { benefits } = useSponsors(getEventRoot(props.properties));
+  const { benefits } = useSponsors(useEventRootUrl(props.properties));
   const rows = benefitRows(localBenefits, benefits);
 
   return (

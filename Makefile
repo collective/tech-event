@@ -82,6 +82,10 @@ volto-build:  ## Build the Volto frontend
 volto-start:  ## Start the Volto frontend on port 3000
 	$(MAKE) -C "./volto/" start
 
+.PHONY: volto-start-plain
+volto-start-plain:  ## Start plain Volto on port 3000, without the Volto Light Theme
+	$(MAKE) -C "./volto/" start-plain
+
 .PHONY: volto-test
 volto-test:  ## Test the Volto add-on and the core
 	@echo "Test Volto"

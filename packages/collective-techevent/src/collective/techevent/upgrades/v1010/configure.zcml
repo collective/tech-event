@@ -1,0 +1,18 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+
+  <genericsetup:upgradeSteps
+      profile="collective.techevent:default"
+      source="1009"
+      destination="1010"
+      >
+    <genericsetup:upgradeStep
+        title="Measure the logos of the sponsors"
+        description="Stores where the artwork of each logo is, and the background it reads on."
+        handler=".measure_sponsor_logos"
+        />
+  </genericsetup:upgradeSteps>
+
+</configure>

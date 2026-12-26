@@ -1,4 +1,44 @@
-.listing-item {
+// The grid of the add-on itself, for a theme without one
+.techeventGrid {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  gap: $spacing-small;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  list-style: none;
+
+  .techeventGrid-item {
+    min-width: 0;
+
+    .card-container,
+    .card-container .item,
+    .sessionTile {
+      height: 100%;
+      box-sizing: border-box;
+    }
+  }
+
+  .techeventGrid-link {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    gap: $spacing-xsmall;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: calc(16 / 9);
+      object-fit: cover;
+    }
+  }
+
+  .techeventGrid-title {
+    @include text-heading-h4;
+  }
+}
+
+.listing-item,
+.techeventGrid-item {
   .card-container {
     &.presenter {
       background-color: unset !important;
@@ -52,7 +92,7 @@
               margin-bottom: $spacing-2xsmall;
               @include add(size, m);
               @include add(weight, bold);
-              color: var(--theme-foreground-color, var(--color));
+              color: var(--theme-foreground-color, var(--color, inherit));
               text-decoration: none;
             }
           }
@@ -60,7 +100,7 @@
             justify-content: var(--block-alignment, center);
             --social-network-icon-color-main: var(
               --theme-foreground-color,
-              var(--color)
+              var(--color, currentcolor)
             );
           }
           .imgWrapper {

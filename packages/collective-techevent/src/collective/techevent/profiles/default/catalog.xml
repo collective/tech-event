@@ -49,5 +49,6 @@
   <!-- Metadata -->
   <column value="level" />
   <column value="social_links" />
+  <column value="sponsor_logo" />
 
 </object>

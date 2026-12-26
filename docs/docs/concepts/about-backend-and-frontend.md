@@ -43,7 +43,8 @@ The frontend does not compute the schedule layout itself, because the backend al
 
 ## Theme and styling
 
-The Volto add-on adds its own styles for the schedule, the sponsors and the presenters.
-It does not bring a theme.
-Your project brings its own theme, and the tested theme is `@kitconcept/volto-light-theme` version 8.0.0.
+Both frontend add-ons bring their own styles for the schedule, the sponsors and the presenters.
+They share one stylesheet for the schedule block, so it looks the same in Volto and in Aurora.
+They do not bring a theme.
+The Volto add-on works on plain Volto, and it supports Volto Light Theme and the themes of your own.
 See {doc}`/how-to-guides/configure-the-volto-add-on` for the details.

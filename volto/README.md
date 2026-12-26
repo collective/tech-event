@@ -51,13 +51,9 @@ Add the add-on to the `addons` list in the `package.json` of your project.
 
 ### Theme
 
-The add-on does not depend on a theme.
-Your project brings its own theme.
-The add-on is tested with `@kitconcept/volto-light-theme` version 8.0.0, so add it to your project and list it in `addons` before the Tech Event add-on.
-
-```shell
-pnpm add @kitconcept/volto-light-theme@^8.0.0
-```
+The add-on works on plain Volto.
+It also supports `@kitconcept/volto-light-theme` version 8, and the theme of your project.
+See [Configure the Volto add-on](https://collective.github.io/tech-event/how-to-guides/configure-the-volto-add-on.html).
 
 ### Backend
 
@@ -72,17 +68,14 @@ Override the CSS custom properties in your project's theme, for example in `src/
 :root {
   /* Schedule */
   --techevent-schedule-color: rgb(1, 106, 173);
-  --techevent-schedule-border-color: #ccc;
-  --techevent-schedule-room-color: #000;
-  --techevent-schedule-gap: 2px;
 
   /* Session tile */
   --techevent-sessionTile-background-color: #ecebeb;
   --techevent-sessionTile-color: #000;
 
   /* Sponsor tile */
-  --techevent-sponsortile-border-radius: 0.5rem;
-  --techevent-sponsortile-padding: 7px;
+  --techevent-radius: 0.5rem;
+  --techevent-sponsor-padding: 7px;
 }
 ```
 
@@ -133,6 +126,13 @@ In a second terminal, start the frontend at http://localhost:3000/.
 make frontend-start
 ```
 
+This project uses Volto Light Theme.
+To see the add-on on plain Volto, start the frontend with this command instead.
+
+```shell
+make volto-start-plain
+```
+
 ### Make commands
 
 Run `make help` in this folder to list the commands.
@@ -141,6 +141,7 @@ Run `make help` in this folder to list the commands.
 | --- | --- |
 | `make install` | Install the add-on in a development environment. |
 | `make start` | Start Volto, with reloading of the add-on. |
+| `make start-plain` | Start Volto without Volto Light Theme. |
 | `make build` | Build a production bundle. |
 | `make format` | Format the code with ESLint, Prettier and Stylelint, in fix mode. |
 | `make lint` | Lint the code with ESLint, Prettier and Stylelint, in check mode. |

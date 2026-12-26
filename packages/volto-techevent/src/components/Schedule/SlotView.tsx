@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container } from '@plone/components';
+import PageContainer from '@plone-collective/volto-techevent/components/primitives/PageContainer/PageContainer';
 import type { ScheduleInfo } from '@plone-collective/techevent/types/schedule';
 import SessionMetadata from '@plone-collective/volto-techevent/components/Schedule/SessionMetadata';
 
@@ -17,7 +18,7 @@ const SlotView: React.FC<SlotViewProps> = ({ content }) => {
   const { title, description } = content;
   const portal_type = content['@type'];
   return (
-    <Container
+    <PageContainer
       id="page-document"
       className={`view-wrapper slot-view ${portal_type}`}
     >
@@ -32,7 +33,7 @@ const SlotView: React.FC<SlotViewProps> = ({ content }) => {
           </Container>
         </Container>
       </Container>
-    </Container>
+    </PageContainer>
   );
 };
 

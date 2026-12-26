@@ -1,0 +1,524 @@
+/*
+ * The schedule block, for the Volto and the Aurora add-ons. Both render the
+ * same elements and classes, so this file is the only place for its styles.
+ *
+ * A theme changes the block with the `--techevent-schedule-*` properties, on
+ * `:root` or on any element around it. The colours of the page come from the
+ * theme: `--theme-color` and `--theme-foreground-color` in Volto,
+ * `--background` and `--foreground` in Aurora. So dark modes work too.
+ */
+.techeventSchedule {
+  --schedule-surface: var(
+    --techevent-schedule-surface-color,
+    var(--theme-color, var(--background, #fff))
+  );
+  --schedule-ink: var(
+    --techevent-schedule-text-color,
+    var(--theme-foreground-color, var(--foreground, #16191a))
+  );
+  --schedule-primary: var(--techevent-schedule-color, rgb(1, 106, 173));
+  --schedule-on-primary: var(--techevent-schedule-reverse-color, #fff);
+  --schedule-soft-ink: color-mix(
+    in srgb,
+    var(--schedule-ink) 78%,
+    var(--schedule-surface)
+  );
+  --schedule-line: color-mix(
+    in srgb,
+    var(--schedule-ink) 16%,
+    var(--schedule-surface)
+  );
+  --schedule-quiet: color-mix(
+    in srgb,
+    var(--schedule-ink) 6%,
+    var(--schedule-surface)
+  );
+  --schedule-radius: var(--techevent-schedule-radius, 6px);
+  --schedule-column-gap: var(--techevent-schedule-column-gap, 8px);
+  --schedule-times-width: var(--techevent-schedule-times-width, 56px);
+  --schedule-room-min-width: var(--techevent-schedule-room-min-width, 200px);
+  /* The height of a minute: 45 minutes are 108px */
+  --schedule-minute: var(--techevent-schedule-minute, 2.4px);
+
+  color: var(--schedule-ink);
+  container: techevent-schedule / inline-size;
+  font-size: var(--techevent-schedule-font-size, 16px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.techeventSchedule *,
+.techeventSchedule *::before,
+.techeventSchedule *::after {
+  box-sizing: border-box;
+}
+
+.techeventSchedule button {
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.techeventSchedule :is(button, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--schedule-primary);
+  outline-offset: 2px;
+}
+
+/* The days */
+.techeventSchedule .scheduleTabs {
+  display: flex;
+  /* Room for the focus ring, which the scrolling would cut */
+  padding: 5px 5px 0;
+  border-bottom: 2px solid var(--schedule-primary);
+  margin: 0 -5px;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.techeventSchedule .scheduleTab {
+  display: flex;
+  min-height: 64px;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: var(--schedule-radius) var(--schedule-radius) 0 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+}
+
+.techeventSchedule .scheduleTab:hover {
+  background: var(--schedule-quiet);
+}
+
+.techeventSchedule .scheduleTab[aria-selected='true'] {
+  background: var(--schedule-primary);
+  color: var(--schedule-on-primary);
+}
+
+.techeventSchedule .scheduleTab[aria-selected='true']:focus-visible {
+  outline-color: var(--schedule-on-primary);
+  outline-offset: -6px;
+}
+
+.techeventSchedule .scheduleTab-hint {
+  font-size: 0.8125em;
+  font-weight: 500;
+}
+
+.techeventSchedule .scheduleTab-date,
+.techeventSchedule .scheduleDayTitle {
+  font-size: 1.125em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.techeventSchedule .scheduleDayTitle {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--schedule-primary);
+}
+
+/* The room filter */
+.techeventSchedule .scheduleRooms {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 16px 0 4px;
+  gap: 8px;
+}
+
+.techeventSchedule .scheduleRoom {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid
+    color-mix(in srgb, var(--schedule-ink) 50%, var(--schedule-surface));
+  border-radius: 22px;
+  background: var(--schedule-surface);
+  color: inherit;
+  font-size: 0.875em;
+  font-weight: 600;
+}
+
+.techeventSchedule .scheduleRoom:hover {
+  background: var(--schedule-quiet);
+}
+
+.techeventSchedule .scheduleRoom[aria-pressed='true'] {
+  border-color: var(--schedule-primary);
+  background: var(--schedule-primary);
+  color: var(--schedule-on-primary);
+}
+
+/* The head stays in view; it's out of the scroller, which would hold it */
+.techeventSchedule .scheduleHead {
+  position: sticky;
+  z-index: 3;
+  top: var(--techevent-schedule-sticky-top, 0);
+  overflow: hidden;
+  border-bottom: 1px solid var(--schedule-line);
+  background: var(--schedule-surface);
+}
+
+.techeventSchedule .scheduleScroller {
+  overflow-x: auto;
+  scroll-padding-inline-start: calc(
+    var(--schedule-times-width) + var(--schedule-column-gap)
+  );
+}
+
+.techeventSchedule .scheduleHead-grid,
+.techeventSchedule .scheduleGrid {
+  display: grid;
+  column-gap: var(--schedule-column-gap);
+}
+
+.techeventSchedule .scheduleGrid {
+  padding: 8px 0;
+}
+
+.techeventSchedule .scheduleHead-room {
+  overflow: hidden;
+  min-width: 0;
+  padding: 12px 0;
+  font-size: 0.9375em;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.techeventSchedule :is(.scheduleHead-corner, .scheduleGrid-corner) {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  /* Covers the gap, so no room shows between the times and the rooms */
+  margin-right: calc(var(--schedule-column-gap) * -1);
+  background: var(--schedule-surface);
+}
+
+.techeventSchedule .scheduleGrid-corner {
+  grid-area: 1 / 1 / -1 / 2;
+}
+
+/* The time of a row: its line runs under every room */
+.techeventSchedule .scheduleTime {
+  border-top: 1px solid var(--schedule-line);
+}
+
+.techeventSchedule .scheduleTime-label {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  display: block;
+  width: calc(var(--schedule-times-width) + var(--schedule-column-gap));
+  padding-top: 5px;
+  color: var(--schedule-soft-ink);
+  font-size: 0.8125em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* The tiles */
+.techeventSchedule .scheduleCell {
+  display: flex;
+  min-width: 0;
+  padding: 1px 0 3px;
+}
+
+.techeventSchedule .scheduleTile {
+  --schedule-tile-color: var(
+    --schedule-track-color,
+    color-mix(in srgb, var(--schedule-ink) 60%, var(--schedule-surface))
+  );
+
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 9px 11px 10px;
+  border: 1px solid
+    color-mix(in srgb, var(--schedule-tile-color) 34%, var(--schedule-surface));
+  border-radius: var(--schedule-radius);
+  background: color-mix(
+    in srgb,
+    var(--schedule-tile-color) 13%,
+    var(--schedule-surface)
+  );
+  gap: 4px;
+}
+
+.techeventSchedule .scheduleTile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.75em;
+  gap: 0 8px;
+  line-height: 1.34;
+}
+
+.techeventSchedule .scheduleTile-track {
+  font-weight: 600;
+}
+
+.techeventSchedule .scheduleTile-track::before {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid
+    color-mix(in srgb, var(--schedule-tile-color) 70%, var(--schedule-ink));
+  border-radius: 2px;
+  margin-inline-end: 6px;
+  background: var(--schedule-tile-color);
+  content: '';
+}
+
+.techeventSchedule .scheduleTile-language {
+  margin-inline-start: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.techeventSchedule .scheduleTile-title {
+  font-size: 0.9375em;
+  font-weight: 700;
+  line-height: 1.28;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* A theme's link colours don't read on every tile, hence the `!important` */
+.techeventSchedule .scheduleTile a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+/* The link of the title covers the tile; the presenters stay above it */
+.techeventSchedule .scheduleTile-title a::after {
+  position: absolute;
+  border-radius: var(--schedule-radius);
+  content: '';
+  inset: 0;
+}
+
+.techeventSchedule .scheduleTile-title a:focus-visible {
+  outline: 0;
+}
+
+.techeventSchedule .scheduleTile-title a:focus-visible::after {
+  outline: 3px solid var(--schedule-primary);
+  outline-offset: -1px;
+}
+
+.techeventSchedule .scheduleTile:has(.scheduleTile-title a:hover) {
+  border-color: var(--schedule-tile-color);
+}
+
+.techeventSchedule .scheduleTile-title a:hover,
+.techeventSchedule .scheduleTile-presenters a:hover {
+  text-decoration: underline !important;
+}
+
+.techeventSchedule .scheduleTile-presenters,
+.techeventSchedule .scheduleTile-description,
+.techeventSchedule .scheduleTile-details {
+  font-size: 0.8125em;
+  line-height: 1.38;
+}
+
+.techeventSchedule .scheduleTile-presenters a {
+  position: relative;
+}
+
+.techeventSchedule .scheduleTile-details {
+  display: flex;
+  align-items: center;
+  color: var(--schedule-soft-ink);
+  gap: 6px;
+}
+
+.techeventSchedule .scheduleTile-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.techeventSchedule .scheduleTile-icon svg {
+  display: block;
+  width: 22px !important;
+  height: 22px !important;
+  fill: currentColor;
+}
+
+.techeventSchedule .scheduleTile-details .scheduleTile-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* The column says the room; a list, a wide slot and a screen reader need it */
+.techeventSchedule .scheduleTile:not(.is-keynote) .scheduleTile-room {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Up to 20 minutes: a title, and one line for the rest */
+.techeventSchedule .scheduleTile.is-xs {
+  padding: 5px 11px;
+  gap: 0;
+}
+
+.techeventSchedule .scheduleTile-line {
+  font-size: 0.8125em;
+  line-height: 1.38;
+}
+
+/* Keynote */
+.techeventSchedule .scheduleTile.is-keynote {
+  justify-content: center;
+  padding: 16px 20px;
+  border-color: var(--schedule-primary);
+  background: var(--schedule-primary);
+  color: var(--schedule-on-primary);
+  gap: 6px;
+}
+
+.techeventSchedule .scheduleTile.is-keynote .scheduleTile-title {
+  font-size: 1.5em;
+  line-height: 1.2;
+}
+
+.techeventSchedule .scheduleTile.is-keynote .scheduleTile-line {
+  font-size: 0.875em;
+}
+
+.techeventSchedule .scheduleTile.is-keynote.is-xs {
+  padding: 8px 20px;
+}
+
+.techeventSchedule .scheduleTile.is-keynote.is-xs .scheduleTile-title {
+  font-size: 1.125em;
+}
+
+.techeventSchedule
+  .scheduleTile.is-keynote
+  :is(a:focus-visible, a:focus-visible::after) {
+  outline-color: var(--schedule-on-primary);
+}
+
+.techeventSchedule
+  .scheduleTile.is-keynote
+  .scheduleTile-title
+  a:focus-visible::after {
+  outline-offset: -6px;
+}
+
+/* Open space: an agenda that isn't fixed yet */
+.techeventSchedule .scheduleTile.is-openspace {
+  border-style: dashed;
+  border-color: var(--schedule-tile-color);
+  background: var(--schedule-surface);
+}
+
+/* The slots that aren't sessions stay quiet */
+.techeventSchedule .scheduleTile:is(.is-slot, .is-break, .is-meeting) {
+  justify-content: center;
+  border-color: transparent;
+  background: var(--schedule-quiet);
+  gap: 2px;
+}
+
+.techeventSchedule .scheduleTile.is-break {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--schedule-quiet) 0 8px,
+    color-mix(in srgb, var(--schedule-ink) 10%, var(--schedule-surface)) 8px 9px
+  );
+}
+
+.techeventSchedule .scheduleTile.is-meeting {
+  border-color: color-mix(
+    in srgb,
+    var(--schedule-ink) 50%,
+    var(--schedule-surface)
+  );
+  background: var(--schedule-surface);
+}
+
+.techeventSchedule .scheduleTile.is-wide:is(.is-slot, .is-break, .is-meeting) {
+  flex-flow: row wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: flex-start;
+  padding-inline: 20px;
+  gap: 0 12px;
+}
+
+/* Below 640px the grid is a list: a time, then what starts at it */
+@container techevent-schedule (max-width: 639px) {
+  .techeventSchedule .scheduleTab {
+    padding: 8px 14px;
+  }
+
+  .techeventSchedule .scheduleRooms {
+    flex-wrap: nowrap;
+    padding: 12px 5px 5px;
+    margin: 0 -5px;
+    overflow-x: auto;
+  }
+
+  .techeventSchedule .scheduleRoom {
+    flex: none;
+  }
+
+  .techeventSchedule :is(.scheduleHead, .scheduleGrid-corner) {
+    display: none;
+  }
+
+  .techeventSchedule .scheduleGrid {
+    display: flex;
+    /* The grid sets its width inline, for the rooms */
+    min-width: 0 !important;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .techeventSchedule .scheduleTime {
+    border-top: 0;
+    margin-top: 12px;
+  }
+
+  .techeventSchedule .scheduleTime-label {
+    width: auto;
+    padding: 0;
+    color: inherit;
+    font-size: 1em;
+    font-weight: 700;
+  }
+
+  .techeventSchedule .scheduleTile:not(.is-keynote) .scheduleTile-room {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 0.8125em;
+    white-space: normal;
+  }
+}
+
+@media (forced-colors: active) {
+  .techeventSchedule .scheduleTile {
+    border-color: CanvasText !important;
+  }
+
+  .techeventSchedule .scheduleTile-track::before {
+    forced-color-adjust: none;
+  }
+}

@@ -65,6 +65,18 @@ jobs:
       working-directory: ${{ inputs.working-directory }}
       frontend-url: ${{ inputs.frontend-url }}
 
+  # The Volto add-on works without the Volto Light Theme too.
+  acceptance-plain:
+    name: "${{ inputs.name }}: Acceptance, plain Volto"
+    if: ${{ inputs.working-directory == 'volto' }}
+    uses: ./.github/workflows/acceptance.yml
+    with:
+      name: "${{ inputs.name }}, plain"
+      node-version: ${{ inputs.node-version }}
+      working-directory: ${{ inputs.working-directory }}
+      frontend-url: ${{ inputs.frontend-url }}
+      plain-volto: true
+
   release:
     name: "${{ inputs.name }}: Build and publish container image"
     uses: plone/meta/.github/workflows/container-image-build-push.yml@2.x
@@ -99,6 +111,7 @@ jobs:
       - i18n
       - unit
       - acceptance
+      - acceptance-plain
       - release
     steps:
       - name: Write report
@@ -110,4 +123,5 @@ jobs:
           echo '| i18n | ${{ needs.i18n.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| unit | ${{ needs.unit.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| acceptance | ${{ needs.acceptance.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| acceptance-plain | ${{ needs.acceptance-plain.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| release | ${{ needs.release.result }} |' >> $GITHUB_STEP_SUMMARY

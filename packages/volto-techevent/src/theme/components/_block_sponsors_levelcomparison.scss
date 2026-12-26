@@ -16,7 +16,7 @@
         &.level {
           border-left-width: 2px;
           border-left-style: solid;
-          border-left-color: var(--theme-foreground-color);
+          border-left-color: $ink;
         }
       }
       td:first-child,
@@ -32,7 +32,7 @@
             }
           }
           .benefitPlanCol {
-            color: var(--theme-foreground-color);
+            color: $ink;
             .wrapper {
               position: relative;
               display: flex;

@@ -64,6 +64,10 @@ install: ## Installs the add-on in a development environment
 start: ## Starts Volto, allowing reloading of the add-on during development
 	pnpm start
 
+.PHONY: start-plain
+start-plain: ## Starts plain Volto, without the Volto Light Theme
+	PLAIN_VOLTO=1 pnpm start
+
 .PHONY: build
 build: build-deps ## Build a production bundle for distribution of the project with the add-on
 	pnpm build

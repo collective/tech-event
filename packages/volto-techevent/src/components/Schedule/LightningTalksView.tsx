@@ -1,5 +1,6 @@
 import React from 'react';
 import { Container } from '@plone/components';
+import PageContainer from '@plone-collective/volto-techevent/components/primitives/PageContainer/PageContainer';
 import type { LightningTalksInfo } from '@plone-collective/techevent/types/schedule';
 import SessionMetadata from '@plone-collective/volto-techevent/components/Schedule/SessionMetadata';
 import SessionMaterials from '@plone-collective/volto-techevent/components/Schedule/SessionMaterials';
@@ -23,7 +24,7 @@ const LightningTalksView: React.FC<LightningTalksViewProps> = ({ content }) => {
   const intl = useIntl();
 
   return (
-    <Container
+    <PageContainer
       id="page-document"
       className={`view-wrapper session-view ${portal_type}`}
     >
@@ -73,7 +74,7 @@ const LightningTalksView: React.FC<LightningTalksViewProps> = ({ content }) => {
           </Container>
         </Container>
       </Container>
-    </Container>
+    </PageContainer>
   );
 };
 

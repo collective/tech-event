@@ -1,5 +1,6 @@
 body.contenttype-sponsor {
-  #sponsorLogo {
+  #sponsorLogo,
+  .sponsor-view > .narrow {
     @include narrow-container-width;
   }
 }

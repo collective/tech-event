@@ -1,8 +1,14 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BlockViewProps } from '@plone/types';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, useRouteLoaderData } from 'react-router';
 import { ScheduleView } from './View';
+
+// The tiles read the colors of the tracks from the page of the app
+vi.mock('react-router', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('react-router')>()),
+  useRouteLoaderData: vi.fn(),
+}));
 
 const eventRoot = 'http://localhost:8080/Plone/event';
 const properties = {
@@ -77,6 +83,12 @@ const response = {
   ],
 };
 
+beforeEach(() => {
+  vi.mocked(useRouteLoaderData).mockReturnValue({
+    content: properties,
+  } as never);
+});
+
 afterEach(() => vi.unstubAllGlobals());
 
 const blockProps = (data: Record<string, unknown>) =>
@@ -88,7 +100,7 @@ const blockProps = (data: Record<string, unknown>) =>
   }) as unknown as BlockViewProps;
 
 describe('ScheduleView', () => {
-  it('shows the sessions, the slots and the rooms of each day', async () => {
+  it('shows the sessions, the slots and the rooms of the selected day', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(
@@ -109,11 +121,20 @@ describe('ScheduleView', () => {
     expect(
       screen.getByRole('heading', { name: 'Programme' }),
     ).toBeInTheDocument();
-    // Both days have a main room, so the label shows once per day.
-    expect(screen.getAllByText('Main room')).toHaveLength(2);
+    expect(screen.getByText('Main room')).toBeInTheDocument();
     expect(screen.getByText('Workshop room')).toBeInTheDocument();
     expect(screen.getByText('Ana Silva')).toBeInTheDocument();
     expect(screen.getByText('Coffee break')).toBeInTheDocument();
+
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs).toHaveLength(2);
+    fireEvent.click(tabs[1]);
+    expect(
+      screen.getByRole('link', { name: 'Second day talk' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: 'Opening talk' }),
+    ).not.toBeInTheDocument();
   });
 
   it('shows only the days picked in the block', async () => {
@@ -137,6 +158,8 @@ describe('ScheduleView', () => {
     expect(
       screen.queryByRole('link', { name: 'Opening talk' }),
     ).not.toBeInTheDocument();
+    // A single day shows its date in place of the tabs
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
   });
 
   it('shows nothing when the schedule cannot be loaded', async () => {

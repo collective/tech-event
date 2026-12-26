@@ -39,8 +39,8 @@
           .title,
           .value {
             padding: 0.75em 1em;
-            background-color: var(--theme-high-contrast-color);
-            color: var(--theme-low-contrast-foreground-color) !important;
+            background-color: var(--theme-high-contrast-color, #ecebeb);
+            color: var(--theme-low-contrast-foreground-color, #000) !important;
           }
         }
       }
