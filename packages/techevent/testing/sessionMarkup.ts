@@ -137,7 +137,7 @@ export const lightningPage = {
 };
 
 /** The classes that the link component of a frontend adds to a link. */
-const LINK_CLASSES = ['title', 'presenter'];
+const LINK_CLASSES = ['title', 'presenter', 'imgWrapper'];
 
 /**
  * The elements and the classes of a rendered component, one element per line,
@@ -155,10 +155,11 @@ export function outline(element: Element, depth = 0): string {
   const line = `${'  '.repeat(depth)}${[tag, ...classes].join('.')}${
     color ? ` ${color}` : ''
   }\n`;
-  if (classes.includes('presenterTile')) {
+  if (depth > 0 && classes.includes('presenterTile')) {
     return `${'  '.repeat(depth)}PRESENTER\n`;
   }
-  if (tag === 'svg') return line;
+  // Volto draws icons, and Aurora writes the names of the networks
+  if (tag === 'svg' || classes.includes('social-networks')) return line;
   return (
     line +
     Array.from(element.children)

@@ -269,14 +269,18 @@
   flex: 1 1 auto;
 }
 
-/* The pages: one layout for the sessions, the slots and the lightning talks */
+/* The pages: one layout for the sessions, the slots and the lightning talks.
+   The page of a presenter has the same width and margins */
 .session-view,
-.slot-view {
+.slot-view,
+.presenter-view {
   margin-top: 40px;
+  margin-bottom: 40px;
 }
 
 .session-view > .wrapper,
-.slot-view > .wrapper {
+.slot-view > .wrapper,
+.presenter-view > .wrapper {
   /* The page has no margin of its own in Plone Aurora and Volto Light Theme */
   --session-gutter: 16px;
 
@@ -350,7 +354,7 @@
 }
 
 /* The container of plain Volto has one */
-.ui.container:is(.session-view, .slot-view) > .wrapper {
+.ui.container:is(.session-view, .slot-view, .presenter-view) > .wrapper {
   --session-gutter: 0px;
 }
 
@@ -398,41 +402,41 @@
 }
 
 /* The text of the editor. A theme may have reset its lists and its links */
-.techevent .sessionText {
+.techevent :is(.sessionText, .presenterText) {
   max-width: 75ch;
   font-size: 1.0625em;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
-.techevent .sessionText :is(p, ul, ol) {
+.techevent :is(.sessionText, .presenterText) :is(p, ul, ol) {
   margin: 0 0 12px;
   font-size: inherit;
   line-height: inherit;
 }
 
-.techevent .sessionText > :last-child {
+.techevent :is(.sessionText, .presenterText) > :last-child {
   margin-bottom: 0;
 }
 
-.techevent .sessionText :is(ul, ol) {
+.techevent :is(.sessionText, .presenterText) :is(ul, ol) {
   padding-inline-start: 22px;
 }
 
-.techevent .sessionText ul {
+.techevent :is(.sessionText, .presenterText) ul {
   list-style: disc;
 }
 
-.techevent .sessionText ol {
+.techevent :is(.sessionText, .presenterText) ol {
   list-style: decimal;
 }
 
-.techevent .sessionText li {
+.techevent :is(.sessionText, .presenterText) li {
   display: list-item;
   margin: 4px 0;
 }
 
-.techevent .sessionText a {
+.techevent :is(.sessionText, .presenterText) a {
   color: inherit;
   text-decoration: underline;
 }

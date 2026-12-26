@@ -117,6 +117,14 @@ const messages = defineMessages({
     id: 'Presenter',
     defaultMessage: 'Presenter',
   },
+  activities: {
+    id: 'Activities',
+    defaultMessage: 'Activities',
+  },
+  presenterActivities: {
+    id: 'Presenter Activities',
+    defaultMessage: 'Presenter Activities',
+  },
   presenters: {
     id: 'Presenters',
     defaultMessage: 'Presenters',

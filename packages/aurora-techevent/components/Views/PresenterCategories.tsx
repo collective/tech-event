@@ -1,8 +1,10 @@
+import { presenterRoles } from '@plone-collective/techevent/helpers/presenters';
 import { translate } from '../../helpers/i18n';
+import { TechEventIcon } from '../Icons/TechEventIcon';
 import type { TermField } from './types';
 
-/** The English names of the presenter categories that Volto knows, by token. */
-const KNOWN_CATEGORIES: Record<string, string> = {
+/** The English names of the known roles, by token. */
+const ROLE_NAMES = {
   'pf-member': 'Plone Foundation Member',
   'keynote-speaker': 'Keynote Speaker',
   speaker: 'Speaker',
@@ -10,42 +12,31 @@ const KNOWN_CATEGORIES: Record<string, string> = {
 };
 
 export interface PresenterCategoriesProps {
-  /** The categories: full terms, or only their tokens. */
+  /** The roles: full terms, or only their tokens. */
   categories?: TermField[] | null;
 }
 
 /**
- * The categories of a presenter, as a list of labels. A term's own title
- * wins; otherwise a known token gets its translated name, and any other token
- * shows as it is.
+ * The roles of a presenter, each with its icon and its name. A role that the
+ * add-on doesn't know has no icon. The Volto add-on renders the same list.
  *
- * @param props - The categories of the presenter.
- * @returns The list of labels, or nothing without categories.
+ * @param props - The roles of the presenter.
+ * @returns The list of labels, or nothing without roles.
  */
 export function PresenterCategories({ categories }: PresenterCategoriesProps) {
-  const labels = (categories ?? []).flatMap((label) => {
-    const token = typeof label === 'string' ? label : (label?.token ?? '');
-    if (!token) {
-      return [];
-    }
-    const term = typeof label === 'string' ? undefined : label;
-    const known = Object.hasOwn(KNOWN_CATEGORIES, token)
-      ? KNOWN_CATEGORIES[token]
-      : undefined;
-    const title = term?.title || (known ? translate(known) : token);
-    return [{ token, title }];
-  });
-  if (labels.length === 0) {
+  const names = Object.fromEntries(
+    Object.entries(ROLE_NAMES).map(([token, name]) => [token, translate(name)]),
+  );
+  const roles = presenterRoles(categories, names);
+  if (roles.length === 0) {
     return null;
   }
   return (
-    <ul className="presenter-labels">
-      {labels.map((label, index) => (
-        <li
-          key={`${label.token}-${index}`}
-          className={`presenterCategory ${label.token}`}
-        >
-          {label.title}
+    <ul className="presenterCategories">
+      {roles.map(({ token, title, icon }) => (
+        <li key={token} className={`presenterCategory ${token}`}>
+          {icon && <TechEventIcon name={icon} size={16} />}
+          {title}
         </li>
       ))}
     </ul>

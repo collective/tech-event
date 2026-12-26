@@ -58,13 +58,15 @@ The views are registered for these portal types.
 ## Listing templates
 
 The Listing block can show presenters and sessions in a grid, with its **Grid** variation.
-The variation comes from Volto Light Theme, or from this add-on when the project doesn't use that theme.
+In Volto, the variation comes from Volto Light Theme, or from this add-on when the project doesn't use that theme.
+In Aurora, it comes from this add-on.
 These templates are registered for the types below.
 
 | Portal type | Template |
 | --- | --- |
 | Presenter | Presenter grid item |
 | Keynote | Session grid item |
+| OpenSpace | Session grid item |
 | Talk | Session grid item |
 | Training | Session grid item |
 

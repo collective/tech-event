@@ -1,0 +1,349 @@
+/*
+ * The presenters, for the Volto and the Aurora add-ons: the tile of the
+ * listings and of the page of a session, the roles, and the page. Both add-ons
+ * render the same elements and classes.
+ *
+ * The rules have two classes or more, and `!important` in some places, for the
+ * reasons that `sessions.css` gives.
+ */
+
+/* The photo, or the initials of who has none */
+.techevent .imgWrapper :is(img.presenterImage, .presenterInitials) {
+  display: block;
+  width: 100% !important;
+  height: auto;
+  box-sizing: border-box;
+  border-radius: var(--te-radius);
+  margin: 0;
+  aspect-ratio: 1 !important;
+}
+
+.techevent .imgWrapper img.presenterImage {
+  /* A head is in the top third of a photo */
+  object-fit: cover !important;
+  object-position: 50% 25%;
+}
+
+.techevent .imgWrapper .presenterInitials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--te-quiet);
+  color: var(--te-ink);
+  font-size: 2.75em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The roles: an icon with its name */
+.techevent ul.presenterCategories {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  gap: 6px 8px;
+  list-style: none;
+}
+
+.techevent li.presenterCategory {
+  /* The old name goes away in the next release */
+  --te-quiet: var(
+    --techevent-color-quiet,
+    var(
+      --techevent-presenter-category-background-color,
+      color-mix(in srgb, var(--te-ink) 6%, var(--te-surface))
+    )
+  );
+
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--te-radius);
+  margin: 0;
+  background: var(--te-quiet);
+  color: var(--te-ink);
+  font-size: 0.875em;
+  font-weight: 500;
+  gap: 6px;
+  line-height: 20px;
+}
+
+.presenterCategory svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* The social networks: icons in Volto, and names in Aurora */
+.techevent .presenterLinks ul.social-networks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9375em;
+  gap: 0 14px;
+  list-style: none;
+}
+
+.techevent .presenterLinks li.item {
+  display: block;
+  padding: 0;
+  margin: 0;
+  line-height: inherit;
+}
+
+.techevent .presenterLinks li.item::before {
+  content: none;
+}
+
+.techevent .presenterLinks li.item > a {
+  display: inline-flex !important;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  color: inherit !important;
+  line-height: 1.5;
+  text-decoration: underline;
+}
+
+.techevent .presenterLinks svg {
+  --social-network-icon-color-main: currentColor;
+  --social-network-icon-color-hover: currentColor;
+
+  width: auto !important;
+  height: 32px !important;
+}
+
+/* The tile */
+.techevent.presenterTile {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.techevent.presenterTile > a.imgWrapper {
+  display: block;
+  width: 100%;
+  max-width: var(--techevent-presenter-photo-width, 200px);
+  padding: 0;
+  margin: 0;
+  text-decoration: none !important;
+}
+
+.techevent.presenterTile :is(h2, h3, h4, h5, h6).presenterTitle {
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.techevent.presenterTile .presenterTitle a.title {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  color: inherit !important;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-decoration: none !important;
+}
+
+.techevent.presenterTile .presenterTitle a.title:hover {
+  text-decoration: underline !important;
+}
+
+.techevent.presenterTile p.presenterDescription {
+  margin: -8px 0 0;
+  color: var(--te-soft-ink);
+  font-size: 0.9375em;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* One line, for a sidebar or a long list */
+.techevent.presenterTile.is-compact {
+  position: relative;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--te-line);
+  border-radius: var(--te-radius);
+  gap: 14px;
+}
+
+.techevent.presenterTile.is-compact:hover {
+  border-color: currentColor;
+}
+
+.techevent.presenterTile.is-compact > a.imgWrapper {
+  width: 56px;
+  flex: none;
+}
+
+.techevent.is-compact .imgWrapper .presenterInitials {
+  font-size: 1.25em;
+}
+
+.techevent.presenterTile.is-compact .presenterTitle {
+  min-width: 0;
+  font-size: 1.0625em;
+  line-height: 1.4;
+}
+
+/* The whole tile opens the page */
+.techevent.is-compact .presenterTitle a.title::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+}
+
+/* The tiles of a listing. The grid is of the theme, or of the add-on */
+.card-container.presenter,
+.card-container.presenter > .item {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+}
+
+/* The page. `sessions.css` has its width and its margins */
+.presenter-view .presenterProfile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px clamp(24px, 4vw, 48px);
+}
+
+/* A text is often taller than the photo */
+.presenter-view .presenterProfile:has(.presenterText) {
+  align-items: flex-start;
+}
+
+.presenter-view .presenterProfile > .imgWrapper {
+  max-width: 320px;
+  flex: 1 1 220px;
+}
+
+.presenter-view .imgWrapper .presenterInitials {
+  font-size: 5em;
+}
+
+.presenter-view .presenterSummary {
+  display: flex;
+  min-width: 0;
+  flex: 2 1 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+
+.techevent .presenterSummary h1.presenter-name {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.techevent .presenterSummary p.presenterDescription {
+  margin: 0;
+  color: var(--te-soft-ink);
+  font-size: 1.25em;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* The activities: a tab for each kind, as the days of the schedule */
+.presenter-view .presenterActivities {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.techevent .presenterActivities > h2 {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  color: inherit;
+  font-size: 1.625em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.presenterActivities > .tabList {
+  display: flex;
+  /* Room for the focus ring, which the scrolling would cut */
+  padding: 5px 5px 0;
+  border-bottom: 2px solid var(--te-primary);
+  margin: 0 -5px;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.techevent .tabList > button.presenterTab {
+  min-height: 48px;
+  flex: none;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--te-radius) var(--te-radius) 0 0;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.techevent .tabList > button.presenterTab:hover {
+  background: var(--te-quiet);
+}
+
+.techevent .tabList > button.presenterTab[aria-selected='true'] {
+  background: var(--te-primary);
+  color: var(--te-on-primary);
+}
+
+.techevent .tabList > button.presenterTab[aria-selected='true']:focus-visible {
+  outline-color: var(--te-on-primary);
+  outline-offset: -6px;
+}
+
+.techevent ul.activityItems {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  gap: 20px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--techevent-session-card-min-width, 300px), 100%), 1fr)
+  );
+  list-style: none;
+}
+
+.techevent ul.activityItems > li {
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}

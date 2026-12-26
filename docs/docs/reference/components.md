@@ -85,7 +85,8 @@ The listing items show each content item of a folder in a grid.
 
 ### Presenter grid item
 
-The presenter grid item shows a presenter in the listing of the presenters.
+The presenter grid item shows a presenter in the listing of the presenters: the photo, the name, the description, the roles and the social networks.
+Without a photo, it shows the initials.
 It is `PresenterGridItem` in Volto.
 
 | Volto | Aurora |
@@ -108,7 +109,8 @@ Each content type has its own view.
 
 ### Presenter view
 
-The presenter view shows one presenter: the name, the biography and the links.
+The presenter view shows one presenter: the photo, the roles, the name, the biography and the links.
+The activities follow as session cards, with a tab for each type when there are more than one.
 It is `PresenterView` in Volto.
 
 | Volto | Aurora |

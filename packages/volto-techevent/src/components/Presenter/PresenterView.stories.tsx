@@ -2,12 +2,11 @@ import React from 'react';
 import type { Decorator, Meta, StoryObj } from '@storybook/react';
 import Wrapper from '@plone/volto/storybook';
 import PresenterView from './PresenterView';
-import { activityGroups, presenterAda } from './fixtures';
-import type { PresenterItem } from './types';
+import { activityGroups, presenterAda, presenterWithPhoto } from './fixtures';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous>
-    <div style={{ padding: 24, maxWidth: 960 }}>
+    <div className="techevent" style={{ padding: 24, maxWidth: 1040 }}>
       <Story />
     </div>
   </Wrapper>
@@ -25,11 +24,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { args: { content: presenterAda } };
 
-export const WithActivities: Story = {
+export const WithPhotoAndActivities: Story = {
+  args: { content: { ...presenterWithPhoto, activities: activityGroups } },
+};
+
+export const OneTypeOfActivity: Story = {
   args: {
-    content: {
-      ...presenterAda,
-      activities: activityGroups,
-    } as unknown as PresenterItem,
+    content: { ...presenterAda, activities: activityGroups.slice(0, 1) },
   },
 };

@@ -85,6 +85,7 @@ The Aurora add-on reads the same ones.
 | `--techevent-space` | `8px` | Gaps, which are multiples of it |
 | `--techevent-tint` | `13%` | How much of the color of its track a slot, a session card and the header of a session take |
 | `--techevent-session-card-min-width` | `300px` | The width from which one more card fits in a row of the **Grid** variation. Volto Light Theme sets the columns itself |
+| `--techevent-presenter-photo-width` | `200px` | The widest that the photo of a presenter gets in a listing |
 
 The colors of the tracks, the levels and the audience come from the event settings.
 A session shows the color of its track in a small square and as a light tint, and the colors of its levels and audience in a dot.

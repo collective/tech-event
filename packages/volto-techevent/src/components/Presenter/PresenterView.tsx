@@ -1,83 +1,61 @@
 import React from 'react';
 import SocialNetworks from '@plonegovbr/volto-social-media/components/SocialNetworks/SocialNetworks';
-import DefaultImageSVG from '@plone/volto/components/manage/Blocks/Listing/default-image.svg';
-import { Container } from '@plone/components';
+import { linkedNetworks } from '@plone-collective/techevent/helpers/presenters';
 import PageContainer from '@plone-collective/volto-techevent/components/primitives/PageContainer/PageContainer';
 import type { PresenterItem } from './types';
-import PresenterCategory from './PresenterCategory';
-import PresenterActivities from './PresenterActivities';
-import Card from '../primitives/Card/Card';
+import PresenterActivities, {
+  type PresenterActivityGroup,
+} from './PresenterActivities';
+import PresenterCategories from './PresenterCategories';
+import PresenterPhoto from './PresenterPhoto';
 
 interface PresenterViewProps {
-  content: PresenterItem;
+  content: Omit<PresenterItem, 'activities'> & {
+    activities?: PresenterActivityGroup[] | null;
+  };
 }
 
 /**
- * PresenterView view component.
- * @function PresenterView
- * @param content - Content object.
- * @returns Markup of the component.
+ * The page of a presenter: the photo, the roles, the name, the biography and
+ * the social networks, and then the activities. The Aurora add-on renders the
+ * same elements and classes.
  */
 const PresenterView: React.FC<PresenterViewProps> = ({ content }) => {
-  const hasImage = Boolean(content?.image);
-  const imgProps = hasImage
-    ? { item: { ...content, image_field: 'image' } }
-    : { src: DefaultImageSVG };
-  const { title, description, text, social_links, activities } = content;
-  const descriptionLines = description ? description.split('\n') : [];
+  const { title, text, activities, categories } = content;
+  const description = content.description?.trim();
+  const networks = linkedNetworks(content.social_links);
 
   return (
     <PageContainer
       id="page-document"
       className="view-wrapper presenter-view techevent"
     >
-      <Container className={'wrapper has--align--left'}>
-        <Card className="profile">
-          <Card.Image {...imgProps} />
-          <Card.Summary>
-            <Container className="presenter-labels">
-              {content.categories &&
-                content.categories.map((category, idx) => {
-                  return <PresenterCategory label={category} key={idx} />;
-                })}
-            </Container>
-            <h2 className="presenter-name">{title}</h2>
-
-            {descriptionLines.length > 0 && (
-              <Container className="presenterDescription">
-                <p className="documentDescription">
-                  {descriptionLines.map((line, idx) => (
-                    <React.Fragment key={idx}>
-                      <span>{line}</span>
-                      <br />
-                    </React.Fragment>
-                  ))}
-                </p>
-              </Container>
+      <div className="wrapper">
+        <div className="presenterProfile">
+          <div className="imgWrapper">
+            <PresenterPhoto item={content as PresenterItem} alt={title} />
+          </div>
+          <div className="presenterSummary">
+            <PresenterCategories categories={categories} />
+            <h1 className="presenter-name">{title}</h1>
+            {description && (
+              <p className="presenterDescription">{description}</p>
             )}
-
             {text?.data && (
-              <Container
+              <div
                 className="presenterText"
                 dangerouslySetInnerHTML={{ __html: text.data }}
-              >
-                {/* Container requires children; the HTML is set above. */}
-                {undefined}
-              </Container>
+              />
             )}
-            {social_links && (
-              <Container className="presenterLinks">
-                <SocialNetworks networks={social_links} />
-              </Container>
+            {networks.length > 0 && (
+              <div className="presenterLinks">
+                <SocialNetworks networks={networks} />
+              </div>
             )}
-          </Card.Summary>
-        </Card>
-        {activities && activities?.length > 0 && (
-          <Container className="presenterActivities">
-            <PresenterActivities activities={activities} />
-          </Container>
-        )}
-      </Container>
+          </div>
+        </div>
+        <PresenterActivities key={content['@id']} activities={activities} />
+      </div>
     </PageContainer>
   );
 };

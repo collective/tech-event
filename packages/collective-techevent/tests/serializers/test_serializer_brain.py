@@ -16,6 +16,7 @@ class TestSerializer:
             ["Presenter", "image_field"],
             ["Presenter", "image_scales"],
             ["Presenter", "social_links"],
+            ["Presenter", "categories"],
             ["Talk", "image_field"],
             ["Talk", "image_scales"],
             ["Talk", "presenters"],
@@ -36,6 +37,25 @@ class TestSerializer:
         assert brain.portal_type == portal_type
         result = serializer(brain, summary=True)()
         assert attribute in result
+
+    def test_presenter_has_the_names_of_its_roles(self, catalog, serializer):
+        presenter = catalog(portal_type="Presenter")[0].getObject()
+        presenter.categories = ["speaker", "pf-member", "mentor"]
+        presenter.reindexObject(idxs=["presenter_categories"])
+        brain = catalog(portal_type="Presenter")[0]
+        assert serializer(brain, summary=True)()["categories"] == [
+            {"token": "speaker", "title": "Speaker"},
+            {"token": "pf-member", "title": "Plone Foundation Member"},
+            # No longer in the vocabulary
+            {"token": "mentor", "title": "mentor"},
+        ]
+
+    def test_presenter_without_roles(self, catalog, serializer):
+        presenter = catalog(portal_type="Presenter")[0].getObject()
+        presenter.categories = []
+        presenter.reindexObject(idxs=["presenter_categories"])
+        brain = catalog(portal_type="Presenter")[0]
+        assert serializer(brain, summary=True)()["categories"] == []
 
     def test_open_space_has_the_name_of_its_room(self, catalog, serializer):
         brain = catalog(portal_type="OpenSpace")[0]

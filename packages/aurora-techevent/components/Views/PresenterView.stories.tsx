@@ -42,3 +42,10 @@ export const WithPictureAndNoActivities: Story = {
     },
   },
 };
+
+/** One type of activity has no tabs: its name is the heading. */
+export const OneTypeOfActivity: Story = {
+  parameters: {
+    root: { content: { ...page, activities: activityGroups.slice(0, 1) } },
+  },
+};

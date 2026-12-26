@@ -16,13 +16,13 @@ beforeEach(() => {
   } as never);
 });
 
-// react-aria animates the panels of a tab with the Web Animations API, which jsdom lacks.
-Element.prototype.getAnimations ??= () => [];
-
 describe('PresenterActivities', () => {
-  it('shows one tab per group, and the sessions of the first one', () => {
+  it('shows a tab for each type, and the sessions of the first one', () => {
     renderInRouter(<PresenterActivities activities={activityGroups} />);
 
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Activities' }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('tablist', { name: 'Presenter Activities' }),
     ).toBeInTheDocument();
@@ -31,17 +31,39 @@ describe('PresenterActivities', () => {
       'Training',
     ]);
     expect(
+      screen.getByRole('heading', { level: 3, name: 'Building with Volto' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel', { name: 'Talks' })).toBeInTheDocument();
+  });
+
+  it('changes the tab with a click and with the keys', () => {
+    renderInRouter(<PresenterActivities activities={activityGroups} />);
+    const training = screen.getByRole('tab', { name: 'Training' });
+
+    fireEvent.click(training);
+    expect(
+      screen.queryByRole('link', { name: 'Building with Volto' }),
+    ).not.toBeInTheDocument();
+
+    fireEvent.keyDown(training, { key: 'ArrowRight' });
+    const talks = screen.getByRole('tab', { name: 'Talks', selected: true });
+    expect(talks).toHaveFocus();
+    expect(talks).toHaveAttribute('tabindex', '0');
+    expect(training).toHaveAttribute('tabindex', '-1');
+    expect(
       screen.getByRole('link', { name: 'Building with Volto' }),
     ).toBeInTheDocument();
   });
 
-  it('shows the sessions of the group that is picked', () => {
-    renderInRouter(<PresenterActivities activities={activityGroups} />);
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Training' }));
+  it('has no tabs for one type, whose name is the heading', () => {
+    renderInRouter(
+      <PresenterActivities activities={activityGroups.slice(0, 1)} />,
+    );
     expect(
-      screen.queryByRole('link', { name: 'Building with Volto' }),
-    ).not.toBeInTheDocument();
+      screen.getByRole('heading', { level: 2, name: 'Talks' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tabpanel')).not.toBeInTheDocument();
   });
 
   it('shows nothing without activities', () => {

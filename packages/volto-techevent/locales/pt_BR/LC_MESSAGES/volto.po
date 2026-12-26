@@ -21,6 +21,11 @@ msgstr ""
 msgid "Actions"
 msgstr "Ações"
 
+#. Default: "Activities"
+#: messages
+msgid "Activities"
+msgstr "Atividades"
+
 #. Default: "Add"
 #: components/Widgets/DataGridList
 msgid "Add (object list)"
@@ -281,6 +286,11 @@ msgstr "Apresentações"
 msgid "Presenter"
 msgstr "Palestrante"
 
+#. Default: "Presenter Activities"
+#: messages
+msgid "Presenter Activities"
+msgstr "Atividades do palestrante"
+
 #. Default: "Presenters"
 #: messages
 msgid "Presenters"
@@ -453,21 +463,21 @@ msgid "Your registration code"
 msgstr "Seu código de inscrição"
 
 #. Default: "Instructor"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "instructor"
-msgstr "instrutor/a"
+msgstr "Instrutor/a"
 
 #. Default: "Keynote Speaker"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "keynote-speaker"
 msgstr "Keynote"
 
 #. Default: "Plone Foundation Member"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "pf-member"
 msgstr "Membro Plone Foundation"
 
 #. Default: "Speaker"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "speaker"
 msgstr "Palestrante"

@@ -11,6 +11,8 @@ import installWidgets from './config/widgets';
 import '@plone-collective/techevent/styles/tokens.css';
 import '@plone-collective/techevent/styles/schedule.css';
 import '@plone-collective/techevent/styles/sessions.css';
+import '@plone-collective/techevent/styles/presenters.css';
+import '@plone-collective/techevent/styles/listing.css';
 import '@plone-collective/techevent/styles/sponsors.css';
 // The other styles, for a theme that doesn't load `theme/_main.scss` itself.
 import './theme/standalone.scss';

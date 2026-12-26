@@ -3,8 +3,11 @@
 from Acquisition import aq_base
 from collections.abc import Callable
 from collective.techevent.interfaces import IBrowserLayer
+from collective.techevent.utils.vocabularies import get_vocabulary
 from collective.techevent.utils.vocabularies import get_vocabulary_for_attr
+from plone import api
 from plone.restapi.interfaces import ISerializeToJsonSummary
+from plone.restapi.serializer.converters import json_compatible
 from plone.restapi.serializer.summary import DefaultJSONSummarySerializer
 from Products.ZCatalog.CatalogBrains import AbstractCatalogBrain
 from Products.ZCatalog.interfaces import ICatalogBrain
@@ -104,6 +107,33 @@ class BrainPresenterSerializer(DefaultJSONSummarySerializer):
         """
         fields = super().metadata_fields()
         return fields | self.local_metadatata_fields
+
+    def categories(self) -> list[dict[str, str]]:
+        """Return the roles of the presenter, with their names.
+
+        A token that is no longer in the vocabulary is its own title.
+
+        :returns: The token and the title of each role.
+        """
+        # Without a value before the upgrade to 1011, which adds the column
+        tokens = getattr(self.context, "presenter_categories", None) or ()
+        vocabulary = get_vocabulary(
+            "collective.techevent.vocabularies.presenter_labels", api.portal.get()
+        )
+        titles = {term.token: term.title for term in vocabulary}
+        return [
+            {"token": token, "title": json_compatible(titles.get(token, token))}
+            for token in tokens
+        ]
+
+    def __call__(self) -> dict[str, Any]:
+        """Serialize the presenter brain, adding its roles.
+
+        :returns: The JSON summary of the presenter.
+        """
+        result = super().__call__()
+        result["categories"] = self.categories()
+        return result
 
 
 @implementer(ISerializeToJsonSummary)

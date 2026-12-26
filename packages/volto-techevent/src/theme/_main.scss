@@ -2,15 +2,10 @@
 // `!default` ones here. Every other theme gets it through `standalone.scss`.
 @import 'variables';
 @import 'root';
-@import 'components/card';
 @import 'components/schedule/schedule';
 @import 'components/search';
 @import 'components/sponsorlevel';
 @import 'components/sponsor_view';
-@import 'components/presenter/presenter_activities';
-@import 'components/presenter/presenter_category';
-@import 'components/presenter/presenter_tile';
-@import 'components/presenter/presenter_view';
 @import 'components/block_sponsors_levelbenefits';
 @import 'components/block_sponsors_levelcomparison';
 @import 'components/block_sponsors_showcase';

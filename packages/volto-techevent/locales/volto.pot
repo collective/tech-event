@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-26T21:15:29.462Z\n"
+"POT-Creation-Date: 2026-12-26T21:43:28.283Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -16,6 +16,11 @@ msgstr ""
 #. Default: "Actions"
 #: components/Registration/messages
 msgid "Actions"
+msgstr ""
+
+#. Default: "Activities"
+#: messages
+msgid "Activities"
 msgstr ""
 
 #. Default: "Add"
@@ -278,6 +283,11 @@ msgstr ""
 msgid "Presenter"
 msgstr ""
 
+#. Default: "Presenter Activities"
+#: messages
+msgid "Presenter Activities"
+msgstr ""
+
 #. Default: "Presenters"
 #: messages
 msgid "Presenters"
@@ -450,21 +460,21 @@ msgid "Your registration code"
 msgstr ""
 
 #. Default: "Instructor"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "instructor"
 msgstr ""
 
 #. Default: "Keynote Speaker"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "keynote-speaker"
 msgstr ""
 
 #. Default: "Plone Foundation Member"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "pf-member"
 msgstr ""
 
 #. Default: "Speaker"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "speaker"
 msgstr ""

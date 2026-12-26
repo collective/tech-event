@@ -65,3 +65,17 @@ test('the presenter view shows the picture of the presenter', async ({
   );
   expect(loaded).toBe(true);
 });
+
+test('the listing of the presenters shows their pictures and roles', async ({
+  page,
+}) => {
+  await page.goto('/presenters', { waitUntil: 'networkidle' });
+  const tile = page.locator('.presenterTile', { hasText: 'Érico Andrei' });
+  await expect(tile.getByText('Speaker')).toBeVisible();
+  const picture = tile.locator('img');
+  await expect(picture).toBeVisible();
+  const loaded = await picture.evaluate(
+    (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
+  );
+  expect(loaded).toBe(true);
+});

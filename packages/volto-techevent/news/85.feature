@@ -1,0 +1,1 @@
+Show each role of a presenter with its name beside its icon, in listings too. The name was in a popup that the keyboard could not reach. A presenter without a photo shows the initials, and `PresenterTile` has a small form, `isCompact`. Set the width of the photo with `--techevent-presenter-photo-width`. @ericof

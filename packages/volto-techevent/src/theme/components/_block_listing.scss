@@ -1,98 +1,14 @@
-// The grid of the add-on itself, for a theme without one
-.techeventGrid {
-  display: grid;
-  padding: 0;
-  margin: 0;
-  gap: 20px;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(var(--techevent-session-card-min-width, 300px), 100%), 1fr)
-  );
-  list-style: none;
-
-  .techeventGrid-item {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-  }
-
-  .techeventGrid-link {
-    display: flex;
-    flex-direction: column;
-    color: inherit;
-    gap: $spacing-xsmall;
-
-    img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: calc(16 / 9);
-      object-fit: cover;
-    }
-  }
-
-  .techeventGrid-title {
-    @include text-heading-h4;
-  }
-}
-
-.listing-item,
-.techeventGrid-item {
-  .card-container {
-    &.presenter {
-      background-color: unset !important;
-    }
-    &.presenter {
-      min-height: 300px;
-      max-height: 100% !important;
-      .item {
-        margin-top: unset !important;
-        .presenterTile {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: flex-start;
-          padding: 0 $spacing-small;
-          > .container {
-            width: 100%;
-          }
-          .presenterTitle {
-            .title {
-              align-items: center;
-              justify-content: center;
-              padding: $spacing-2xsmall 0;
-              margin-bottom: $spacing-2xsmall;
-              @include add(size, m);
-              @include add(weight, bold);
-              color: var(--theme-foreground-color, var(--color, inherit));
-              text-decoration: none;
-            }
-          }
-          ul.social-networks {
-            justify-content: var(--block-alignment, center);
-            --social-network-icon-color-main: var(
-              --theme-foreground-color,
-              var(--color, currentcolor)
-            );
-          }
-          .imgWrapper {
-            max-width: 200px;
-          }
-        }
-      }
-    }
-  }
-}
-
 // Volto Light Theme puts each item in a card of its own, with a background and
-// a space below. The card of a session has both, so the outer one gets out of
+// a space below. The card of a session has both, and a presenter needs none, so
+// the outer one gets out of
 // the way, and the cards of a row are as tall as each other.
 .block.listing
   .listing-item
-  .card:has(> .card-inner > .card-container.session) {
+  .card:has(> .card-inner > .card-container:is(.session, .presenter)) {
   display: flex;
   background: none;
 
-  > .card-inner:has(> .card-container.session) {
+  > .card-inner:has(> .card-container:is(.session, .presenter)) {
     display: flex;
     min-width: 0;
     flex: 1;

@@ -265,6 +265,19 @@ The answer has the keys of the registration status, and these:
 | `counts` | The number of registrations in each state. |
 | `can_review` | Whether the current user can change the state of the registrations. |
 
+## Presenters in listings
+
+The summary of a presenter, as `@search` and a Listing block return it, has these keys besides the ones of other content.
+
+| Key | Description |
+| --- | --- |
+| `categories` | The roles of the presenter, as a list of terms. It is empty without any. |
+| `image_field`, `image_scales` | The photo. |
+| `social_links` | The social networks. |
+
+Each term has a `token` and a `title`.
+The title is in the language of the request, and a role that the vocabulary doesn't have shows its token.
+
 ## Sessions in listings
 
 The summary of a keynote, a talk, a training or an open space, as `@search` and a Listing block return it, has more keys than the summary of other content.

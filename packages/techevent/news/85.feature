@@ -1,0 +1,1 @@
+Add `styles/presenters.css`, for the tile and the page of a presenter, `styles/listing.css`, for the grid of a Listing block, and `helpers/presenters`, with the initials of a name, the names and the icons of the roles, and the social networks that have an address. @ericof
