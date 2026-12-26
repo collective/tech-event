@@ -26,7 +26,7 @@ describe('AttendeeView', () => {
       'Registered',
     );
     expect(container.querySelector('.attendee-email')?.textContent).toBe(
-      'ada@example.org (Email confirmed)',
+      'ada@example.org Email confirmed',
     );
   });
 
@@ -35,7 +35,7 @@ describe('AttendeeView', () => {
       <AttendeeView content={{ ...content, email_verified: false }} />,
     );
     expect(container.querySelector('.attendee-email-status')?.textContent).toBe(
-      '(Email not confirmed)',
+      'Email not confirmed',
     );
   });
 

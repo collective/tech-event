@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, describe, it, expect } from 'vitest';
-import { fireEvent } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import config from '@plone/volto/registry';
+import Wrapper from '@plone/volto/storybook';
 import View from './View';
 import { blockViewProps } from '../Sponsors/fixtures';
 import {
@@ -15,7 +22,9 @@ import {
 } from '../../Registration/fixtures';
 import RegistrationForm from '../../Registration/RegistrationForm';
 import RegistrationModal from '../../Registration/RegistrationModal';
+import registration from '../../../reducers/registration/registration';
 import { renderInVolto } from '../../../testing/render';
+import { renderWithServer } from '../../../testing/server';
 import type {
   RegistrationFormProps,
   RegistrationModalProps,
@@ -75,7 +84,7 @@ describe('Registration block view', () => {
       registrationStore(openStatus),
     );
     const dialog = openModal(container);
-    expect(dialog?.querySelector('.header')?.textContent).toBe('Join us');
+    expect(dialog?.querySelector('h2')?.textContent).toBe('Join us');
     expect(dialog?.querySelector('form.registration-form')).not.toBeNull();
     expect(
       dialog?.querySelector('.registration-deadline')?.textContent,
@@ -88,7 +97,7 @@ describe('Registration block view', () => {
       registrationStore(openStatus),
     );
     const dialog = openModal(container);
-    fireEvent.click(dialog!.querySelector('i.close.icon')!);
+    fireEvent.click(dialog!.querySelector('.registration-close')!);
     expect(modal()).toBeNull();
   });
 
@@ -103,17 +112,22 @@ describe('Registration block view', () => {
     expect(email.value).toBe('ada@example.org');
   });
 
-  it('asks anonymous visitors to log in when only accounts register', () => {
-    const { container } = renderInVolto(
-      <View {...props()} />,
-      registrationStore(memberStatus),
+  it('sends anonymous visitors to log in, and back, when only accounts register', () => {
+    const { container } = render(
+      <Wrapper
+        anonymous
+        location="/event/join?day=1"
+        customStore={registrationStore(memberStatus)}
+      >
+        <View {...props()} />
+      </Wrapper>,
     );
-    expect(button(container)).toBeNull();
+    expect(container.querySelector('button')).toBeNull();
     expect(container.textContent).toContain(
       'Log in to register for this event.',
     );
     expect(container.querySelector('a')?.getAttribute('href')).toBe(
-      '/login?return_url=%2Fevent',
+      '/login?return_url=%2Fevent%2Fjoin',
     );
   });
 
@@ -124,9 +138,7 @@ describe('Registration block view', () => {
     );
     expect(button(container).textContent).toBe('Your registration');
     const dialog = openModal(container);
-    expect(dialog?.querySelector('.header')?.textContent).toBe(
-      'Your registration',
-    );
+    expect(dialog?.querySelector('h2')?.textContent).toBe('Your registration');
     expect(dialog?.querySelector('form')).toBeNull();
     expect(dialog?.querySelector('.registration-code')?.textContent).toBe(
       'PYC26-7KQ3M9XD',
@@ -151,7 +163,7 @@ describe('Registration block view', () => {
       registrationStore({ ...ticketsStatus, tickets: [] }, true),
     );
     expect(button(container)).toBeNull();
-    expect(container.querySelector('.registration-message')?.textContent).toBe(
+    expect(container.querySelector('.registration-notice')?.textContent).toBe(
       'No tickets are available.',
     );
   });
@@ -170,7 +182,7 @@ describe('Registration block view', () => {
       registrationStore(closedStatus, true),
     );
     expect(button(container)).toBeNull();
-    expect(container.querySelector('.registration-message')?.textContent).toBe(
+    expect(container.querySelector('.registration-notice')?.textContent).toBe(
       'Registration is not open.',
     );
   });
@@ -182,7 +194,7 @@ describe('Registration block view', () => {
     );
     expect(expiredStatus.state).toBe('open');
     expect(button(container)).toBeNull();
-    expect(container.querySelector('.registration-message')?.textContent).toBe(
+    expect(container.querySelector('.registration-notice')?.textContent).toBe(
       'The registration deadline has passed.',
     );
   });
@@ -212,6 +224,115 @@ describe('Registration block view', () => {
     );
     fireEvent.click(button(container));
     expect(modal()).toBeNull();
+  });
+});
+
+describe('Registration block with a server', () => {
+  const event = registrationStore(null, true);
+  const anonymous = registrationStore(null);
+  const setup = (
+    answer: Parameters<typeof renderWithServer>[1]['answer'],
+    state = event,
+  ) =>
+    renderWithServer(<View {...props({ title: 'Join us' })} />, {
+      reducers: { registration },
+      state,
+      answer,
+    });
+
+  it('says that it did not load, and tries again', async () => {
+    let works = false;
+    const { container, requests } = setup(() => {
+      if (!works) throw new Error('Internal details');
+      return openStatus;
+    });
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toBe(
+      "The registration didn't loadTry again in a few minutes.",
+    );
+    works = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    await screen.findByRole('button', { name: 'Register' });
+    // The button that was pressed is gone: the next one has the focus
+    await waitFor(() => expect(document.activeElement).toBe(button(container)));
+    expect(requests).toHaveLength(2);
+  });
+
+  it('gives the focus back to the button of the block', async () => {
+    const { container } = setup(() => openStatus);
+    const open = await screen.findByRole('button', { name: 'Register' });
+    open.focus();
+    fireEvent.click(open);
+    await waitFor(() =>
+      expect(modal()?.contains(document.activeElement)).toBe(true),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(document.activeElement).toBe(button(container)));
+  });
+
+  it('shows the code in place of the form, with the focus on it', async () => {
+    setup(
+      (request) =>
+        request.op === 'get' ? openStatus : registeredStatus.registration,
+      anonymous,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Register' }));
+    const dialog = screen.getByRole('dialog');
+    const texts = { 'First name': 'Ada', 'Last name': 'Lovelace' };
+    Object.entries({ ...texts, Email: 'ada@example.org' }).forEach(
+      ([label, value]) =>
+        fireEvent.change(within(dialog).getByLabelText(label), {
+          target: { value },
+        }),
+    );
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Register' }));
+    expect(await within(dialog).findByText('PYC26-7KQ3M9XD')).toBeTruthy();
+    const body = dialog.querySelector('.registration-modal-body');
+    await waitFor(() => expect(document.activeElement).toBe(body));
+    // Without an account, there is no way to know who cancels
+    expect(within(dialog).queryByText('Cancel my registration')).toBeNull();
+  });
+
+  it('keeps what the visitor typed when the server refuses it', async () => {
+    setup((request) => {
+      if (request.op === 'get') return openStatus;
+      throw new Error('This email is already registered for this event.');
+    }, anonymous);
+    fireEvent.click(await screen.findByRole('button', { name: 'Register' }));
+    const dialog = screen.getByRole('dialog');
+    ['First name', 'Last name', 'Email'].forEach((label) =>
+      fireEvent.change(within(dialog).getByLabelText(label), {
+        target: { value: 'ada@example.org' },
+      }),
+    );
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Register' }));
+    const alert = await within(dialog).findByRole('alert');
+    expect(alert.textContent).toContain('already registered');
+    expect(document.activeElement).toBe(alert.parentElement);
+    const email = within(dialog).getByLabelText('Email') as HTMLInputElement;
+    expect(email.value).toBe('ada@example.org');
+  });
+
+  it('cancels a registration in the dialog', async () => {
+    setup((request) =>
+      request.op === 'get'
+        ? registeredStatus
+        : { ...registeredStatus.registration, state: 'cancelled' },
+    );
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Your registration' }),
+    );
+    const dialog = screen.getByRole('dialog');
+    const press = (name: string) =>
+      fireEvent.click(within(dialog).getByRole('button', { name }));
+    press('Cancel my registration');
+    press('Yes, cancel it');
+    expect((await within(dialog).findByRole('status')).textContent).toBe(
+      'Your registration is cancelled.',
+    );
+    expect(dialog.querySelector('.registration-state')?.textContent).toBe(
+      'Cancelled',
+    );
   });
 });
 

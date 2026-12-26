@@ -30,6 +30,15 @@ describe('RegistrationVerify', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'This link is invalid or has expired.',
     );
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Open the link in the email again, or register once more.',
+    );
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Confirm your email address',
+      }),
+    ).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -77,6 +86,8 @@ describe('RegistrationVerify', () => {
         'This link is invalid or has expired.',
       ),
     );
+    // The answer of the server is for developers
+    expect(screen.queryByText(/Token expired/)).not.toBeInTheDocument();
     expect(
       screen.queryByText('Your email address is confirmed.'),
     ).not.toBeInTheDocument();

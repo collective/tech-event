@@ -22,7 +22,7 @@ The blocks are in two groups: **Event** and **Event Sponsors**.
 | Block | Group | Block type | Description |
 | --- | --- | --- | --- |
 | Schedule | Event | `scheduleBlock` | Shows the schedule from the `@schedule` endpoint. Options: title, show the day index, filter by day. |
-| Event Registration | Event | `eventRegistration` | Shows a button that opens the registration form, or the visitor's registration, in a modal, from the `@registration` endpoint. Options: title, button label. |
+| Event Registration | Event | `eventRegistration` | Shows whether the event takes registrations, and a button that opens the registration form, or the visitor's registration, in a modal, from the `@registration` endpoint. Options: title, button label. |
 | Sponsors Showcase | Event Sponsors | `sponsorsShowcaseBlock` | Shows the sponsors by level, as a wall, with the first level featured, or as a strip of logos. |
 | Sponsor Level | Event Sponsors | `sponsorLevelBlock` | Shows the price of one level, a button and its sponsors. |
 | Level Benefits | Event Sponsors | `levelBenefitsBlock` | Shows the benefits of one level. |
@@ -86,6 +86,6 @@ The add-on registers the route `registration/verify`, at the site root and below
 It is the target of the link in the confirmation email, and verifies the registrant's email address.
 
 It also registers the route `manage-registrations`, also excluded from the content routes.
-Below an Attendees database, it is the registration desk: the registrations, with their tickets, filters by state, a search, and the workflow actions.
+Below an Attendees database, it is the registration desk: the registrations, with their tickets, filters by state, a search, and the workflow actions. On a narrow page, each registration is a card.
 Anywhere else, it shows the page not found.
 On an Attendees database, a **Manage registrations** button in the toolbar leads to it, for the organizers.

@@ -12,10 +12,11 @@ const RegistrationDeadline: React.FC<RegistrationDeadlineProps> = ({
 }) => {
   const intl = useIntl();
   if (!closesAt) return null;
-  const date = intl.formatDate(closesAt, {
+  // `formatDate` of react-intl ignores these two, and gives no time
+  const date = new Intl.DateTimeFormat(intl.locale, {
     dateStyle: 'long',
     timeStyle: 'short',
-  });
+  }).format(new Date(closesAt));
   return (
     <p className="registration-deadline">
       {intl.formatMessage(messages.closesOn, { date })}

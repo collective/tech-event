@@ -1,16 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+/* The roles of the table are written out: on a narrow page its rows are
+   cards, and a browser may forget what a table is with another `display` */
+/* eslint-disable jsx-a11y/no-redundant-roles, jsx-a11y/no-interactive-element-to-noninteractive-role */
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import cx from 'classnames';
 import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import {
-  Button,
-  Container,
-  Input,
-  Menu,
-  Message,
-  Table,
-} from 'semantic-ui-react';
 import Helmet from '@plone/volto/helpers/Helmet/Helmet';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
@@ -27,48 +23,38 @@ import {
 } from '@plone-collective/volto-techevent/helpers/registration';
 import messages from '@plone-collective/volto-techevent/components/Registration/messages';
 import RegistrationDeadline from '@plone-collective/volto-techevent/components/Registration/RegistrationDeadline';
-import RegistrationStateLabel from '@plone-collective/volto-techevent/components/Registration/RegistrationStateLabel';
+import RegistrationNotice from '@plone-collective/volto-techevent/components/Registration/RegistrationNotice';
+import RegistrationStateLabel, {
+  stateName,
+} from '@plone-collective/volto-techevent/components/Registration/RegistrationStateLabel';
+import PageContainer from '@plone-collective/volto-techevent/components/primitives/PageContainer/PageContainer';
+import TechEventIcon from '@plone-collective/volto-techevent/components/primitives/TechEventIcon/TechEventIcon';
+import {
+  REGISTRATION_STATES,
+  matches,
+  rowAfterAction,
+  transitionsOf,
+} from '@plone-collective/techevent/helpers/registration';
+import type { DeskTransition } from '@plone-collective/techevent/helpers/registration';
 import type { AttendeesReducerState } from '@plone-collective/volto-techevent/reducers/attendees/attendees';
 import type {
   AttendeeItem,
   RegistrationState,
 } from '@plone-collective/techevent/types/registration';
 
-const STATES: RegistrationState[] = [
-  'pending',
-  'registered',
-  'attended',
-  'cancelled',
-];
-
-/** The workflow transitions the registration desk offers, per state. */
-export const TRANSITIONS: Record<
-  RegistrationState,
-  { id: string; label: keyof typeof messages }[]
-> = {
-  pending: [
-    { id: 'confirm', label: 'confirm' },
-    { id: 'cancel', label: 'cancel' },
-  ],
-  registered: [
-    { id: 'check_in', label: 'checkIn' },
-    { id: 'cancel', label: 'cancel' },
-  ],
-  attended: [{ id: 'undo_check_in', label: 'undoCheckIn' }],
-  cancelled: [{ id: 'revert', label: 'revert' }],
+const TRANSITION_LABELS: Record<DeskTransition['id'], keyof typeof messages> = {
+  confirm: 'confirm',
+  check_in: 'checkIn',
+  undo_check_in: 'undoCheckIn',
+  cancel: 'cancel',
+  revert: 'revert',
 };
 
-/**
- * Whether an attendee matches a search: by name, email or code.
- * @param item - The attendee.
- * @param search - The search text.
- */
-export function matches(item: AttendeeItem, search: string): boolean {
-  const text = search.trim().toLowerCase();
-  if (!text) return true;
-  return [item.title, item.email, item.code].some((value) =>
-    value.toLowerCase().includes(text),
-  );
+/** What came of the last action. */
+interface DeskResult {
+  name: string;
+  /** The new state, or nothing when the action failed. */
+  state?: RegistrationState;
 }
 
 /**
@@ -115,32 +101,68 @@ const ManageRegistrations: React.FC = () => {
   const isClient = useClient();
   const [reviewState, setReviewState] = useState<RegistrationState | ''>('');
   const [search, setSearch] = useState('');
+  const [version, setVersion] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<DeskResult | null>(null);
+  const rows = useRef<HTMLTableSectionElement>(null);
+  const searchField = useRef<HTMLInputElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const acted = useRef<{ uid: string; index: number } | null>(null);
   const { data, loading, error, errorStatus } = useSelector(
     (state: { attendees: AttendeesReducerState }) => state.attendees,
   );
 
-  const reload = useCallback(() => {
-    dispatch(listAttendees(container, reviewState || undefined));
-  }, [dispatch, container, reviewState]);
-
+  // Each action adds one to the version, to load the list again with the
+  // filter of that moment
   useEffect(() => {
-    reload();
-  }, [reload]);
-
-  const transition = async (item: AttendeeItem, transitionId: string) => {
-    await dispatch(
-      transitionWorkflow(`${item['@id']}/@workflow/${transitionId}`) as any,
-    );
-    reload();
-  };
+    dispatch(listAttendees(container, reviewState || undefined));
+  }, [dispatch, container, reviewState, version]);
 
   const items = useMemo(
     () => (data?.items ?? []).filter((item) => matches(item, search)),
     [data, search],
   );
+
+  // Once the list loaded again, go on from where the action was. Nothing
+  // scrolls: who works through a queue keeps their place.
+  useEffect(() => {
+    const last = acted.current;
+    if (!last || loading) return;
+    acted.current = null;
+    setBusy(false);
+    const index = rowAfterAction(items, last.uid, last.index);
+    const target =
+      rows.current?.rows[index]?.querySelector<HTMLElement>('button') ??
+      searchField.current ??
+      retryButton.current;
+    target?.focus({ preventScroll: true });
+    // Only an answer ends an action, not a search
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, error, loading]);
+
+  const transition = async (
+    item: AttendeeItem,
+    { id, target }: DeskTransition,
+  ) => {
+    if (busy || loading) return;
+    setBusy(true);
+    setResult(null);
+    const index = items.indexOf(item);
+    try {
+      await dispatch(
+        transitionWorkflow(`${item['@id']}/@workflow/${id}`) as any,
+      );
+      setResult({ name: item.title, state: target });
+    } catch {
+      setResult({ name: item.title });
+    }
+    acted.current = { uid: item.UID, index };
+    setVersion((current) => current + 1);
+  };
+
   const hasTickets = Boolean(data?.requires_ticket);
   const total = data
-    ? STATES.reduce((sum, state) => sum + data.counts[state], 0)
+    ? REGISTRATION_STATES.reduce((sum, state) => sum + data.counts[state], 0)
     : 0;
   const title = intl.formatMessage(messages.manageRegistrations);
 
@@ -148,131 +170,216 @@ const ManageRegistrations: React.FC = () => {
   if (errorStatus === 404) return <NotFound />;
   if (errorStatus === 401 || errorStatus === 403) return <Unauthorized />;
 
+  const filter = (
+    state: RegistrationState | '',
+    name: string,
+    count: number,
+  ) => (
+    <button
+      type="button"
+      key={state}
+      aria-pressed={reviewState === state}
+      onClick={() => setReviewState(state)}
+    >
+      {name} {count}
+    </button>
+  );
+
   return (
-    <Container
+    <PageContainer
       id="page-manage-registrations"
-      className="view-wrapper manage-registrations techevent"
+      className="view-wrapper registration-page manage-registrations techevent"
     >
       <Helmet title={title} />
       {isClient && <DeskToolbar container={container} />}
-      <h1 className="documentFirstHeading">{title}</h1>
-      {data && (
-        <p className="registration-message">
-          {intl.formatMessage(
-            data.open
-              ? messages.registrationOpen
-              : data.expired
-                ? messages.deadlinePassed
-                : messages.notOpen,
-          )}
-        </p>
-      )}
-      {data && !data.expired && (
-        <RegistrationDeadline closesAt={data.closes_at} />
-      )}
-      {error && <Message error content={error} />}
-      {data && (
-        <>
-          <Menu secondary pointing className="attendees-filter">
-            <Menu.Item
-              name="all"
-              active={reviewState === ''}
-              onClick={() => setReviewState('')}
+      <div className="wrapper">
+        <h1 className="documentFirstHeading registration-page-title">
+          {title}
+        </h1>
+        {data && (
+          <p className="registration-message">
+            {intl.formatMessage(
+              data.open
+                ? messages.registrationOpen
+                : data.expired
+                  ? messages.deadlinePassed
+                  : messages.notOpen,
+            )}
+          </p>
+        )}
+        {data && !data.expired && (
+          <RegistrationDeadline closesAt={data.closes_at} />
+        )}
+        {error && (
+          <>
+            <RegistrationNotice
+              kind="danger"
+              role="alert"
+              title={intl.formatMessage(messages.listFailed)}
             >
-              {intl.formatMessage(messages.all)} ({total})
-            </Menu.Item>
-            {STATES.map((state) => (
-              <Menu.Item
-                key={state}
-                name={state}
-                active={reviewState === state}
-                onClick={() => setReviewState(state)}
+              <p>{intl.formatMessage(messages.loadFailedHelp)}</p>
+            </RegistrationNotice>
+            <div>
+              <button
+                type="button"
+                ref={retryButton}
+                className="registration-button"
+                onClick={() => {
+                  acted.current = { uid: '', index: -1 };
+                  setVersion((current) => current + 1);
+                }}
               >
-                <RegistrationStateLabel state={state} /> ({data.counts[state]})
-              </Menu.Item>
-            ))}
-          </Menu>
-          <Input
-            className="attendees-search"
-            icon="search"
-            placeholder={intl.formatMessage(messages.search)}
-            aria-label={intl.formatMessage(messages.search)}
-            value={search}
-            onChange={(_event, { value }) => setSearch(value)}
-          />
-        </>
-      )}
-      {!loading && data && items.length === 0 && (
-        <p>{intl.formatMessage(messages.noAttendees)}</p>
-      )}
-      {items.length > 0 && (
-        <Table celled compact className="attendees-table">
-          <Table.Header>
-            <Table.Row>
-              <Table.HeaderCell>
-                {intl.formatMessage(messages.code)}
-              </Table.HeaderCell>
-              <Table.HeaderCell>
-                {intl.formatMessage(messages.name)}
-              </Table.HeaderCell>
-              {hasTickets && (
-                <Table.HeaderCell>
-                  {intl.formatMessage(messages.ticket)}
-                </Table.HeaderCell>
+                {intl.formatMessage(messages.tryAgain)}
+              </button>
+            </div>
+          </>
+        )}
+        {data && (
+          <>
+            <div className="registration-field attendees-search">
+              <label htmlFor="attendees-search">
+                {intl.formatMessage(messages.search)}
+              </label>
+              <input
+                id="attendees-search"
+                type="search"
+                ref={searchField}
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+              <TechEventIcon name="search" size={20} />
+            </div>
+            <div
+              className="attendees-filter"
+              role="group"
+              aria-label={intl.formatMessage(messages.filterByStatus)}
+            >
+              {filter('', intl.formatMessage(messages.all), total)}
+              {REGISTRATION_STATES.map((state) =>
+                filter(state, stateName(intl, state), data.counts[state]),
               )}
-              <Table.HeaderCell>
-                {intl.formatMessage(messages.email)}
-              </Table.HeaderCell>
-              <Table.HeaderCell>
-                {intl.formatMessage(messages.status)}
-              </Table.HeaderCell>
-              {data?.can_review && (
-                <Table.HeaderCell>
-                  {intl.formatMessage(messages.actions)}
-                </Table.HeaderCell>
-              )}
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
-            {items.map((item) => (
-              <Table.Row key={item.UID}>
-                <Table.Cell className="registration-code">
-                  {item['@id'] ? (
-                    <UniversalLink href={item['@id']}>
-                      {item.code}
-                    </UniversalLink>
-                  ) : (
-                    item.code
+            </div>
+          </>
+        )}
+        <div className="attendees-result" role="status">
+          {result?.state && (
+            <RegistrationNotice
+              kind="success"
+              title={`${result.name}: ${stateName(intl, result.state)}`}
+            />
+          )}
+        </div>
+        {result && !result.state && (
+          <RegistrationNotice
+            kind="danger"
+            role="alert"
+            title={intl.formatMessage(messages.actionFailed, {
+              name: result.name,
+            })}
+          >
+            <p>{intl.formatMessage(messages.actionFailedHelp)}</p>
+          </RegistrationNotice>
+        )}
+        {!loading && data && items.length === 0 && (
+          <p className="registration-message">
+            {intl.formatMessage(messages.noAttendees)}
+          </p>
+        )}
+        {items.length > 0 && (
+          <div className="attendees-list">
+            <table
+              className="attendees-table"
+              role="table"
+              aria-label={intl.formatMessage(messages.attendees)}
+            >
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">
+                    {intl.formatMessage(messages.code)}
+                  </th>
+                  <th role="columnheader" scope="col">
+                    {intl.formatMessage(messages.name)}
+                  </th>
+                  {hasTickets && (
+                    <th role="columnheader" scope="col">
+                      {intl.formatMessage(messages.ticket)}
+                    </th>
                   )}
-                </Table.Cell>
-                <Table.Cell>{item.title}</Table.Cell>
-                {hasTickets && <Table.Cell>{item.ticket?.title}</Table.Cell>}
-                <Table.Cell>{item.email}</Table.Cell>
-                <Table.Cell>
-                  <RegistrationStateLabel state={item.state} />
-                </Table.Cell>
-                {data?.can_review && (
-                  <Table.Cell>
-                    {TRANSITIONS[item.state].map(({ id, label }) => (
-                      <Button
-                        key={id}
-                        size="small"
-                        basic={id !== 'check_in'}
-                        primary={id === 'check_in'}
-                        disabled={loading}
-                        onClick={() => transition(item, id)}
-                      >
-                        {intl.formatMessage(messages[label])}
-                      </Button>
-                    ))}
-                  </Table.Cell>
-                )}
-              </Table.Row>
-            ))}
-          </Table.Body>
-        </Table>
-      )}
-    </Container>
+                  <th role="columnheader" scope="col">
+                    {intl.formatMessage(messages.email)}
+                  </th>
+                  <th role="columnheader" scope="col">
+                    {intl.formatMessage(messages.status)}
+                  </th>
+                  {data?.can_review && (
+                    <th role="columnheader" scope="col">
+                      {intl.formatMessage(messages.actions)}
+                    </th>
+                  )}
+                </tr>
+              </thead>
+              <tbody role="rowgroup" ref={rows}>
+                {items.map((item) => (
+                  <tr role="row" key={item.UID}>
+                    <td
+                      role="cell"
+                      className="attendees-code registration-code"
+                    >
+                      {item['@id'] ? (
+                        <UniversalLink href={item['@id']}>
+                          {item.code}
+                        </UniversalLink>
+                      ) : (
+                        item.code
+                      )}
+                    </td>
+                    <td role="cell" className="attendees-name">
+                      {item.title}
+                    </td>
+                    {hasTickets && (
+                      <td role="cell" className="attendees-ticket">
+                        {item.ticket?.title}
+                      </td>
+                    )}
+                    <td role="cell" className="attendees-email">
+                      {item.email}
+                    </td>
+                    <td role="cell" className="attendees-state">
+                      <RegistrationStateLabel state={item.state} />
+                    </td>
+                    {data?.can_review && (
+                      <td role="cell" className="attendees-actions">
+                        <div className="registration-actions">
+                          {transitionsOf(item.state).map((action) => {
+                            const label = intl.formatMessage(
+                              messages[TRANSITION_LABELS[action.id]],
+                            );
+                            return (
+                              <button
+                                type="button"
+                                key={action.id}
+                                className={cx('registration-button', {
+                                  'is-primary': action.primary,
+                                })}
+                                aria-label={`${label} ${item.title}`}
+                                aria-disabled={busy || loading || undefined}
+                                onClick={() => transition(item, action)}
+                              >
+                                {label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </PageContainer>
   );
 };
 

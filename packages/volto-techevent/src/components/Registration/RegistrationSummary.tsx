@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
-import { Button, Message } from 'semantic-ui-react';
+import { isCancellable } from '@plone-collective/techevent/helpers/registration';
 import messages from './messages';
+import RegistrationNotice from './RegistrationNotice';
 import RegistrationStateLabel from './RegistrationStateLabel';
 import type { Registration } from '@plone-collective/techevent/types/registration';
-
-const CANCELLABLE = ['pending', 'registered'];
 
 interface RegistrationSummaryProps {
   registration: Registration;
@@ -24,58 +23,128 @@ const RegistrationSummary: React.FC<RegistrationSummaryProps> = ({
   onCancel,
 }) => {
   const intl = useIntl();
-  const [confirming, setConfirming] = useState(false);
   const { code, state, email_verified, ticket } = registration;
-  const cancellable = canCancel && onCancel && CANCELLABLE.includes(state);
+  const [confirming, setConfirming] = useState(false);
+  const [cancelled, setCancelled] = useState(false);
+  // An error of before the question was asked isn't an answer to it
+  const [tried, setTried] = useState(false);
+  const cancelLink = useRef<HTMLButtonElement>(null);
+  const keepButton = useRef<HTMLButtonElement>(null);
+  const result = useRef<HTMLDivElement>(null);
+  const wasConfirming = useRef(false);
+  const cancellable = canCancel && onCancel && isCancellable(state);
+
+  // The question stays until the registration is cancelled, so an error shows
+  // beside the button that has to be pressed again
+  useEffect(() => {
+    if (confirming && state === 'cancelled') {
+      setConfirming(false);
+      setCancelled(true);
+    }
+  }, [confirming, state]);
+
+  // The control that had the focus goes away at each step
+  useEffect(() => {
+    if (confirming) {
+      keepButton.current?.focus();
+    } else if (wasConfirming.current) {
+      (cancelLink.current ?? result.current)?.focus();
+    }
+    wasConfirming.current = confirming;
+  }, [confirming]);
 
   return (
     <div className="registration-summary">
-      <dl>
-        <dt>{intl.formatMessage(messages.yourCode)}</dt>
-        <dd className="registration-code">{code}</dd>
+      {cancelled && (
+        <div className="registration-cancelled" ref={result} tabIndex={-1}>
+          <RegistrationNotice
+            kind="success"
+            role="status"
+            title={intl.formatMessage(messages.cancelled)}
+          />
+        </div>
+      )}
+      <dl className="registration-facts">
+        <div className="registration-code-box">
+          <dt>{intl.formatMessage(messages.yourCode)}</dt>
+          <dd className="registration-code">{code}</dd>
+        </div>
         {ticket && (
-          <>
+          <div>
             <dt>{intl.formatMessage(messages.ticket)}</dt>
             <dd className="registration-ticket">{ticket.title}</dd>
-          </>
+          </div>
         )}
-        <dt>{intl.formatMessage(messages.status)}</dt>
-        <dd>
-          <RegistrationStateLabel state={state} />
-        </dd>
+        <div>
+          <dt>{intl.formatMessage(messages.status)}</dt>
+          <dd>
+            <RegistrationStateLabel state={state} />
+          </dd>
+        </div>
       </dl>
       {state === 'pending' && (
-        <p className="registration-next-step">
-          {intl.formatMessage(
-            email_verified
-              ? messages.awaitingConfirmation
-              : messages.checkEmail,
-          )}
-        </p>
+        <RegistrationNotice kind="info" className="registration-next-step">
+          <p>
+            {intl.formatMessage(
+              email_verified
+                ? messages.awaitingConfirmation
+                : messages.checkEmail,
+            )}
+          </p>
+        </RegistrationNotice>
       )}
-      {error && <Message error content={error} />}
       {cancellable && !confirming && (
-        <Button basic onClick={() => setConfirming(true)} disabled={submitting}>
+        <button
+          type="button"
+          ref={cancelLink}
+          className="registration-button is-quiet"
+          onClick={() => {
+            setTried(false);
+            setConfirming(true);
+          }}
+        >
           {intl.formatMessage(messages.cancelRegistration)}
-        </Button>
+        </button>
       )}
       {cancellable && confirming && (
-        <div className="registration-cancel-confirm">
-          <p>{intl.formatMessage(messages.reallyCancel)}</p>
-          <Button
-            negative
-            disabled={submitting}
-            onClick={() => {
-              setConfirming(false);
-              onCancel();
-            }}
-          >
-            {intl.formatMessage(messages.confirmCancel)}
-          </Button>
-          <Button basic onClick={() => setConfirming(false)}>
-            {intl.formatMessage(messages.keepRegistration)}
-          </Button>
-        </div>
+        <RegistrationNotice
+          kind="warning"
+          className="registration-cancel-confirm"
+          title={intl.formatMessage(messages.cancelQuestion)}
+        >
+          <p>{intl.formatMessage(messages.cancelConsequence)}</p>
+          {tried && error && !submitting && (
+            <p role="alert">
+              <strong>{intl.formatMessage(messages.cancelFailed)}</strong>{' '}
+              {error}
+            </p>
+          )}
+          <div className="registration-actions">
+            <button
+              type="button"
+              ref={keepButton}
+              className="registration-button"
+              aria-disabled={submitting || undefined}
+              onClick={() => !submitting && setConfirming(false)}
+            >
+              {intl.formatMessage(messages.keepRegistration)}
+            </button>
+            <button
+              type="button"
+              className="registration-button is-danger"
+              aria-disabled={submitting || undefined}
+              onClick={() => {
+                if (submitting) return;
+                setTried(true);
+                onCancel();
+              }}
+            >
+              {intl.formatMessage(
+                submitting ? messages.cancelling : messages.confirmCancel,
+              )}
+            </button>
+          </div>
+        </RegistrationNotice>
       )}
     </div>
   );

@@ -6,7 +6,7 @@ import { pendingRegistration, registration } from './fixtures';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous>
-    <div style={{ padding: 24, maxWidth: 480 }}>
+    <div className="techevent" style={{ padding: 24, maxWidth: 480 }}>
       <Story />
     </div>
   </Wrapper>
@@ -36,4 +36,8 @@ export const Attended: Story = {
     registration: { ...registration, state: 'attended' },
     canCancel: true,
   },
+};
+
+export const Cancelled: Story = {
+  args: { registration: { ...registration, state: 'cancelled' } },
 };

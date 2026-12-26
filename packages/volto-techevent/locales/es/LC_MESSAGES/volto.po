@@ -26,7 +26,7 @@ msgstr "Acerca de {name}"
 #. Default: "Actions"
 #: components/Registration/messages
 msgid "Actions"
-msgstr ""
+msgstr "Acciones"
 
 #. Default: "Activities"
 #: messages
@@ -46,7 +46,7 @@ msgstr ""
 #. Default: "All"
 #: components/Registration/messages
 msgid "All"
-msgstr ""
+msgstr "Todas"
 
 #. Default: "All rooms"
 #: messages
@@ -61,12 +61,12 @@ msgstr "Todos los patrocinadores"
 #. Default: "Attended"
 #: components/Registration/messages
 msgid "Attended"
-msgstr ""
+msgstr "Asistió"
 
 #. Default: "Attendees"
 #: components/Registration/messages
 msgid "Attendees"
-msgstr ""
+msgstr "Asistentes"
 
 #. Default: "Audience"
 #: messages
@@ -76,7 +76,7 @@ msgstr "Público"
 #. Default: "Back"
 #: components/Registration/messages
 msgid "Back"
-msgstr ""
+msgstr "Volver"
 
 #. Default: "Become a sponsor"
 #: messages
@@ -91,7 +91,7 @@ msgstr ""
 #. Default: "Button label"
 #: components/Registration/messages
 msgid "Button label"
-msgstr ""
+msgstr "Texto del botón"
 
 #. Default: "CTA Label"
 #: messages
@@ -101,37 +101,62 @@ msgstr ""
 #. Default: "Cancel"
 #: components/Registration/messages
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. Default: "Cancel my registration"
 #: components/Registration/messages
 msgid "Cancel my registration"
-msgstr ""
+msgstr "Cancelar mi inscripción"
 
-#. Default: "Cancel your registration for this event?"
+#. Default: "Cancel your registration?"
 #: components/Registration/messages
-msgid "Cancel your registration for this event?"
-msgstr ""
+msgid "Cancel your registration?"
+msgstr "¿Cancelar su inscripción?"
 
 #. Default: "Cancelled"
 #: components/Registration/messages
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelada"
+
+#. Default: "Cancelling…"
+#: components/Registration/messages
+msgid "Cancelling…"
+msgstr "Cancelando…"
 
 #. Default: "Check in"
 #: components/Registration/messages
 msgid "Check in"
-msgstr ""
+msgstr "Registrar entrada"
+
+#. Default: "Check its state, and try again."
+#: components/Registration/messages
+msgid "Check its state, and try again."
+msgstr "Compruebe su estado y vuelva a intentarlo."
+
+#. Default: "Check the fields marked below."
+#: components/Registration/messages
+msgid "Check the fields marked below."
+msgstr "Revise los campos marcados abajo."
 
 #. Default: "Check your email: follow the link we sent to confirm your registration."
 #: components/Registration/messages
 msgid "Check your email: follow the link we sent to confirm your registration."
-msgstr ""
+msgstr "Revise su correo: siga el enlace que le enviamos para confirmar su inscripción."
+
+#. Default: "Choose a ticket"
+#: components/Registration/messages
+msgid "Choose a ticket"
+msgstr "Elija una entrada"
+
+#. Default: "Close"
+#: components/Registration/messages
+msgid "Close"
+msgstr "Cerrar"
 
 #. Default: "Code"
 #: components/Registration/messages
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. Default: "Collapse item"
 #: components/Widgets/DataGridList
@@ -141,12 +166,17 @@ msgstr ""
 #. Default: "Confirm"
 #: components/Registration/messages
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
+
+#. Default: "Confirm your email address"
+#: components/Registration/messages
+msgid "Confirm your email address"
+msgstr "Confirme su correo electrónico"
 
 #. Default: "Confirming your email address…"
 #: components/Registration/messages
 msgid "Confirming your email address…"
-msgstr ""
+msgstr "Confirmando su correo electrónico…"
 
 #. Default: "Day"
 #: messages
@@ -176,27 +206,42 @@ msgstr ""
 #. Default: "Email"
 #: components/Registration/messages
 msgid "Email"
-msgstr ""
+msgstr "Correo electrónico"
 
 #. Default: "Email confirmed"
 #: components/Registration/messages
 msgid "Email confirmed"
-msgstr ""
+msgstr "Correo confirmado"
 
 #. Default: "Email not confirmed"
 #: components/Registration/messages
 msgid "Email not confirmed"
-msgstr ""
+msgstr "Correo sin confirmar"
 
 #. Default: "Empty object list"
 #: components/Widgets/DataGridList
 msgid "Empty object list"
 msgstr ""
 
+#. Default: "Enter an email address, such as ada@example.org"
+#: components/Registration/messages
+msgid "Enter an email address, such as ada@example.org"
+msgstr "Escriba un correo electrónico, como ada@example.org"
+
+#. Default: "Enter your first name"
+#: components/Registration/messages
+msgid "Enter your first name"
+msgstr "Escriba su nombre"
+
+#. Default: "Enter your last name"
+#: components/Registration/messages
+msgid "Enter your last name"
+msgstr "Escriba sus apellidos"
+
 #. Default: "Event Registration"
 #: components/Registration/messages
 msgid "Event Registration"
-msgstr ""
+msgstr "Inscripción en el evento"
 
 #. Default: "Featured: the top level with its description"
 #: messages
@@ -208,10 +253,15 @@ msgstr "Destacado: el nivel principal con su descripción"
 msgid "Filter by Day"
 msgstr ""
 
+#. Default: "Filter by status"
+#: components/Registration/messages
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
 #. Default: "First name"
 #: components/Registration/messages
 msgid "First name"
-msgstr ""
+msgstr "Nombre"
 
 #. Default: "Heading"
 #: messages
@@ -226,12 +276,12 @@ msgstr "Incluido"
 #. Default: "Keep my registration"
 #: components/Registration/messages
 msgid "Keep my registration"
-msgstr ""
+msgstr "Mantener mi inscripción"
 
 #. Default: "Last name"
 #: components/Registration/messages
 msgid "Last name"
-msgstr ""
+msgstr "Apellidos"
 
 #. Default: "Layout"
 #: messages
@@ -261,7 +311,7 @@ msgstr "Texto del enlace"
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
-msgstr ""
+msgstr "Cargando la inscripción…"
 
 #. Default: "Loading sponsors…"
 #: messages
@@ -271,17 +321,17 @@ msgstr "Cargando patrocinadores…"
 #. Default: "Log in"
 #: components/Registration/messages
 msgid "Log in"
-msgstr ""
+msgstr "Iniciar sesión"
 
 #. Default: "Log in to register for this event."
 #: components/Registration/messages
 msgid "Log in to register for this event."
-msgstr ""
+msgstr "Inicie sesión para inscribirse en este evento."
 
 #. Default: "Manage registrations"
 #: components/Registration/messages
 msgid "Manage registrations"
-msgstr ""
+msgstr "Gestionar inscripciones"
 
 #. Default: "Materials"
 #: messages
@@ -291,7 +341,7 @@ msgstr "Materiales"
 #. Default: "Name"
 #: components/Registration/messages
 msgid "Name"
-msgstr ""
+msgstr "Nombre"
 
 #. Default: "No benefits listed yet."
 #: messages
@@ -306,12 +356,12 @@ msgstr "Ningún nivel tiene un patrocinador publicado. Añada uno dentro de un n
 #. Default: "No registrations."
 #: components/Registration/messages
 msgid "No registrations."
-msgstr ""
+msgstr "No hay inscripciones."
 
 #. Default: "No tickets are available."
 #: components/Registration/messages
 msgid "No tickets are available."
-msgstr ""
+msgstr "No hay entradas disponibles."
 
 #. Default: "Not given"
 #: messages
@@ -322,6 +372,16 @@ msgstr "No indicado"
 #: messages
 msgid "Not included"
 msgstr "No incluido"
+
+#. Default: "Not registered yet"
+#: components/Registration/messages
+msgid "Not registered yet"
+msgstr "Todavía no está inscrito"
+
+#. Default: "Open the link in the email again, or register once more."
+#: components/Registration/messages
+msgid "Open the link in the email again, or register once more."
+msgstr "Abra de nuevo el enlace del correo, o inscríbase otra vez."
 
 #. Default: "Package Benefits"
 #: messages
@@ -341,7 +401,7 @@ msgstr ""
 #. Default: "Pending"
 #: components/Registration/messages
 msgid "Pending"
-msgstr ""
+msgstr "Pendiente"
 
 #. Default: "Presentations"
 #: messages
@@ -371,37 +431,37 @@ msgstr "Precio"
 #. Default: "Register"
 #: components/Registration/messages
 msgid "Register"
-msgstr ""
+msgstr "Inscribirse"
 
 #. Default: "Registered"
 #: components/Registration/messages
 msgid "Registered"
-msgstr ""
+msgstr "Inscrito"
 
-#. Default: "Registration"
+#. Default: "Registering…"
 #: components/Registration/messages
-msgid "Registration"
-msgstr ""
+msgid "Registering…"
+msgstr "Enviando la inscripción…"
 
 #. Default: "Registration closes on {date}."
 #: components/Registration/messages
 msgid "Registration closes on {date}."
-msgstr ""
+msgstr "La inscripción cierra el {date}."
 
 #. Default: "Registration code"
 #: components/Registration/messages
 msgid "Registration code"
-msgstr ""
+msgstr "Código de inscripción"
 
 #. Default: "Registration is not open."
 #: components/Registration/messages
 msgid "Registration is not open."
-msgstr ""
+msgstr "La inscripción no está abierta."
 
 #. Default: "Registration is open."
 #: components/Registration/messages
 msgid "Registration is open."
-msgstr ""
+msgstr "La inscripción está abierta."
 
 #. Default: "Remove item"
 #: components/Widgets/DataGridList
@@ -416,7 +476,7 @@ msgstr "Requisitos"
 #. Default: "Revert"
 #: components/Registration/messages
 msgid "Revert"
-msgstr ""
+msgstr "Revertir"
 
 #. Default: "Rooms"
 #: messages
@@ -436,7 +496,7 @@ msgstr ""
 #. Default: "Search by name, email or code"
 #: components/Registration/messages
 msgid "Search by name, email or code"
-msgstr ""
+msgstr "Buscar por nombre, correo o código"
 
 #. Default: "Show item"
 #: components/Widgets/DataGridList
@@ -446,7 +506,7 @@ msgstr ""
 #. Default: "Shown on the button that opens the registration form."
 #: components/Registration/messages
 msgid "Shown on the button that opens the registration form."
-msgstr ""
+msgstr "Se muestra en el botón que abre el formulario de inscripción."
 
 #. Default: "Sponsor Level"
 #: messages
@@ -471,7 +531,7 @@ msgstr ""
 #. Default: "Status"
 #: components/Registration/messages
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. Default: "Strip: logos only"
 #: messages
@@ -481,12 +541,27 @@ msgstr "Franja: solo logotipos"
 #. Default: "The organizers will confirm your registration."
 #: components/Registration/messages
 msgid "The organizers will confirm your registration."
-msgstr ""
+msgstr "La organización confirmará su inscripción."
 
 #. Default: "The registration deadline has passed."
 #: components/Registration/messages
 msgid "The registration deadline has passed."
-msgstr ""
+msgstr "El plazo de inscripción ha terminado."
+
+#. Default: "The registration didn't load"
+#: components/Registration/messages
+msgid "The registration didn't load"
+msgstr "La inscripción no se cargó"
+
+#. Default: "The registration of {name} did not change"
+#: components/Registration/messages
+msgid "The registration of {name} did not change"
+msgstr "La inscripción de {name} no cambió"
+
+#. Default: "The registrations didn't load"
+#: components/Registration/messages
+msgid "The registrations didn't load"
+msgstr "Las inscripciones no se cargaron"
 
 #. Default: "The sponsors can’t be shown right now."
 #: messages
@@ -496,28 +571,38 @@ msgstr "Los patrocinadores no se pueden mostrar en este momento."
 #. Default: "This event does not take registrations."
 #: components/Registration/messages
 msgid "This event does not take registrations."
-msgstr ""
+msgstr "Este evento no acepta inscripciones."
 
 #. Default: "This link is invalid or has expired."
 #: components/Registration/messages
 msgid "This link is invalid or has expired."
-msgstr ""
+msgstr "Este enlace no es válido o ha caducado."
 
 #. Default: "Ticket"
 #: components/Registration/messages
 msgid "Ticket"
-msgstr ""
+msgstr "Entrada"
 
 #. Default: "Title"
 #: components/Registration/messages
 #: messages
 msgid "Title"
-msgstr ""
+msgstr "Título"
+
+#. Default: "Try again"
+#: components/Registration/messages
+msgid "Try again"
+msgstr "Intentar de nuevo"
+
+#. Default: "Try again in a few minutes."
+#: components/Registration/messages
+msgid "Try again in a few minutes."
+msgstr "Vuelva a intentarlo en unos minutos."
 
 #. Default: "Undo check-in"
 #: components/Registration/messages
 msgid "Undo check-in"
-msgstr ""
+msgstr "Deshacer la entrada"
 
 #. Default: "Video"
 #: messages
@@ -542,22 +627,37 @@ msgstr "Sin texto: «Sea patrocinador», o «Todos los patrocinadores» en la fr
 #. Default: "Yes, cancel it"
 #: components/Registration/messages
 msgid "Yes, cancel it"
-msgstr ""
+msgstr "Sí, cancelarla"
+
+#. Default: "You lose your place, and your code stops working."
+#: components/Registration/messages
+msgid "You lose your place, and your code stops working."
+msgstr "Pierde su plaza y su código deja de funcionar."
 
 #. Default: "Your email address is confirmed."
 #: components/Registration/messages
 msgid "Your email address is confirmed."
-msgstr ""
+msgstr "Su correo electrónico está confirmado."
 
 #. Default: "Your registration"
 #: components/Registration/messages
 msgid "Your registration"
-msgstr ""
+msgstr "Su inscripción"
 
 #. Default: "Your registration code"
 #: components/Registration/messages
 msgid "Your registration code"
-msgstr ""
+msgstr "Su código de inscripción"
+
+#. Default: "Your registration is cancelled."
+#: components/Registration/messages
+msgid "Your registration is cancelled."
+msgstr "Su inscripción está cancelada."
+
+#. Default: "Your registration is not cancelled"
+#: components/Registration/messages
+msgid "Your registration is not cancelled"
+msgstr "Su inscripción no está cancelada"
 
 #. Default: "Instructor"
 #: components/Presenter/PresenterCategories

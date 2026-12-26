@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Heading } from '@plone/quanta';
 import type { Registration } from '@plone-collective/techevent/types/registration';
 import { REGISTRATION_ROUTES } from '../../constants/registration';
 import { requestJSON } from '../../helpers/api';
 import { resourceUrl } from '../../helpers/registration';
 import { translate } from '../../helpers/i18n';
+import RegistrationNotice from './RegistrationNotice';
 import RegistrationSummary from './RegistrationSummary';
 
 /** Where the verification stands. */
@@ -51,35 +51,48 @@ export const RegistrationVerify: React.FC<RegistrationVerifyProps> = ({
     return () => controller.abort();
   }, [token, eventRoot]);
 
-  const title = translate('Registration');
+  const failed = !token || state.status === 'failed';
   return (
-    <Container
-      className="registration-verify techevent"
+    <div
       id="page-registration-verify"
+      className="view-wrapper registration-page registration-verify techevent"
     >
-      <Heading level={1}>{title}</Heading>
-      {!token && (
-        <p role="alert" className="registration-error">
-          {translate('This link is invalid or has expired.')}
-        </p>
-      )}
-      {token && state.status === 'verifying' && (
-        <p role="status">{translate('Confirming your email address…')}</p>
-      )}
-      {token && state.status === 'failed' && (
-        <p role="alert" className="registration-error">
-          {translate('This link is invalid or has expired.')}
-        </p>
-      )}
-      {token && state.status === 'verified' && (
-        <>
-          <p role="status" className="registration-success">
-            {translate('Your email address is confirmed.')}
-          </p>
-          <RegistrationSummary registration={state.registration} />
-        </>
-      )}
-    </Container>
+      <div className="wrapper">
+        <h1 className="registration-page-title">
+          {translate('Confirm your email address')}
+        </h1>
+        {failed && (
+          <RegistrationNotice
+            kind="danger"
+            role="alert"
+            title={translate('This link is invalid or has expired.')}
+          >
+            <p>
+              {translate(
+                'Open the link in the email again, or register once more.',
+              )}
+            </p>
+          </RegistrationNotice>
+        )}
+        {!failed && state.status !== 'verified' && (
+          <RegistrationNotice
+            kind="quiet"
+            role="status"
+            title={translate('Confirming your email address…')}
+          />
+        )}
+        {!failed && state.status === 'verified' && (
+          <>
+            <RegistrationNotice
+              kind="success"
+              role="status"
+              title={translate('Your email address is confirmed.')}
+            />
+            <RegistrationSummary registration={state.registration} />
+          </>
+        )}
+      </div>
+    </div>
   );
 };
 

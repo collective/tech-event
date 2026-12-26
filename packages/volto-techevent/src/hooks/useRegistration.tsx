@@ -12,11 +12,13 @@ interface UseRegistrationResult
   extends Omit<RegistrationReducerState, 'verify'> {
   register: (data: Partial<RegistrationData>) => void;
   cancel: () => void;
+  /** Asks for the status again, as after an error. */
+  reload: () => void;
 }
 
 /**
  * The registration status of an event and the current user's registration,
- * with the actions to register and to cancel.
+ * with the actions to register, to cancel and to load the status again.
  * @param eventRoot - Path to the event root object.
  * @param isLoggedIn - Reload the status when the user logs in or out.
  */
@@ -30,11 +32,15 @@ export function useRegistration(
     shallowEqual,
   );
 
-  useEffect(() => {
+  const reload = useCallback(() => {
     if (eventRoot) {
       dispatch(getRegistration(eventRoot));
     }
-  }, [dispatch, eventRoot, isLoggedIn]);
+  }, [dispatch, eventRoot]);
+
+  useEffect(() => {
+    reload();
+  }, [reload, isLoggedIn]);
 
   const register = useCallback(
     (data: Partial<RegistrationData>) => {
@@ -47,5 +53,14 @@ export function useRegistration(
     dispatch(cancelRegistration(eventRoot));
   }, [dispatch, eventRoot]);
 
-  return { status, loading, error, submitting, submitError, register, cancel };
+  return {
+    status,
+    loading,
+    error,
+    submitting,
+    submitError,
+    register,
+    cancel,
+    reload,
+  };
 }

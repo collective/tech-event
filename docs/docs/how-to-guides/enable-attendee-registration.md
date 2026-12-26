@@ -98,12 +98,16 @@ The block shows a button that opens the registration form in a modal.
 Its settings are a title, shown above the button and as the title of the modal, and the label of the button, **Register** when empty.
 Depending on the visitor and the state of registration, the block shows:
 
--   the **Register** button, which opens the form, pre-filled from the account for logged-in users, with a choice of ticket when several are available;
--   a **Your registration** button once registered, which opens the registration code, ticket and state, and a button to cancel;
--   a link to log in, when anonymous registration is off;
--   a message, when registration is not open, the deadline passed, or no ticket is available.
+-   the **Register** button and the deadline. The button opens the form, pre-filled from the account for logged-in users, with a choice of ticket when several are available;
+-   the registration code, its state and a **Your registration** button once registered. The button opens the code, the ticket and the state, and lets a logged-in user cancel;
+-   a **Log in** button, when anonymous registration is off. After logging in, the visitor is back on the page;
+-   a message, when registration is not open, the deadline passed, or no ticket is available;
+-   a message and a **Try again** button, when the state of registration did not load.
 
 The block shows nothing to visitors when the event has no Attendees database.
+
+When a field is missing or wrong, the form says below the field how to correct it, and keeps what the visitor typed.
+A message from the site, such as an address that is already registered, shows above the fields.
 
 The confirmation link in the emails leads to the `registration/verify` route of the event, such as `https://example.org/event/registration/verify`.
 The emails use the frontend address from the `VOLTO_FRONTEND_DOMAIN` environment variable or the `volto.frontend_domain` registry record, and the backend address without them.
@@ -119,6 +123,11 @@ Anywhere else, the route answers that the page does not exist.
 The desk lists the registrations, with their code, name, email address and state, and their ticket when the event has tickets.
 Filter them by state, or search by name, email address or code.
 Each code links to the page of the registration.
+The search stays when you change the filter.
+
+On a phone, or on any narrow page, each registration is a card with large buttons.
+After an action, the desk says the new state of the registration, and you go on from the same place in the list.
+When an action does not work, the desk says so, and the registration keeps its state.
 
 Each registration moves through these states:
 
@@ -129,7 +138,7 @@ Each registration moves through these states:
 | Attended | Checked in at the event. The attendee can no longer edit the registration. |
 | Cancelled | Cancelled by the attendee or the organizers. |
 
-Organizers with the Reviewer role can confirm, check in, cancel and revert registrations from the table.
+Organizers with the Reviewer role can confirm, check in, cancel and revert registrations from the list.
 Attendees can cancel their own registration while it is pending or registered.
 
 ## Replace the registration form
@@ -159,7 +168,7 @@ export default function applyConfig(config) {
 }
 ```
 
-To change the default form instead of replacing it, wrap it: import `RegistrationForm` from `@plone-collective/volto-techevent/components/Registration/RegistrationForm` and render it inside your component.
+To change the default form instead of replacing it, wrap it: in Volto, import `RegistrationForm` from `@plone-collective/volto-techevent/components/Registration/RegistrationForm` and render it inside your component.
 The backend stores only the first name, last name, email address and ticket of a registration, so a form that asks for more also needs the backend to store it.
 
 ## Limit abuse

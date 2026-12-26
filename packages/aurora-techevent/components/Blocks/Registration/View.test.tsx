@@ -170,7 +170,7 @@ describe('RegistrationBlockView', () => {
     ).toBeInTheDocument();
   });
 
-  it('tells a visitor to log in, without a link, when anonymous registration is off', async () => {
+  it('sends a visitor to log in, and back to the page, when anonymous registration is off', async () => {
     vi.stubGlobal(
       'fetch',
       answerStatus(status({ allow_anonymous_registration: false })),
@@ -179,7 +179,10 @@ describe('RegistrationBlockView', () => {
     expect(
       await screen.findByText('Log in to register for this event.'),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute(
+      'href',
+      '/login?return_url=%2Fregistration',
+    );
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 
@@ -206,10 +209,59 @@ describe('RegistrationBlockView', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('shows the error of a failed status request', async () => {
+  it('says to an editor that the event has no registration', async () => {
+    vi.stubGlobal('fetch', answerStatus(404));
+    render(<RegistrationBlockView {...props()} isEditMode />);
+    expect(
+      await screen.findByText('This event does not take registrations.'),
+    ).toBeInTheDocument();
+  });
+
+  it('says that it did not load, and tries again', async () => {
     vi.stubGlobal('fetch', answerStatus(500));
     render(<RegistrationBlockView {...props()} />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('nope');
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent("The registration didn't load");
+    // The answer of the server is for developers
+    expect(alert).not.toHaveTextContent('nope');
+    vi.stubGlobal('fetch', answerStatus(status()));
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    // The button that was pressed is gone: the next one has the focus
+    const register = await screen.findByRole('button', { name: 'Register' });
+    await waitFor(() => expect(register).toHaveFocus());
+  });
+
+  it('keeps the code of a new registration when the next request fails', async () => {
+    const answers = [
+      () => status(),
+      () => ({
+        code: 'ABC123',
+        state: 'pending',
+        first_name: 'Ada',
+        last_name: 'Lovelace',
+        email: 'ada@example.org',
+        email_verified: false,
+      }),
+    ];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        const answer = answers.shift();
+        return new Response(JSON.stringify(answer?.() ?? {}), {
+          status: answer ? 200 : 502,
+        });
+      }),
+    );
+    render(<RegistrationBlockView {...props()} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Register' }));
+    const dialog = screen.getByRole('dialog');
+    ['First name', 'Last name', 'Email'].forEach((name) =>
+      fireEvent.change(within(dialog).getByRole('textbox', { name }), {
+        target: { value: 'ada@example.org' },
+      }),
+    );
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Register' }));
+    expect(await within(dialog).findByText('ABC123')).toBeInTheDocument();
   });
 
   it('renders nothing without an event', () => {

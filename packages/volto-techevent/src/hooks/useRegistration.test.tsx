@@ -59,4 +59,13 @@ describe('useRegistration', () => {
     ]);
     expect(actions[1].request.data).toEqual({ email: 'ada@example.org' });
   });
+
+  it('asks for the status again', () => {
+    const { actions, result } = setup('/event');
+    act(() => result.current.reload());
+    expect(actions.map((action) => action.type)).toEqual([
+      GET_REGISTRATION,
+      GET_REGISTRATION,
+    ]);
+  });
 });

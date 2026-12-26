@@ -72,8 +72,11 @@ The Aurora add-on reads the same ones.
 
 | Property | Default | Used for |
 | --- | --- | --- |
-| `--techevent-color-primary` | `rgb(1, 106, 173)` | Selected tabs, keynotes, the focus ring, and the button and the links of the sponsors |
-| `--techevent-color-success` | `#0f5132` | The benefits that a sponsor level includes. It takes some of the text color, so it reads on a dark page too |
+| `--techevent-color-primary` | `rgb(1, 106, 173)` | Selected tabs, keynotes, the focus ring, the button and the links of the sponsors, and the main buttons of the registration |
+| `--techevent-color-success` | `#0f5132` | The benefits that a sponsor level includes, a person who attended, and an action that worked |
+| `--techevent-color-info` | `#0b3b6f` | A person who is registered, and what a registration waits for |
+| `--techevent-color-warning` | `#5c3b00` | A pending registration, and the question before cancelling |
+| `--techevent-color-danger` | `#8a1c1c` | A cancelled registration, errors, and the button that cancels |
 | `--techevent-color-on-primary` | `#fff` | Text on the primary color |
 | `--techevent-color-surface` | The background of the page | Background |
 | `--techevent-color-text` | The text color of the page | Text |
@@ -89,6 +92,10 @@ The Aurora add-on reads the same ones.
 | `--techevent-sponsor-width` | `180px` | The width of the tile of a sponsor, outside the showcase |
 | `--techevent-sponsor-background` | White, grey or black | The background of the tile of a sponsor. By default, the one that the logo reads on |
 | `--techevent-sponsor-padding` | `6% 8%` | The space around the logo |
+
+The success, info, warning and danger colors are the color of a text on a light tint of the same color.
+Pick dark ones, with a contrast of at least 4.5:1.
+On a page with light text, the components mix them with the text color, so they read there too.
 
 The colors of the tracks, the levels and the audience come from the event settings.
 A session shows the color of its track in a small square and as a light tint, and the colors of its levels and audience in a dot.

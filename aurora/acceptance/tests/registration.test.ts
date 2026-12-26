@@ -17,13 +17,9 @@ test('a visitor registers for the event from the registration block', async ({
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
 
-  // Colour contrast is left out: the placeholders and hints of the form are
-  // Quanta's own colours, which fall short of 4.5:1. That is upstream, in
-  // @plone/quanta, and it is listed in the pull request notes.
   const results = await new AxeBuilder({ page })
     .include('[role="dialog"]')
     .withTags(['wcag2a', 'wcag2aa'])
-    .disableRules(['color-contrast'])
     .analyze();
   expect(
     results.violations.map((v) => `${v.id}: ${v.help}`),
@@ -52,5 +48,20 @@ test('a visitor gets a message, not a form, when the email is not valid', async 
   await dialog.getByLabel('Last name').fill('Lovelace');
   await dialog.getByLabel('Email').fill('not-an-address');
   await dialog.getByRole('button', { name: 'Register' }).click();
-  await expect(dialog.getByText('Enter a valid email address.')).toBeVisible();
+  await expect(dialog.getByText('Enter an email address, such as ada@example.org')).toBeVisible();
+});
+
+test('the link of the email has a page, which says when it does not work', async ({
+  page,
+}) => {
+  await page.goto('/registration/verify?token=not-a-token', {
+    waitUntil: 'load',
+  });
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Confirm your email address' }),
+  ).toBeVisible();
+  // The answer comes from the server, so the page has its scripts too
+  await expect(
+    page.getByText('This link is invalid or has expired.'),
+  ).toBeVisible();
 });

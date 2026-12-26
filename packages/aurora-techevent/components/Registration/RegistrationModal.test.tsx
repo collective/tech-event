@@ -162,4 +162,68 @@ describe('RegistrationModal', () => {
     );
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it('moves the focus to the registration that takes the place of the form', () => {
+    const h = handlers();
+    const modal = (current: RegistrationStatus) => (
+      <RegistrationModal open status={current} isLoggedIn={false} {...h} />
+    );
+    const { rerender } = render(modal(status()));
+    rerender(modal(status({ registration })));
+    expect(document.activeElement).toHaveClass('registration-modal-body');
+    expect(document.activeElement).toHaveTextContent('ABC123');
+  });
+
+  it('asks before it cancels, with the safe answer first and focused', () => {
+    render(
+      <RegistrationModal
+        open
+        status={status({ registration })}
+        isLoggedIn
+        {...handlers()}
+      />,
+    );
+    const press = (name: string) =>
+      fireEvent.click(screen.getByRole('button', { name }));
+    press('Cancel my registration');
+    const keep = screen.getByRole('button', { name: 'Keep my registration' });
+    expect(keep).toHaveFocus();
+    expect(
+      keep.compareDocumentPosition(
+        screen.getByRole('button', { name: 'Yes, cancel it' }),
+      ),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    press('Keep my registration');
+    expect(
+      screen.getByRole('button', { name: 'Cancel my registration' }),
+    ).toHaveFocus();
+  });
+
+  it('says that the registration is cancelled, or that it is not', () => {
+    const h = handlers();
+    const modal = (current: Registration, error: string | null = null) => (
+      <RegistrationModal
+        open
+        status={status({ registration: current })}
+        isLoggedIn
+        error={error}
+        {...h}
+      />
+    );
+    const { rerender } = render(modal(registration));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Cancel my registration' }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, cancel it' }));
+    rerender(modal(registration, 'No answer'));
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Your registration is not cancelled No answer',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, cancel it' }));
+    expect(h.onCancel).toHaveBeenCalledTimes(2);
+    rerender(modal({ ...registration, state: 'cancelled' }));
+    const result = screen.getByRole('status');
+    expect(result).toHaveTextContent('Your registration is cancelled.');
+    expect(result.parentElement).toHaveFocus();
+  });
 });

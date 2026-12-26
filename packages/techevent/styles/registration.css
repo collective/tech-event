@@ -1,0 +1,737 @@
+/*
+ * The registration block, its dialog and form, the page of the emailed link,
+ * the page of a registration and the registration desk, for the Volto and the
+ * Aurora add-ons. Both render the same elements and classes.
+ *
+ * The dialog is a child of the body, outside the page, so its rules can't
+ * count on a parent of the page.
+ */
+
+/* The color of a state, a notice or an error, and the text in that color. On a
+   dark page the color itself doesn't read, so the text takes most of the color
+   of the page's text there: the weight goes to 0 when that one is dark. */
+.registration-state,
+.registration-notice,
+.registration-field,
+.registration-field-error,
+.attendee-email-status {
+  --registration-color: var(--te-ink);
+  --registration-text: rgb(
+    from
+      color-mix(
+        in srgb,
+        var(--registration-color) 30%,
+        oklch(from var(--te-ink) l c h / clamp(0, (l - 0.6) * 1000, 1))
+      )
+      r g b / 1
+  );
+}
+
+.registration-state-pending,
+.registration-notice.is-warning,
+.attendee-email-status {
+  --registration-color: var(--te-warning);
+}
+
+.registration-state-registered,
+.registration-notice.is-info {
+  --registration-color: var(--te-info);
+}
+
+.registration-state-attended,
+.registration-notice.is-success,
+.attendee-email-status.is-confirmed {
+  --registration-color: var(--te-success);
+}
+
+.registration-state-cancelled,
+.registration-notice.is-danger,
+.registration-field,
+.registration-field-error {
+  --registration-color: var(--te-danger);
+}
+
+.registration-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px 3px 7px;
+  border-radius: var(--te-radius);
+  background: color-mix(
+    in srgb,
+    var(--registration-color) 14%,
+    var(--te-surface)
+  );
+  color: var(--registration-text);
+  font-size: 0.875em;
+  font-weight: 600;
+  gap: 6px;
+  line-height: 1.45;
+}
+
+:is(.registration-state, .registration-notice, .registration-field-error) svg {
+  flex: none;
+}
+
+.registration-notice {
+  display: flex;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: var(--te-radius);
+  background: color-mix(
+    in srgb,
+    var(--registration-color) 14%,
+    var(--te-surface)
+  );
+  color: var(--registration-text);
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.registration-notice.is-quiet {
+  background: var(--te-quiet);
+  color: var(--te-ink);
+}
+
+.registration-notice svg {
+  margin-top: 2px;
+}
+
+.registration-notice > div {
+  min-width: 0;
+}
+
+.techevent .registration-notice p {
+  margin: 0;
+  color: inherit;
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.techevent .registration-notice .registration-notice-title {
+  font-weight: 700;
+}
+
+.registration-code {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+/* Buttons: plain elements, so both frontends and every theme give the same */
+.techevent .registration-button {
+  display: inline-flex;
+  min-height: 48px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border: 1px solid var(--te-soft-ink);
+  border-radius: var(--te-radius);
+  margin: 0;
+  appearance: none;
+  background: var(--te-surface);
+  color: var(--te-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none !important;
+}
+
+.techevent .registration-button:hover {
+  background: var(--te-quiet);
+  text-decoration: underline !important;
+}
+
+/* `!important` is for the button that is a link: themes color the links, and
+   the utility classes of Plone Aurora are in a later layer */
+.techevent .registration-button.is-primary,
+.techevent .registration-button.is-primary:hover {
+  border-color: var(--te-primary);
+  background: var(--te-primary);
+  color: var(--te-on-primary) !important;
+}
+
+.techevent .registration-button.is-danger,
+.techevent .registration-button.is-danger:hover {
+  border-color: var(--te-danger);
+  background: var(--te-danger);
+  color: #fff;
+}
+
+.techevent .registration-button.is-quiet {
+  align-self: flex-start;
+  padding: 8px 0;
+  border-color: transparent;
+  background: none;
+  text-decoration: underline !important;
+}
+
+.techevent .registration-button[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.registration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The block. Its width is on the element inside: Volto Light Theme sets the one
+   of the block itself, with a rule that wins. */
+.block.registration > div {
+  width: min(
+    100% - 2 * var(--registration-gutter),
+    var(--default-container-width, 100%)
+  );
+  box-sizing: border-box;
+  margin-right: auto;
+  margin-left: auto;
+
+  /* Room beside the panel, on a page that has none of its own */
+  --registration-gutter: 16px;
+}
+
+.ui.container .block.registration > div {
+  --registration-gutter: 0px;
+}
+
+.registration-panel,
+.registration-modal-body,
+.registration-summary,
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--te-space) * 2);
+}
+
+.registration-panel {
+  align-items: flex-start;
+  padding: calc(var(--te-space) * 3);
+  border: 1px solid var(--te-line);
+  border-radius: var(--te-radius);
+}
+
+.registration-panel .registration-notice {
+  width: 100%;
+}
+
+.techevent .registration-title,
+.techevent .registration-modal-title {
+  margin: 0;
+  color: inherit;
+  font-size: 1.625em;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.techevent :is(.registration-line, .registration-deadline) {
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.techevent .registration-deadline {
+  color: var(--te-soft-ink);
+}
+
+.registration-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+/* The dialog */
+.registration-overlay {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 60%);
+  inset: 0;
+}
+
+.registration-modal {
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  border: 1px solid var(--te-line);
+  border-radius: var(--te-radius);
+  margin: auto;
+  background: var(--te-surface);
+}
+
+.registration-dialog {
+  padding: calc(var(--te-space) * 3);
+  outline: none;
+}
+
+.registration-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: calc(var(--te-space) * 1.5);
+  gap: 12px;
+}
+
+.registration-modal-head .registration-modal-title {
+  padding-top: 6px;
+}
+
+.techevent .registration-close {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--te-radius);
+  margin: 0;
+  appearance: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.techevent .registration-close:hover {
+  background: var(--te-quiet);
+}
+
+/* They take the focus when their content changes, and no control does */
+:is(.registration-modal-body, .registration-panel):focus {
+  outline: none;
+}
+
+/* The form */
+.registration-form {
+  margin: 0;
+  gap: calc(var(--te-space) * 2.5);
+}
+
+.registration-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.techevent :is(.registration-field label, .registration-tickets legend) {
+  display: block;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.techevent .registration-field input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  border: 1px solid var(--te-soft-ink);
+  border-radius: var(--te-radius);
+  margin: 0;
+  background: var(--te-surface);
+  color: var(--te-ink);
+  font-family: inherit;
+  /* iOS zooms into a field with a smaller text */
+  font-size: max(16px, 1em);
+  line-height: 1.4;
+}
+
+.techevent .registration-field input[aria-invalid='true'] {
+  border: 2px solid var(--registration-text);
+}
+
+.techevent .registration-field-error {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  color: var(--registration-text);
+  font-size: 0.9375em;
+  font-weight: 500;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.techevent .registration-tickets {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.registration-tickets .registration-ticket-card {
+  display: flex;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid var(--te-soft-ink);
+  border-radius: var(--te-radius);
+  margin: 8px 0 0;
+  cursor: pointer;
+  gap: 12px;
+  line-height: 1.4;
+}
+
+.registration-tickets .registration-ticket-card:has(input:checked) {
+  background: var(--te-quiet);
+  /* A second line inside of the border, so the card keeps its size */
+  box-shadow: inset 0 0 0 1px var(--te-ink);
+  border-color: var(--te-ink);
+}
+
+.techevent .registration-ticket-card input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 1px 0 0;
+  accent-color: var(--te-primary);
+}
+
+.registration-ticket-title,
+.registration-ticket-description {
+  display: block;
+}
+
+.registration-ticket-title {
+  font-weight: 600;
+}
+
+.registration-ticket-description {
+  color: var(--te-soft-ink);
+  font-size: 0.9375em;
+}
+
+.registration-tickets .registration-field-error {
+  margin-top: 8px;
+}
+
+/* A registration, on its page and in the dialog */
+.techevent .registration-facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.registration-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+}
+
+.techevent .registration-facts :is(dt, dd) {
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.techevent .registration-facts dt {
+  min-width: 140px;
+  color: var(--te-soft-ink);
+  font-weight: 400;
+}
+
+.registration-facts dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The code is what a person shows at the desk */
+.registration-facts > .registration-code-box {
+  flex-direction: column;
+  padding: calc(var(--te-space) * 2);
+  border-radius: var(--te-radius);
+  background: var(--te-quiet);
+  text-align: center;
+}
+
+.techevent .registration-facts .registration-code {
+  font-size: 2em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+
+.registration-cancel-confirm .registration-actions {
+  margin-top: 12px;
+}
+
+.attendee-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+
+.attendee-email-status {
+  display: inline-flex;
+  align-items: center;
+  color: var(--registration-text);
+  font-size: 0.9375em;
+  font-weight: 600;
+  gap: 4px;
+}
+
+/* The pages */
+.registration-page {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.registration-page > .wrapper {
+  /* The page has no margin of its own in Plone Aurora and Volto Light Theme */
+  --registration-gutter: 16px;
+
+  display: flex;
+  width: min(
+    100% - 2 * var(--registration-gutter),
+    var(--default-container-width, 1040px)
+  );
+  box-sizing: border-box;
+  flex-direction: column;
+  margin-right: auto;
+  margin-left: auto;
+  gap: 20px;
+}
+
+.manage-registrations > .wrapper {
+  width: min(
+    100% - 2 * var(--registration-gutter),
+    var(--layout-container-width, 1440px)
+  );
+}
+
+.ui.container.registration-page > .wrapper {
+  --registration-gutter: 0px;
+}
+
+.registration-page .registration-page-title {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.75em, 1.4em + 2vw, 2.5em);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.registration-page :is(.registration-summary, .registration-notice) {
+  width: 100%;
+  max-width: 640px;
+}
+
+.attendee-view .registration-facts > .registration-code-box {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* The registration desk */
+.registration-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  align-self: flex-start;
+  color: inherit !important;
+  text-decoration: underline !important;
+}
+
+.techevent .registration-message {
+  margin: 0;
+  color: var(--te-soft-ink);
+}
+
+.attendees-search {
+  position: relative;
+  max-width: 420px;
+}
+
+.techevent .attendees-search input {
+  padding-left: 44px;
+}
+
+.attendees-search svg {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+}
+
+.attendees-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.techevent .attendees-filter button {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px 16px;
+  border: 1px solid var(--te-soft-ink);
+  border-radius: 22px;
+  margin: 0;
+  appearance: none;
+  background: var(--te-surface);
+  color: var(--te-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9375em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.techevent .attendees-filter button:hover {
+  text-decoration: underline;
+}
+
+.techevent .attendees-filter button[aria-pressed='true'] {
+  border-color: var(--te-primary);
+  background: var(--te-primary);
+  color: var(--te-on-primary);
+}
+
+/* An empty status takes no room, and stays there for the screen readers */
+.attendees-result:empty {
+  margin-top: -20px;
+}
+
+.attendees-list {
+  container: techevent-desk / inline-size;
+}
+
+.techevent .attendees-table {
+  width: 100%;
+  border: 0;
+  margin: 0;
+  background: none;
+  border-collapse: collapse;
+  color: inherit;
+  font-size: 0.9375em;
+  line-height: 1.4;
+}
+
+.techevent .attendees-table :is(th, td) {
+  padding: 10px 12px 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--te-line);
+  background: none;
+  color: inherit;
+  font-size: 1em;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.techevent .attendees-table thead th {
+  border-bottom: 2px solid var(--te-ink);
+  font-weight: 700;
+}
+
+.attendees-table a {
+  color: inherit !important;
+  text-decoration: underline !important;
+}
+
+.attendees-table .attendees-email {
+  overflow-wrap: anywhere;
+}
+
+.techevent .attendees-table .registration-button {
+  min-height: 44px;
+  padding: 6px 16px;
+}
+
+/* A narrow desk, as on a phone: each person is a card. The rows are the same,
+   and their roles are in the markup, as `display` takes them away. */
+@container techevent-desk (max-width: 760px) {
+  .techevent .attendees-table,
+  .techevent .attendees-table tbody {
+    display: block;
+  }
+
+  .techevent .attendees-table thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .techevent .attendees-table tbody tr {
+    display: grid;
+    padding: 16px;
+    border: 1px solid var(--te-line);
+    border-radius: var(--te-radius);
+    margin-bottom: 12px;
+    gap: 6px 12px;
+    grid-template-areas:
+      'name state'
+      'code code'
+      'ticket ticket'
+      'email email'
+      'actions actions';
+    grid-template-columns: 1fr auto;
+  }
+
+  .techevent .attendees-table tbody td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .techevent .attendees-table .attendees-code {
+    grid-area: code;
+  }
+
+  /* The code is a link, and a finger needs room */
+  .attendees-table .attendees-code a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .techevent .attendees-table .attendees-name {
+    align-self: center;
+    font-size: 1.125em;
+    font-weight: 700;
+    grid-area: name;
+  }
+
+  .techevent .attendees-table .attendees-ticket {
+    grid-area: ticket;
+  }
+
+  .techevent .attendees-table .attendees-email {
+    grid-area: email;
+  }
+
+  .techevent .attendees-table .attendees-state {
+    align-self: center;
+    grid-area: state;
+  }
+
+  .techevent .attendees-table .attendees-actions {
+    padding-top: 6px;
+    grid-area: actions;
+  }
+
+  .techevent .attendees-table .registration-button {
+    min-height: 48px;
+    flex: 1 1 auto;
+  }
+}

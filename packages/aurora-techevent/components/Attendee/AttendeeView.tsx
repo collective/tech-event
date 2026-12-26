@@ -1,6 +1,6 @@
 import React from 'react';
-import { Container, Heading } from '@plone/quanta';
 import type { RegistrationState } from '@plone-collective/techevent/types/registration';
+import { TechEventIcon } from '../Icons/TechEventIcon';
 import { useViewContent } from '../Views/content';
 import RegistrationStateLabel from '../Registration/RegistrationStateLabel';
 import { translate } from '../../helpers/i18n';
@@ -27,47 +27,59 @@ export const AttendeeView: React.FC = () => {
   if (!content) return null;
   const { id, title, email, email_verified, review_state, ticket } = content;
   return (
-    <Container
-      className="view-wrapper attendee-view techevent"
+    <div
       id="page-attendee"
+      className="view-wrapper registration-page attendee-view techevent"
     >
-      <Heading level={1}>{title}</Heading>
-      <div className="registration-summary">
-        <dl>
-          <dt>{translate('Registration code')}</dt>
-          <dd className="registration-code">{id}</dd>
-          {ticket && (
-            <>
-              <dt>{translate('Ticket')}</dt>
-              <dd className="registration-ticket">{ticket.title}</dd>
-            </>
-          )}
-          {review_state && (
-            <>
-              <dt>{translate('Status')}</dt>
-              <dd>
-                <RegistrationStateLabel state={review_state} />
-              </dd>
-            </>
-          )}
-          {email && (
-            <>
-              <dt>{translate('Email')}</dt>
-              <dd className="attendee-email">
-                {email}{' '}
-                <span className="attendee-email-status">
-                  (
-                  {translate(
-                    email_verified ? 'Email confirmed' : 'Email not confirmed',
-                  )}
-                  )
-                </span>
-              </dd>
-            </>
-          )}
-        </dl>
+      <div className="wrapper">
+        <h1 className="registration-page-title">{title}</h1>
+        <div className="registration-summary">
+          <dl className="registration-facts">
+            <div className="registration-code-box">
+              <dt>{translate('Registration code')}</dt>
+              <dd className="registration-code">{id}</dd>
+            </div>
+            {ticket && (
+              <div>
+                <dt>{translate('Ticket')}</dt>
+                <dd className="registration-ticket">{ticket.title}</dd>
+              </div>
+            )}
+            {review_state && (
+              <div>
+                <dt>{translate('Status')}</dt>
+                <dd>
+                  <RegistrationStateLabel state={review_state} />
+                </dd>
+              </div>
+            )}
+            {email && (
+              <div>
+                <dt>{translate('Email')}</dt>
+                <dd className="attendee-email">
+                  <span>{email}</span>{' '}
+                  <span
+                    className={`attendee-email-status${
+                      email_verified ? ' is-confirmed' : ''
+                    }`}
+                  >
+                    <TechEventIcon
+                      name={email_verified ? 'check' : 'clock'}
+                      size={16}
+                    />
+                    {translate(
+                      email_verified
+                        ? 'Email confirmed'
+                        : 'Email not confirmed',
+                    )}
+                  </span>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
       </div>
-    </Container>
+    </div>
   );
 };
 

@@ -17,11 +17,13 @@ export interface RegistrationState {
   submitError: string | null;
   register: (data: Partial<RegistrationData>) => Promise<void>;
   cancel: () => Promise<void>;
+  /** Asks for the status again, as after an error. */
+  reload: () => void;
 }
 
 /**
  * The registration status of an event, and the current user's registration,
- * with the actions to register and to cancel. Reads and writes go through
+ * with the actions to register, to cancel and to load it again. Reads and writes go through
  * the resource routes, so the user's token stays on the server.
  *
  * @param eventRoot - The app path of the event root. Nothing is loaded without it.
@@ -37,6 +39,7 @@ export function useRegistration(
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [version, setVersion] = useState(0);
 
   const load = useCallback(
     async (signal?: AbortSignal) => {
@@ -58,6 +61,9 @@ export function useRegistration(
           setError(null);
           return;
         }
+        // After an action, the status of before still holds what the visitor
+        // needs, such as the code of the registration
+        if (signal) setStatus(null);
         setError(failure instanceof Error ? failure.message : String(failure));
       }
     },
@@ -71,11 +77,14 @@ export function useRegistration(
     }
     const controller = new AbortController();
     setLoading(true);
+    setError(null);
     load(controller.signal).finally(() => {
       if (!controller.signal.aborted) setLoading(false);
     });
     return () => controller.abort();
-  }, [eventRoot, isLoggedIn, load]);
+  }, [eventRoot, isLoggedIn, load, version]);
+
+  const reload = useCallback(() => setVersion((current) => current + 1), []);
 
   const run = useCallback(
     async (route: string, body?: unknown): Promise<Registration | null> => {
@@ -127,5 +136,6 @@ export function useRegistration(
     submitError,
     register,
     cancel,
+    reload,
   };
 }

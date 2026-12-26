@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-26T22:22:11.521Z\n"
+"POT-Creation-Date: 2026-12-26T23:25:47.539Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -103,9 +103,9 @@ msgstr ""
 msgid "Cancel my registration"
 msgstr ""
 
-#. Default: "Cancel your registration for this event?"
+#. Default: "Cancel your registration?"
 #: components/Registration/messages
-msgid "Cancel your registration for this event?"
+msgid "Cancel your registration?"
 msgstr ""
 
 #. Default: "Cancelled"
@@ -113,14 +113,39 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
+#. Default: "Cancelling…"
+#: components/Registration/messages
+msgid "Cancelling…"
+msgstr ""
+
 #. Default: "Check in"
 #: components/Registration/messages
 msgid "Check in"
 msgstr ""
 
+#. Default: "Check its state, and try again."
+#: components/Registration/messages
+msgid "Check its state, and try again."
+msgstr ""
+
+#. Default: "Check the fields marked below."
+#: components/Registration/messages
+msgid "Check the fields marked below."
+msgstr ""
+
 #. Default: "Check your email: follow the link we sent to confirm your registration."
 #: components/Registration/messages
 msgid "Check your email: follow the link we sent to confirm your registration."
+msgstr ""
+
+#. Default: "Choose a ticket"
+#: components/Registration/messages
+msgid "Choose a ticket"
+msgstr ""
+
+#. Default: "Close"
+#: components/Registration/messages
+msgid "Close"
 msgstr ""
 
 #. Default: "Code"
@@ -136,6 +161,11 @@ msgstr ""
 #. Default: "Confirm"
 #: components/Registration/messages
 msgid "Confirm"
+msgstr ""
+
+#. Default: "Confirm your email address"
+#: components/Registration/messages
+msgid "Confirm your email address"
 msgstr ""
 
 #. Default: "Confirming your email address…"
@@ -188,6 +218,21 @@ msgstr ""
 msgid "Empty object list"
 msgstr ""
 
+#. Default: "Enter an email address, such as ada@example.org"
+#: components/Registration/messages
+msgid "Enter an email address, such as ada@example.org"
+msgstr ""
+
+#. Default: "Enter your first name"
+#: components/Registration/messages
+msgid "Enter your first name"
+msgstr ""
+
+#. Default: "Enter your last name"
+#: components/Registration/messages
+msgid "Enter your last name"
+msgstr ""
+
 #. Default: "Event Registration"
 #: components/Registration/messages
 msgid "Event Registration"
@@ -201,6 +246,11 @@ msgstr ""
 #. Default: "Filter by Day"
 #: messages
 msgid "Filter by Day"
+msgstr ""
+
+#. Default: "Filter by status"
+#: components/Registration/messages
+msgid "Filter by status"
 msgstr ""
 
 #. Default: "First name"
@@ -318,6 +368,16 @@ msgstr ""
 msgid "Not included"
 msgstr ""
 
+#. Default: "Not registered yet"
+#: components/Registration/messages
+msgid "Not registered yet"
+msgstr ""
+
+#. Default: "Open the link in the email again, or register once more."
+#: components/Registration/messages
+msgid "Open the link in the email again, or register once more."
+msgstr ""
+
 #. Default: "Package Benefits"
 #: messages
 msgid "Package Benefits"
@@ -373,9 +433,9 @@ msgstr ""
 msgid "Registered"
 msgstr ""
 
-#. Default: "Registration"
+#. Default: "Registering…"
 #: components/Registration/messages
-msgid "Registration"
+msgid "Registering…"
 msgstr ""
 
 #. Default: "Registration closes on {date}."
@@ -483,6 +543,21 @@ msgstr ""
 msgid "The registration deadline has passed."
 msgstr ""
 
+#. Default: "The registration didn't load"
+#: components/Registration/messages
+msgid "The registration didn't load"
+msgstr ""
+
+#. Default: "The registration of {name} did not change"
+#: components/Registration/messages
+msgid "The registration of {name} did not change"
+msgstr ""
+
+#. Default: "The registrations didn't load"
+#: components/Registration/messages
+msgid "The registrations didn't load"
+msgstr ""
+
 #. Default: "The sponsors can’t be shown right now."
 #: messages
 msgid "The sponsors can’t be shown right now."
@@ -507,6 +582,16 @@ msgstr ""
 #: components/Registration/messages
 #: messages
 msgid "Title"
+msgstr ""
+
+#. Default: "Try again"
+#: components/Registration/messages
+msgid "Try again"
+msgstr ""
+
+#. Default: "Try again in a few minutes."
+#: components/Registration/messages
+msgid "Try again in a few minutes."
 msgstr ""
 
 #. Default: "Undo check-in"
@@ -539,6 +624,11 @@ msgstr ""
 msgid "Yes, cancel it"
 msgstr ""
 
+#. Default: "You lose your place, and your code stops working."
+#: components/Registration/messages
+msgid "You lose your place, and your code stops working."
+msgstr ""
+
 #. Default: "Your email address is confirmed."
 #: components/Registration/messages
 msgid "Your email address is confirmed."
@@ -552,6 +642,16 @@ msgstr ""
 #. Default: "Your registration code"
 #: components/Registration/messages
 msgid "Your registration code"
+msgstr ""
+
+#. Default: "Your registration is cancelled."
+#: components/Registration/messages
+msgid "Your registration is cancelled."
+msgstr ""
+
+#. Default: "Your registration is not cancelled"
+#: components/Registration/messages
+msgid "Your registration is not cancelled"
 msgstr ""
 
 #. Default: "Instructor"

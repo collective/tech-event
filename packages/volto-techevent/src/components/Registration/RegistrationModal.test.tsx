@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest';
-import { fireEvent } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import RegistrationModal, {
   registrationFormComponent,
 } from './RegistrationModal';
@@ -53,15 +53,13 @@ describe('RegistrationModal', () => {
 
   it('shows the form, titled after the block', () => {
     const { dialog } = renderModal();
-    expect(dialog.querySelector('.header')?.textContent).toBe(
-      'Event Registration',
-    );
+    expect(dialog.querySelector('h2')?.textContent).toBe('Event Registration');
     expect(dialog.querySelector('form.registration-form')).not.toBeNull();
   });
 
   it('uses the given title', () => {
     const { dialog } = renderModal({ title: 'Join us' });
-    expect(dialog.querySelector('.header')?.textContent).toBe('Join us');
+    expect(dialog.querySelector('h2')?.textContent).toBe('Join us');
   });
 
   it('registers with the form data', () => {
@@ -86,10 +84,26 @@ describe('RegistrationModal', () => {
     expect(dialog.textContent).toContain('Cancel my registration');
   });
 
-  it('closes with its close icon, its only way out', () => {
+  it('closes with its close button', () => {
     const { dialog, onClose } = renderModal();
-    expect(dialog.querySelector('.actions')).toBeNull();
-    fireEvent.click(dialog.querySelector('i.close.icon')!);
+    const close = dialog.querySelector('.registration-close')!;
+    expect(close.getAttribute('aria-label')).toBe('Close');
+    fireEvent.click(close);
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it('is a dialog that has the title as its name', () => {
+    renderModal({ title: 'Join us' });
+    expect(screen.getByRole('dialog', { name: 'Join us' })).toBeTruthy();
+  });
+
+  it('closes with the Escape key', async () => {
+    const { onClose } = renderModal();
+    const dialog = screen.getByRole('dialog');
+    await waitFor(() =>
+      expect(dialog.contains(document.activeElement)).toBe(true),
+    );
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
