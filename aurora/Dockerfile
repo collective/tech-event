@@ -2,7 +2,7 @@
 # Built from the repository root: `docker build . -f aurora/Dockerfile`.
 # The version of `@plone/aurora` in the `configDependencies` of
 # `pnpm-workspace.yaml`, which the builder image carries.
-ARG AURORA_VERSION=1.0.0-alpha.39
+ARG AURORA_VERSION=1.0.0-alpha.40
 FROM plone/aurora-builder:${AURORA_VERSION} AS builder
 
 # The app, without what `.dockerignore` lists, over the project of the builder

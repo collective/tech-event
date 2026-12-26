@@ -45,7 +45,7 @@
     "@plone-collective/techevent": "workspace:*"
   },
   "peerDependencies": {
-    "@plone/aurora": ">=1.0.0-alpha.39 <2",
+    "@plone/aurora": ">=1.0.0-alpha.40 <2",
     "@plone/components": ">=5.0.0-alpha.10 <6",
     "@plone/icons": ">=1.0.0-alpha.7 <2",
     "@plone/quanta": ">=1.0.0-alpha.10 <2",

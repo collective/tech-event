@@ -16,7 +16,7 @@ It assumes that you have a working Plone 6.2 backend.
 The frontend is one of two: Volto, with the Volto add-on, or Plone Aurora, with the Aurora add-on.
 Both frontends show the same content, so you can pick the one that fits your project.
 
-Supported versions are Plone 6.2 on Python 3.11 to 3.14, Volto 19.9, and Plone Aurora 1.0.0-alpha.39.
+Supported versions are Plone 6.2 on Python 3.11 to 3.14, Volto 19.9, and Plone Aurora 1.0.0-alpha.40.
 
 ## Choose the frontend
 
