@@ -74,9 +74,8 @@ class TestUpgrade:
             api.portal.set_registry_record(
                 "collective.techevent.settings.support_multiple_events", True
             )
-        # The cache is process-wide, and holds the behaviors of the Plone Site
-        SCHEMA_CACHE.invalidate("Plone Site")
         yield
+        # The rollback restores the behaviors, but not the process-wide cache
         SCHEMA_CACHE.invalidate("Plone Site")
 
     def test_prefix_without_event_root(self, multiple_events):
