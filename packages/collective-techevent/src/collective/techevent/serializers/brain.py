@@ -4,7 +4,7 @@ from Acquisition import aq_base
 from collections.abc import Callable
 from collective.techevent.interfaces import IBrowserLayer
 from collective.techevent.utils.vocabularies import get_vocabulary
-from collective.techevent.utils.vocabularies import get_vocabulary_for_attr
+from collective.techevent.utils.vocabularies import serialize_terms
 from plone import api
 from plone.restapi.interfaces import ISerializeToJsonSummary
 from plone.restapi.serializer.converters import json_compatible
@@ -16,7 +16,6 @@ from typing import cast
 from zope.component import adapter
 from zope.component import getMultiAdapter
 from zope.interface import implementer
-from zope.schema.interfaces import IVocabulary
 
 
 @implementer(ISerializeToJsonSummary)
@@ -176,20 +175,10 @@ class BrainSessionSerializer(DefaultJSONSummarySerializer):
             "session_language",
         ):
             context = self.context.getObject()
-            # Every attribute listed here has a vocabulary in ATTRIBUTE_VOCABULARY.
-            vocabulary = cast(IVocabulary, get_vocabulary_for_attr(field_id, context))
             # An open space has a room, and none of the other fields.
             value = getattr(aq_base(context), field_id, None)
-            value = {value} if isinstance(value, str) else value
-            response = []
             if not value:
                 continue
-            for item in value:
-                term = vocabulary.getTerm(item)  # type: ignore[attr-defined]  # zope-stubs omit getTerm
-                response.append({
-                    "title": term.title,
-                    "token": term.token,
-                })
-            result[field_id] = response
+            result[field_id] = serialize_terms(field_id, value, context)
 
         return result

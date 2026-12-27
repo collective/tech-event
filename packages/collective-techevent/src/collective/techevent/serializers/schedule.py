@@ -3,15 +3,13 @@
 from Acquisition import aq_base
 from collective.techevent.content.schedule.session import ISession
 from collective.techevent.content.schedule.slot import ISlot
-from collective.techevent.utils.vocabularies import get_vocabulary_for_attr
+from collective.techevent.utils.vocabularies import serialize_terms
 from plone.restapi.interfaces import ISerializeToJsonSummary
 from plone.restapi.serializer.summary import DefaultJSONSummarySerializer
 from typing import Any
-from typing import cast
 from zope.component import adapter
 from zope.interface import implementer
 from zope.interface import Interface
-from zope.schema.interfaces import IVocabulary
 
 
 @implementer(ISerializeToJsonSummary)
@@ -33,18 +31,7 @@ class SessionJSONSummarySerializer(DefaultJSONSummarySerializer):
 
     def format_vocabulary_values(self, field_id: str, value: set) -> list[dict]:
         """Get title and token for a value."""
-        value = value or set()
-        # Every vocabulary_fields entry is mapped in ATTRIBUTE_VOCABULARY.
-        vocabulary = cast(IVocabulary, get_vocabulary_for_attr(field_id, self.context))
-        response = []
-        value = {value} if isinstance(value, str) else value
-        for item in value:
-            term = vocabulary.getTerm(item)  # type: ignore[attr-defined]  # zope-stubs omit getTerm
-            response.append({
-                "title": term.title,
-                "token": term.token,
-            })
-        return response
+        return serialize_terms(field_id, value or set(), self.context)
 
     def format_relations(self, value: set) -> list[dict]:
         """Serialize the related objects as ``@id`` and title pairs.
