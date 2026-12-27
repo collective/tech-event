@@ -120,3 +120,28 @@ The pages follow the Diátaxis framework, in four sections: tutorials, how-to gu
 The Appendices hold the glossary and the index.
 The file `docs/conf.py` controls the configuration of the documentation.
 To add a dependency, add it to `requirements.txt`, install it with `make install`, and add its extension to the `extensions` list of `docs/conf.py`.
+
+## Record a change that affects an upgrade
+
+The facts of the upgrade guide are in `upgrades/upgrades.json`, and the tables of the pages come from it.
+Add an entry there when a change adds an upgrade step, or adds, renames or removes a name that a project uses.
+A new kind of change also needs a table in `docs/how-to-guides/upgrade-the-add-on.md`.
+
+Then compare the file with the code.
+The test fails when one of these has no entry:
+
+- an upgrade step
+- a `--techevent-*` CSS property that is new, renamed or gone
+- a component of the Volto add-on that changed since the baseline
+- a module, an export, a file, a CSS class, a Sass name, a message or a dependency of the Volto add-on that is gone
+
+```shell
+make test
+```
+
+Before a release, replace `unreleased` with its version in the new entries.
+To start from a later release, change `baseline` in the file, and record what that release has with the following command.
+
+```shell
+uv run --script scripts/upgrade_baseline.py 1.0.0b5
+```

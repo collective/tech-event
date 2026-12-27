@@ -1,0 +1,4271 @@
+{
+  "$schema": "https://collective.github.io/tech-event/upgrades.schema.json",
+  "schema_version": "1.0",
+  "baseline": "1.0.0b5",
+  "profiles": [
+    {
+      "id": "collective.techevent:default",
+      "title": "Tech Event for Plone: Install",
+      "baseline_version": "1008",
+      "version": "1011"
+    },
+    {
+      "id": "collective.techevent.users:default",
+      "title": "Tech Event for Plone: Attendee support",
+      "baseline_version": "1000",
+      "version": "1001"
+    }
+  ],
+  "changes": [
+    {
+      "id": "plone-6-2",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "requirement",
+      "change": "changed",
+      "subject": "Plone",
+      "old": "6.1 or 6.2",
+      "new": "6.2",
+      "required": true,
+      "action": "Upgrade Plone to 6.2 before you upgrade the add-on.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "volto-19-9",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "requirement",
+      "change": "changed",
+      "subject": "Volto",
+      "old": "19",
+      "new": "19.9",
+      "required": true,
+      "action": "Upgrade Volto. The add-on is developed and tested on Volto 19.9.0.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "socialmedia-3-1",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "requirement",
+      "change": "changed",
+      "subject": "`plonegovbr.socialmedia`",
+      "old": ">=3.0.0",
+      "new": ">=3.1.0",
+      "required": false,
+      "action": "Nothing, unless your project pins an older version.",
+      "issues": [
+        55
+      ]
+    },
+    {
+      "id": "volto-social-media-3-1",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "requirement",
+      "change": "changed",
+      "subject": "`@plonegovbr/volto-social-media`",
+      "old": "3.0.0",
+      "new": "3.1.0",
+      "required": false,
+      "action": "Nothing, unless your project pins another version.",
+      "issues": [
+        55
+      ]
+    },
+    {
+      "id": "extra-users",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "python-extra",
+      "change": "removed",
+      "old": "users",
+      "new": null,
+      "required": true,
+      "action": "Depend on `collective.techevent` without the extra. The attendee registration needs no other package.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "profile-demo",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "profile",
+      "change": "renamed",
+      "old": "collective.techevent:demo",
+      "new": "demo:volto",
+      "required": false,
+      "action": "The add-on no longer ships example content. Content that the old profile created stays in the site. A project that applies the old profile takes `demo:volto` from the demo project of the repository.",
+      "issues": []
+    },
+    {
+      "id": "profile-users-membrane",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "profile",
+      "change": "removed",
+      "old": "Products.membrane:default",
+      "new": null,
+      "required": true,
+      "action": "Uninstall `Products.membrane` in the **Add-ons** control panel while the old release still runs. Otherwise its `membrane_tool` and its login plugins are left as broken objects.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "step-default-1009",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "upgrade-step",
+      "change": "added",
+      "subject": "collective.techevent:default",
+      "old": null,
+      "new": "1009",
+      "required": true,
+      "action": "Lets the organizers add presenters, venues and a sponsors database inside each existing Tech Event, on sites with multiple events.",
+      "issues": []
+    },
+    {
+      "id": "step-default-1010",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "upgrade-step",
+      "change": "added",
+      "subject": "collective.techevent:default",
+      "old": null,
+      "new": "1010",
+      "required": true,
+      "action": "Adds the `sponsor_logo` catalog column, and measures the logo of each sponsor.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "step-default-1011",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "upgrade-step",
+      "change": "added",
+      "subject": "collective.techevent:default",
+      "old": null,
+      "new": "1011",
+      "required": true,
+      "action": "Adds the `presenter_categories` catalog column, and stores the roles of each presenter in it.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "step-users-1001",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "upgrade-step",
+      "change": "added",
+      "subject": "collective.techevent.users:default",
+      "old": null,
+      "new": "1001",
+      "required": true,
+      "action": "Installs the registration without Membrane. It puts each existing Attendees database in the **Closed** state, gives it a registration prefix and the blocks of a registration page, and keeps the state of each attendee. Existing attendees can't log in until you create an account for each one, and enter its ID in the **User ID** field of the attendee.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "npm-techevent",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "npm-dependency",
+      "change": "added",
+      "old": null,
+      "new": "@plone-collective/techevent",
+      "required": false,
+      "action": "The core package, with the styles, the types and the helpers. It comes with the add-on. Add it to the dependencies of your project too, if your own code imports it.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "npm-react-animate-height",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "npm-dependency",
+      "change": "removed",
+      "old": "react-animate-height",
+      "new": null,
+      "required": true,
+      "action": "Add it to the dependencies of your project, if your own code imports it.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "npm-uuid",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "npm-dependency",
+      "change": "removed",
+      "old": "uuid",
+      "new": null,
+      "required": true,
+      "action": "Add it to the dependencies of your project, if your own code imports it.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "api-registration",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "rest-api",
+      "change": "added",
+      "old": null,
+      "new": "@registration",
+      "required": false,
+      "action": "Registers an attendee, on the event root.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "api-attendees",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "rest-api",
+      "change": "added",
+      "old": null,
+      "new": "@attendees",
+      "required": false,
+      "action": "Lists the registrations of an Attendees database, for its organizers.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "api-sponsors-price",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "rest-api",
+      "change": "added",
+      "old": null,
+      "new": "@sponsors: price",
+      "required": false,
+      "action": "Each level has its price, which anybody who can see the level gets. Empty the price of a level that you don't want to publish.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "api-sponsor-logo",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "rest-api",
+      "change": "added",
+      "old": null,
+      "new": "@sponsors: sponsor_logo",
+      "required": false,
+      "action": "Each sponsor has the measures of its logo, or `null`.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "api-presenter-categories",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "rest-api",
+      "change": "added",
+      "old": null,
+      "new": "@search: categories",
+      "required": false,
+      "action": "The roles of each presenter, as a list of `token` and `title`, in every listing of the content.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "api-open-space-room",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "rest-api",
+      "change": "added",
+      "old": null,
+      "new": "@search: room",
+      "required": false,
+      "action": "An open space has its room with `token` and `title`, as the other sessions. The value was missing.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "route-attendee-login",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "route",
+      "change": "removed",
+      "old": "/attendee-login",
+      "new": null,
+      "required": true,
+      "action": "Remove the links to it. Attendees log in as any other user of the site, and those from before the upgrade need an account.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "route-registration-verify",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "route",
+      "change": "added",
+      "old": null,
+      "new": "/registration/verify",
+      "required": false,
+      "action": "The confirmation email of a registration leads here, below the event root.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "route-manage-registrations",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "route",
+      "change": "added",
+      "old": null,
+      "new": "/manage-registrations",
+      "required": false,
+      "action": "The registration desk of an Attendees database.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "block-event-registration",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block",
+      "change": "added",
+      "old": null,
+      "new": "eventRegistration",
+      "required": false,
+      "action": "Add it to a page to let visitors register. A new Attendees database starts with it.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "block-listing-grid",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block",
+      "change": "added",
+      "old": null,
+      "new": "listing: grid",
+      "required": false,
+      "action": "The add-on adds the **Grid** variation when the theme has none, under the same name as in Volto Light Theme.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "block-schedule",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block",
+      "change": "changed",
+      "old": "scheduleBlock: .tab-container",
+      "new": "scheduleBlock: .techeventSchedule",
+      "required": true,
+      "action": "The settings are the same. A theme that styles the block follows the tables of CSS properties and classes.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "block-sponsors-showcase",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block",
+      "change": "changed",
+      "old": "sponsorsShowcaseBlock: .sponsor-levels",
+      "new": "sponsorsShowcaseBlock: .showcaseLevels",
+      "required": false,
+      "action": "A saved block shows as a wall of logos, on the full width. Choose another layout in its settings. A saved alignment does nothing, and needs no change.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "block-sponsor-level",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block",
+      "change": "changed",
+      "old": "sponsorLevelBlock: .sponsorCTA",
+      "new": "sponsorLevelBlock: .sponsorPanel",
+      "required": false,
+      "action": "The block shows the price of the level, with the button beside it. A button without a text says **Sponsor Us**, and said **Be the first!**.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "block-level-benefits",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block",
+      "change": "changed",
+      "old": "levelBenefitsBlock: .benefits.wrapper",
+      "new": "levelBenefitsBlock: .benefitsList",
+      "required": false,
+      "action": "The list has new markup, and says in words whether the level includes a benefit.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "block-level-comparison",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block",
+      "change": "changed",
+      "old": "levelComparisonBlock: .levelComparison.tableContainer",
+      "new": "levelComparisonBlock: .tableContainer",
+      "required": false,
+      "action": "The table shows the prices, and no longer the images of the levels. On a narrow page, each level is a card.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "setting-showcase-layout",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block-setting",
+      "change": "added",
+      "old": null,
+      "new": "sponsorsShowcaseBlock: layout",
+      "required": false,
+      "action": "How the sponsors show: `wall`, `featured` or `strip`. `wall` by default.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "setting-showcase-levels",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block-setting",
+      "change": "added",
+      "old": null,
+      "new": "sponsorsShowcaseBlock: levels",
+      "required": false,
+      "action": "The levels that show. All of them by default.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "setting-showcase-href",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block-setting",
+      "change": "added",
+      "old": null,
+      "new": "sponsorsShowcaseBlock: href",
+      "required": false,
+      "action": "A page to link to, beside the title.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "setting-showcase-label",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block-setting",
+      "change": "added",
+      "old": null,
+      "new": "sponsorsShowcaseBlock: label",
+      "required": false,
+      "action": "The text of that link.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "setting-showcase-align",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "block-setting",
+      "change": "removed",
+      "old": "sponsorsShowcaseBlock: styles.align:noprefix",
+      "new": null,
+      "required": false,
+      "action": "The block has no alignment now. A saved value does nothing.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "module-attendee-login",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "removed",
+      "old": "components/Attendee/AttendeeLogin",
+      "new": null,
+      "required": true,
+      "action": "Remove the customization. The route that used it is gone.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "module-schedule-room-headers",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "removed",
+      "old": "components/Schedule/ScheduleRoomHeaders",
+      "new": null,
+      "required": true,
+      "action": "Customize `components/Schedule/DaySchedule` instead, which shows the rooms and the times.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "module-schedule-time-header",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "removed",
+      "old": "components/Schedule/ScheduleTimeHeader",
+      "new": null,
+      "required": true,
+      "action": "Customize `components/Schedule/DaySchedule` instead, which shows the rooms and the times.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "module-schedule-timeslot",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "removed",
+      "old": "components/Schedule/ScheduleTimeslot",
+      "new": null,
+      "required": true,
+      "action": "Customize `components/Schedule/ScheduleTile` instead, which shows each slot.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "module-presenter-category",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "components/Presenter/PresenterCategory",
+      "new": "components/Presenter/PresenterCategories",
+      "required": true,
+      "action": "Customize the new component. It lists every role of a presenter, and the old one showed a single role.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "module-slot-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "removed",
+      "old": "components/Schedule/SlotTile",
+      "new": null,
+      "required": true,
+      "action": "Remove the customization. Nothing showed this component, and the schedule uses `components/Schedule/ScheduleTile`.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "module-sponsor-level",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "removed",
+      "old": "components/Sponsors/SponsorLevel",
+      "new": null,
+      "required": true,
+      "action": "Customize `components/Blocks/Sponsors/SponsorsShowcase/View` instead, which shows the levels.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "module-card",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "removed",
+      "old": "components/primitives/Card/Card",
+      "new": null,
+      "required": true,
+      "action": "Use the card of your theme, or copy the old component to your project.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "module-helpers-styles",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "removed",
+      "old": "helpers/styles",
+      "new": null,
+      "required": true,
+      "action": "Remove the import. The sponsor blocks have no alignment now.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "module-helpers-blocks",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "helpers/blocks",
+      "new": "@plone-collective/techevent/helpers/blocks",
+      "required": true,
+      "action": "Import it from the core package.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "module-helpers-date",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "helpers/date",
+      "new": "@plone-collective/techevent/helpers/date",
+      "required": true,
+      "action": "Import it from the core package. `formatHour` takes the language as its second argument, and always wrote in Portuguese before.",
+      "issues": [
+        57,
+        83
+      ]
+    },
+    {
+      "id": "module-helpers-schedule",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "helpers/schedule",
+      "new": "@plone-collective/techevent/helpers/schedule",
+      "required": true,
+      "action": "Import it from the core package. It has less in it, see the table of exports.",
+      "issues": [
+        57,
+        82
+      ]
+    },
+    {
+      "id": "module-types-common",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "types/common",
+      "new": "@plone-collective/techevent/types/common",
+      "required": true,
+      "action": "Import the types from the core package.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "module-types-event-settings",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "types/eventSettings",
+      "new": "@plone-collective/techevent/types/eventSettings",
+      "required": true,
+      "action": "Import the types from the core package.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "module-types-presenter",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "types/presenter",
+      "new": "@plone-collective/techevent/types/presenter",
+      "required": true,
+      "action": "Import the types from the core package.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "module-types-schedule",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "types/schedule",
+      "new": "@plone-collective/techevent/types/schedule",
+      "required": true,
+      "action": "Import the types from the core package.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "module-types-sponsors",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "renamed",
+      "old": "types/sponsors",
+      "new": "@plone-collective/techevent/types/sponsors",
+      "required": true,
+      "action": "Import the types from the core package.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "export-grid-template",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: GridTemplate",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-slot-entry",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: SlotEntry",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-time-entry",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: TimeEntry",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-timeline-entry",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: TimelineEntry",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-build-continuous-grid-rows",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: buildContinuousGridRows",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-build-timeline",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: buildTimeline",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-get-grid-rows-and-columns",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: getGridRowsAndColumns",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-get-grid-template",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: getGridTemplate",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-get-slot-rooms-class",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: getSlotRoomsClass",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-grid-labels",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: gridLabels",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-next-time-slot",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/schedule: nextTimeSlot",
+      "new": null,
+      "required": true,
+      "action": "Use `layoutDay` of `@plone-collective/techevent/helpers/scheduleLayout`, which places the slots of a day to the minute.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "export-block-schema-props",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "types/common: BlockSchemaProps",
+      "new": null,
+      "required": true,
+      "action": "Declare the type in your project.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "export-schedule-block-schema-props",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "types/common: ScheduleBlockSchemaProps",
+      "new": null,
+      "required": true,
+      "action": "Declare the type in your project.",
+      "issues": [
+        57
+      ]
+    },
+    {
+      "id": "export-get-slot-icon",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/icons: getSlotIcon",
+      "new": null,
+      "required": true,
+      "action": "Use `slotIconKey` of `@plone-collective/techevent/helpers/icons`, with the `TechEventIcon` component.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "export-slot-category-icons",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "export",
+      "change": "removed",
+      "old": "helpers/icons: slotCategoryIcons",
+      "new": null,
+      "required": true,
+      "action": "Use `slotIconKey` of `@plone-collective/techevent/helpers/icons`, with the `TechEventIcon` component.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "custom-blocks-listing-presenter-grid-item",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Listing/PresenterGridItem",
+      "new": "components/Blocks/Listing/PresenterGridItem",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "custom-blocks-listing-session-grid-item",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Listing/SessionGridItem",
+      "new": "components/Blocks/Listing/SessionGridItem",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-blocks-schedule-data",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Schedule/Data",
+      "new": "components/Blocks/Schedule/Data",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "custom-blocks-schedule-default-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Schedule/DefaultView",
+      "new": "components/Blocks/Schedule/DefaultView",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "custom-blocks-schedule-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Schedule/View",
+      "new": "components/Blocks/Schedule/View",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "custom-blocks-schedule-index",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Schedule/index",
+      "new": "components/Blocks/Schedule/index",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "custom-blocks-schedule-schema",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Schedule/schema",
+      "new": "components/Blocks/Schedule/schema",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-level-benefits-data",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/LevelBenefits/Data",
+      "new": "components/Blocks/Sponsors/LevelBenefits/Data",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-level-benefits-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/LevelBenefits/View",
+      "new": "components/Blocks/Sponsors/LevelBenefits/View",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-level-benefits-index",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/LevelBenefits/index",
+      "new": "components/Blocks/Sponsors/LevelBenefits/index",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-level-comparison-data",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/LevelComparison/Data",
+      "new": "components/Blocks/Sponsors/LevelComparison/Data",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-level-comparison-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/LevelComparison/View",
+      "new": "components/Blocks/Sponsors/LevelComparison/View",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-sponsor-level-data",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/SponsorLevel/Data",
+      "new": "components/Blocks/Sponsors/SponsorLevel/Data",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-sponsor-level-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/SponsorLevel/View",
+      "new": "components/Blocks/Sponsors/SponsorLevel/View",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-sponsor-level-index",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/SponsorLevel/index",
+      "new": "components/Blocks/Sponsors/SponsorLevel/index",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-sponsors-showcase-data",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/SponsorsShowcase/Data",
+      "new": "components/Blocks/Sponsors/SponsorsShowcase/Data",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-sponsors-showcase-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/SponsorsShowcase/View",
+      "new": "components/Blocks/Sponsors/SponsorsShowcase/View",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-blocks-sponsors-sponsors-showcase-schema",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Blocks/Sponsors/SponsorsShowcase/schema",
+      "new": "components/Blocks/Sponsors/SponsorsShowcase/schema",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-presenter-presenter-activities",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Presenter/PresenterActivities",
+      "new": "components/Presenter/PresenterActivities",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "custom-presenter-presenter-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Presenter/PresenterTile",
+      "new": "components/Presenter/PresenterTile",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "custom-presenter-presenter-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Presenter/PresenterView",
+      "new": "components/Presenter/PresenterView",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "custom-presenter-types",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Presenter/types",
+      "new": "components/Presenter/types",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "custom-schedule-day-schedule",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/DaySchedule",
+      "new": "components/Schedule/DaySchedule",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "custom-schedule-lightning-talks-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/LightningTalksView",
+      "new": "components/Schedule/LightningTalksView",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-schedule",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/Schedule",
+      "new": "components/Schedule/Schedule",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it. The property `isEditMode` is gone.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "custom-schedule-session-audience",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionAudience",
+      "new": "components/Schedule/SessionAudience",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-language",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionLanguage",
+      "new": "components/Schedule/SessionLanguage",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it. It now renders a list item, `li`, so a parent has to be a list.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-level",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionLevel",
+      "new": "components/Schedule/SessionLevel",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-materials",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionMaterials",
+      "new": "components/Schedule/SessionMaterials",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-metadata",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionMetadata",
+      "new": "components/Schedule/SessionMetadata",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-pill",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionPill",
+      "new": "components/Schedule/SessionPill",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it. It now renders a list item, `li`, so a parent has to be a list.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-presenters",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionPresenters",
+      "new": "components/Schedule/SessionPresenters",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionTile",
+      "new": "components/Schedule/SessionTile",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-track",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionTrack",
+      "new": "components/Schedule/SessionTrack",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-session-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SessionView",
+      "new": "components/Schedule/SessionView",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-slot-date",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SlotDate",
+      "new": "components/Schedule/SlotDate",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it. It now renders a list item, `li`, so a parent has to be a list.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-slot-room",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SlotRoom",
+      "new": "components/Schedule/SlotRoom",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it. It now renders a list item, `li`, so a parent has to be a list.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-schedule-slot-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Schedule/SlotView",
+      "new": "components/Schedule/SlotView",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-sponsors-sponsor-list",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Sponsors/SponsorList",
+      "new": "components/Sponsors/SponsorList",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-sponsors-sponsor-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Sponsors/SponsorTile",
+      "new": "components/Sponsors/SponsorTile",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-sponsors-sponsor-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Sponsors/SponsorView",
+      "new": "components/Sponsors/SponsorView",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-sponsors-types",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Sponsors/types",
+      "new": "components/Sponsors/types",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "custom-video-video",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Video/Video",
+      "new": "components/Video/Video",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "custom-widgets-data-grid-list",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Widgets/DataGridList",
+      "new": "components/Widgets/DataGridList",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "custom-widgets-dnd-sortable-list-dnd-sortable-list",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "module",
+      "change": "changed",
+      "old": "components/Widgets/DndSortableList/DndSortableList",
+      "new": "components/Widgets/DndSortableList/DndSortableList",
+      "required": true,
+      "action": "Compare your copy with the new component, or remove it.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "css-schedule-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-schedule-color",
+      "new": "--techevent-color-primary",
+      "old_name_works": true,
+      "required": false,
+      "action": "The old name colors only the schedule. Set the new one for every component.",
+      "issues": [
+        83,
+        89
+      ]
+    },
+    {
+      "id": "css-schedule-reverse-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-schedule-reverse-color",
+      "new": "--techevent-color-on-primary",
+      "old_name_works": true,
+      "required": false,
+      "action": "The text on the primary color. The old name works only in the schedule.",
+      "issues": [
+        83,
+        89
+      ]
+    },
+    {
+      "id": "css-session-tile-background-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sessionTile-background-color",
+      "new": "--techevent-color-quiet",
+      "old_name_works": true,
+      "required": false,
+      "action": "The background of the session cards, the breaks and the roles. The old name works only in the session cards.",
+      "issues": [
+        83,
+        84
+      ]
+    },
+    {
+      "id": "css-slot-info-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-slotInfo-color",
+      "new": "--techevent-color-text-soft",
+      "old_name_works": true,
+      "required": false,
+      "action": "The text of the times, the rooms and the captions. The old name works only on the sessions.",
+      "issues": [
+        83,
+        84
+      ]
+    },
+    {
+      "id": "css-presenter-category-background-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-presenter-category-background-color",
+      "new": "--techevent-color-quiet",
+      "old_name_works": true,
+      "required": false,
+      "action": "The background of the session cards, the breaks and the roles. The old name works only in the roles.",
+      "issues": [
+        83,
+        85
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-border-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsorlevel-border-color",
+      "new": "--techevent-color-primary",
+      "old_name_works": true,
+      "required": false,
+      "action": "The old name colors only the Sponsors Showcase block.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-sponsor-background",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsortile-background-main",
+      "new": "--techevent-sponsor-background",
+      "old_name_works": true,
+      "required": false,
+      "action": "Rename it. It now sets the background of the logos that read on a light one, white by default. The other logos get grey or black.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsor-padding",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsortile-padding",
+      "new": "--techevent-sponsor-padding",
+      "old_name_works": true,
+      "required": false,
+      "action": "Rename it.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsor-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsortile-max-width",
+      "new": "--techevent-sponsor-width",
+      "old_name_works": true,
+      "required": false,
+      "action": "Rename it. It is now the width of the tile, not its maximum, and `180px` by default. The Sponsors Showcase block sets its own widths.",
+      "issues": [
+        82,
+        86
+      ]
+    },
+    {
+      "id": "css-schedule-column-gap",
+      "version": "unreleased",
+      "package": "@plone-collective/techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-schedule-gap",
+      "new": "--techevent-schedule-column-gap",
+      "required": true,
+      "action": "Rename it. It is now the space between the rooms.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-schedule-secondary-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-schedule-secondary-color",
+      "new": "--techevent-color-line",
+      "required": true,
+      "action": "Use the new property, for every line of the add-on.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-schedule-border-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-schedule-border-color",
+      "new": "--techevent-color-line",
+      "required": true,
+      "action": "Use the new property, for every line of the add-on.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-schedule-room-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-schedule-room-color",
+      "new": "--techevent-color-text",
+      "required": true,
+      "action": "Use the new property, for the text of every component.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-session-tile-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sessionTile-color",
+      "new": "--techevent-color-text",
+      "required": true,
+      "action": "Use the new property, for the text of every component.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-presenter-category-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-presenter-category-color",
+      "new": "--techevent-color-text",
+      "required": true,
+      "action": "Use the new property, for the text of every component.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-title-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsorlevel-title-color",
+      "new": "--techevent-color-text",
+      "required": true,
+      "action": "Use the new property, for the text of every component.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-before-background",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsorlevel-before-background",
+      "new": "--techevent-color-primary",
+      "required": true,
+      "action": "Use the new property, for the main color of every component.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-title-margin",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsorlevel-title-margin",
+      "new": "--techevent-space",
+      "required": true,
+      "action": "Use the new property. The spaces of every component are multiples of it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-title-padding",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsorlevel-title-padding",
+      "new": "--techevent-space",
+      "required": true,
+      "action": "Use the new property. The spaces of every component are multiples of it.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-session-track-background-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-session-track-background-color",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The colors of the tracks, the levels and the audiences come from the event settings, and the text is no longer on them.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-session-track-foreground-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-session-track-foreground-color",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The colors of the tracks, the levels and the audiences come from the event settings, and the text is no longer on them.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-vocabulary-foreground-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-vocabulary-foreground-color",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The colors of the tracks, the levels and the audiences come from the event settings, and the text is no longer on them.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-vocabulary-background-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--vocabulary-background-color",
+      "new": "--techevent-track-color",
+      "required": true,
+      "action": "The add-on sets it on a track, a level or an audience. Read the new property in your styles, and don't set it.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-title-before-height",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsorlevel-title-before-height",
+      "new": null,
+      "required": true,
+      "action": "Remove it. Style `.showcaseLevelTitle` in your theme when you need a line.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-title-before-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsorlevel-title-before-width",
+      "new": null,
+      "required": true,
+      "action": "Remove it. Style `.showcaseLevelTitle` in your theme when you need a line.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-title-border-bottom-style",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsorlevel-title-border-bottom-style",
+      "new": null,
+      "required": true,
+      "action": "Remove it. Style `.showcaseLevelTitle` in your theme when you need a line.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-sponsorlevel-title-border-bottom-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsorlevel-title-border-bottom-width",
+      "new": null,
+      "required": true,
+      "action": "Remove it. Style `.showcaseLevelTitle` in your theme when you need a line.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "css-sponsortile-align-items",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-align-items",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-border-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsortile-border-color",
+      "new": "--techevent-color-line",
+      "required": true,
+      "action": "Use the new property, for the line of every sponsor tile.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-border-radius",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsortile-border-radius",
+      "new": "--techevent-radius",
+      "required": true,
+      "action": "Use the new property, for the corners of every sponsor tile.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-border-style",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-border-style",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-border-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-border-width",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-box-shadow",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-box-shadow",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-hover-border-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "renamed",
+      "old": "--techevent-sponsortile-hover-border-color",
+      "new": "--techevent-color-primary",
+      "required": true,
+      "action": "Use the new property. It is the line of a tile under the pointer, and the outline of a tile with the focus.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-hover-border-radius",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-hover-border-radius",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-hover-border-style",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-hover-border-style",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-hover-border-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-hover-border-width",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-hover-box-shadow",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-hover-box-shadow",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-hover-margin",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-hover-margin",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-justify-content",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-justify-content",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-margin",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-margin",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-sponsortile-min-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "removed",
+      "old": "--techevent-sponsortile-min-width",
+      "new": null,
+      "required": true,
+      "action": "Remove it. The add-on places the tiles and draws their line. Style `.sponsorTile` in your theme when you need more.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-color-surface",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-color-surface",
+      "required": false,
+      "action": "The background of the components. The background of the page by default.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-color-success",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-color-success",
+      "required": false,
+      "action": "What a level includes, a person who attended, and an action that worked. `#0f5132` by default.",
+      "issues": [
+        87
+      ]
+    },
+    {
+      "id": "css-color-info",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-color-info",
+      "required": false,
+      "action": "A person who is registered. `#0b3b6f` by default.",
+      "issues": [
+        87
+      ]
+    },
+    {
+      "id": "css-color-warning",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-color-warning",
+      "required": false,
+      "action": "A pending registration. `#5c3b00` by default.",
+      "issues": [
+        87
+      ]
+    },
+    {
+      "id": "css-color-danger",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-color-danger",
+      "required": false,
+      "action": "A cancelled registration, and errors. `#8a1c1c` by default.",
+      "issues": [
+        87
+      ]
+    },
+    {
+      "id": "css-font-size",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-font-size",
+      "required": false,
+      "action": "The size that the others derive from. `16px` by default.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-tint",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-tint",
+      "required": false,
+      "action": "How much of the color of its track a session takes. `13%` by default.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-session-card-min-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-session-card-min-width",
+      "required": false,
+      "action": "The width from which one more card fits in a row of the **Grid** variation. `300px` by default.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "css-presenter-photo-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-presenter-photo-width",
+      "required": false,
+      "action": "The width of the photo of a presenter in a listing. `200px` by default.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "css-track-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-track-color",
+      "required": false,
+      "action": "The add-on sets it on a session, to the color of its track. Read it in your styles, and don't set it.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-on-track-color",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-on-track-color",
+      "required": false,
+      "action": "The add-on sets it on a session, to a text color that reads on the track. Read it in your styles, and don't set it.",
+      "issues": [
+        83
+      ]
+    },
+    {
+      "id": "css-schedule-minute",
+      "version": "unreleased",
+      "package": "@plone-collective/techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-schedule-minute",
+      "required": false,
+      "action": "The height of a minute in the schedule. `2.4px` by default.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-schedule-room-min-width",
+      "version": "unreleased",
+      "package": "@plone-collective/techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-schedule-room-min-width",
+      "required": false,
+      "action": "The width under which the rooms scroll. `200px` by default.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-schedule-sticky-top",
+      "version": "unreleased",
+      "package": "@plone-collective/techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-schedule-sticky-top",
+      "required": false,
+      "action": "Where the names of the rooms stop when the page scrolls. Set it to the height of a fixed header. `0` by default.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "css-schedule-times-width",
+      "version": "unreleased",
+      "package": "@plone-collective/techevent",
+      "kind": "css-property",
+      "change": "added",
+      "old": null,
+      "new": "--techevent-schedule-times-width",
+      "required": false,
+      "action": "The width of the column of times. `56px` by default.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-timeslot",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".timeslot",
+      "new": ".scheduleCell",
+      "required": true,
+      "action": "Prefer the `--techevent-schedule-*` properties. When they are not enough, style the new class.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-row-header",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".row-header",
+      "new": ".scheduleTime",
+      "required": true,
+      "action": "Prefer the `--techevent-schedule-*` properties. When they are not enough, style the new class.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-time-indication",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".time-indication",
+      "new": ".scheduleTime-label",
+      "required": true,
+      "action": "Prefer the `--techevent-schedule-*` properties. When they are not enough, style the new class.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-day-header",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".day-header",
+      "new": ".scheduleHead",
+      "required": true,
+      "action": "Prefer the `--techevent-schedule-*` properties. When they are not enough, style the new class.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-room-header",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".room-header",
+      "new": ".scheduleHead-room",
+      "required": true,
+      "action": "Prefer the `--techevent-schedule-*` properties. When they are not enough, style the new class.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-room-label",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".room-label",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The schedule has no such element.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-day-label",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".day-label",
+      "new": ".scheduleTab",
+      "required": true,
+      "action": "Prefer the `--techevent-schedule-*` properties. When they are not enough, style the new class.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-tab-container",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".tab-container",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The schedule has no such element.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-tab-content",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".tab-content",
+      "new": ".scheduleDay",
+      "required": true,
+      "action": "Prefer the `--techevent-schedule-*` properties. When they are not enough, style the new class.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-aside-indication",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".aside-indication",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The schedule has no such element.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-timeslot-container",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".timeslot-container",
+      "new": ".scheduleTile",
+      "required": true,
+      "action": "Prefer the `--techevent-schedule-*` properties. When they are not enough, style the new class.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-session-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "changed",
+      "old": ".sessionTile",
+      "new": ".scheduleTile",
+      "required": true,
+      "action": "Only inside the schedule block. The listings and the page of a presenter keep `.sessionTile`, with new elements inside.",
+      "issues": [
+        82,
+        84
+      ]
+    },
+    {
+      "id": "class-session-tile-header",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "changed",
+      "old": ".sessionTile .sessionHeader",
+      "new": ".sessionTile .sessionHead",
+      "required": true,
+      "action": "Style the new class. The cards have no `.sessionBody` and no `.sessionData` either.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-track",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".track",
+      "new": ".sessionTrack",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-audience",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".audience",
+      "new": ".sessionAudience",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-token",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".token",
+      "new": ".sessionLanguage",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-slot-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".slotTile",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The components have no such element.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-slot-title",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".slotTitle",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The components have no such element.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-slot-description",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".slotDescription",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The components have no such element.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-slot-data",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".slotData",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The components have no such element.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-slot-header",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".slotHeader",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The components have no such element.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-category-icon",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".categoryIcon",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The components have no such element.",
+      "issues": [
+        84
+      ]
+    },
+    {
+      "id": "class-icon-type",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".icon-type",
+      "new": null,
+      "required": true,
+      "action": "Remove the rule. The components have no such element.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "class-profile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".profile",
+      "new": ".presenterProfile",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "class-presenter-labels",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".presenter-labels",
+      "new": ".presenterCategories",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "class-presenter-category-wrapper",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".presenterCategoryWrapper",
+      "new": ".presenterCategories",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "class-document-description",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".documentDescription",
+      "new": ".presenterDescription",
+      "required": true,
+      "action": "Only on the page of a presenter. On the page of a sponsor it is `.sponsorDescription`, and the other pages of the site keep the old class.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "class-card",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".card",
+      "new": null,
+      "required": true,
+      "action": "The add-on styled every card of the site, and now styles none. A theme that relied on it needs its own rules.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "class-card-inner",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".card-inner",
+      "new": null,
+      "required": true,
+      "action": "The add-on styled every card of the site, and now styles none. A theme that relied on it needs its own rules.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "class-card-summary",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".card-summary",
+      "new": null,
+      "required": true,
+      "action": "The add-on styled every card of the site, and now styles none. A theme that relied on it needs its own rules.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "class-image-wrapper",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "removed",
+      "old": ".image-wrapper",
+      "new": null,
+      "required": true,
+      "action": "The add-on styled every card of the site, and now styles none. A theme that relied on it needs its own rules.",
+      "issues": [
+        85
+      ]
+    },
+    {
+      "id": "class-sponsor-level",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".sponsorLevel",
+      "new": ".showcaseLevel",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "class-sponsor-levels",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".sponsor-levels",
+      "new": ".showcaseLevels",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "class-sponsor-title",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".sponsor_title",
+      "new": ".showcaseLevelTitle",
+      "required": true,
+      "action": "Style the new class.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "class-olw-item-wrapper",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".olw-item-wrapper",
+      "new": ".techeventRow",
+      "required": true,
+      "action": "Style the new class, in the lists of the editing forms.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "class-olw-item-title-bar",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".olw-item-title-bar",
+      "new": ".techeventRow-bar",
+      "required": true,
+      "action": "Style the new class, in the lists of the editing forms.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "class-olw-item-title",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".olw-item-title",
+      "new": ".techeventRow-title",
+      "required": true,
+      "action": "Style the new class, in the lists of the editing forms.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "class-olw-tools",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".olw-tools",
+      "new": ".techeventRow-action",
+      "required": true,
+      "action": "Style the new class, in the lists of the editing forms.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "class-olw-item-content",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".olw-item-content",
+      "new": ".techeventRow-panel",
+      "required": true,
+      "action": "Style the new class, in the lists of the editing forms.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "class-add-item-button-wrapper",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".add-item-button-wrapper",
+      "new": ".techeventRows-head",
+      "required": true,
+      "action": "Style the new class, in the lists of the editing forms.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "class-handle",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "css-class",
+      "change": "renamed",
+      "old": ".handle",
+      "new": ".techeventRow-handle",
+      "required": true,
+      "action": "Style the new class, in the lists of the editing forms.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "mixin-add",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "add",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-block-title",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "block-title",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-body-text",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "body-text",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-cta-button",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "ctaButton",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-default-container-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "default-container-width",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-description",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "description",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-group-divider",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "group-divider",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-headtitle1",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "headtitle1",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-layout-container-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "layout-container-width",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-narrow-container-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "narrow-container-width",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-pill",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "pill",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-pill-text",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "pillText",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-rooms-width",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "rooms-width",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-sponsor-size-01",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "sponsor-size-01",
+      "new": null,
+      "required": true,
+      "action": "Set `--techevent-sponsor-width` on the level instead.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "mixin-sponsor-size-02",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "sponsor-size-02",
+      "new": null,
+      "required": true,
+      "action": "Set `--techevent-sponsor-width` on the level instead.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "mixin-sponsor-size-03",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "sponsor-size-03",
+      "new": null,
+      "required": true,
+      "action": "Set `--techevent-sponsor-width` on the level instead.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "mixin-sponsor-size-04",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "sponsor-size-04",
+      "new": null,
+      "required": true,
+      "action": "Set `--techevent-sponsor-width` on the level instead.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "mixin-sponsor-size-05",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "sponsor-size-05",
+      "new": null,
+      "required": true,
+      "action": "Set `--techevent-sponsor-width` on the level instead.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "mixin-sponsor-size-06",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "sponsor-size-06",
+      "new": null,
+      "required": true,
+      "action": "Set `--techevent-sponsor-width` on the level instead.",
+      "issues": [
+        82
+      ]
+    },
+    {
+      "id": "mixin-text-heading-h2",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "text-heading-h2",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-text-heading-h3",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "text-heading-h3",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-text-heading-h4",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "text-heading-h4",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "mixin-vertical-space-text",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-mixin",
+      "change": "removed",
+      "old": "vertical-space-text",
+      "new": null,
+      "required": true,
+      "action": "Copy the mixin to your theme, or set the CSS properties instead.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-aspect-ratio",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$aspect-ratio",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-font-sizes",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$font-sizes",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-font-weights",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$font-weights",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-grey",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$grey",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-largest-mobile-screen",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$largest-mobile-screen",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-line-heights",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$line-heights",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-spacing-2xsmall",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$spacing-2xsmall",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-spacing-large",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$spacing-large",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-spacing-medium",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$spacing-medium",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-spacing-small",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$spacing-small",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-spacing-xlarge",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$spacing-xlarge",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-spacing-xsmall",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$spacing-xsmall",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "sass-tablet-breakpoint",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "sass-variable",
+      "change": "removed",
+      "old": "$tablet-breakpoint",
+      "new": null,
+      "required": true,
+      "action": "Remove the override, and set the CSS properties instead. If your own styles use it, define it in your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-icons-beer-svg",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "removed",
+      "old": "icons/beer.svg",
+      "new": null,
+      "required": true,
+      "action": "Copy the icon to your project, if you import it.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-icons-github-svg",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "removed",
+      "old": "icons/github.svg",
+      "new": null,
+      "required": true,
+      "action": "Copy the icon to your project, if you import it.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-icons-lunch-svg",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "removed",
+      "old": "icons/lunch.svg",
+      "new": null,
+      "required": true,
+      "action": "Copy the icon to your project, if you import it.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-main",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "removed",
+      "old": "theme/_main.scss",
+      "new": null,
+      "required": true,
+      "action": "Remove the import. Volto loads the styles, and before the ones of your theme.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-root",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/_root.scss",
+      "new": "@plone-collective/techevent/styles/tokens.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-variables",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/_variables.scss",
+      "new": "@plone-collective/techevent/styles/tokens.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-block-listing",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_block_listing.scss",
+      "new": "@plone-collective/techevent/styles/listing.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-block-sponsors-levelbenefits",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_block_sponsors_levelbenefits.scss",
+      "new": "@plone-collective/techevent/styles/sponsors.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-block-sponsors-levelcomparison",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_block_sponsors_levelcomparison.scss",
+      "new": "@plone-collective/techevent/styles/sponsors.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-block-sponsors-showcase",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_block_sponsors_showcase.scss",
+      "new": "@plone-collective/techevent/styles/showcase.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-block-sponsors-sponsorlevel",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_block_sponsors_sponsorlevel.scss",
+      "new": "@plone-collective/techevent/styles/sponsors.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-card",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "removed",
+      "old": "theme/components/_card.scss",
+      "new": null,
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-search",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "removed",
+      "old": "theme/components/_search.scss",
+      "new": null,
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-sponsor-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_sponsor_view.scss",
+      "new": "@plone-collective/techevent/styles/sponsors.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-sponsorlevel",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_sponsorlevel.scss",
+      "new": "@plone-collective/techevent/styles/showcase.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-sponsorlist",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_sponsorlist.scss",
+      "new": "@plone-collective/techevent/styles/sponsors.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-sponsortile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_sponsortile.scss",
+      "new": "@plone-collective/techevent/styles/sponsors.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-widget-datagrid",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/_widget_datagrid.scss",
+      "new": "@plone-collective/techevent/styles/editor.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-presenter-presenter-activities",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/presenter/_presenter_activities.scss",
+      "new": "@plone-collective/techevent/styles/presenters.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-presenter-presenter-category",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/presenter/_presenter_category.scss",
+      "new": "@plone-collective/techevent/styles/presenters.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-presenter-presenter-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/presenter/_presenter_tile.scss",
+      "new": "@plone-collective/techevent/styles/presenters.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-presenter-presenter-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/presenter/_presenter_view.scss",
+      "new": "@plone-collective/techevent/styles/presenters.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-lightningtalks-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_lightningtalks_view.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-schedule",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_schedule.scss",
+      "new": "@plone-collective/techevent/styles/schedule.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-audience",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_audience.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-date",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_date.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-info",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_info.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-language",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_language.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-level",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_level.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-room",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_room.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_tile.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-track",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_track.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-session-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_session_view.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-slot-tile",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_slot_tile.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "file-components-schedule-slot-view",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "source-file",
+      "change": "renamed",
+      "old": "theme/components/schedule/_slot_view.scss",
+      "new": "@plone-collective/techevent/styles/sessions.css",
+      "required": true,
+      "action": "Remove the customization or the import. The styles are plain CSS, and Volto loads them.",
+      "issues": [
+        89
+      ]
+    },
+    {
+      "id": "message-be-the-first",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "renamed",
+      "old": "Be the first!",
+      "new": "Sponsor Us",
+      "required": false,
+      "action": "Translate the new text instead, if you changed the old one.",
+      "issues": [
+        86
+      ]
+    },
+    {
+      "id": "message-collapse-item",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Collapse item",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "message-default",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Default",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "message-empty-object-list",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Empty object list",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "message-remove-item",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Remove item",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "message-request-sent",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Request sent",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-send-request",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Send request",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-show-item",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Show item",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        88
+      ]
+    },
+    {
+      "id": "message-box-request-one-time-password",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "box_request_one_time_password",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-continue-to-login",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "continue_to_login",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-description-request-one-time-password",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "description_request_one_time_password",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-description-request-sent",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "description_request_sent",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-heading-request-sent",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "heading_request_sent",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-label-my-email-is",
+      "version": "unreleased",
+      "package": "@plone-collective/volto-techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "label_my_email_is",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-a-attendee-in-the-conference",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "A attendee in the conference.",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-attendees-database",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Attendees database",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-cancel-this-attendee",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Cancel this attendee",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-credentials",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Credentials",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-revert-attendee-to-registered-state",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Revert attendee to registered state",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-totp-shared-secret",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "TOTP Shared Secret",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    },
+    {
+      "id": "message-mailtemplate-subject-totp",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "mailtemplate_subject_totp",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": [
+        48
+      ]
+    }
+  ]
+}

@@ -113,11 +113,13 @@ jobs:
               - 'packages/**'
               - '.github/workflows/storybook.yml'
             # The docs build with the backend app's environment and read the
-            # version of the add-on.
+            # version of the add-on. Their tests compare the upgrade data with
+            # the code, and read the Volto version.
             docs:
               - 'docs/**'
               - 'backend/**'
               - 'packages/**'
+              - 'volto/mrs.developer.json'
 
       # Publish on GitHub Pages from main, when the documentation, the
       # Storybooks or the CI changed.

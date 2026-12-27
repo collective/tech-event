@@ -83,6 +83,7 @@ extensions = [
     "sphinxcontrib.mermaid",
     "sphinxext.opengraph",
     "blocks",  # docs/extensions/blocks.py
+    "upgrades",  # docs/extensions/upgrades.py
 ]
 
 # If true, the Docutils Smart Quotes transform, originally based on SmartyPants
@@ -213,7 +214,7 @@ html_title = f"{project} v{release}"
 # If false, no index is generated.
 html_use_index = True
 
-# html_css_files = ["custom.css", ("print.css", {"media": "print"})]
+html_css_files = ["upgrades.css"]
 # html_js_files = []
 
 html_extra_path = [

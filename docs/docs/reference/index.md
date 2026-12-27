@@ -32,6 +32,7 @@ blocks-and-views
 components
 css-properties
 frontend-settings
+upgrade-data
 ```
 
 `````{grid} 1 1 2 2
@@ -105,6 +106,13 @@ The properties that a theme sets to change the add-ons, with their defaults and 
 :link-type: doc
 
 The settings of the Volto add-on, from `config/settings.ts`.
+````
+
+````{grid-item-card} 🤖 Upgrade data
+:link: upgrade-data
+:link-type: doc
+
+The changes between two releases as a JSON file, for scripts and other tools.
 ````
 `````
 

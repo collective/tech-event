@@ -1,6 +1,7 @@
 # The documentation toolchain. `make -C docs install` installs it into the root
 # .venv, the environment of the backend, with uv. It does not need the add-on.
 graphviz
+jsonschema
 linkify-it-py
 myst-parser
 plone-sphinx-theme

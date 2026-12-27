@@ -180,17 +180,4 @@ Anonymous registrations count only after the email address is confirmed.
 ## Upgrade from a Membrane-based installation
 
 Earlier versions used `Products.membrane` to turn each attendee into a user with a one-time password.
-That is gone, along with the `users` extra and the `/attendee-login` route.
-
-Before you upgrade the package, uninstall Products.membrane in the **Add-ons** control panel.
-Otherwise its `membrane_tool` is left as a broken object.
-Then run the upgrade step of **Tech Event for Plone: Attendee support**.
-
-The upgrade step:
-
--   puts each existing Attendees database in the **Closed** state, which is public but takes no registrations, so you decide when to open it;
--   sets its registration prefix from the ID of its event root, and logs the value;
--   adds the Ticket type, which existing events can ignore;
--   keeps existing attendees in their state, registered or cancelled.
-
-The profile no longer creates an `attendees` folder at the site root.
+See {doc}`upgrade-the-add-on` to move such a site to this registration.
