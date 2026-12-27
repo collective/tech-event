@@ -164,7 +164,10 @@
   padding: 0;
   margin: 0;
   /* The old name goes away in the next release */
-  color: var(--techevent-slotInfo-color, inherit);
+  color: var(
+    --techevent-color-text-soft,
+    var(--techevent-slotInfo-color, inherit)
+  );
   font-size: 0.9375em;
   gap: 4px 14px;
   line-height: 22px;

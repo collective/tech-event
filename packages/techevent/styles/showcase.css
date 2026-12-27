@@ -6,6 +6,12 @@
  * later layer.
  */
 .techeventShowcase {
+  /* The old name goes away in the next release */
+  --te-primary: var(
+    --techevent-color-primary,
+    var(--techevent-sponsorlevel-border-color, rgb(1, 106, 173))
+  );
+
   container: techevent-showcase / inline-size;
   line-height: 1.4;
 }
