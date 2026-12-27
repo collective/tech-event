@@ -420,9 +420,6 @@ importers:
         specifier: 1.0.0-alpha.40
         version: 1.0.0-alpha.40(@babel/template@7.29.17)(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@emoji-mart/data@1.2.1)(@playwright/test@1.66.1)(@react-router/dev@8.5.0(react-router@8.5.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@svgr/core@8.1.0(supports-color@7.2.0)(typescript@5.9.3))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(csstype@3.2.4)(immer@10.2.0)(react-dom@19.3.1(react@19.3.1))(react-router@8.5.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(rollup@4.71.1)(scheduler@0.28.0)(solid-js@1.9.21)(supports-color@7.2.0)(tailwindcss@4.3.5)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@19.3.1))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
-      '@plone/components':
-        specifier: 'catalog:'
-        version: 5.0.0-alpha.11(@svgr/core@8.1.0(supports-color@7.2.0)(typescript@5.9.3))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.71.1)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@plone/icons':
         specifier: 'catalog:'
         version: 1.0.0-alpha.8(@svgr/core@8.1.0(supports-color@7.2.0)(typescript@5.9.3))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.71.1)(supports-color@7.2.0)(typescript@5.9.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))

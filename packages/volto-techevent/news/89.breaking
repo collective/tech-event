@@ -1,0 +1,1 @@
+Remove the Sass files in `src/theme`, with their variables and mixins. The styles are in `@plone-collective/techevent/styles`, and Volto loads them once, before the theme. A project that changed the Sass variables to restyle the add-on must set the `--techevent-*` CSS properties instead. @ericof

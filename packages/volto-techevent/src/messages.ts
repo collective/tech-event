@@ -9,10 +9,6 @@ const messages = defineMessages({
     id: 'Display Headline?',
     defaultMessage: 'Display Headline?',
   },
-  scheduleFilterByDay: {
-    id: 'Filter by Day',
-    defaultMessage: 'Filter by Day',
-  },
   filterByDay: {
     id: 'Filter by Day',
     defaultMessage: 'Filter by Day',

@@ -7,3 +7,6 @@ node_modules
 # Python environment of the repository, and the Plone constraints of the backend
 /.venv/
 /backend/constraints.txt
+
+# The Storybooks of both apps, from `make storybook-build`
+/.storybook-build/

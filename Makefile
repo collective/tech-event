@@ -310,3 +310,4 @@ storybook-build: ## Build the Storybooks of both apps, composed, in .storybook-b
 .PHONY: storybook-test
 storybook-test: ## Test every story of both Storybooks, built in .storybook-build (render, play function, accessibility)
 	$(MAKE) -C "./aurora/" storybook-test STORYBOOK_BUILD_DIR=$(STORYBOOK_BUILD_DIR)
+	$(MAKE) -C "./aurora/" storybook-test STORYBOOK_BUILD_DIR=$(STORYBOOK_BUILD_DIR)/volto

@@ -1,7 +1,0 @@
-// Values that Volto's alignment widget refers to, and that only some themes
-// define. Without specificity, so the ones of a theme win.
-:where(:root) {
-  --align-left: start;
-  --align-center: center;
-  --align-right: end;
-}

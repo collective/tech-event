@@ -1,7 +1,0 @@
-// Volto Light Theme loads this file last, and its Sass variables win over the
-// `!default` ones here. Every other theme gets it through `standalone.scss`.
-@import 'variables';
-@import 'root';
-@import 'components/schedule/schedule';
-@import 'components/search';
-@import 'components/block_listing';

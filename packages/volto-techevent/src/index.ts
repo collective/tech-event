@@ -17,8 +17,7 @@ import '@plone-collective/techevent/styles/sponsors.css';
 import '@plone-collective/techevent/styles/showcase.css';
 import '@plone-collective/techevent/styles/registration.css';
 import '@plone-collective/techevent/styles/editor.css';
-// The other styles, for a theme that doesn't load `theme/_main.scss` itself.
-import './theme/standalone.scss';
+import '@plone-collective/techevent/styles/volto.css';
 
 export function applyConfig(config: ConfigType) {
   installSettings(config);

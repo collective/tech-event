@@ -1,0 +1,66 @@
+/*
+ * What only the Volto add-on needs: where a block stands in the layout of
+ * Volto, and in the cards of Volto Light Theme.
+ *
+ * Volto loads the add-ons before the theme, so each rule here is more specific
+ * than the one of the theme that it replaces.
+ */
+
+/*
+ * The values that the alignment widget of Volto stores in a block, as
+ * `var(--align-center)`, and that only some themes define. Without specificity,
+ * so the ones of a theme win.
+ */
+:where(:root) {
+  --align-left: start;
+  --align-center: center;
+  --align-right: end;
+}
+
+/*
+ * The schedule is as wide as the layout allows, so the rooms have space. The id
+ * is there for Volto Light Theme, which sets the width of every block with
+ * `#page-document .blocks-group-wrapper > *`.
+ */
+.block.schedule,
+#page-document .block.schedule {
+  max-width: min(var(--layout-container-width, 1440px), calc(100vw - 40px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.block.schedule > .title {
+  font-size: 33px;
+  font-weight: 300;
+  line-height: 42px;
+}
+
+@container (max-width: 768px) {
+  .block.schedule > .title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+/*
+ * Volto Light Theme puts each item of a listing in a card of its own, with a
+ * background and a space below. The card of a session has both, and a presenter
+ * needs none, so the outer one gets out of the way, and the cards of a row are
+ * as tall as each other.
+ */
+.block.listing
+  .listing-item
+  .card:has(> .card-inner > .card-container:is(.session, .presenter)) {
+  display: flex;
+  background: none;
+}
+
+.block.listing
+  .listing-item
+  .card
+  > .card-inner:has(> .card-container:is(.session, .presenter)) {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  padding-bottom: 0 !important;
+}

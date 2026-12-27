@@ -135,11 +135,13 @@ storybook-start: ## Start Storybook server on port 6006
 	@echo "$(GREEN)==> Start Storybook$(RESET)"
 	pnpm run storybook
 
+STORYBOOK_BUILD_DIR ?= $(CURRENT_DIR)/.storybook-build
+
 .PHONY: storybook-build
 storybook-build: ## Build Storybook
 	@echo "$(GREEN)==> Build Storybook$(RESET)"
-	mkdir -p $(CURRENT_DIR)/.storybook-build
-	pnpm run storybook-build -o $(CURRENT_DIR)/.storybook-build
+	mkdir -p $(STORYBOOK_BUILD_DIR)
+	pnpm run storybook-build -o $(STORYBOOK_BUILD_DIR)
 
 ## Acceptance
 .PHONY: acceptance-frontend-dev-start

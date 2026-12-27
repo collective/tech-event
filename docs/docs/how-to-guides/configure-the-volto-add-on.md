@@ -51,7 +51,7 @@ module.exports = {
 };
 ```
 
-With this theme, the add-on takes the container widths, the colors and the Sass variables of the theme.
+With this theme, the add-on takes the container widths and the colors of the theme.
 The Listing block has the grid of the theme.
 
 ## Use your own theme
@@ -104,8 +104,8 @@ The text is never on the color itself, so any color works.
 Volto loads the add-ons before the theme.
 A rule of your theme with the same specificity as one of the add-on wins.
 
-A theme built with Sass can import `addonsThemeCustomizationsMain`, as Volto Light Theme does.
-Then Volto loads the styles of the add-on once more, after your theme and with its Sass variables.
+The add-on has no Sass files, so the Sass variables of a theme don't change it.
+Set the CSS properties instead.
 
 If your theme registers a component with the name `Container`, the pages of the add-on use it.
 Otherwise they use the container of Semantic UI, as the pages of Volto do.
