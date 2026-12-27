@@ -62,12 +62,4 @@ describe('Schedule', () => {
     const { container } = renderInVolto(<Schedule items={[]} />, eventStore);
     expect(container.querySelector('.techeventSchedule')).toBeNull();
   });
-
-  it('marks edit mode', () => {
-    const { container } = renderInVolto(
-      <Schedule items={[day]} filterByDay={[]} isEditMode />,
-      eventStore,
-    );
-    expect(container.textContent).toContain('Schedule Edit Mode');
-  });
 });

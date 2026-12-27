@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import { listSponsors } from '@plone-collective/volto-techevent/actions/sponsors/sponsors';
 import type {
@@ -6,18 +6,24 @@ import type {
   SponsorLevel,
 } from '@plone-collective/techevent/types/sponsors';
 
-interface UseSponsorsResult {
+interface SponsorsState {
   benefits: SponsorBenefit[];
   levels: SponsorLevel[];
   loading: boolean;
   error: string | null;
 }
 
+interface UseSponsorsResult extends SponsorsState {
+  /** Whether the answer is there, so that nothing to show means none. */
+  settled: boolean;
+}
+
 export function useSponsors(eventRoot: string): UseSponsorsResult {
   const dispatch = useDispatch();
+  const [askedFor, setAskedFor] = useState('');
 
   const { benefits, levels, loading, error } = useSelector(
-    (state: { sponsors: UseSponsorsResult }) => state.sponsors,
+    (state: { sponsors: SponsorsState }) => state.sponsors,
     shallowEqual,
   );
 
@@ -25,7 +31,9 @@ export function useSponsors(eventRoot: string): UseSponsorsResult {
     if (eventRoot) {
       dispatch(listSponsors(eventRoot));
     }
+    setAskedFor(eventRoot);
   }, [dispatch, eventRoot]);
 
-  return { benefits, levels, loading, error };
+  const settled = !loading && askedFor === eventRoot;
+  return { benefits, levels, loading, error, settled };
 }

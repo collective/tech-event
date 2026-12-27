@@ -31,7 +31,24 @@ export function withRowIds(
   }));
 }
 
-const newUuid = (): string => globalThis.crypto.randomUUID();
+/** A random UUID. The browser only makes one for a page over HTTPS. */
+const newUuid = (): string => {
+  const { crypto } = globalThis;
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0'));
+  return [
+    hex.slice(0, 4),
+    hex.slice(4, 6),
+    hex.slice(6, 8),
+    hex.slice(8, 10),
+    hex.slice(10),
+  ]
+    .map((part) => part.join(''))
+    .join('-');
+};
 
 /**
  * A new row: an `@id` and an `id`, each a new UUID, and the defaults of the
@@ -98,4 +115,42 @@ export function rowTitle(
   index: number,
 ): string {
   return row.title ? String(row.title) : `${schemaTitle ?? ''} #${index + 1}`;
+}
+
+/**
+ * The color of a row, such as a track, for the square beside its title.
+ *
+ * @param row - The row.
+ * @returns The value of its `color`, or undefined without one.
+ */
+export function rowColor(row: DataGridRow): string | undefined {
+  const { color } = row;
+  return typeof color === 'string' && color.trim() ? color.trim() : undefined;
+}
+
+/**
+ * The index of the open row once the row at `removed` is gone.
+ *
+ * @param open - The index of the open row, or -1 when none is.
+ * @param removed - The index of the row that is removed.
+ * @returns The index the open row has now, or -1 when it was the removed one.
+ */
+export function openAfterRemoval(open: number, removed: number): number {
+  if (open === removed) return -1;
+  return open > removed ? open - 1 : open;
+}
+
+/**
+ * The title of a list inside a sentence, as in "No tracks yet.": in lower case,
+ * but for German, whose nouns keep their capital.
+ *
+ * @param title - The title of the field, such as `Tracks`.
+ * @param locale - The locale of the interface.
+ */
+export function titleInSentence(
+  title: string | undefined,
+  locale: string,
+): string {
+  const text = title ?? '';
+  return /^de\b/i.test(locale) ? text : text.toLocaleLowerCase(locale);
 }

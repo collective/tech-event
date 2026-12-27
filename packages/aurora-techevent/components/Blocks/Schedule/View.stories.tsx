@@ -31,3 +31,14 @@ export const Default: Story = {};
 export const FilteredByDay: Story = {
   args: blockProps({ data: { title: 'Day one', filterByDay: ['2026-10-13'] } }),
 };
+
+/** What an editor sees before there is something to show. */
+export const EmptyInTheEditor: Story = {
+  parameters: { api: { '/@schedule': { body: { items: [] } } } },
+  args: blockProps({ data: {}, isEditMode: true }),
+};
+
+/** What an editor sees when the event no longer has the chosen days. */
+export const NothingOnTheChosenDays: Story = {
+  args: blockProps({ data: { filterByDay: ['2020-01-01'] }, isEditMode: true }),
+};

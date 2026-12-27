@@ -1,9 +1,12 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
   createRow,
   moveRow,
+  openAfterRemoval,
   removeRow,
+  rowColor,
   rowTitle,
+  titleInSentence,
   withRowIds,
 } from './dataGrid';
 
@@ -86,5 +89,48 @@ describe('rowTitle', () => {
 
   it('falls back to the schema title with the position', () => {
     expect(rowTitle({}, 'Step', 1)).toBe('Step #2');
+  });
+});
+
+describe('createRow on a page without HTTPS', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('still gives each row an id of its own', () => {
+    const { crypto } = globalThis;
+    vi.stubGlobal('crypto', {
+      getRandomValues: (bytes: Uint8Array) => crypto.getRandomValues(bytes),
+    });
+    const row = createRow();
+    expect(row.id).toMatch(
+      /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/,
+    );
+    expect(row['@id']).not.toBe(row.id);
+  });
+});
+
+describe('rowColor', () => {
+  it('is the color of the row, when it has one', () => {
+    expect(rowColor({ color: ' #be28bb ' })).toBe('#be28bb');
+    expect(rowColor({ color: '' })).toBeUndefined();
+    expect(rowColor({ color: null })).toBeUndefined();
+    expect(rowColor({})).toBeUndefined();
+  });
+});
+
+describe('openAfterRemoval', () => {
+  it('keeps the same row open, and none when the open one is gone', () => {
+    expect(openAfterRemoval(2, 0)).toBe(1);
+    expect(openAfterRemoval(0, 2)).toBe(0);
+    expect(openAfterRemoval(1, 1)).toBe(-1);
+    expect(openAfterRemoval(-1, 0)).toBe(-1);
+  });
+});
+
+describe('titleInSentence', () => {
+  it('has no capital, but in German', () => {
+    expect(titleInSentence('Tracks', 'en')).toBe('tracks');
+    expect(titleInSentence('Trilhas', 'pt-br')).toBe('trilhas');
+    expect(titleInSentence('Spuren', 'de')).toBe('Spuren');
+    expect(titleInSentence(undefined, 'en')).toBe('');
   });
 });

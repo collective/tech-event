@@ -17,7 +17,7 @@ const settings = {
   },
 };
 
-/** The page asks for its settings, and the event for its sponsors. */
+/** The server knows the event of the page, and the event its sponsors. */
 const answer = vi.fn(async (url: string) =>
   url.endsWith('/@sponsors')
     ? new Response(
@@ -29,7 +29,9 @@ const answer = vi.fn(async (url: string) =>
           benefits: [],
         }),
       )
-    : new Response(JSON.stringify(settings)),
+    : new Response(
+        JSON.stringify({ eventRoot: '/event', eventRootUrl: eventUrl }),
+      ),
 );
 
 function renderWidget(
@@ -40,9 +42,9 @@ function renderWidget(
   // The root data comes in as hydration data: a loader would make the router
   // build a Request with an AbortSignal that jsdom does not accept.
   const router = createMemoryRouter(
-    [{ id: 'root', path: '/', element: <SponsorLevelsWidget {...props} /> }],
+    [{ id: 'root', path: '*', element: <SponsorLevelsWidget {...props} /> }],
     {
-      initialEntries: ['/'],
+      initialEntries: ['/event/sponsors'],
       hydrationData: {
         loaderData: {
           root: { content, site: {}, locale: 'en', isAuthenticated: true },
@@ -68,14 +70,15 @@ describe('SponsorLevelsWidget', () => {
     expect(answer).toHaveBeenCalledTimes(1);
   });
 
-  it('asks the page for its event when the page does not carry it', async () => {
+  it('asks the server for the event when the page does not carry it', async () => {
     renderWidget({ '@id': pageId });
     expect(
       await screen.findByRole('checkbox', { name: 'Gold' }),
     ).toBeInTheDocument();
-    expect(answer.mock.calls[0][0]).toBe(
-      `${pageId}?expand=inherit&expand.inherit.behaviors=collective.techevent.event_settings`,
-    );
+    expect(answer.mock.calls.map(([url]) => url)).toEqual([
+      '/@techevent-event-root/event/sponsors',
+      `${eventUrl}/@sponsors`,
+    ]);
   });
 
   it('reports the ids of the levels picked, with the ones already chosen', async () => {

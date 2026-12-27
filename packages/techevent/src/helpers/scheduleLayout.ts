@@ -144,6 +144,24 @@ export function formatDay(
   };
 }
 
+/**
+ * A day of the schedule with its full date, such as "Thursday 31 July 2025",
+ * for the settings that list the days. The day has no time, so it is written in
+ * UTC: in a time zone of the Americas it would be the day before.
+ *
+ * @param dayId - The day, as `YYYY-MM-DD`.
+ * @param locale - The locale of the interface.
+ * @returns The date, or the value itself when it isn't a date.
+ */
+export function formatFullDay(dayId: string, locale: string): string {
+  const date = new Date(`${dayId.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return dayId;
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: 'UTC',
+    dateStyle: 'full',
+  }).format(date);
+}
+
 /** The language token of a session, such as `pt-br`, or an empty string. */
 export function slotLanguage(slot: ScheduleSlot): string {
   const value = slot.session_language;

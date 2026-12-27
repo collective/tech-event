@@ -13,7 +13,6 @@ interface ScheduleProps {
   items?: DayScheduleData[];
   /** The days to show, as `YYYY-MM-DD`; empty shows them all. */
   filterByDay?: string[];
-  isEditMode?: boolean;
   displayDayIndex?: boolean;
 }
 
@@ -24,7 +23,6 @@ interface ScheduleProps {
 const Schedule: React.FC<ScheduleProps> = ({
   items,
   filterByDay,
-  isEditMode = false,
   displayDayIndex = false,
 }) => {
   const intl = useIntl();
@@ -56,7 +54,6 @@ const Schedule: React.FC<ScheduleProps> = ({
 
   return (
     <div className="techeventSchedule techevent">
-      {isEditMode && 'Schedule Edit Mode'}
       {days.length > 1 ? (
         <div
           className="scheduleTabs"

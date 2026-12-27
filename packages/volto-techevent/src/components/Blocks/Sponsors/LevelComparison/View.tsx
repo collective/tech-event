@@ -2,7 +2,11 @@ import React from 'react';
 import cx from 'classnames';
 import { useIntl } from 'react-intl';
 import type { BlockViewProps } from '@plone/types';
-import { levelComparison } from '@plone-collective/techevent/helpers/benefits';
+import {
+  levelComparison,
+  navLevels,
+} from '@plone-collective/techevent/helpers/benefits';
+import EmptyBlock from '@plone-collective/volto-techevent/components/primitives/EmptyBlock/EmptyBlock';
 import BenefitText from '@plone-collective/volto-techevent/components/Sponsors/BenefitText';
 import SponsorsStatus from '@plone-collective/volto-techevent/components/Sponsors/SponsorsStatus';
 import type { LevelComparisonBlockData } from '@plone-collective/volto-techevent/components/Sponsors/types';
@@ -16,14 +20,31 @@ import messages from '@plone-collective/volto-techevent/messages';
  * of them. The Aurora add-on renders the same elements and classes.
  */
 const View: React.FC<BlockViewProps> = (props) => {
-  const { className, style } = props;
+  const { className, style, isEditMode } = props;
   const data = props.data as LevelComparisonBlockData;
   const intl = useIntl();
   const eventRoot = useEventSettings()?.eventRoot;
   const sponsors = useSponsors(eventRoot ?? '');
-  const { loading, error } = sponsors;
+  const { loading, error, settled } = sponsors;
   const comparison = levelComparison(sponsors.levels, sponsors.benefits);
   const Heading = data.title ? 'h3' : 'h2';
+
+  if (settled && !error && !comparison) {
+    return isEditMode ? (
+      <EmptyBlock
+        title={
+          data.title || intl.formatMessage(messages.levelComparisonBlockTitle)
+        }
+        icon="check"
+      >
+        {intl.formatMessage(
+          navLevels(sponsors.levels).length > 0
+            ? messages.noBenefitsSet
+            : messages.noLevels,
+        )}
+      </EmptyBlock>
+    ) : null;
+  }
 
   return (
     <div

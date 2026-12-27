@@ -1,0 +1,1 @@
+`useEventRootUrl` now returns the URL with whether it is known, `loadEventDays` is gone from `EventDaysWidget`, and `DataGridList` renders rows with the classes `techeventRow*`. @ericof

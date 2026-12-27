@@ -5,6 +5,7 @@ import type {
 } from '@plone-collective/techevent/types/schedule';
 import {
   formatDay,
+  formatFullDay,
   formatDuration,
   layoutDay,
   slotLanguage,
@@ -259,6 +260,21 @@ describe('formatDay', () => {
       weekday: 'Tue',
       date: '19 May',
     });
+  });
+});
+
+describe('formatFullDay', () => {
+  it('writes the whole date, and keeps the day in every time zone', () => {
+    expect(formatFullDay('2025-07-31', 'en-US')).toBe(
+      'Thursday, July 31, 2025',
+    );
+    expect(formatFullDay('2025-08-01', 'pt-BR')).toBe(
+      'sexta-feira, 1 de agosto de 2025',
+    );
+  });
+
+  it('gives a value that is no date as it is', () => {
+    expect(formatFullDay('someday', 'en')).toBe('someday');
   });
 });
 

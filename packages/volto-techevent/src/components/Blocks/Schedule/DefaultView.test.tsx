@@ -48,36 +48,4 @@ describe('Schedule block DefaultView', () => {
       container.querySelector('.block.schedule .techeventSchedule'),
     ).not.toBeNull();
   });
-
-  it('shows edit mode when the editor passes isEditMode', () => {
-    const { container } = renderInVolto(
-      <DefaultView
-        {...asProps<Props>({
-          data: { '@type': 'scheduleBlock', title: '', filterByDay: [] },
-          items: [day],
-          isEditMode: true,
-        })}
-      />,
-      eventStore,
-    );
-    expect(container.textContent).toContain('Schedule Edit Mode');
-  });
-
-  it('shows edit mode when the stored block data says so', () => {
-    const { container } = renderInVolto(
-      <DefaultView
-        {...asProps<Props>({
-          data: {
-            '@type': 'scheduleBlock',
-            title: '',
-            filterByDay: [],
-            isEditMode: true,
-          },
-          items: [day],
-        })}
-      />,
-      eventStore,
-    );
-    expect(container.textContent).toContain('Schedule Edit Mode');
-  });
 });

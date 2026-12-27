@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import {
   cancelRegistration,
@@ -10,6 +10,8 @@ import type { RegistrationData } from '@plone-collective/techevent/types/registr
 
 interface UseRegistrationResult
   extends Omit<RegistrationReducerState, 'verify'> {
+  /** Whether the answer is there, so that no status means no registration. */
+  settled: boolean;
   register: (data: Partial<RegistrationData>) => void;
   cancel: () => void;
   /** Asks for the status again, as after an error. */
@@ -27,6 +29,7 @@ export function useRegistration(
   isLoggedIn = false,
 ): UseRegistrationResult {
   const dispatch = useDispatch();
+  const [askedFor, setAskedFor] = useState('');
   const { status, loading, error, submitting, submitError } = useSelector(
     (state: { registration: RegistrationReducerState }) => state.registration,
     shallowEqual,
@@ -40,7 +43,8 @@ export function useRegistration(
 
   useEffect(() => {
     reload();
-  }, [reload, isLoggedIn]);
+    setAskedFor(eventRoot);
+  }, [reload, eventRoot, isLoggedIn]);
 
   const register = useCallback(
     (data: Partial<RegistrationData>) => {
@@ -59,6 +63,7 @@ export function useRegistration(
     error,
     submitting,
     submitError,
+    settled: !loading && askedFor === eventRoot,
     register,
     cancel,
     reload,

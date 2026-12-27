@@ -158,11 +158,6 @@ msgstr "Cerrar"
 msgid "Code"
 msgstr "Código"
 
-#. Default: "Collapse item"
-#: components/Widgets/DataGridList
-msgid "Collapse item"
-msgstr ""
-
 #. Default: "Confirm"
 #: components/Registration/messages
 msgid "Confirm"
@@ -217,11 +212,6 @@ msgstr "Correo confirmado"
 #: components/Registration/messages
 msgid "Email not confirmed"
 msgstr "Correo sin confirmar"
-
-#. Default: "Empty object list"
-#: components/Widgets/DataGridList
-msgid "Empty object list"
-msgstr ""
 
 #. Default: "Enter an email address, such as ada@example.org"
 #: components/Registration/messages
@@ -338,10 +328,20 @@ msgstr "Gestionar inscripciones"
 msgid "Materials"
 msgstr "Materiales"
 
+#. Default: "Move {name}"
+#: components/Widgets/DataGridList
+msgid "Move {name}"
+msgstr "Mover {name}"
+
 #. Default: "Name"
 #: components/Registration/messages
 msgid "Name"
 msgstr "Nombre"
+
+#. Default: "No benefits are set. Add them in the Benefits field of the Sponsors Database."
+#: messages
+msgid "No benefits are set. Add them in the Benefits field of the Sponsors Database."
+msgstr "No hay beneficios definidos. Añádalos en el campo Beneficios de la base de datos de patrocinadores."
 
 #. Default: "No benefits listed yet."
 #: messages
@@ -353,6 +353,16 @@ msgstr "Todavía no hay beneficios."
 msgid "No level has a published sponsor. Add one below a sponsor level."
 msgstr "Ningún nivel tiene un patrocinador publicado. Añada uno dentro de un nivel de patrocinio."
 
+#. Default: "No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it."
+#: messages
+msgid "No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it."
+msgstr "Ningún nivel aparece en la navegación. Añada un nivel de patrocinio a la base de datos de patrocinadores y publíquelo."
+
+#. Default: "No published slot has a start time. Add slots to the schedule, and publish them."
+#: messages
+msgid "No published slot has a start time. Add slots to the schedule, and publish them."
+msgstr "Ningún espacio publicado tiene hora de inicio. Añada espacios al programa y publíquelos."
+
 #. Default: "No registrations."
 #: components/Registration/messages
 msgid "No registrations."
@@ -362,6 +372,16 @@ msgstr "No hay inscripciones."
 #: components/Registration/messages
 msgid "No tickets are available."
 msgstr "No hay entradas disponibles."
+
+#. Default: "No {list} yet."
+#: components/Widgets/DataGridList
+msgid "No {list} yet."
+msgstr "Aún no hay {list}."
+
+#. Default: "None of the levels that this block shows has a published sponsor. Choose other levels in its settings."
+#: messages
+msgid "None of the levels that this block shows has a published sponsor. Choose other levels in its settings."
+msgstr "Ninguno de los niveles que muestra este bloque tiene un patrocinador publicado. Elija otros niveles en su configuración."
 
 #. Default: "Not given"
 #: messages
@@ -423,6 +443,11 @@ msgstr "Actividades del ponente"
 msgid "Presenters"
 msgstr "Ponentes"
 
+#. Default: "Press Space or Enter to lift the row, the arrow keys to move it, Space or Enter to drop it, and Escape to put it back."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "Press Space or Enter to lift the row, the arrow keys to move it, Space or Enter to drop it, and Escape to put it back."
+msgstr "Pulse Espacio o Intro para levantar la fila, las flechas para moverla, Espacio o Intro para soltarla, y Escape para devolverla a su lugar."
+
 #. Default: "Price"
 #: messages
 msgid "Price"
@@ -463,10 +488,10 @@ msgstr "La inscripción no está abierta."
 msgid "Registration is open."
 msgstr "La inscripción está abierta."
 
-#. Default: "Remove item"
+#. Default: "Remove {name}"
 #: components/Widgets/DataGridList
-msgid "Remove item"
-msgstr ""
+msgid "Remove {name}"
+msgstr "Eliminar {name}"
 
 #. Default: "Requirements"
 #: messages
@@ -497,11 +522,6 @@ msgstr ""
 #: components/Registration/messages
 msgid "Search by name, email or code"
 msgstr "Buscar por nombre, correo o código"
-
-#. Default: "Show item"
-#: components/Widgets/DataGridList
-msgid "Show item"
-msgstr ""
 
 #. Default: "Shown on the button that opens the registration form."
 #: components/Registration/messages
@@ -538,6 +558,11 @@ msgstr "Estado"
 msgid "Strip: logos only"
 msgstr "Franja: solo logotipos"
 
+#. Default: "The benefits of this level are no longer in the Sponsors Database. Choose them again in its Benefits field."
+#: messages
+msgid "The benefits of this level are no longer in the Sponsors Database. Choose them again in its Benefits field."
+msgstr "Los beneficios de este nivel ya no están en la base de datos de patrocinadores. Elíjalos de nuevo en su campo Beneficios."
+
 #. Default: "The organizers will confirm your registration."
 #: components/Registration/messages
 msgid "The organizers will confirm your registration."
@@ -563,15 +588,30 @@ msgstr "La inscripción de {name} no cambió"
 msgid "The registrations didn't load"
 msgstr "Las inscripciones no se cargaron"
 
+#. Default: "The schedule has nothing on the days that this block shows. Choose other days in its settings."
+#: messages
+msgid "The schedule has nothing on the days that this block shows. Choose other days in its settings."
+msgstr "El programa no tiene nada en los días que muestra este bloque. Elija otros días en su configuración."
+
 #. Default: "The sponsors can’t be shown right now."
 #: messages
 msgid "The sponsors can’t be shown right now."
 msgstr "Los patrocinadores no se pueden mostrar en este momento."
 
-#. Default: "This event does not take registrations."
+#. Default: "This event has no Attendees container, so visitors don't see this block."
 #: components/Registration/messages
-msgid "This event does not take registrations."
-msgstr "Este evento no acepta inscripciones."
+msgid "This event has no Attendees container, so visitors don't see this block."
+msgstr "Este evento no tiene la carpeta Asistentes, así que los visitantes no ven este bloque."
+
+#. Default: "This level has no benefits. Add them in its Benefits field."
+#: messages
+msgid "This level has no benefits. Add them in its Benefits field."
+msgstr "Este nivel no tiene beneficios. Añádalos en su campo Beneficios."
+
+#. Default: "This level has no published sponsor."
+#: messages
+msgid "This level has no published sponsor."
+msgstr "Este nivel no tiene ningún patrocinador publicado."
 
 #. Default: "This link is invalid or has expired."
 #: components/Registration/messages
@@ -613,6 +653,11 @@ msgstr "Vídeo"
 #: messages
 msgid "Wall: a row for each level"
 msgstr "Mural: una fila por nivel"
+
+#. Default: "With no day selected, the block shows them all."
+#: messages
+msgid "With no day selected, the block shows them all."
+msgstr "Sin ningún día seleccionado, el bloque los muestra todos."
 
 #. Default: "Without a choice, every level shows."
 #: messages
@@ -674,7 +719,32 @@ msgstr "Conferencia principal"
 msgid "pf-member"
 msgstr "Miembro de la Plone Foundation"
 
+#. Default: "sortable"
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "sortable"
+msgstr "ordenable"
+
 #. Default: "Speaker"
 #: components/Presenter/PresenterCategories
 msgid "speaker"
 msgstr "Ponente"
+
+#. Default: "{name} is at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is at position {position} of {count}."
+msgstr "{name} está en la posición {position} de {count}."
+
+#. Default: "{name} is back at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is back at position {position} of {count}."
+msgstr "{name} ha vuelto a la posición {position} de {count}."
+
+#. Default: "{name} is dropped at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is dropped at position {position} of {count}."
+msgstr "{name} soltado en la posición {position} de {count}."
+
+#. Default: "{name} is lifted, at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is lifted, at position {position} of {count}."
+msgstr "{name} levantado, en la posición {position} de {count}."

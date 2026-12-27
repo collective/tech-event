@@ -66,7 +66,11 @@ const View: React.FC<BlockViewProps & { isEditMode?: boolean }> = ({
   const { submitting, submitError, register, cancel, reload, ...request } =
     useRegistration(eventRoot, isLoggedIn);
   const { status } = request;
-  const state = registrationBlockState({ ...request, isLoggedIn });
+  const state = registrationBlockState({
+    ...request,
+    loading: !request.settled,
+    isLoggedIn,
+  });
   const Modal = registrationModalComponent();
 
   // The button that had the focus goes away while the block loads again
@@ -183,17 +187,13 @@ const View: React.FC<BlockViewProps & { isEditMode?: boolean }> = ({
     );
   }
   const content = body();
-  if (!content && !title) return null;
+  if (!content) return null;
   return (
     <div
       className={cx('block registration techevent', className)}
       style={style}
     >
-      <div
-        className={cx({ 'registration-panel': content })}
-        ref={panel}
-        tabIndex={-1}
-      >
+      <div className="registration-panel" ref={panel} tabIndex={-1}>
         {title && <h2 className="registration-title">{title}</h2>}
         {content}
       </div>

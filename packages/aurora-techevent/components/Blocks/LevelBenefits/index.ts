@@ -3,6 +3,7 @@ import { WorldIcon } from '@plone/icons';
 import { sponsorLevelRestrict } from '@plone-collective/techevent/helpers/blocks';
 import { LevelBenefitsView } from './View';
 import { levelBenefitsSchema } from './schema';
+import { inEditor } from '../inEditor';
 import { translate } from '../../../helpers/i18n';
 
 /** The level benefits block, with the id of the Volto block. */
@@ -15,6 +16,7 @@ const LevelBenefitsBlockInfo = {
   category: 'sponsors',
   icon: WorldIcon,
   view: LevelBenefitsView,
+  edit: inEditor(LevelBenefitsView),
   blockSchema: levelBenefitsSchema,
   restricted: sponsorLevelRestrict as BlockConfigBase['restricted'],
   mostUsed: false,

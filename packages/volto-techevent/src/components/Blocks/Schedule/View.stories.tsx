@@ -4,12 +4,17 @@ import Wrapper from '@plone/volto/storybook';
 import View from './View';
 import { day, eventStore } from '../../Schedule/fixtures';
 
-const withWrapper: Decorator = (Story) => (
+const withWrapper: Decorator = (Story, { parameters }) => (
   <Wrapper
     anonymous
     customStore={{
       ...eventStore,
-      schedule: { items: [day], loading: false, loaded: true, error: null },
+      schedule: {
+        items: parameters.days ?? [day],
+        loading: false,
+        loaded: true,
+        error: null,
+      },
     }}
   >
     <div style={{ padding: 24 }}>
@@ -31,5 +36,22 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     data: { '@type': 'scheduleBlock', title: 'Programme', filterByDay: [] },
+  } as unknown as ComponentProps<typeof View>,
+};
+
+/** What an editor sees before there is something to show. */
+export const EmptyInTheEditor: Story = {
+  args: {
+    data: { '@type': 'scheduleBlock' },
+    isEditMode: true,
+  } as unknown as ComponentProps<typeof View>,
+  parameters: { days: [] },
+};
+
+/** What an editor sees when the event no longer has the chosen days. */
+export const NothingOnTheChosenDays: Story = {
+  args: {
+    data: { '@type': 'scheduleBlock', filterByDay: ['2020-01-01'] },
+    isEditMode: true,
   } as unknown as ComponentProps<typeof View>,
 };

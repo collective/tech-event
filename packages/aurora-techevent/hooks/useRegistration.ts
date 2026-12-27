@@ -13,6 +13,8 @@ export interface RegistrationState {
   status: RegistrationStatus | null;
   loading: boolean;
   error: string | null;
+  /** Whether the answer is there, so that no status means no registration. */
+  settled: boolean;
   submitting: boolean;
   submitError: string | null;
   register: (data: Partial<RegistrationData>) => Promise<void>;
@@ -28,11 +30,13 @@ export interface RegistrationState {
  *
  * @param eventRoot - The app path of the event root. Nothing is loaded without it.
  * @param isLoggedIn - Reloads the status when the user logs in or out.
+ * @param isRootKnown - Whether an empty path means that there is no event.
  * @returns The status, the loading and error state, and the actions.
  */
 export function useRegistration(
   eventRoot: string,
   isLoggedIn = false,
+  isRootKnown = true,
 ): RegistrationState {
   const [status, setStatus] = useState<RegistrationStatus | null>(null);
   const [loading, setLoading] = useState(false);
@@ -40,6 +44,7 @@ export function useRegistration(
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
+  const [askedFor, setAskedFor] = useState('');
 
   const load = useCallback(
     async (signal?: AbortSignal) => {
@@ -73,10 +78,12 @@ export function useRegistration(
   useEffect(() => {
     if (!eventRoot) {
       setStatus(null);
+      setAskedFor('');
       return undefined;
     }
     const controller = new AbortController();
     setLoading(true);
+    setAskedFor(eventRoot);
     setError(null);
     load(controller.signal).finally(() => {
       if (!controller.signal.aborted) setLoading(false);
@@ -132,6 +139,7 @@ export function useRegistration(
     status,
     loading,
     error,
+    settled: eventRoot ? !loading && askedFor === eventRoot : isRootKnown,
     submitting,
     submitError,
     register,

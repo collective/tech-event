@@ -99,3 +99,11 @@ export const NotLoaded: Story = {
     },
   },
 };
+
+/** What an editor sees in an event without an Attendees container. */
+export const EmptyInTheEditor: Story = {
+  parameters: {
+    api: { '/@techevent-registration/event': { status: 404, body: {} } },
+  },
+  args: blockProps({ data: {}, isEditMode: true }),
+};

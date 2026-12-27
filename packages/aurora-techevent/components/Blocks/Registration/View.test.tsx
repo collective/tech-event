@@ -202,18 +202,17 @@ describe('RegistrationBlockView', () => {
 
   it('shows nothing when the event has no registration', async () => {
     vi.stubGlobal('fetch', answerStatus(404));
-    const { container } = render(<RegistrationBlockView {...props()} />);
-    await waitFor(() =>
-      expect(screen.queryByRole('alert')).not.toBeInTheDocument(),
+    const { container } = render(
+      <RegistrationBlockView {...props({ title: 'Join us' })} />,
     );
-    expect(container).toBeEmptyDOMElement();
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
   });
 
   it('says to an editor that the event has no registration', async () => {
     vi.stubGlobal('fetch', answerStatus(404));
     render(<RegistrationBlockView {...props()} isEditMode />);
     expect(
-      await screen.findByText('This event does not take registrations.'),
+      await screen.findByText(/^This event has no Attendees container/),
     ).toBeInTheDocument();
   });
 
@@ -264,7 +263,7 @@ describe('RegistrationBlockView', () => {
     expect(await within(dialog).findByText('ABC123')).toBeInTheDocument();
   });
 
-  it('renders nothing without an event', () => {
+  it('renders nothing without an event', async () => {
     const fetchMock = vi.fn(
       async () =>
         new Response(JSON.stringify({ eventRoot: '' }), { status: 200 }),
@@ -275,7 +274,7 @@ describe('RegistrationBlockView', () => {
       properties: {},
     } as unknown as BlockViewProps;
     const { container } = render(<RegistrationBlockView {...emptyProps} />);
-    expect(container).toBeEmptyDOMElement();
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
     // Only the event root of the page is asked for, never the registration
     const urls = fetchMock.mock.calls.map(([url]) => String(url));
     expect(urls.every((url) => url.includes('@techevent-event-root'))).toBe(

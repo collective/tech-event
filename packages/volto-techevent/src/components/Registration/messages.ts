@@ -30,8 +30,9 @@ const messages = defineMessages({
     defaultMessage: 'Loading registration…',
   },
   noRegistration: {
-    id: 'This event does not take registrations.',
-    defaultMessage: 'This event does not take registrations.',
+    id: "This event has no Attendees container, so visitors don't see this block.",
+    defaultMessage:
+      "This event has no Attendees container, so visitors don't see this block.",
   },
   notOpen: {
     id: 'Registration is not open.',

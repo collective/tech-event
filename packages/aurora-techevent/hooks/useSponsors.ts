@@ -12,6 +12,8 @@ export interface SponsorsState {
   levels: SponsorLevel[];
   loading: boolean;
   error: string | null;
+  /** Whether the answer is there, so that nothing to show means none. */
+  settled: boolean;
 }
 
 const EMPTY: SponsorsState = {
@@ -19,15 +21,20 @@ const EMPTY: SponsorsState = {
   levels: [],
   loading: false,
   error: null,
+  settled: false,
 };
 
 /**
  * The sponsor levels and benefits of an event, from its `@sponsors` endpoint.
  *
  * @param eventRoot - The URL of the event root. Nothing is fetched without it.
+ * @param isRootKnown - Whether an empty URL means that there is no event.
  * @returns The levels, the benefits, and the loading and error state.
  */
-export function useSponsors(eventRoot: string): SponsorsState {
+export function useSponsors(
+  eventRoot: string,
+  isRootKnown = true,
+): SponsorsState {
   const [state, setState] = useState<SponsorsState>(EMPTY);
 
   useEffect(() => {
@@ -36,7 +43,12 @@ export function useSponsors(eventRoot: string): SponsorsState {
       return undefined;
     }
     const controller = new AbortController();
-    setState((previous) => ({ ...previous, loading: true, error: null }));
+    setState((previous) => ({
+      ...previous,
+      loading: true,
+      error: null,
+      settled: false,
+    }));
     fetchJSON<SponsorsLevels>(sponsorsEndpoint(eventRoot), controller.signal)
       .then((data) =>
         setState({
@@ -44,6 +56,7 @@ export function useSponsors(eventRoot: string): SponsorsState {
           levels: data.items ?? [],
           loading: false,
           error: null,
+          settled: true,
         }),
       )
       .catch((error: unknown) => {
@@ -52,11 +65,12 @@ export function useSponsors(eventRoot: string): SponsorsState {
         }
         setState({
           ...EMPTY,
+          settled: true,
           error: error instanceof Error ? error.message : String(error),
         });
       });
     return () => controller.abort();
   }, [eventRoot]);
 
-  return state;
+  return eventRoot ? state : { ...EMPTY, settled: isRootKnown };
 }

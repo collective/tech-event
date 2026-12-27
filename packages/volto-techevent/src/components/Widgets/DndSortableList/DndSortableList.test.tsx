@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { describe, it, expect } from 'vitest';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import DndSortableList, {
   type SortableItemRenderProps,
 } from './DndSortableList';
@@ -64,5 +65,36 @@ describe('DndSortableList', () => {
       </DndSortableList>,
     );
     expect(container.querySelectorAll('.row')).toHaveLength(0);
+  });
+
+  it('says in the language of the page how to sort, and what is lifted', async () => {
+    renderInVolto(
+      <DndSortableList
+        items={items}
+        nameOf={(item) => item.title}
+        handleDragEnd={() => {}}
+        activeObject={-1}
+        setActiveObject={() => {}}
+      >
+        {({ item, attributes, listeners }) => (
+          <button type="button" {...attributes} {...listeners}>
+            {item.title}
+          </button>
+        )}
+      </DndSortableList>,
+    );
+    const handle = screen.getByRole('button', { name: 'Deep dive' });
+    const help = handle.getAttribute('aria-describedby') ?? '';
+    expect(document.getElementById(help)?.textContent).toMatch(
+      /^Press Space or Enter to lift the row/,
+    );
+    handle.focus();
+    fireEvent.keyDown(handle, { code: 'Space' });
+    await waitFor(() =>
+      // Without a layout, the first row is as near as the one that is lifted
+      expect(screen.getByRole('status').textContent).toMatch(
+        /^Deep dive is (lifted, )?at position \d of 2\.$/,
+      ),
+    );
   });
 });

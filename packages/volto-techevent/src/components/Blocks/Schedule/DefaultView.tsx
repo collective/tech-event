@@ -14,7 +14,6 @@ const View: React.FC<ScheduleViewProps> = ({
   items,
   className,
   style,
-  isEditMode,
 }) => {
   const title = data.title as string | undefined;
   return (
@@ -26,7 +25,6 @@ const View: React.FC<ScheduleViewProps> = ({
       <Schedule
         filterByDay={data.filterByDay as string[] | undefined}
         displayDayIndex={Boolean(data.displayDayIndex)}
-        isEditMode={Boolean(isEditMode || data.isEditMode)}
         items={items}
       />
     </Container>

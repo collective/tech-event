@@ -61,3 +61,14 @@ export const Strip: Story = {
 export const WithoutTitle: Story = {
   args: blockProps({ data: {} }),
 };
+
+/** What an editor sees before there is something to show. */
+export const EmptyInTheEditor: Story = {
+  parameters: answer([]),
+  args: blockProps({ data: {}, isEditMode: true }),
+};
+
+/** What an editor sees when the chosen levels have no sponsors. */
+export const NoSponsorsInTheChosenLevels: Story = {
+  args: blockProps({ data: { levels: ['gone'] }, isEditMode: true }),
+};

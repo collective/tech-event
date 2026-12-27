@@ -201,10 +201,10 @@ describe('Registration block view', () => {
 
   it('shows nothing to visitors when the event takes no registrations', () => {
     const { container } = renderInVolto(
-      <View {...props()} />,
+      <View {...props({ title: 'Join us' })} />,
       registrationStore(null),
     );
-    expect(container.querySelector('.block.registration')).toBeNull();
+    expect(container.textContent).toBe('');
   });
 
   it('tells editors the event takes no registrations', () => {
@@ -213,7 +213,7 @@ describe('Registration block view', () => {
       registrationStore(null),
     );
     expect(container.textContent).toContain(
-      'This event does not take registrations.',
+      'This event has no Attendees container',
     );
   });
 

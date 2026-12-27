@@ -37,18 +37,26 @@ const View: React.FC<BlockViewProps> = (props) => {
   const data = props.data as SponsorsShowcaseBlockData;
   const intl = useIntl();
   const eventRoot = useEventSettings()?.eventRoot;
-  const { levels, loading, error } = useSponsors(eventRoot ?? '');
-  const { layout, featured, rows, isShared, strip } = showcase(levels, data);
+  const { levels, loading, error, settled } = useSponsors(eventRoot ?? '');
+  const { layout, featured, rows, isShared, strip, isFilteredOut } = showcase(
+    levels,
+    data,
+  );
   const link = data.href?.[0]?.['@id'];
   const isStrip = layout === 'strip';
   const hasHead = Boolean(data.title || link);
   // The names are one level below the title of the block, when it has one
   const Heading = data.title ? 'h3' : 'h2';
 
-  if (!loading && !error && !featured && !rows.length && !strip.length) {
+  if (settled && !error && !featured && !rows.length && !strip.length) {
     return isEditMode ? (
-      <EmptyBlock title={intl.formatMessage(messages.sponsors)} icon="heart">
-        {intl.formatMessage(messages.noSponsors)}
+      <EmptyBlock
+        title={data.title || intl.formatMessage(messages.sponsors)}
+        icon="heart"
+      >
+        {intl.formatMessage(
+          isFilteredOut ? messages.noSponsorsInLevels : messages.noSponsors,
+        )}
       </EmptyBlock>
     ) : null;
   }

@@ -1,14 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useRouteLoaderData } from 'react-router';
 import { Checkbox, CheckboxGroup } from '@plone/quanta';
 import type { RootLoaderData } from '@plone/types';
-import {
-  EVENT_SETTINGS_BEHAVIOR,
-  getEventRoot,
-} from '@plone-collective/techevent/helpers/eventSettings';
 import type { WithComponents } from '@plone-collective/techevent/helpers/eventSettings';
-import { fetchJSON } from '../../helpers/api';
 import { translate } from '../../helpers/i18n';
+import { useEventRootUrl } from '../../hooks/useEventRoot';
 import { useSponsors } from '../../hooks/useSponsors';
 
 export interface SponsorLevelsWidgetProps {
@@ -21,35 +17,6 @@ export interface SponsorLevelsWidgetProps {
   readOnly?: boolean;
   onChange?: (value: string[]) => void;
   onBlur?: () => void;
-}
-
-/**
- * The event root of the page being edited. The editor's address isn't the one
- * of the page, so the page itself is asked when it doesn't carry the settings.
- *
- * @returns The URL of the event root, or an empty string without one.
- */
-function useEditedEventRoot(): string {
-  const root = useRouteLoaderData<RootLoaderData>('root');
-  const content = root?.content as
-    (WithComponents & { '@id'?: string }) | undefined;
-  const contentId = content?.['@id'];
-  const inherited = getEventRoot(content);
-  const [fetched, setFetched] = useState('');
-
-  useEffect(() => {
-    if (inherited || !contentId) return;
-    const controller = new AbortController();
-    fetchJSON<WithComponents>(
-      `${contentId}?expand=inherit&expand.inherit.behaviors=${EVENT_SETTINGS_BEHAVIOR}`,
-      controller.signal,
-    )
-      .then((data) => setFetched(getEventRoot(data) ?? ''))
-      .catch(() => setFetched(''));
-    return () => controller.abort();
-  }, [contentId, inherited]);
-
-  return inherited || fetched;
 }
 
 /**
@@ -71,7 +38,9 @@ export const SponsorLevelsWidget: React.FC<SponsorLevelsWidgetProps> = (
     disabled,
     readOnly,
   } = props;
-  const { levels } = useSponsors(useEditedEventRoot());
+  const root = useRouteLoaderData<RootLoaderData>('root');
+  const { url } = useEventRootUrl(root?.content as WithComponents | undefined);
+  const { levels } = useSponsors(url);
 
   return (
     <CheckboxGroup

@@ -2,6 +2,7 @@ import type { BlockConfigBase } from '@plone/types';
 import { CalendarIcon } from '@plone/icons';
 import { ScheduleView } from './View';
 import { scheduleSchema } from './schema';
+import { inEditor } from '../inEditor';
 import { translate } from '../../../helpers/i18n';
 
 /** The schedule block, with the id of the Volto block. */
@@ -14,6 +15,7 @@ const ScheduleBlockInfo = {
   category: 'schedule',
   icon: CalendarIcon,
   view: ScheduleView,
+  edit: inEditor(ScheduleView),
   blockSchema: scheduleSchema,
   restricted: false,
   mostUsed: false,

@@ -71,3 +71,9 @@ export const Closed: Story = { decorators: withStatus(closedStatus, true) };
 export const DeadlinePassed: Story = {
   decorators: withStatus(expiredStatus, true),
 };
+
+/** What an editor sees in an event without an Attendees container. */
+export const EmptyInTheEditor: Story = {
+  args: { ...blockViewProps({ type: 'eventRegistration' }), isEditMode: true },
+  decorators: withStatus(null),
+};

@@ -40,20 +40,25 @@ const Tiles = ({ sponsors }: { sponsors: SponsorInfo[] }) => (
 export function SponsorsShowcaseView(props: BlockViewProps) {
   const { className, isEditMode } = props;
   const data = (props.data ?? {}) as SponsorsShowcaseData;
-  const eventRoot = useEventRootUrl(props.properties);
-  const { levels, loading, error } = useSponsors(eventRoot);
-  const { layout, featured, rows, isShared, strip } = showcase(levels, data);
+  const { url, isKnown } = useEventRootUrl(props.properties);
+  const { levels, loading, error, settled } = useSponsors(url, isKnown);
+  const { layout, featured, rows, isShared, strip, isFilteredOut } = showcase(
+    levels,
+    data,
+  );
   const link = data.href?.[0]?.['@id'];
   const isStrip = layout === 'strip';
   const hasHead = Boolean(data.title || link);
   // The names are one level below the title of the block, when it has one
   const Heading = data.title ? 'h3' : 'h2';
 
-  if (!loading && !error && !featured && !rows.length && !strip.length) {
+  if (settled && !error && !featured && !rows.length && !strip.length) {
     return isEditMode ? (
-      <EmptyBlock title={translate('Sponsors')} icon="heart">
+      <EmptyBlock title={data.title || translate('Sponsors')} icon="heart">
         {translate(
-          'No level has a published sponsor. Add one below a sponsor level.',
+          isFilteredOut
+            ? 'None of the levels that this block shows has a published sponsor. Choose other levels in its settings.'
+            : 'No level has a published sponsor. Add one below a sponsor level.',
         )}
       </EmptyBlock>
     ) : null;

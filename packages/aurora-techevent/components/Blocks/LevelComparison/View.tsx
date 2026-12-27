@@ -1,11 +1,15 @@
 import type { CSSProperties } from 'react';
 import type { BlockViewProps } from '@plone/types';
-import { levelComparison } from '@plone-collective/techevent/helpers/benefits';
+import {
+  levelComparison,
+  navLevels,
+} from '@plone-collective/techevent/helpers/benefits';
 import { translate } from '../../../helpers/i18n';
 import { useEventRootUrl } from '../../../hooks/useEventRoot';
 import { useSponsors } from '../../../hooks/useSponsors';
 import { BenefitText } from '../../Sponsors/BenefitText';
 import { SponsorsStatus } from '../../Sponsors/SponsorsStatus';
+import { EmptyBlock } from '../EmptyBlock';
 
 interface LevelComparisonData {
   title?: string;
@@ -19,10 +23,26 @@ interface LevelComparisonData {
  */
 export function LevelComparisonView(props: BlockViewProps) {
   const data = (props.data ?? {}) as LevelComparisonData;
-  const sponsors = useSponsors(useEventRootUrl(props.properties));
-  const { loading, error } = sponsors;
+  const { url, isKnown } = useEventRootUrl(props.properties);
+  const sponsors = useSponsors(url, isKnown);
+  const { loading, error, settled } = sponsors;
   const comparison = levelComparison(sponsors.levels, sponsors.benefits);
   const Heading = data.title ? 'h3' : 'h2';
+
+  if (settled && !error && !comparison) {
+    return props.isEditMode ? (
+      <EmptyBlock
+        title={data.title || translate('Package Comparison')}
+        icon="check"
+      >
+        {translate(
+          navLevels(sponsors.levels).length > 0
+            ? 'No benefits are set. Add them in the Benefits field of the Sponsors Database.'
+            : 'No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it.',
+        )}
+      </EmptyBlock>
+    ) : null;
+  }
 
   return (
     <div

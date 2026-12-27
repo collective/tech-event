@@ -2,7 +2,7 @@
 block: eventRegistration
 ---
 
-Shows a button that opens the registration form of the event in a modal, or the visitor's registration once there is one. The block stores only its texts. The state of registration, the deadline and the tickets are read from the `@registration` endpoint of the event when the block renders, so to change them, change the Attendees database of the event. Without an Attendees database, the block shows at most its title to visitors.
+Shows a button that opens the registration form of the event in a modal, or the visitor's registration once there is one. The block stores only its texts. The state of registration, the deadline and the tickets are read from the `@registration` endpoint of the event when the block renders, so to change them, change the Attendees database of the event. Without an Attendees database, the block shows nothing to visitors.
 
 When there is nothing to do, the block says why instead of showing the button: registration is not open, the deadline passed, no ticket is available, or the visitor must log in, with a link to do so. If the state of registration does not load, it says so and offers to try again.
 

@@ -69,7 +69,7 @@ describe('useSponsors', () => {
       loading: false,
       error: null,
     });
-    expect(result.current).toEqual({
+    expect(result.current).toMatchObject({
       benefits,
       levels,
       loading: false,
@@ -84,7 +84,7 @@ describe('useSponsors', () => {
       loading: true,
       error: null,
     });
-    expect(result.current).toEqual({
+    expect(result.current).toMatchObject({
       benefits: [],
       levels: [],
       loading: true,
@@ -101,5 +101,13 @@ describe('useSponsors', () => {
     });
     expect(result.current.error).toBe('Forbidden');
     expect(result.current.levels).toEqual([]);
+  });
+
+  it('is settled once it asked and the answer is there', () => {
+    const empty = { benefits: [], levels: [], loading: false, error: null };
+    expect(setup('/event', empty).result.current.settled).toBe(true);
+    expect(setup('', empty).result.current.settled).toBe(true);
+    const loading = { ...empty, loading: true };
+    expect(setup('/event', loading).result.current.settled).toBe(false);
   });
 });

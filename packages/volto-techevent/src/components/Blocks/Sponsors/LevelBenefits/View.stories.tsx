@@ -5,8 +5,8 @@ import View from './View';
 import { blockViewProps } from '../fixtures';
 import { sponsorsStore } from '../../../Sponsors/fixtures';
 
-const withWrapper: Decorator = (Story) => (
-  <Wrapper anonymous customStore={sponsorsStore}>
+const withWrapper: Decorator = (Story, { parameters }) => (
+  <Wrapper anonymous customStore={parameters.store ?? sponsorsStore}>
     <div style={{ padding: 24, maxWidth: 720 }}>
       <Story />
     </div>
@@ -34,4 +34,18 @@ export const Default: Story = {
       ],
     },
   }),
+};
+
+/** What an editor sees before there is something to show. */
+export const EmptyInTheEditor: Story = {
+  args: {
+    ...blockViewProps({ type: 'levelBenefitsBlock', content: { id: 'gold' } }),
+    isEditMode: true,
+  },
+  parameters: {
+    store: {
+      ...sponsorsStore,
+      sponsors: { ...sponsorsStore.sponsors, levels: [], benefits: [] },
+    },
+  },
 };

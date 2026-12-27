@@ -67,26 +67,20 @@ describe('EventDaysWidget', () => {
     );
 
     expect(
-      await screen.findByRole('checkbox', { name: '2026-06-10' }),
+      await screen.findByRole('checkbox', { name: 'Wednesday, June 10, 2026' }),
     ).not.toBeChecked();
-    expect(screen.getByRole('checkbox', { name: '2026-06-11' })).toBeChecked();
+    expect(
+      screen.getByRole('checkbox', { name: 'Thursday, June 11, 2026' }),
+    ).toBeChecked();
     // The page already carries the settings, so nothing is fetched.
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('fetches the event settings of the page when the page does not carry them', async () => {
+  it('asks the server for the days when the page does not carry them', async () => {
     const fetchMock = vi.fn(
       async () =>
         new Response(
-          JSON.stringify({
-            '@components': {
-              inherit: {
-                'collective.techevent.event_settings': eventSettings([
-                  '2026-06-12',
-                ]),
-              },
-            },
-          }),
+          JSON.stringify({ eventRoot: '/event', days: ['2026-06-12'] }),
           { status: 200 },
         ),
     );
@@ -94,10 +88,10 @@ describe('EventDaysWidget', () => {
     renderWidget({ '@id': pageId });
 
     expect(
-      await screen.findByRole('checkbox', { name: '2026-06-12' }),
+      await screen.findByRole('checkbox', { name: 'Friday, June 12, 2026' }),
     ).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(
-      `${pageId}?expand=inherit&expand.inherit.behaviors=collective.techevent.event_settings`,
+      '/@techevent-event-root/',
       expect.anything(),
     );
   });
@@ -120,7 +114,9 @@ describe('EventDaysWidget', () => {
       { value: ['2026-06-11'], onChange },
     );
 
-    const first = await screen.findByRole('checkbox', { name: '2026-06-10' });
+    const first = await screen.findByRole('checkbox', {
+      name: 'Wednesday, June 10, 2026',
+    });
     fireEvent.click(first);
     expect(onChange).toHaveBeenLastCalledWith(['2026-06-11', '2026-06-10']);
   });

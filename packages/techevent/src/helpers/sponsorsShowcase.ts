@@ -27,6 +27,8 @@ export interface Showcase {
   isShared: boolean;
   /** Every sponsor, level after level, in the `strip` layout only. */
   strip: SponsorInfo[];
+  /** Whether levels have sponsors, but the settings choose none of them. */
+  isFilteredOut: boolean;
 }
 
 /**
@@ -42,10 +44,11 @@ export function showcase(
   const layout =
     SHOWCASE_LAYOUTS.find((name) => name === settings.layout) ?? 'wall';
   const ids = settings.levels ?? [];
-  const shown = (levels ?? []).filter(
-    ({ id, items }) =>
-      items?.length > 0 && (ids.length === 0 || ids.includes(id)),
+  const sponsored = (levels ?? []).filter(({ items }) => items?.length > 0);
+  const shown = sponsored.filter(
+    ({ id }) => ids.length === 0 || ids.includes(id),
   );
+  const isFilteredOut = sponsored.length > 0 && shown.length === 0;
   const ranked = shown.map((level, index) => ({
     level,
     rank: Math.min(index + 1, 4) as RankedLevel['rank'],
@@ -57,6 +60,7 @@ export function showcase(
       rows: [],
       isShared: false,
       strip: shown.flatMap(({ items }) => items),
+      isFilteredOut,
     };
   }
   const isFeatured = layout === 'featured';
@@ -68,5 +72,6 @@ export function showcase(
     isShared:
       rows.length > 1 && rows.every(({ level }) => level.items.length === 1),
     strip: [],
+    isFilteredOut,
   };
 }

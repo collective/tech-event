@@ -1,45 +1,45 @@
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
+import cx from 'classnames';
 import { Button } from '@plone/components';
 import { Text } from 'react-aria-components';
-import Icon from '@plone/volto/components/theme/Icon/Icon';
 import FormFieldWrapper from '@plone/volto/components/manage/Widgets/FormFieldWrapper';
-import { applySchemaDefaults } from '@plone/volto/helpers/Blocks/Blocks';
-import { reorderArray } from '@plone/volto/helpers/Utils/Utils';
-import AnimateHeight from 'react-animate-height';
 import ObjectWidget from '@plone/volto/components/manage/Widgets/ObjectWidget';
-import DndSortableList from './DndSortableList/DndSortableList';
-import cx from 'classnames';
-import upSVG from '@plone/volto/icons/up-key.svg';
-import downSVG from '@plone/volto/icons/down-key.svg';
-import deleteSVG from '@plone/volto/icons/delete.svg';
-import addSVG from '@plone/volto/icons/add.svg';
-import dragSVG from '@plone/volto/icons/drag.svg';
-import { v4 as uuid } from 'uuid';
+import { applySchemaDefaults } from '@plone/volto/helpers/Blocks/Blocks';
+import config from '@plone/volto/registry';
+import {
+  createRow,
+  moveRow,
+  openAfterRemoval,
+  removeRow,
+  rowColor,
+  rowTitle,
+  titleInSentence,
+  withRowIds,
+  type DataGridRow,
+} from '@plone-collective/techevent/helpers/dataGrid';
+import type { DragEndEvent } from '@dnd-kit/core';
 import type { BlockConfigBase, Content, JSONSchema } from '@plone/types';
 import type { IntlShape } from 'react-intl';
-import config from '@plone/volto/registry';
+import TechEventIcon from '@plone-collective/volto-techevent/components/primitives/TechEventIcon/TechEventIcon';
+import DndSortableList from './DndSortableList/DndSortableList';
 
 const messages = defineMessages({
-  labelRemoveItem: {
-    id: 'Remove item',
-    defaultMessage: 'Remove item',
-  },
-  labelCollapseItem: {
-    id: 'Collapse item',
-    defaultMessage: 'Collapse item',
-  },
-  labelShowItem: {
-    id: 'Show item',
-    defaultMessage: 'Show item',
-  },
-  emptyDataGridList: {
-    id: 'Empty object list',
-    defaultMessage: 'Empty object list',
-  },
   add: {
     id: 'Add (object list)',
     defaultMessage: 'Add',
+  },
+  move: {
+    id: 'Move {name}',
+    defaultMessage: 'Move {name}',
+  },
+  remove: {
+    id: 'Remove {name}',
+    defaultMessage: 'Remove {name}',
+  },
+  empty: {
+    id: 'No {list} yet.',
+    defaultMessage: 'No {list} yet.',
   },
 });
 
@@ -133,8 +133,18 @@ const EMPTY_SCHEMA = {
   required: [],
 };
 
+/**
+ * The widget of a list of objects, such as the tracks of the event: a row for
+ * each, which opens to show its fields, and which can be moved and removed. The
+ * Aurora add-on has the same rows, and stores the same data.
+ */
 const DataGridListWidget = (props: DataGridListWidgetProps) => {
-  const { block, fieldSet, id, onChange, schemaEnhancer, schemaName } = props;
+  const { block, id, onChange, schemaEnhancer, schemaName, title } = props;
+  const intl = useIntl();
+  const panelId = useId();
+  const container = useRef<HTMLDivElement>(null);
+  /** The index of the row that gets the focus once the rows have changed. */
+  const focusOn = useRef<number | null>(null);
 
   const schema =
     config.getUtility({
@@ -144,194 +154,184 @@ const DataGridListWidget = (props: DataGridListWidgetProps) => {
     props.items ||
     EMPTY_SCHEMA;
 
-  const value = (props.value || []).map((item) => ({
-    ...item,
-    '@id': item['@id'] ?? item.id,
-  }));
+  const rows = withRowIds(props.value);
 
   const [localActiveObject, setLocalActiveObject] = useState(
-    props.activeObject ?? value?.length - 1,
+    props.activeObject ?? rows.length - 1,
   );
-
-  let activeObject: number, setActiveObject: (index: number) => void;
-  if (
-    (props.activeObject || props.activeObject === 0) &&
-    props.setActiveObject
-  ) {
-    activeObject = props.activeObject;
-    setActiveObject = props.setActiveObject;
-  } else {
-    activeObject = localActiveObject;
-    setActiveObject = setLocalActiveObject;
-  }
-  const intl = useIntl();
-
-  function handleChangeActiveObject(index) {
-    const newIndex = activeObject === index ? -1 : index;
-
-    setActiveObject(newIndex);
-  }
+  const isControlled =
+    typeof props.activeObject === 'number' && Boolean(props.setActiveObject);
+  const activeObject = isControlled ? props.activeObject : localActiveObject;
+  const setActiveObject = isControlled
+    ? props.setActiveObject
+    : setLocalActiveObject;
 
   const objectSchema =
     typeof schema === 'function' ? schema({ ...props, activeObject }) : schema;
+  // The schemas of the backend have no title of their own
+  const rowName = objectSchema.title || title;
+  const add = intl.formatMessage(messages.add);
 
-  function handleDragEnd(event) {
-    const { active, over } = event;
+  /** The schema of a row, which the enhancer can change for its data. */
+  const schemaOf = (row: DataGridRow) =>
+    schemaEnhancer
+      ? // @ts-ignore - TODO Make sure this continues to have sense
+        schemaEnhancer({
+          schema: objectSchema,
+          formData: row as unknown as BlockConfigBase,
+          intl,
+        })
+      : objectSchema;
 
-    if (active.id !== over.id) {
-      const source = value.findIndex((item) => item['@id'] === active.id);
-      const destination = value.findIndex((item) => item['@id'] === over.id);
+  // A new row takes the focus, and so does the one after a removed row. After
+  // the last one, it is the add button that does.
+  useEffect(() => {
+    if (focusOn.current === null) return;
+    const titles = container.current?.querySelectorAll<HTMLElement>(
+      '.techeventRow-title',
+    );
+    const target =
+      titles?.[focusOn.current] ??
+      container.current?.querySelector<HTMLElement>('.techeventRows-add');
+    focusOn.current = null;
+    target?.focus();
+  }, [rows.length]);
 
-      const newValue = reorderArray(value, source, destination);
-      onChange(id, newValue);
-    }
-  }
+  const addRow = () => {
+    const data = createRow();
+    const row = applySchemaDefaults({ data, schema: schemaOf(data), intl });
+    focusOn.current = rows.length;
+    onChange(id, [...rows, row]);
+    setActiveObject(rows.length);
+  };
+
+  const removeAt = (index: number) => {
+    focusOn.current = index;
+    onChange(id, removeRow(rows, index));
+    setActiveObject(openAfterRemoval(activeObject, index));
+  };
+
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    // A row that is dropped outside the list stays where it was
+    if (!over || active.id === over.id) return;
+    const indexOf = (uid: string | number) =>
+      rows.findIndex((row) => row['@id'] === uid);
+    onChange(id, moveRow(rows, indexOf(active.id), indexOf(over.id)));
+  };
+
+  const nameOf = (row: DataGridRow, index: number) =>
+    rowTitle(row, rowName, index);
 
   return (
-    <div className="object-list-widget datagrid field">
+    <div className="object-list-widget datagrid field" ref={container}>
       <FormFieldWrapper {...props} noForInFieldLabel className="objectlist">
-        <div className="add-item-button-wrapper">
+        <div className="techeventRows-head">
           <Button
-            aria-label={
-              objectSchema.addMessage ||
-              `${intl.formatMessage(messages.add)} ${objectSchema.title}`
-            }
-            onPress={() => {
-              const data = {
-                '@id': uuid(),
-                id: uuid(),
-              };
-              const objSchema = schemaEnhancer
-                ? // @ts-ignore - TODO Make sure this continues to have sense
-                  schemaEnhancer({ schema: objectSchema, formData: data, intl })
-                : objectSchema;
-              const dataWithDefaults = applySchemaDefaults({
-                data,
-                schema: objSchema,
-                intl,
-              });
-
-              onChange(id, [...(value || []), dataWithDefaults]);
-              setActiveObject(value?.length || 0);
-            }}
+            className="techevent techeventRows-add"
+            aria-label={objectSchema.addMessage || `${add} ${rowName}`}
+            onPress={addRow}
           >
-            <Icon name={addSVG} size="18px" />
-            {/* Custom addMessage in schema, else default to English */}
+            <TechEventIcon name="plus" size={18} />
             <Text>
               {objectSchema.addMessage ||
-                `${intl.formatMessage(messages.add)} ${objectSchema.title}`}
+                [add, objectSchema.title].filter(Boolean).join(' ')}
             </Text>
           </Button>
         </div>
-        {value?.length === 0 && (
-          <input
-            aria-labelledby={`fieldset-${
-              fieldSet || 'default'
-            }-field-label-${id}`}
-            type="hidden"
-            value={intl.formatMessage(messages.emptyDataGridList)}
-          />
-        )}
       </FormFieldWrapper>
-      {value.length > 0 && (
-        <DndSortableList
-          items={value || []}
-          handleDragEnd={handleDragEnd}
-          activeObject={activeObject}
-          setActiveObject={setActiveObject}
-        >
-          {({ item, uid, index, attributes, listeners }) => {
-            return (
-              <div
-                className={cx('olw-item-wrapper', {
-                  active: activeObject === index,
-                })}
-                key={uid}
-              >
+      {rows.length === 0 ? (
+        <p className="techevent techeventRows-empty">
+          {intl.formatMessage(messages.empty, {
+            list: titleInSentence(title, intl.locale),
+          })}
+        </p>
+      ) : (
+        <div className="techeventRows">
+          <DndSortableList
+            items={rows}
+            nameOf={nameOf}
+            handleDragEnd={handleDragEnd}
+            activeObject={activeObject}
+            setActiveObject={setActiveObject}
+          >
+            {({ item, uid, index, attributes, listeners, isDragging }) => {
+              const isOpen = activeObject === index;
+              const name = nameOf(item, index);
+              const color = rowColor(item);
+              return (
                 <div
-                  className="olw-item-title-bar"
-                  onClick={() => handleChangeActiveObject(index)}
-                  role="presentation"
-                  aria-label={`${
-                    activeObject === index
-                      ? intl.formatMessage(messages.labelCollapseItem)
-                      : intl.formatMessage(messages.labelShowItem)
-                  } #${index ? index + 1 : ''}`}
+                  className={cx('techeventRow', {
+                    'is-open': isOpen,
+                    'is-lifted': isDragging,
+                  })}
                 >
-                  <div className="drag handle" {...listeners} {...attributes}>
-                    <Icon name={dragSVG} size="18px" />
-                  </div>
-
-                  <div className="olw-item-title">
-                    {item.title ||
-                      `${objectSchema.title} #${index !== undefined ? index + 1 : ''}`}
-                  </div>
-                  <div className="olw-tools">
-                    <div
-                      role="presentation"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                      }}
+                  <div className="techevent techeventRow-bar">
+                    <button
+                      {...attributes}
+                      {...listeners}
+                      type="button"
+                      className="techeventRow-handle"
+                      aria-label={intl.formatMessage(messages.move, { name })}
                     >
-                      <Button
-                        aria-label={`${intl.formatMessage(
-                          messages.labelRemoveItem,
-                        )} #${index + 1}`}
-                        onPress={() => {
-                          onChange(
-                            id,
-                            value.filter((v, i) => i !== index),
-                          );
-                        }}
-                      >
-                        <Icon name={deleteSVG} size="20px" color="#e40166" />
-                      </Button>
-                    </div>
-                    {activeObject === index ? (
-                      <Icon name={upSVG} size="20px" />
-                    ) : (
-                      <Icon name={downSVG} size="20px" />
-                    )}
+                      <TechEventIcon name="drag" size={20} />
+                    </button>
+                    <button
+                      type="button"
+                      className="techeventRow-title"
+                      aria-expanded={isOpen}
+                      aria-controls={`${panelId}-${uid}`}
+                      onClick={() => setActiveObject(isOpen ? -1 : index)}
+                    >
+                      {color && (
+                        <span
+                          className="techeventRow-color"
+                          style={{ backgroundColor: color }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="techeventRow-text">
+                        {name}{' '}
+                        {item.title && (
+                          <span className="techeventHidden">{`#${index + 1}`}</span>
+                        )}
+                      </span>
+                      <TechEventIcon name="chevron" size={20} />
+                    </button>
+                    <button
+                      type="button"
+                      className="techeventRow-action is-danger"
+                      aria-label={intl.formatMessage(messages.remove, { name })}
+                      onClick={() => removeAt(index)}
+                    >
+                      <TechEventIcon name="trash" size={20} />
+                    </button>
                   </div>
-                </div>
-                <AnimateHeight
-                  animateOpacity
-                  duration={300}
-                  height={activeObject === index ? 'auto' : 0}
-                >
                   <div
-                    className={cx('olw-item-content', {
-                      active: activeObject === index,
-                    })}
+                    className="techeventRow-panel"
+                    id={`${panelId}-${uid}`}
+                    hidden={!isOpen}
                   >
                     <ObjectWidget
-                      id={`${uid}`}
-                      key={`olw-${uid}`}
+                      id={uid}
+                      key={`row-${uid}`}
                       block={block}
-                      schema={
-                        schemaEnhancer
-                          ? // @ts-ignore - TODO Make sure this continues to have sense
-                            schemaEnhancer({
-                              schema: objectSchema,
-                              formData: item as BlockConfigBase,
-                              intl,
-                            })
-                          : objectSchema
-                      }
+                      schema={schemaOf(item)}
                       value={item}
-                      onChange={(fieldId: string, fieldValue: any) => {
-                        const newvalue = value.map((v, i) =>
-                          i !== index ? v : fieldValue,
-                        );
-                        onChange(id, newvalue);
-                      }}
+                      onChange={(_field: string, row: DataGridRow) =>
+                        onChange(
+                          id,
+                          rows.map((other, position) =>
+                            position === index ? row : other,
+                          ),
+                        )
+                      }
                     />
                   </div>
-                </AnimateHeight>
-              </div>
-            );
-          }}
-        </DndSortableList>
+                </div>
+              );
+            }}
+          </DndSortableList>
+        </div>
       )}
     </div>
   );

@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { Decorator, Meta, StoryObj } from '@storybook/react';
 import Wrapper from '@plone/volto/storybook';
-import DataGridListWidget from './DataGridList';
+import DataGridListWidget, {
+  type DataGridListWidgetProps,
+} from './DataGridList';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous>
@@ -11,9 +13,22 @@ const withWrapper: Decorator = (Story) => (
   </Wrapper>
 );
 
+/** The widget with its rows held in state, as the form holds them. */
+const Form = (props: DataGridListWidgetProps) => {
+  const [value, setValue] = useState(props.value);
+  return (
+    <DataGridListWidget
+      {...props}
+      value={value}
+      onChange={(_id, rows) => setValue(rows)}
+    />
+  );
+};
+
 const meta = {
   title: 'Techevent/Widgets/DataGridList',
   component: DataGridListWidget,
+  render: (args) => <Form {...args} />,
   decorators: [withWrapper],
   tags: ['autodocs'],
 } satisfies Meta<typeof DataGridListWidget>;
@@ -35,20 +50,22 @@ const common = {
   fieldSet: 'default',
   title: 'Steps',
   onChange: () => {},
-  activeObject: 0,
-  setActiveObject: () => {},
+  activeObject: undefined,
+  setActiveObject: undefined,
   items: schema,
 };
 
+/** A list without rows says so. */
 export const Empty: Story = {
   args: { ...common, value: [] },
 };
 
+/** Rows that can be opened, sorted and removed, with a color or without. */
 export const WithItems: Story = {
   args: {
     ...common,
     value: [
-      { '@id': 'a', title: 'Intro' },
+      { '@id': 'a', title: 'Intro', color: '#be28bb' },
       { '@id': 'b', title: 'Deep dive' },
     ],
   },

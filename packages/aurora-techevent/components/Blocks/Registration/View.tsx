@@ -7,7 +7,7 @@ import type { WithComponents } from '@plone-collective/techevent/helpers/eventSe
 import { registrationBlockState } from '@plone-collective/techevent/helpers/registrationBlock';
 import type { RegistrationModalProps } from '@plone-collective/techevent/types/registration';
 import { REGISTRATION_MODAL } from '../../../constants/registration';
-import { useEventRoot } from '../../../hooks/useEventRoot';
+import { useEventRoot, useIsEventRootKnown } from '../../../hooks/useEventRoot';
 import { useRegistration } from '../../../hooks/useRegistration';
 import { toAppPath } from '../../../helpers/api';
 import { translate } from '../../../helpers/i18n';
@@ -57,15 +57,20 @@ export const RegistrationBlockView: React.FC<BlockViewProps> = (props) => {
   const page = (root?.content ?? props.properties) as
     (WithComponents & { '@id'?: string }) | undefined;
   const eventRoot = toAppPath(useEventRoot(page));
+  const isRootKnown = useIsEventRootKnown(page);
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const retrying = useRef(false);
   const isLoggedIn = Boolean(root?.isAuthenticated);
   const { submitting, submitError, register, cancel, reload, ...request } =
-    useRegistration(eventRoot, isLoggedIn);
+    useRegistration(eventRoot, isLoggedIn, isRootKnown);
   const { status } = request;
-  const state = registrationBlockState({ ...request, isLoggedIn });
+  const state = registrationBlockState({
+    ...request,
+    loading: !request.settled,
+    isLoggedIn,
+  });
   const Modal = registrationModalComponent();
 
   // The button that had the focus goes away while the block loads again
@@ -177,19 +182,17 @@ export const RegistrationBlockView: React.FC<BlockViewProps> = (props) => {
         title={title || translate('Event Registration')}
         icon="calendar"
       >
-        {translate('This event does not take registrations.')}
+        {translate(
+          "This event has no Attendees container, so visitors don't see this block.",
+        )}
       </EmptyBlock>
     );
   }
   const content = body();
-  if (!content && !title) return null;
+  if (!content) return null;
   return (
     <div className={`block registration techevent ${className ?? ''}`.trim()}>
-      <div
-        className={content ? 'registration-panel' : undefined}
-        ref={panel}
-        tabIndex={-1}
-      >
+      <div className="registration-panel" ref={panel} tabIndex={-1}>
         {title && <h2 className="registration-title">{title}</h2>}
         {content}
       </div>

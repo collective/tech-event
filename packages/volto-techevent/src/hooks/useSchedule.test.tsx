@@ -55,7 +55,7 @@ describe('useSchedule', () => {
 
   it('returns the loaded days', () => {
     const { result } = setup('/event', loaded);
-    expect(result.current).toEqual({
+    expect(result.current).toMatchObject({
       items: days,
       loading: false,
       error: null,
@@ -68,7 +68,11 @@ describe('useSchedule', () => {
       loading: true,
       error: null,
     });
-    expect(result.current).toEqual({ items: [], loading: true, error: null });
+    expect(result.current).toMatchObject({
+      items: [],
+      loading: true,
+      error: null,
+    });
   });
 
   it('reports the error state', () => {
@@ -77,10 +81,18 @@ describe('useSchedule', () => {
       loading: false,
       error: 'Not found',
     });
-    expect(result.current).toEqual({
+    expect(result.current).toMatchObject({
       items: [],
       loading: false,
       error: 'Not found',
     });
+  });
+
+  it('is settled once it asked and the answer is there', () => {
+    const empty = { items: [], loading: false, error: null };
+    expect(setup('/event', empty).result.current.settled).toBe(true);
+    expect(setup('', empty).result.current.settled).toBe(true);
+    const loading = { ...empty, loading: true };
+    expect(setup('/event', loading).result.current.settled).toBe(false);
   });
 });

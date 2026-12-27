@@ -15,6 +15,10 @@ export interface EventRootAnswer {
   eventRootUrl: string;
   /** The colors of the terms of each vocabulary. */
   colors: VocabularyColors;
+  /** The days of the event, as `YYYY-MM-DD`. */
+  days: string[];
+  /** Whether the server answered, so that an empty root means none. */
+  isAnswered?: boolean;
 }
 
 /** The answer before the server gives one, and when it fails. */
@@ -22,6 +26,7 @@ const NO_ANSWER: EventRootAnswer = {
   eventRoot: '',
   eventRootUrl: '',
   colors: { audience: {}, levels: {}, tracks: {} },
+  days: [],
 };
 
 /** A request that every component of a page shares. */
@@ -45,12 +50,12 @@ function ask(pathname: string): SharedRequest {
     signal: request.controller.signal,
   })
     .then((response) => (response.ok ? response.json() : {}))
-    .then((answer: Partial<EventRootAnswer>) => {
-      request.answer = { ...NO_ANSWER, ...answer };
-      request.listeners.forEach((listener) => listener());
-    })
     // Without an answer, the page shows as one without an event
-    .catch(() => undefined);
+    .catch(() => ({}))
+    .then((answer: Partial<EventRootAnswer>) => {
+      request.answer = { ...NO_ANSWER, ...answer, isAnswered: true };
+      request.listeners.forEach((listener) => listener());
+    });
   return request;
 }
 
@@ -80,6 +85,15 @@ function join(pathname: string, listener: () => void): () => void {
 }
 
 /**
+ * The path of the page that shows, or that is being edited: the forms of Plone
+ * Aurora put their name before it, as in `/@@edit/event/schedule`.
+ */
+function useContentPath(): string {
+  const { pathname } = useLocation();
+  return pathname.replace(/^\/@@[^/]+/, '') || '/';
+}
+
+/**
  * The event of the page being shown, asked from the server through the resource
  * route that reads the page with the inherit expansion. The browser never calls
  * the REST API for it. The components of a page share one request.
@@ -88,7 +102,7 @@ function join(pathname: string, listener: () => void): () => void {
  * @returns The answer; empty while it is being asked, or when it isn't needed.
  */
 export function useEventRootRequest(isNeeded: boolean): EventRootAnswer {
-  const { pathname } = useLocation();
+  const pathname = useContentPath();
   const subscribe = useCallback(
     (listener: () => void) =>
       isNeeded ? join(pathname, listener) : () => undefined,
@@ -111,30 +125,44 @@ export function useEventRootRequest(isNeeded: boolean): EventRootAnswer {
  */
 function useEventRootOf(
   content: (WithComponents & { '@id'?: string }) | null | undefined,
-): { url: string; path: string } {
-  const { pathname } = useLocation();
+): { url: string; path: string; isKnown: boolean } {
+  const pathname = useContentPath();
   const inherited = getEventRoot(content);
   const site = apiBase() || siteUrlOf(content?.['@id'], pathname);
   const inheritedPath = inherited ? toAppPath(inherited, site) : '';
   // Only an app path can be used as one: an absolute URL means the site is unknown
   const needsFetch = !inherited || /^https?:/.test(inheritedPath);
-  const { eventRoot, eventRootUrl } = useEventRootRequest(needsFetch);
+  const { eventRoot, eventRootUrl, isAnswered } =
+    useEventRootRequest(needsFetch);
 
   return needsFetch
-    ? { url: eventRootUrl, path: eventRoot }
-    : { url: inherited, path: inheritedPath };
+    ? { url: eventRootUrl, path: eventRoot, isKnown: Boolean(isAnswered) }
+    : { url: inherited, path: inheritedPath, isKnown: true };
 }
 
 /**
- * The event root of the page, as its backend URL (see `useEventRootOf`).
+ * The event root of the page, as its backend URL (see `useEventRootOf`), and
+ * whether it is known: an empty URL then means that the page has no event.
  *
  * @param content - The content of the page, as the root route has it.
- * @returns The URL of the event root, or an empty string while it is asked.
+ * @returns The URL, empty while it is asked, and whether it is known.
  */
 export function useEventRootUrl(
   content: (WithComponents & { '@id'?: string }) | null | undefined,
-): string {
-  return useEventRootOf(content).url;
+): { url: string; isKnown: boolean } {
+  const { url, isKnown } = useEventRootOf(content);
+  return { url, isKnown };
+}
+
+/**
+ * Whether the event root of the page is known (see `useEventRootOf`).
+ *
+ * @param content - The content of the page, as the root route has it.
+ */
+export function useIsEventRootKnown(
+  content: (WithComponents & { '@id'?: string }) | null | undefined,
+): boolean {
+  return useEventRootOf(content).isKnown;
 }
 
 /**

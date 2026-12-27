@@ -25,11 +25,16 @@ export function scheduleSchema(): JSONSchema {
       },
       displayDayIndex: {
         title: translate('Display Headline?'),
-        default: true,
+        // The page shows the weekday until an editor turns this on, and the form
+        // of Aurora shows a default as if it were stored
+        default: false,
         type: 'boolean',
       },
       filterByDay: {
         title: translate('Filter by Day'),
+        description: translate(
+          'With no day selected, the block shows them all.',
+        ),
         isMulti: true,
         default: [],
         widget: 'eventDays',

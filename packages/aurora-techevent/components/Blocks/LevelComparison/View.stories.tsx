@@ -31,3 +31,9 @@ export const WithTableTitle: Story = {
     data: { title: 'Compare the levels', tableTitle: 'Benefit' },
   }),
 };
+
+/** What an editor sees before there is something to show. */
+export const EmptyInTheEditor: Story = {
+  parameters: { api: { '/@sponsors': { body: { items: [], benefits: [] } } } },
+  args: blockProps({ data: {}, isEditMode: true }),
+};

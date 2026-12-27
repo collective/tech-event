@@ -66,3 +66,9 @@ export const EmptyInTheEditor: Story = {
     }),
   ],
 };
+
+/** What an editor sees when the chosen levels have no sponsors. */
+export const NoSponsorsInTheChosenLevels: Story = {
+  args: { ...block({ levels: ['gone'] }), isEditMode: true },
+  decorators: [inStore(allSponsorsStore)],
+};

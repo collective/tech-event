@@ -1,0 +1,1 @@
+The lists of the event settings, such as the tracks, now have a handle, the color of each row and full names for their buttons. A screen reader hears the new position of a row that moves, and the focus stays in the list after a removal. @ericof

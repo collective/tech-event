@@ -46,6 +46,16 @@ describe('showcase', () => {
     expect(ids(rows)).toEqual(['gold:1', 'bronze:2']);
   });
 
+  it('knows when the settings leave out every level with sponsors', () => {
+    const settings = { levels: ['empty', 'gone'] };
+    expect(showcase(levels, settings).isFilteredOut).toBe(true);
+    expect(
+      showcase(levels, { ...settings, layout: 'strip' }).isFilteredOut,
+    ).toBe(true);
+    expect(showcase(levels).isFilteredOut).toBe(false);
+    expect(showcase([level('empty', 0)], settings).isFilteredOut).toBe(false);
+  });
+
   it('puts the top level apart when featured', () => {
     const { featured, rows } = showcase(levels, { layout: 'featured' });
     expect(featured?.id).toBe('gold');

@@ -27,7 +27,6 @@ export const Default: Story = {
     items: [day, emptyDay],
     filterByDay: [],
     displayDayIndex: true,
-    isEditMode: false,
   },
 };
 
@@ -36,6 +35,5 @@ export const FilteredByDay: Story = {
     items: [day, emptyDay],
     filterByDay: ['2026-10-14'],
     displayDayIndex: true,
-    isEditMode: false,
   },
 };

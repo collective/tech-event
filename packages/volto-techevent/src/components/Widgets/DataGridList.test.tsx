@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
+import { useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { fireEvent } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import DataGridListWidget, {
   type DataGridListWidgetProps,
 } from './DataGridList';
@@ -31,10 +32,47 @@ function props(
   } as DataGridListWidgetProps;
 }
 
+const rows = [
+  { '@id': 'a', title: 'Intro', color: '#be28bb' },
+  { '@id': 'b' },
+  { '@id': 'c', title: 'Wrap-up' },
+];
+
+/** The widget in a form, which gives it the value that it reports. */
+const Form = ({ initial }: { initial: DataGridListWidgetProps['value'] }) => {
+  const [value, setValue] = useState(initial);
+  return (
+    <DataGridListWidget
+      {...props({ value, activeObject: undefined, setActiveObject: undefined })}
+      onChange={(_id, next) => setValue(next)}
+    />
+  );
+};
+
+const button = (name: string) => screen.getByRole('button', { name });
+const titles = () =>
+  Array.from(document.querySelectorAll('.techeventRow-title')).map((title) =>
+    title.textContent?.trim(),
+  );
+
 describe('DataGridListWidget', () => {
   it('shows the add button with the schema add message', () => {
     const { getByRole } = renderInVolto(<DataGridListWidget {...props()} />);
     expect(getByRole('button', { name: 'Add step' })).toBeTruthy();
+  });
+
+  it('names the button and the rows after the field without a schema title', () => {
+    const items = { ...schema, title: undefined, addMessage: undefined };
+    renderInVolto(
+      <DataGridListWidget
+        {...props({ value: [{ '@id': 'a' }] })}
+        items={items as unknown as DataGridListWidgetProps['items']}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Add Steps' }).textContent).toBe(
+      'Add',
+    );
+    expect(screen.getByRole('button', { name: 'Steps #1' })).toBeTruthy();
   });
 
   it('adds an item and makes it the active one', () => {
@@ -66,10 +104,8 @@ describe('DataGridListWidget', () => {
         })}
       />,
     );
-    const titles = Array.from(
-      container.querySelectorAll('.olw-item-title'),
-    ).map((title) => title.textContent);
-    expect(titles).toEqual(['Intro', 'Step #2']);
+    expect(container.querySelectorAll('.techeventRow')).toHaveLength(2);
+    expect(titles()).toEqual(['Intro #1', 'Step #2']);
   });
 
   it('removes the item of its row', () => {
@@ -85,7 +121,7 @@ describe('DataGridListWidget', () => {
         })}
       />,
     );
-    fireEvent.click(getByRole('button', { name: 'Remove item #2' }));
+    fireEvent.click(getByRole('button', { name: 'Remove Deep dive' }));
     const [, newValue] = onChange.mock.calls[0];
     expect(newValue.map((item: { title: string }) => item.title)).toEqual([
       'Intro',
@@ -104,16 +140,16 @@ describe('DataGridListWidget', () => {
         })}
       />,
     );
-    const rows = Array.from(container.querySelectorAll('.olw-item-wrapper'));
-    expect(rows.map((row) => row.classList.contains('active'))).toEqual([
+    const rows = Array.from(container.querySelectorAll('.techeventRow'));
+    expect(rows.map((row) => row.classList.contains('is-open'))).toEqual([
       false,
       true,
     ]);
   });
 
-  it('asks for the row to be opened when its title bar is clicked', () => {
+  it('asks for the row to be opened when its title is clicked', () => {
     const setActiveObject = vi.fn();
-    const { container } = renderInVolto(
+    renderInVolto(
       <DataGridListWidget
         {...props({
           activeObject: 0,
@@ -125,15 +161,99 @@ describe('DataGridListWidget', () => {
         })}
       />,
     );
-    const bars = container.querySelectorAll('.olw-item-title-bar');
-    fireEvent.click(bars[1]);
+    fireEvent.click(button('Deep dive #2'));
     expect(setActiveObject).toHaveBeenCalledWith(1);
   });
 
-  it('shows the empty marker and no rows when there are no items', () => {
+  it('says that the list is empty, and has no rows', () => {
     const { container } = renderInVolto(<DataGridListWidget {...props()} />);
-    const marker = container.querySelector('input[type="hidden"]');
-    expect((marker as HTMLInputElement).value).toBe('Empty object list');
-    expect(container.querySelectorAll('.olw-item-wrapper')).toHaveLength(0);
+    expect(container.querySelector('.techeventRows-empty')?.textContent).toBe(
+      'No steps yet.',
+    );
+    expect(container.querySelectorAll('.techeventRow')).toHaveLength(0);
+  });
+
+  it('names every row, its handle and its remove button, from the first on', () => {
+    renderInVolto(<Form initial={rows} />);
+    expect(titles()).toEqual(['Intro #1', 'Step #2', 'Wrap-up #3']);
+    for (const name of ['Intro', 'Step #2', 'Wrap-up']) {
+      expect(button(`Move ${name}`).tagName).toBe('BUTTON');
+      expect(button(`Remove ${name}`).tagName).toBe('BUTTON');
+    }
+  });
+
+  it('shows the color of a row that has one', () => {
+    const { container } = renderInVolto(<Form initial={rows} />);
+    const colors = container.querySelectorAll<HTMLElement>(
+      '.techeventRow-color',
+    );
+    expect(colors).toHaveLength(1);
+    expect(colors[0].style.backgroundColor).toBe('rgb(190, 40, 187)');
+  });
+
+  it('opens and closes the panel that the title controls', () => {
+    renderInVolto(<Form initial={rows} />);
+    const title = button('Intro #1');
+    const panel = document.getElementById(
+      title.getAttribute('aria-controls') ?? '',
+    );
+    expect(title.getAttribute('aria-expanded')).toBe('false');
+    expect(panel?.hidden).toBe(true);
+    fireEvent.click(title);
+    expect(title.getAttribute('aria-expanded')).toBe('true');
+    expect(panel?.hidden).toBe(false);
+    fireEvent.click(title);
+    expect(panel?.hidden).toBe(true);
+  });
+
+  it('puts the focus on the next row after a removal, or on the add button', () => {
+    renderInVolto(<Form initial={rows} />);
+    fireEvent.click(button('Remove Intro'));
+    expect(document.activeElement).toBe(button('Step #1'));
+    fireEvent.click(button('Remove Wrap-up'));
+    expect(document.activeElement).toBe(button('Add step'));
+    fireEvent.click(button('Remove Step #1'));
+    expect(document.activeElement).toBe(button('Add step'));
+    expect(screen.getByText('No steps yet.')).toBeTruthy();
+  });
+
+  it('puts the focus on a new row, which is open', () => {
+    renderInVolto(<Form initial={rows} />);
+    fireEvent.click(button('Add step'));
+    const title = button('Step #4');
+    expect(document.activeElement).toBe(title);
+    expect(title.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('keeps the same row open when one before it goes', () => {
+    renderInVolto(<Form initial={rows} />);
+    expect(button('Wrap-up #3').getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(button('Remove Intro'));
+    expect(button('Wrap-up #2').getAttribute('aria-expanded')).toBe('true');
+  });
+});
+
+/** The list, in place of the real one, to end a drag where a test wants to. */
+describe('DataGridListWidget at the end of a drag', () => {
+  it('moves the row, and ignores a drop outside the list', async () => {
+    let drop: (event: unknown) => void = () => {};
+    vi.resetModules();
+    vi.doMock('./DndSortableList/DndSortableList', () => ({
+      default: (list: { handleDragEnd: typeof drop }) => {
+        drop = list.handleDragEnd;
+        return null;
+      },
+    }));
+    const { default: Widget } = await import('./DataGridList');
+    vi.doUnmock('./DndSortableList/DndSortableList');
+    const onChange = vi.fn();
+    renderInVolto(<Widget {...props({ value: rows, onChange })} />);
+    drop({ active: { id: 'a' }, over: null });
+    drop({ active: { id: 'a' }, over: { id: 'a' } });
+    expect(onChange).not.toHaveBeenCalled();
+    drop({ active: { id: 'a' }, over: { id: 'c' } });
+    expect(
+      onChange.mock.calls[0][1].map((row: { '@id': string }) => row['@id']),
+    ).toEqual(['b', 'c', 'a']);
   });
 });

@@ -171,6 +171,49 @@ const messages = defineMessages({
     defaultMessage:
       'No level has a published sponsor. Add one below a sponsor level.',
   },
+  noSponsorsInLevels: {
+    id: 'None of the levels that this block shows has a published sponsor. Choose other levels in its settings.',
+    defaultMessage:
+      'None of the levels that this block shows has a published sponsor. Choose other levels in its settings.',
+  },
+  noSponsorsInLevel: {
+    id: 'This level has no published sponsor.',
+    defaultMessage: 'This level has no published sponsor.',
+  },
+  noSlots: {
+    id: 'No published slot has a start time. Add slots to the schedule, and publish them.',
+    defaultMessage:
+      'No published slot has a start time. Add slots to the schedule, and publish them.',
+  },
+  noSlotsOnDays: {
+    id: 'The schedule has nothing on the days that this block shows. Choose other days in its settings.',
+    defaultMessage:
+      'The schedule has nothing on the days that this block shows. Choose other days in its settings.',
+  },
+  noBenefitsInLevel: {
+    id: 'This level has no benefits. Add them in its Benefits field.',
+    defaultMessage:
+      'This level has no benefits. Add them in its Benefits field.',
+  },
+  unknownBenefits: {
+    id: 'The benefits of this level are no longer in the Sponsors Database. Choose them again in its Benefits field.',
+    defaultMessage:
+      'The benefits of this level are no longer in the Sponsors Database. Choose them again in its Benefits field.',
+  },
+  noBenefitsSet: {
+    id: 'No benefits are set. Add them in the Benefits field of the Sponsors Database.',
+    defaultMessage:
+      'No benefits are set. Add them in the Benefits field of the Sponsors Database.',
+  },
+  noLevels: {
+    id: 'No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it.',
+    defaultMessage:
+      'No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it.',
+  },
+  filterByDayHelp: {
+    id: 'With no day selected, the block shows them all.',
+    defaultMessage: 'With no day selected, the block shows them all.',
+  },
   requirements: {
     id: 'Requirements',
     defaultMessage: 'Requirements',

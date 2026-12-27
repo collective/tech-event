@@ -194,8 +194,16 @@ export const sponsorBlocks = {
     data: { title: 'Gold sponsors', displayCTA: true, href: link },
     content: { id: 'gold' },
   },
-  /** A level with no price, no button, and no sponsors. */
-  emptyLevel: { type: 'level', data: {}, content: { id: 'bronze' } },
+  /** A level with a button, and no price and no sponsors to give a title. */
+  emptyLevel: {
+    type: 'level',
+    data: {
+      title: 'Our sponsors',
+      displayCTA: true,
+      href: [{ '@id': 'https://example.org/join' }],
+    },
+    content: { id: 'bronze' },
+  },
   benefits: {
     type: 'benefits',
     data: { title: 'What you get' },
@@ -506,6 +514,9 @@ div.block.sponsorLevelBlock.techevent
   emptyLevel: lines(`
 div.block.sponsorLevelBlock.techevent
   div.level.wrapper
+    div.sponsorPanel
+      div.sponsorCTA
+        a
 `),
   benefits: lines(`
 div.block.benefits.techevent
