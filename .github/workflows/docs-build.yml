@@ -57,6 +57,11 @@ jobs:
         run: |
           make linkcheckbroken
 
+      - name: Compare the documentation with the code
+        shell: bash
+        run: |
+          make test
+
       - name: Build HTML documentation
         shell: bash
         run: |

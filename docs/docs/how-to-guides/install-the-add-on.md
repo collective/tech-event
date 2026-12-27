@@ -95,7 +95,7 @@ export { addons };
 ```
 
 The Aurora add-on reads the same `@schedule` and `@sponsors` endpoints as the Volto add-on, so the content is the same.
-See {doc}`/reference/components` for the components that it offers.
+See {doc}`/reference/blocks/index` and {doc}`/reference/components` for the blocks and the components that it offers.
 
 ## Check the installation
 

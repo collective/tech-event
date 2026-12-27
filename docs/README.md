@@ -59,11 +59,52 @@ Vale reads the configuration in `.vale.ini`.
 make vale
 ```
 
+## Blocks
+
+Each block has a page in `docs/reference/blocks`.
+The settings and the examples of the page come from the `docs.block.md` files of the add-ons, and from `data/blocks`, which has the settings that each add-on registers.
+When you change the settings of a block, change its `docs.block.md` in both add-ons.
+Then write `data/blocks` again, from the root of the repository.
+
+```shell
+make docs-block-facts
+```
+
+The following test fails when a block has no page, no screenshots, or a setting that its page doesn't explain.
+It also compares the page of the CSS properties with the stylesheets.
+
+```shell
+make docs-test
+```
+
 ## Screenshots
 
-The screenshots of the components are in `_static/screenshots`, one folder for each frontend.
-They are captured by `scripts/capture_screenshots.py` from the demo site, with the Volto and Aurora frontends running.
-From the root of the repository, run `make docs-screenshots`.
+The screenshots are in `docs/_static/screenshots`, one folder for each frontend.
+The script `scripts/capture_screenshots.py` captures them from the example content.
+Start the backend and both frontends, each in its terminal, from the root of the repository.
+
+```shell
+make -C aurora ci-acceptance-backend-start
+```
+
+```shell
+make -C volto acceptance-frontend-prod-start
+```
+
+```shell
+PORT=3001 make -C aurora acceptance-frontend-prod-start
+```
+
+Then capture every image, or only the ones whose names start with a word.
+
+```shell
+make docs-screenshots
+make docs-screenshots ARGS="--only blocks/schedule"
+```
+
+The script needs a site without registrations.
+It registers invented people, and deletes them at the end.
+Look at each image before you commit it.
 
 ## Clean the build
 

@@ -67,15 +67,17 @@ The sponsors endpoint returns only the published sponsors.
 
 Add a page and add one of these blocks, from the **Event Sponsors** group:
 
--   **Sponsors Showcase**, to show the sponsors of all levels, or of the levels you choose.
--   **Sponsor Level**, on the page of a level, to show its price, a button and its sponsors.
--   **Level Benefits**, on the page of a level, to show its benefits.
--   **Level Comparison**, to compare the levels, their benefits and their prices.
+-   {doc}`/reference/blocks/sponsors-showcase`, to show the sponsors of all levels, or of the levels you choose.
+-   {doc}`/reference/blocks/sponsor-level`, on the page of a level, to show its price, a button and its sponsors.
+-   {doc}`/reference/blocks/level-benefits`, on the page of a level, to show its benefits.
+-   {doc}`/reference/blocks/level-comparison`, to compare the levels, their benefits and their prices.
     It leaves out the levels that are excluded from navigation.
+
+(choose-the-showcase-layout)=
 
 ### Choose the layout of the showcase
 
-The **Sponsors Showcase** block has three layouts:
+The Sponsors Showcase block has three layouts:
 
 | Layout | Use it for | What it shows |
 | --- | --- | --- |
@@ -86,12 +88,8 @@ The **Sponsors Showcase** block has three layouts:
 The order of the levels in the sponsors database sets the size of the logos.
 When each level has one sponsor, the levels stand side by side.
 
-The block has these other settings:
-
--   **Levels to show** limits the block to the levels that you check.
-    Without a choice, every level with sponsors shows.
--   **Link target** adds a link beside the title, for example to the page that explains how to become a sponsor.
--   **Link text** is the text of that link.
-    Without it, the link says **Become a sponsor**, or **All sponsors** in the strip.
+See {ref}`block-sponsors-showcase-layouts` for an image of each layout, and {ref}`block-sponsors-showcase-settings` for the other settings.
+You can choose the levels to show.
+You can also add a link beside the title, for example to the page that explains how to become a sponsor.
 
 See {doc}`/reference/rest-api` for the data that the sponsors endpoint returns.

@@ -13,6 +13,7 @@ import {
   documentedFields,
   placeholders,
   readBlockDocs,
+  settingFacts,
   type BlockDocs,
 } from '../../techevent/testing/blockDocs';
 
@@ -108,5 +109,40 @@ describe.each(Object.entries(ownBlocks))('the block %s', (key, block) => {
     );
     expect(isRestricted('Document')).toBe(needsLevel);
     expect(isRestricted('SponsorLevel')).toBe(false);
+  });
+});
+
+describe('the facts of the reference pages', () => {
+  // `make docs-block-facts` writes the file again after a change
+  it('match the registry', async () => {
+    const facts = {
+      ...Object.fromEntries(
+        Object.entries(ownBlocks).map(([key, block]) => {
+          const data = { '@type': key };
+          const resolve = block.blockSchema as unknown as (
+            args: object,
+          ) => JSONSchema;
+          const schema = resolve({ formData: data, data, props: { data } });
+          return [
+            key,
+            {
+              title: block.title,
+              group: block.group,
+              settings: settingFacts(schema),
+            },
+          ];
+        }),
+      ),
+      // The variations of the Listing block, which add no settings
+      ...Object.fromEntries(
+        variations.map(({ id, title }) => [
+          `listing/${id}`,
+          { title, group: 'common', settings: {} },
+        ]),
+      ),
+    };
+    await expect(`${JSON.stringify(facts, null, 2)}\n`).toMatchFileSnapshot(
+      path.join(here, '../../../docs/data/blocks/aurora.json'),
+    );
   });
 });

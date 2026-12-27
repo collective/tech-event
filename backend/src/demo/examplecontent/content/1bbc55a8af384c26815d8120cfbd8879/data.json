@@ -75,7 +75,7 @@
           "title": "Sponsor Us"
         }
       ],
-      "label": "Foo ",
+      "label": "Become a sponsor",
       "styles": {
         "align:noprefix": {
           "--block-alignment": "var(--align-center)"

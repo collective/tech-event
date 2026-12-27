@@ -1,8 +1,8 @@
 ---
 myst:
   html_meta:
-    "description": "Reference for Tech Event Support for Plone: content types, behaviors, REST endpoints, control panel, vocabularies, blocks and views."
-    "property=og:description": "Reference for Tech Event Support for Plone: content types, behaviors, REST endpoints, control panel, vocabularies, blocks and views."
+    "description": "Reference for Tech Event Support for Plone: content types, behaviors, REST endpoints, control panel, vocabularies, blocks, views and CSS properties."
+    "property=og:description": "Reference for Tech Event Support for Plone: content types, behaviors, REST endpoints, control panel, vocabularies, blocks, views and CSS properties."
     "property=og:title": "Tech Event Support for Plone reference"
     "keywords": "Plone, Tech Event Support for Plone, reference, API, content types"
 ---
@@ -27,8 +27,10 @@ behaviors
 rest-api
 control-panel
 vocabularies
+blocks/index
 blocks-and-views
 components
+css-properties
 frontend-settings
 ```
 
@@ -70,18 +72,32 @@ The TechEvent Settings form and its registry record.
 The names, sources and values of the event's selection lists.
 ````
 
-````{grid-item-card} 🖼️ Blocks and views
+````{grid-item-card} 🧊 Blocks
+:link: blocks/index
+:link-type: doc
+
+Each block, with its settings, its stored data, and screenshots in Volto and Aurora.
+````
+
+````{grid-item-card} 🖼️ Views and routes
 :link: blocks-and-views
 :link-type: doc
 
-The blocks, views and listing templates of the Volto add-on.
+The view of each content type, and the routes that the frontend add-ons register.
 ````
 
 ````{grid-item-card} 🔀 Components, side by side
 :link: components
 :link-type: ref
 
-The blocks, listing items, views and registration of the Volto and Aurora add-ons, with screenshots of each one.
+The listing items, views, registration and edit widgets of the Volto and Aurora add-ons, with screenshots.
+````
+
+````{grid-item-card} 🎨 CSS properties
+:link: css-properties
+:link-type: doc
+
+The properties that a theme sets to change the add-ons, with their defaults and their old names.
 ````
 
 ````{grid-item-card} 🎛️ Frontend settings

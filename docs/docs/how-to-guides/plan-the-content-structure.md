@@ -65,5 +65,5 @@ The schedule holds the program of the event.
         -   Use a meeting for an annual general meeting, or add the same content as a CT Talk.
 
 ```{seealso}
-The Sponsors and the Schedule pages use the blocks and the content types described in {doc}`/reference/content-types` and {doc}`/reference/blocks-and-views`.
+The Sponsors and the Schedule pages use the blocks and the content types described in {doc}`/reference/content-types` and {doc}`/reference/blocks/index`.
 ```

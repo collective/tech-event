@@ -68,38 +68,16 @@ The add-on reads these CSS properties, when your theme sets them on `:root` or o
 
 The properties that start with `--techevent-` change the components of the add-on.
 Set them on `:root`, or on any element around a component.
+
+```css
+:root {
+  --techevent-color-primary: #7a1f5c;
+  --techevent-radius: 0;
+}
+```
+
+See {doc}`/reference/css-properties` for every property, with its default.
 The Aurora add-on reads the same ones.
-
-| Property | Default | Used for |
-| --- | --- | --- |
-| `--techevent-color-primary` | `rgb(1, 106, 173)` | Selected tabs, keynotes, the focus ring, the button and the links of the sponsors, and the main buttons of the registration |
-| `--techevent-color-success` | `#0f5132` | The benefits that a sponsor level includes, a person who attended, and an action that worked |
-| `--techevent-color-info` | `#0b3b6f` | A person who is registered, and what a registration waits for |
-| `--techevent-color-warning` | `#5c3b00` | A pending registration, and the question before cancelling |
-| `--techevent-color-danger` | `#8a1c1c` | A cancelled registration, errors, and the button that cancels |
-| `--techevent-color-on-primary` | `#fff` | Text on the primary color |
-| `--techevent-color-surface` | The background of the page | Background |
-| `--techevent-color-text` | The text color of the page | Text |
-| `--techevent-color-text-soft` | The text at 78% on the background | The type of a session, and captions |
-| `--techevent-color-line` | The text at 16% on the background | Borders, and labels without a color |
-| `--techevent-color-quiet` | The text at 6% on the background | Session cards, breaks and roles |
-| `--techevent-font-size` | `16px` | The text size that the others derive from |
-| `--techevent-radius` | `6px` | Corners |
-| `--techevent-space` | `8px` | Gaps, which are multiples of it |
-| `--techevent-tint` | `13%` | How much of the color of its track a slot, a session card and the header of a session take |
-| `--techevent-session-card-min-width` | `300px` | The width from which one more card fits in a row of the **Grid** variation. Volto Light Theme sets the columns itself |
-| `--techevent-presenter-photo-width` | `200px` | The widest that the photo of a presenter gets in a listing |
-| `--techevent-sponsor-width` | `180px` | The width of the tile of a sponsor, outside the showcase |
-| `--techevent-sponsor-background` | White, grey or black | The background of the tile of a sponsor. By default, the one that the logo reads on |
-| `--techevent-sponsor-padding` | `6% 8%` | The space around the logo |
-
-The success, info, warning and danger colors are the color of a text on a light tint of the same color.
-Pick dark ones, with a contrast of at least 4.5:1.
-On a page with light text, the components mix them with the text color, so they read there too.
-
-The colors of the tracks, the levels and the audience come from the event settings.
-A session shows the color of its track in a small square and as a light tint, and the colors of its levels and audience in a dot.
-The text is never on the color itself, so any color works.
 
 Volto loads the add-ons before the theme.
 A rule of your theme with the same specificity as one of the add-on wins.

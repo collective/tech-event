@@ -44,7 +44,9 @@ const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
 export function readBlockDocs(folder: string): BlockDocs[] {
   return fs
     .readdirSync(folder, { recursive: true, encoding: 'utf8' })
-    .filter((file) => file.endsWith('.block.md') && !file.includes('node_modules'))
+    .filter(
+      (file) => file.endsWith('.block.md') && !file.includes('node_modules'),
+    )
     .sort()
     .map((file) => {
       const markdown = fs.readFileSync(path.join(folder, file), 'utf8');
@@ -72,5 +74,65 @@ export function documentedFields({ body }: BlockDocs): string[] {
 
 /** The keys of the block configuration that the docs use, as `{{key}}`. */
 export function placeholders({ body }: BlockDocs): string[] {
-  return [...body.matchAll(/(?<!\\)\{\{\s*(\w+)\s*\}\}/g)].map(([, key]) => key);
+  return [...body.matchAll(/(?<!\\)\{\{\s*(\w+)\s*\}\}/g)].map(
+    ([, key]) => key,
+  );
+}
+
+interface SchemaField {
+  title?: string;
+  description?: string;
+  default?: unknown;
+  type?: string;
+  widget?: string;
+  isMulti?: boolean;
+  choices?: Array<[string, string]>;
+}
+
+/** What the reference pages of the documentation say about one setting. */
+export interface SettingFacts {
+  title: string;
+  description?: string;
+  /** How the editor sets it: `text`, `boolean`, `choice`, `list`, `link` or `object`. */
+  type: string;
+  default?: unknown;
+  /** The values of a `choice`, with their labels. */
+  choices?: Record<string, string>;
+}
+
+/** The kind of value of a setting, from the way each add-on declares it. */
+function settingType(field: SchemaField): string {
+  if (field.type === 'boolean') return 'boolean';
+  if (field.widget === 'object_browser') return 'link';
+  if (field.type === 'object' || field.widget === 'object') return 'object';
+  if (field.isMulti) return 'list';
+  return field.choices ? 'choice' : 'text';
+}
+
+/**
+ * The settings of a block, as `docs/data/blocks` keeps them for the reference
+ * pages. The snapshot tests of both add-ons write it from the registry.
+ */
+export function settingFacts(schema: {
+  properties: Record<string, unknown>;
+}): Record<string, SettingFacts> {
+  return Object.fromEntries(
+    Object.entries(schema.properties).map(([name, property]) => {
+      const field = property as SchemaField;
+      const type = settingType(field);
+      return [
+        name,
+        {
+          title: field.title ?? name,
+          description: field.description,
+          type,
+          default: field.default,
+          choices:
+            type === 'choice'
+              ? Object.fromEntries(field.choices ?? [])
+              : undefined,
+        },
+      ];
+    }),
+  );
 }

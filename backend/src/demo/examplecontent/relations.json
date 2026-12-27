@@ -40,6 +40,11 @@
     "to_uuid": "af5b7bb838064a2384e3b5b8caae7d3b"
   },
   {
+    "from_attribute": "presenters",
+    "from_uuid": "a91e5c7d3b2f4860b7e4d8c1f6a02b35",
+    "to_uuid": "3b1f6e0d92a84c7eb5d1f04c6a7e8b92"
+  },
+  {
     "from_attribute": "preview_image_link",
     "from_uuid": "da90e786e9af4f9d8181fa691d2c65b7",
     "to_uuid": "ef65877906c84dfa929d97c172c3bd4a"

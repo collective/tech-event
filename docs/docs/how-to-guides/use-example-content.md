@@ -37,6 +37,16 @@ Apply the profile of your frontend with the `portal_setup` tool:
 
 Each profile creates the example pages of its frontend.
 
+The content is an event of three days, with these items:
+
+- a training, talks, an open space, a lightning talks slot and breaks
+- a presenter with a photo, and one without
+- five sponsorship levels, with sponsors in four of them
+
+Two of the sponsors are made up.
+One has a white logo and the other a logo with a transparent background.
+They show how the site picks the background of a logo.
+
 ```{warning}
 The demo profile adds content to the site.
 Apply it only on a site that you use for testing, or on a site where the content is welcome.

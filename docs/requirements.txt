@@ -4,6 +4,7 @@ graphviz
 linkify-it-py
 myst-parser
 plone-sphinx-theme
+pytest
 sphinx-autobuild
 sphinx-copybutton
 sphinx-design

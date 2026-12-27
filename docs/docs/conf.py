@@ -5,9 +5,15 @@
 # -- Path setup --------------------------------------------------------------
 
 from datetime import datetime
+from pathlib import Path
+
+import sys
 
 from packaging.version import Version
 from plone_sphinx_theme import __version__
+
+# The extensions of this documentation
+sys.path.insert(0, str(Path(__file__).parent.parent / "extensions"))
 
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
@@ -76,6 +82,7 @@ extensions = [
     "sphinxcontrib.httpexample",  # plone.restapi
     "sphinxcontrib.mermaid",
     "sphinxext.opengraph",
+    "blocks",  # docs/extensions/blocks.py
 ]
 
 # If true, the Docutils Smart Quotes transform, originally based on SmartyPants
