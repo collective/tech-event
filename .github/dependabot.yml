@@ -50,6 +50,41 @@ updates:
     labels:
       - "dependencies"
       - "skip changelog"
+    # Keep the ranges of the package.json files while they still match: the
+    # packages in packages/ are in the lock files of both apps, and an update
+    # here changes only one of them.
+    versioning-strategy: "increase-if-necessary"
+    groups:
+      volto:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Volto decides these major versions
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-redux"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-router-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "storybook"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@storybook/*"
+        update-types: ["version-update:semver-major"]
+      # packages/techevent uses them, so an upgrade changes the lock files of
+      # both apps: upgrade them by hand
+      - dependency-name: "tsup"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "docker"
     directory: "/volto"
@@ -72,6 +107,47 @@ updates:
     labels:
       - "dependencies"
       - "skip changelog"
+    # Keep the ranges of the package.json files while they still match: the
+    # packages in packages/ are in the lock files of both apps, and an update
+    # here changes only one of them.
+    versioning-strategy: "increase-if-necessary"
+    groups:
+      aurora:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Plone Aurora decides these major versions
+      - dependency-name: "i18next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-i18next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-router"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@react-router/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "storybook"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@storybook/*"
+        update-types: ["version-update:semver-major"]
+      # packages/techevent uses them, so an upgrade changes the lock files of
+      # both apps: upgrade them by hand
+      - dependency-name: "tsup"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "docker"
     directory: "/aurora"
@@ -95,34 +171,7 @@ updates:
       - "dependencies"
       - "skip changelog"
 
-  # The packages of the frontends
-
-  - package-ecosystem: "npm"
-    directory: "/packages/techevent"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    labels:
-      - "dependencies"
-      - "skip changelog"
-
-  - package-ecosystem: "npm"
-    directory: "/packages/volto-techevent"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    labels:
-      - "dependencies"
-      - "skip changelog"
-
-  - package-ecosystem: "npm"
-    directory: "/packages/aurora-techevent"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    labels:
-      - "dependencies"
-      - "skip changelog"
+  # The packages of the frontends, in packages/, have no entry: their versions are
+  # locked in volto/pnpm-lock.yaml and aurora/pnpm-lock.yaml, which an update of
+  # packages/ leaves out, so the install fails. The entry of /aurora covers
+  # techevent and aurora-techevent.
