@@ -5,7 +5,7 @@ import RegistrationStateLabel from './RegistrationStateLabel';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous>
-    <div style={{ padding: 24 }}>
+    <div className="techevent" style={{ padding: 24 }}>
       <Story />
     </div>
   </Wrapper>

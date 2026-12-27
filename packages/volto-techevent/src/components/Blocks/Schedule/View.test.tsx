@@ -28,18 +28,55 @@ describe('Schedule block View', () => {
     expect(
       container.querySelector('.block.schedule > .title')?.textContent,
     ).toBe('Programme');
-    expect(container.querySelectorAll('.day-label')).toHaveLength(1);
+    expect(container.querySelectorAll('.scheduleDayTitle')).toHaveLength(1);
   });
 
-  it('shows nothing until the schedule has loaded', () => {
+  /** The text of the block, for an editor or for a visitor. */
+  const textOf = (
+    data: Record<string, unknown>,
+    items: unknown,
+    isEditMode = false,
+  ) => {
+    const { container, unmount } = renderInVolto(
+      <View
+        {...asProps<Props>({
+          data: { '@type': 'scheduleBlock', title: 'Programme', ...data },
+          isEditMode,
+        })}
+      />,
+      scheduleState(items),
+    );
+    const text = container.textContent;
+    unmount();
+    return text;
+  };
+
+  it('shows nothing to a visitor without slots, and what to add to an editor', () => {
+    expect(textOf({}, [])).toBe('');
+    expect(textOf({}, [], true)).toBe(
+      'ProgrammeNo published slot has a start time. Add slots to the schedule, and publish them.',
+    );
+  });
+
+  it('says that the chosen days have nothing, when others do', () => {
+    const data = { filterByDay: ['2020-01-01'] };
+    expect(textOf(data, [day])).toBe('');
+    expect(textOf(data, [day], true)).toContain('Choose other days');
+  });
+
+  it('keeps its title while the schedule loads, and has nothing to say yet', () => {
     const { container } = renderInVolto(
       <View
         {...asProps<Props>({
-          data: { '@type': 'scheduleBlock', filterByDay: [] },
+          data: { '@type': 'scheduleBlock', title: 'Programme' },
+          isEditMode: true,
         })}
       />,
-      scheduleState(undefined),
+      {
+        ...eventStore,
+        schedule: { items: [], loading: true, loaded: false, error: null },
+      },
     );
-    expect(container.querySelector('.block.schedule')).toBeNull();
+    expect(container.textContent).toBe('Programme');
   });
 });

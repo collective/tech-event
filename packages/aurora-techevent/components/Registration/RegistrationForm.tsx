@@ -1,57 +1,47 @@
-import React, { useState } from 'react';
-import { Button, Radio, RadioGroup, TextField } from '@plone/quanta';
+import React, { useEffect, useRef, useState } from 'react';
+import { TechEventIcon } from '../Icons/TechEventIcon';
+import { invalidFields } from '@plone-collective/techevent/helpers/registration';
+import type { RegistrationField } from '@plone-collective/techevent/helpers/registration';
+import { translate } from '../../helpers/i18n';
+import RegistrationNotice from './RegistrationNotice';
 import type {
   RegistrationData,
   RegistrationFormProps,
 } from '@plone-collective/techevent/types/registration';
-import { translate } from '../../helpers/i18n';
 
-/** A valid address has a name, an `@`, and a domain with a dot. */
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FIELDS = [
+  {
+    name: 'first_name',
+    label: 'First name',
+    type: 'text',
+    autoComplete: 'given-name',
+  },
+  {
+    name: 'last_name',
+    label: 'Last name',
+    type: 'text',
+    autoComplete: 'family-name',
+  },
+  {
+    name: 'email',
+    label: 'Email',
+    type: 'email',
+    autoComplete: 'email',
+  },
+] as const;
 
-type FieldName = 'first_name' | 'last_name' | 'email';
-
-/**
- * The errors of the form, by field: the text the user reads, which is also
- * linked to the field for assistive technology.
- */
-export type RegistrationErrors = Partial<Record<FieldName | 'ticket', string>>;
-
-/**
- * Checks the form before it is sent: the names and the email are required,
- * the email is an address, and a ticket is chosen when the event has several.
- *
- * @param data - The values of the text fields, as the user typed them.
- * @param ticket - The chosen ticket, or an empty string.
- * @param choosing - Whether the user has to choose one of several tickets.
- * @returns The errors, empty when the form may be sent.
- */
-export function validateRegistration(
-  data: Pick<RegistrationData, FieldName>,
-  ticket: string,
-  choosing: boolean,
-): RegistrationErrors {
-  const errors: RegistrationErrors = {};
-  if (!data.first_name.trim()) {
-    errors.first_name = translate('Enter your first name.');
-  }
-  if (!data.last_name.trim()) {
-    errors.last_name = translate('Enter your last name.');
-  }
-  if (!EMAIL.test(data.email.trim())) {
-    errors.email = translate('Enter a valid email address.');
-  }
-  if (choosing && !ticket) {
-    errors.ticket = translate('Choose a ticket.');
-  }
-  return errors;
-}
+const ERRORS = {
+  first_name: 'Enter your first name',
+  last_name: 'Enter your last name',
+  email: 'Enter an email address, such as ada@example.org',
+  ticket: 'Choose a ticket',
+} as const;
 
 /**
- * The registration form: names and email, filled in for a logged-in user,
+ * The registration form: names and email, pre-filled for a logged-in user,
  * and the choice of a ticket when there are several. The only ticket
- * available needs no choice. Its fields are labelled, and each error text is
- * linked to its field.
+ * available needs no choice. The default `TechEventRegistrationForm` of the
+ * component registry.
  *
  * @param props - The defaults, the tickets, and the submit handler.
  * @returns The form.
@@ -63,110 +53,135 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({
   error = null,
   onSubmit,
 }) => {
-  const [data, setData] = useState<Pick<RegistrationData, FieldName>>({
+  const summary = useRef<HTMLDivElement>(null);
+  const [data, setData] = useState<RegistrationData>({
     first_name: defaults?.first_name ?? '',
     last_name: defaults?.last_name ?? '',
     email: defaults?.email ?? '',
+    ticket: tickets.length === 1 ? tickets[0].UID : '',
   });
-  const [ticket, setTicket] = useState(
-    tickets.length === 1 ? tickets[0].UID : '',
-  );
-  const [errors, setErrors] = useState<RegistrationErrors>({});
+  const [invalid, setInvalid] = useState<RegistrationField[]>([]);
   const choosing = tickets.length > 1;
+  // What the form refused goes away as soon as it is corrected
+  const now = invalidFields(data, choosing);
+  const isInvalid = (name: RegistrationField) =>
+    invalid.includes(name) && now.includes(name);
+
+  // Each time the form is refused, the reason takes the focus
+  useEffect(() => {
+    if (invalid.length || error) summary.current?.focus();
+  }, [invalid, error]);
+
+  const change = (name: RegistrationField, value: string) =>
+    setData((current) => ({ ...current, [name]: value }));
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    const found = validateRegistration(data, ticket, choosing);
-    setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    if (submitting) return;
+    setInvalid(now);
+    if (now.length) return;
     onSubmit({
       first_name: data.first_name.trim(),
       last_name: data.last_name.trim(),
       email: data.email.trim(),
-      ...(ticket ? { ticket } : {}),
+      ...(data.ticket ? { ticket: data.ticket } : {}),
     });
   };
 
-  const fields: {
-    name: FieldName;
-    label: string;
-    type: 'text' | 'email';
-    autoComplete: string;
-  }[] = [
-    {
-      name: 'first_name',
-      label: translate('First name'),
-      type: 'text',
-      autoComplete: 'given-name',
-    },
-    {
-      name: 'last_name',
-      label: translate('Last name'),
-      type: 'text',
-      autoComplete: 'family-name',
-    },
-    {
-      name: 'email',
-      label: translate('Email'),
-      type: 'email',
-      autoComplete: 'email',
-    },
-  ];
+  const errorId = (name: RegistrationField) =>
+    isInvalid(name) ? `registration-${name}-error` : undefined;
+
+  const fieldError = (name: RegistrationField) =>
+    isInvalid(name) && (
+      <p className="registration-field-error" id={errorId(name)}>
+        <TechEventIcon name="warning" size={16} />
+        <span>{translate(ERRORS[name])}</span>
+      </p>
+    );
 
   return (
+    // The browser's own messages are not in the language of the page
     <form
       className="registration-form"
       noValidate
       aria-busy={submitting}
       onSubmit={handleSubmit}
     >
-      {fields.map(({ name, label, type, autoComplete }) => (
-        <TextField
-          key={name}
-          name={name}
-          type={type}
-          label={label}
-          autoComplete={autoComplete}
-          isRequired
-          isDisabled={submitting}
-          value={data[name]}
-          isInvalid={Boolean(errors[name])}
-          errorMessage={errors[name]}
-          onChange={(value: string) =>
-            setData((current) => ({ ...current, [name]: value }))
-          }
-        />
+      {(invalid.length > 0 || error) && (
+        <div className="registration-form-summary" ref={summary} tabIndex={-1}>
+          <RegistrationNotice
+            kind="danger"
+            role="alert"
+            title={translate('Not registered yet')}
+          >
+            <p>
+              {invalid.length > 0
+                ? translate('Check the fields marked below.')
+                : error}
+            </p>
+          </RegistrationNotice>
+        </div>
+      )}
+      {FIELDS.map(({ name, label, type, autoComplete }) => (
+        <div className="registration-field" key={name}>
+          <label htmlFor={`registration-${name}`}>{translate(label)}</label>
+          <input
+            id={`registration-${name}`}
+            name={name}
+            type={type}
+            autoComplete={autoComplete}
+            required
+            value={data[name]}
+            aria-invalid={isInvalid(name) || undefined}
+            aria-describedby={errorId(name)}
+            onChange={(event) => change(name, event.target.value)}
+          />
+          {fieldError(name)}
+        </div>
       ))}
       {choosing && (
-        <RadioGroup
-          name="ticket"
-          label={translate('Ticket')}
-          isRequired
-          isDisabled={submitting}
-          value={ticket}
-          isInvalid={Boolean(errors.ticket)}
-          errorMessage={errors.ticket}
-          onChange={setTicket}
+        <fieldset
+          className="registration-tickets"
+          role="radiogroup"
+          aria-required
+          aria-invalid={isInvalid('ticket') || undefined}
+          aria-describedby={errorId('ticket')}
         >
+          <legend>{translate('Ticket')}</legend>
           {tickets.map(({ UID, title, description }) => (
-            <Radio key={UID} value={UID} description={description || undefined}>
-              {title}
-            </Radio>
+            <label
+              className="registration-ticket-card"
+              key={UID}
+              htmlFor={`registration-ticket-${UID}`}
+            >
+              <input
+                id={`registration-ticket-${UID}`}
+                type="radio"
+                name="ticket"
+                value={UID}
+                checked={data.ticket === UID}
+                onChange={() => change('ticket', UID)}
+              />
+              <span>
+                <span className="registration-ticket-title">{title}</span>
+                {description && (
+                  <span className="registration-ticket-description">
+                    {description}
+                  </span>
+                )}
+              </span>
+            </label>
           ))}
-        </RadioGroup>
+          {fieldError('ticket')}
+        </fieldset>
       )}
-      {error && (
-        <p role="alert" className="registration-error">
-          {error}
-        </p>
-      )}
-      <Button
-        variant="primary"
+      <button
         type="submit"
-        isDisabled={submitting || (choosing && !ticket)}
+        className="registration-button is-primary"
+        aria-disabled={submitting || undefined}
       >
-        {translate('Register')}
-      </Button>
+        {translate(submitting ? 'Registering…' : 'Register')}
+      </button>
     </form>
   );
 };

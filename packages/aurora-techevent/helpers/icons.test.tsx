@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { CONTENT_ICON_KEYS } from '@plone-collective/techevent/helpers/icons';
 import { DRAWN_ICONS } from '../components/Icons/ContentIcons';
-import { ICONS, contentTypeIcons, slotIcon } from './icons';
+import { ICONS, contentTypeIcons } from './icons';
 
 describe('icons', () => {
   it('has an icon for every icon key of the content types', () => {
@@ -16,12 +16,6 @@ describe('icons', () => {
     expect(Object.keys(icons).sort()).toEqual(
       Object.keys(CONTENT_ICON_KEYS).sort(),
     );
-  });
-
-  it('falls back to the info icon for an unknown key', () => {
-    const fallback = slotIcon('no-such-key');
-    expect(slotIcon('clock')).not.toBe(fallback);
-    expect(slotIcon(null)).toBe(fallback);
   });
 
   it('draws each icon as one hidden svg path that takes the current colour', () => {

@@ -1,7 +1,6 @@
 import {
   CalendarIcon,
   HomeIcon,
-  InfoIcon,
   MapIcon,
   UserIcon,
   WorldIcon,
@@ -39,14 +38,4 @@ export function contentTypeIcons(): Record<string, IconComponent> {
     if (icon) icons[type] = icon;
   }
   return icons;
-}
-
-/**
- * The Plone icon for an icon key of the schedule.
- *
- * @param key - The icon key, as the core package gives it.
- * @returns The icon component to render.
- */
-export function slotIcon(key: string | null | undefined): IconComponent {
-  return (key && ICONS[key]) || (InfoIcon as IconComponent);
 }

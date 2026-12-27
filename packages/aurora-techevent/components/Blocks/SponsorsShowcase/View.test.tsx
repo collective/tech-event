@@ -1,5 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router';
 import type { BlockViewProps } from '@plone/types';
 import config from '@plone/registry';
 import { SponsorsShowcaseView } from './View';
@@ -60,6 +62,10 @@ const sponsorsResponse = {
 const props = (data: Record<string, unknown>) =>
   ({ data, properties, className: '' }) as unknown as BlockViewProps;
 
+/** Renders a block on a page of the app. */
+const renderBlock = (block: ReactElement) =>
+  render(block, { wrapper: MemoryRouter });
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
@@ -73,7 +79,7 @@ describe('SponsorsShowcaseView', () => {
           new Response(JSON.stringify(sponsorsResponse), { status: 200 }),
       ),
     );
-    render(<SponsorsShowcaseView {...props({ title: 'Our sponsors' })} />);
+    renderBlock(<SponsorsShowcaseView {...props({ title: 'Our sponsors' })} />);
 
     expect(
       screen.getByRole('heading', { name: 'Our sponsors' }),
@@ -96,7 +102,7 @@ describe('SponsorsShowcaseView', () => {
         new Response(JSON.stringify(sponsorsResponse), { status: 200 }),
     );
     vi.stubGlobal('fetch', fetchMock);
-    render(<SponsorsShowcaseView {...props({})} />);
+    renderBlock(<SponsorsShowcaseView {...props({})} />);
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     expect(fetchMock).toHaveBeenCalledWith(
       `${eventRoot}/@sponsors`,
@@ -104,7 +110,35 @@ describe('SponsorsShowcaseView', () => {
     );
   });
 
-  it('shows the error of a failed request', async () => {
+  it('resolves the logo of a sponsor against the sponsor, not the page', async () => {
+    const [gold] = sponsorsResponse.items;
+    const image = '@@images/image-800.png';
+    const acme = {
+      ...gold.items[0],
+      image_scales: { image: [{ download: image, scales: {} }] },
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              ...sponsorsResponse,
+              items: [{ ...gold, items: [acme] }],
+            }),
+            { status: 200 },
+          ),
+      ),
+    );
+    renderBlock(<SponsorsShowcaseView {...props({})} />);
+    expect(await screen.findByRole('img')).toHaveAttribute(
+      'src',
+      `${acme['@id']}/${image}`,
+    );
+  });
+
+  it('says that the sponsors did not load, and logs the reason', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.stubGlobal(
       'fetch',
       vi.fn(
@@ -112,20 +146,64 @@ describe('SponsorsShowcaseView', () => {
           new Response('', { status: 500, statusText: 'Server Error' }),
       ),
     );
-    render(<SponsorsShowcaseView {...props({})} />);
+    renderBlock(<SponsorsShowcaseView {...props({})} />);
     expect(
-      await screen.findByText(/Error: 500 Server Error/),
+      await screen.findByText('The sponsors can’t be shown right now.'),
+    ).toHaveAttribute('role', 'status');
+    expect(screen.queryByText(/500/)).not.toBeInTheDocument();
+    expect(log).toHaveBeenCalledWith(
+      expect.stringContaining('500 Server Error'),
+    );
+    log.mockRestore();
+  });
+
+  /** The block, once it has the answer of the endpoint. */
+  const show = async (
+    data: Record<string, unknown>,
+    items: unknown[] = sponsorsResponse.items,
+    extra: Record<string, unknown> = {},
+  ) => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ items, benefits: [] }))),
+    );
+    const view = renderBlock(
+      <SponsorsShowcaseView {...props(data)} {...extra} />,
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole('status')).not.toBeInTheDocument(),
+    );
+    return view;
+  };
+
+  it('has one link to each sponsor of the top level', async () => {
+    await show({ layout: 'featured' });
+    expect(await screen.findByText('The Acme company')).toBeInTheDocument();
+    const [link, ...others] = screen.getAllByRole('link');
+    expect(link).toHaveTextContent('About Acme Ltd');
+    expect(others).toEqual([]);
+  });
+
+  it('links to the target, with the text of the layout', async () => {
+    const href = [{ '@id': 'https://example.org/join' }];
+    const { unmount } = await show({ href });
+    expect(
+      await screen.findByRole('link', { name: 'Become a sponsor' }),
+    ).toHaveAttribute('href', 'https://example.org/join');
+    unmount();
+    await show({ href, layout: 'strip' });
+    expect(
+      await screen.findByRole('link', { name: 'All sponsors' }),
     ).toBeInTheDocument();
   });
 
-  it('fetches nothing without an event root', () => {
-    const fetchMock = vi.fn();
-    vi.stubGlobal('fetch', fetchMock);
-    render(
-      <SponsorsShowcaseView
-        {...({ data: {}, properties: {} } as unknown as BlockViewProps)}
-      />,
-    );
-    expect(fetchMock).not.toHaveBeenCalled();
+  it('shows nothing to a visitor and a message to an editor without sponsors', async () => {
+    const visitor = await show({ title: 'Our sponsors' }, []);
+    await waitFor(() => expect(visitor.container).toBeEmptyDOMElement());
+    visitor.unmount();
+    await show({ title: 'Our sponsors' }, [], { isEditMode: true });
+    expect(
+      await screen.findByText(/No level has a published sponsor/),
+    ).toBeInTheDocument();
   });
 });

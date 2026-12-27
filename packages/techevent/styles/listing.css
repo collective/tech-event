@@ -1,0 +1,43 @@
+/*
+ * The grid of the Listing block, for a theme without one and for Plone Aurora.
+ * `sessions.css` and `presenters.css` have the cards in it.
+ */
+.techevent.techeventGrid {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  gap: 20px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--techevent-session-card-min-width, 300px), 100%), 1fr)
+  );
+  list-style: none;
+}
+
+.techeventGrid > .techeventGrid-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+}
+
+.techeventGrid .techeventGrid-link {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  gap: 10px;
+}
+
+.techeventGrid .techeventGrid-link img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: calc(16 / 9);
+  object-fit: cover;
+}
+
+.techeventGrid .techeventGrid-title {
+  font-size: 1.125em;
+  font-weight: 700;
+  line-height: 1.35;
+}

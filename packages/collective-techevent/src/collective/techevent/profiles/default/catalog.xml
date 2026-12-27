@@ -48,6 +48,8 @@
 
   <!-- Metadata -->
   <column value="level" />
+  <column value="presenter_categories" />
   <column value="social_links" />
+  <column value="sponsor_logo" />
 
 </object>

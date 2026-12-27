@@ -19,18 +19,18 @@ describe('SessionPresenters', () => {
     );
   });
 
-  it('joins two presenters with an ampersand', () => {
+  it('joins two presenters', () => {
     const { container } = renderInVolto(
       <SessionPresenters
         item={brainWithPresenters([presenterAda, presenterGrace])}
       />,
     );
     expect(container.querySelector('.presenters')?.textContent).toBe(
-      'Ada Lovelace & Grace Hopper',
+      'Ada Lovelace and Grace Hopper',
     );
   });
 
-  it('separates the others with commas and the last with an ampersand', () => {
+  it('joins more of them by the rules of the language', () => {
     const { container } = renderInVolto(
       <SessionPresenters
         item={brainWithPresenters([
@@ -41,7 +41,14 @@ describe('SessionPresenters', () => {
       />,
     );
     expect(container.querySelector('.presenters')?.textContent).toBe(
-      'Ada Lovelace, Grace Hopper & Katherine Johnson',
+      'Ada Lovelace, Grace Hopper, and Katherine Johnson',
     );
+  });
+
+  it('renders nothing without presenters', () => {
+    const { container } = renderInVolto(
+      <SessionPresenters item={{ presenters: null }} />,
+    );
+    expect(container.querySelector('.presenters')).toBeNull();
   });
 });

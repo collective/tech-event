@@ -42,3 +42,7 @@ export const Confirmed: Story = {
 export const Expired: Story = {
   decorators: withVerify({ error: 'This link is invalid or has expired.' }),
 };
+
+export const Waiting: Story = {
+  decorators: withVerify({ loading: true }),
+};

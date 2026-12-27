@@ -4,7 +4,7 @@ myst:
     "description": "The components of the Volto and Aurora frontends of Tech Event Support for Plone, side by side, with screenshots of each one."
     "property=og:description": "The components of the Volto and Aurora frontends of Tech Event Support for Plone, side by side, with screenshots of each one."
     "property=og:title": "Components, side by side"
-    "keywords": "Plone, Volto, Aurora, tech event, blocks, views, listing, registration, screenshots"
+    "keywords": "Plone, Volto, Aurora, tech event, views, listing, registration, screenshots"
 ---
 
 (components)=
@@ -13,71 +13,10 @@ myst:
 
 The Volto add-on and the Aurora add-on offer the same components, on the same content.
 This page shows each component in both frontends, one after the other.
-The screenshots come from the same demo site, captured by the script in `docs/scripts/capture_screenshots.py`.
+The screenshots come from the example content.
+Each one has a tab for Volto and a tab for Aurora.
 
-Each table has the Volto screenshot on the left and the Aurora screenshot on the right.
-
-## Blocks
-
-Editors add the blocks to a page.
-The blocks read their data from the `@schedule` and `@sponsors` endpoints of the event.
-
-### Schedule block
-
-The schedule block lists the days of the event, with the slots of each day.
-It is the `scheduleBlock` of the Volto add-on, and the schedule block of the Aurora add-on.
-
-| Volto | Aurora |
-|---|---|
-| ![The schedule block in Volto](../_static/screenshots/volto/schedule.png) | ![The schedule block in Aurora](../_static/screenshots/aurora/schedule.png) |
-
-### Sponsors showcase block
-
-The sponsors showcase block shows the sponsors, grouped by sponsorship level.
-It is `sponsorsShowcaseBlock` in Volto.
-
-| Volto | Aurora |
-|---|---|
-| ![The sponsors showcase in Volto](../_static/screenshots/volto/sponsors.png) | ![The sponsors showcase in Aurora](../_static/screenshots/aurora/sponsors.png) |
-
-### Level comparison block
-
-The level comparison block compares the benefits of the sponsorship levels in a table.
-It is `levelComparisonBlock` in Volto.
-The demo site shows it on the **Sponsor Us** page, with the sponsors showcase.
-
-| Volto | Aurora |
-|---|---|
-| ![The level comparison in Volto](../_static/screenshots/volto/sponsors.png) | ![The level comparison in Aurora](../_static/screenshots/aurora/sponsors.png) |
-
-### Sponsor level block
-
-The sponsor level block shows the sponsors of one level.
-It is `sponsorLevelBlock` in Volto.
-
-| Volto | Aurora |
-|---|---|
-| ![The sponsor level block in Volto](../_static/screenshots/volto/sponsor-level.png) | ![The sponsor level block in Aurora](../_static/screenshots/aurora/sponsor-level.png) |
-
-### Level benefits block
-
-The level benefits block lists the benefits of one sponsorship level.
-It is `levelBenefitsBlock` in Volto.
-The demo site shows it on the **Gold** level page, with the sponsor level block.
-
-| Volto | Aurora |
-|---|---|
-| ![The level benefits block in Volto](../_static/screenshots/volto/sponsor-level.png) | ![The level benefits block in Aurora](../_static/screenshots/aurora/sponsor-level.png) |
-
-### Attendee registration block
-
-The attendee registration block shows the registration form and the state of the registration desk.
-It is `eventRegistration` in Volto.
-It replaces the former `/attendee-login` route: attendees register without a login.
-
-| Volto | Aurora |
-|---|---|
-| ![The attendee registration in Volto](../_static/screenshots/volto/registration.png) | ![The attendee registration in Aurora](../_static/screenshots/aurora/registration.png) |
+See {doc}`blocks/index` for the blocks, which have a page each, with their settings.
 
 ## Listing items
 
@@ -85,21 +24,23 @@ The listing items show each content item of a folder in a grid.
 
 ### Presenter grid item
 
-The presenter grid item shows a presenter in the listing of the presenters.
+The presenter grid item shows a presenter in the listing of the presenters: the photo, the name, the description, the roles and the social networks.
+Without a photo, it shows the initials.
 It is `PresenterGridItem` in Volto.
 
-| Volto | Aurora |
-|---|---|
-| ![The presenter listing in Volto](../_static/screenshots/volto/presenters.png) | ![The presenter listing in Aurora](../_static/screenshots/aurora/presenters.png) |
+```{screenshots} presenters
+The listing of the presenters, one of them without a photo
+```
 
 ### Session grid item
 
-The session grid item shows a keynote, a talk or a training in the listing of a schedule day.
+The session grid item shows a keynote, a talk, a training or an open space as a card, in the listing of a schedule day.
+The card has the color of the track, and the primary color for a keynote.
 It is `SessionGridItem` in Volto.
 
-| Volto | Aurora |
-|---|---|
-| ![The session listing in Volto](../_static/screenshots/volto/schedule-day.png) | ![The session listing in Aurora](../_static/screenshots/aurora/schedule-day.png) |
+```{screenshots} schedule-day
+The session listing
+```
 
 ## Views
 
@@ -107,61 +48,139 @@ Each content type has its own view.
 
 ### Presenter view
 
-The presenter view shows one presenter: the name, the biography and the links.
+The presenter view shows one presenter: the photo, the roles, the name, the biography and the links.
+The activities follow as session cards, with a tab for each type when there are more than one.
+Without a photo, the page shows the initials.
 It is `PresenterView` in Volto.
 
-| Volto | Aurora |
-|---|---|
-| ![The presenter view in Volto](../_static/screenshots/volto/presenter.png) | ![The presenter view in Aurora](../_static/screenshots/aurora/presenter.png) |
+```{screenshots} presenter
+A presenter, with the activities in tabs
+```
+
+```{screenshots} presenter-without-photo
+A presenter without a photo
+```
 
 ### Session view
 
-The session view shows one keynote, talk, training or open space: its track, room, time, description and speakers.
+The session view shows one keynote, talk, training or open space.
+A header in the color of the track has the title, the description, the time, the room, the language, the audience and the level.
+The details, the requirements, the video and the materials follow, with the presenters beside them.
 It is `SessionView` in Volto, used for Keynote, OpenSpace, Talk and Training.
 
-| Session | Volto | Aurora |
-|---|---|---|
-| Talk | ![The talk in Volto](../_static/screenshots/volto/talk.png) | ![The talk in Aurora](../_static/screenshots/aurora/talk.png) |
-| Training | ![The training in Volto](../_static/screenshots/volto/training.png) | ![The training in Aurora](../_static/screenshots/aurora/training.png) |
-| Open space | ![The open space in Volto](../_static/screenshots/volto/open-space.png) | ![The open space in Aurora](../_static/screenshots/aurora/open-space.png) |
+```{screenshots} talk
+The talk
+```
+
+```{screenshots} training
+The training
+```
+
+```{screenshots} open-space
+The open space
+```
 
 ### Slot view
 
 The slot view shows a slot that is not a session: a break, a meeting or a general slot.
+It has the header of the session view, without a track.
 It is `SlotView` in Volto, used for Break, Meeting and Slot.
 
-| Slot | Volto | Aurora |
-|---|---|---|
-| Slot | ![The slot in Volto](../_static/screenshots/volto/slot.png) | ![The slot in Aurora](../_static/screenshots/aurora/slot.png) |
-| Break | ![The break in Volto](../_static/screenshots/volto/break.png) | ![The break in Aurora](../_static/screenshots/aurora/break.png) |
+```{screenshots} slot
+The slot
+```
+
+```{screenshots} break
+The break
+```
 
 ### Lightning talks view
 
-The lightning talks view shows the short talks of one lightning talks slot, one after the other.
+The lightning talks view shows the short talks of one lightning talks slot, as a numbered list.
 It is `LightningTalksView` in Volto.
-The demo content has no lightning talks, so this page has no screenshots yet.
+
+```{screenshots} lightning-talks
+A lightning talks slot, with the list of its talks
+```
 
 ### Sponsor view
 
-The sponsor view shows one sponsor, with its details.
+The sponsor view shows one sponsor: its logo, and beside it the level, the name, the summary, the text and the links.
 It is `SponsorView` in Volto.
 
-| Volto | Aurora |
-|---|---|
-| ![The sponsor view in Volto](../_static/screenshots/volto/sponsor.png) | ![The sponsor view in Aurora](../_static/screenshots/aurora/sponsor.png) |
+```{screenshots} sponsor
+The sponsor view
+```
+
+### Registration page
+
+The page of an Attendees database shows the {doc}`blocks/event-registration`.
+
+```{screenshots} registration
+The registration page of the event
+```
+
+### Registration desk
+
+The registration desk lists the registrations, for the organizers.
+It filters them by state, searches them, and confirms, checks in or cancels each one.
+It is the route `manage-registrations`, below the Attendees database.
+
+```{screenshots} registration-desk
+The registration desk, with the registrations of invented people
+```
+
+### Attendee view
+
+The attendee view shows one registration: the name, the code, the state and the email address.
+Only the organizers and the attendee can open it.
+
+```{screenshots} attendee
+The registration of an invented person
+```
 
 ## Edit widgets
 
-The edit widgets work in the edit form of the content, in the CMS.
-They have no page of their own, so this page has no screenshots of them.
-Each widget is covered by its Storybook story and its unit tests, in the frontend that offers it.
+The edit widgets work in the edit form of the content.
 
-- `DataGridList` edits a list of rows, each with its own fields.
-- `DndSortableList` edits a list whose order is set by dragging, or by moving the items up and down.
-- `EventDaysWidget` chooses the days of the event that a schedule block shows.
+### Rows of a table
 
-## Home page and screenshots
+`DataGridList` edits a list of rows, each with its own fields, such as the audiences and the tracks of the event.
+A row opens to show its fields.
+`DndSortableList` sets the order of the rows, with the pointer or with the keyboard.
 
-The home page and the installation pages show both frontends.
-Every screenshot of this page, and of the other pages, comes from the capture script, which runs against the demo site.
-Run it again after a change to a component, so the screenshots match the code.
+```{screenshots} widgets/data-grid-list
+The list of the audiences in the event settings, with one row open
+```
+
+### Days of the event
+
+`EventDaysWidget` chooses the days that a Schedule block shows.
+
+```{screenshots} widgets/event-days
+The choice of the days of a Schedule block
+```
+
+## Pages of the example content
+
+The home page of the example content shows the sponsors showcase.
+
+```{screenshots} home
+The home page of the example content
+```
+
+The schedule page has every day, and a page for each day shows one.
+
+```{screenshots} schedule
+The schedule page, with a tab for each day
+```
+
+The sponsors page has the levels and their sponsors, and each level has a page.
+
+```{screenshots} sponsors
+The sponsors page, with the levels
+```
+
+```{screenshots} sponsor-level
+The page of the Gold level, with its benefits and its sponsors
+```

@@ -82,6 +82,10 @@ volto-build:  ## Build the Volto frontend
 volto-start:  ## Start the Volto frontend on port 3000
 	$(MAKE) -C "./volto/" start
 
+.PHONY: volto-start-plain
+volto-start-plain:  ## Start plain Volto on port 3000, without the Volto Light Theme
+	$(MAKE) -C "./volto/" start-plain
+
 .PHONY: volto-test
 volto-test:  ## Test the Volto add-on and the core
 	@echo "Test Volto"
@@ -183,13 +187,22 @@ docs-install:  ## Install the documentation's requirements, in the root .venv
 docs-html:  ## Build the documentation in docs/_build/html
 	$(MAKE) -C "./docs/" html
 
+.PHONY: docs-test
+docs-test:  ## Compare the documentation with the code
+	$(MAKE) -C "./docs/" test
+
 .PHONY: docs-livehtml
 docs-livehtml:  ## Build the documentation, and rebuild it on changes, at http://localhost:8050
 	$(MAKE) -C "./docs/" livehtml
 
 .PHONY: docs-screenshots
 docs-screenshots:  ## Capture the documentation's screenshots; needs the backend, Volto and Aurora running
-	uv run --script docs/scripts/capture_screenshots.py
+	uv run --script docs/scripts/capture_screenshots.py $(ARGS)
+
+.PHONY: docs-block-facts
+docs-block-facts:  ## Write the settings of the blocks again, for the reference pages
+	(cd volto && pnpm --filter @plone-collective/volto-techevent exec vitest --run --update src/components/Blocks/docs.test.ts)
+	(cd aurora && pnpm --filter @plone-collective/aurora-techevent exec vitest --run --update components/blockDocs.test.ts)
 
 ###########################################
 # Testing
@@ -306,3 +319,4 @@ storybook-build: ## Build the Storybooks of both apps, composed, in .storybook-b
 .PHONY: storybook-test
 storybook-test: ## Test every story of both Storybooks, built in .storybook-build (render, play function, accessibility)
 	$(MAKE) -C "./aurora/" storybook-test STORYBOOK_BUILD_DIR=$(STORYBOOK_BUILD_DIR)
+	$(MAKE) -C "./aurora/" storybook-test STORYBOOK_BUILD_DIR=$(STORYBOOK_BUILD_DIR)/volto

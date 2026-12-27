@@ -1,4 +1,6 @@
+from collections.abc import Iterable
 from plone.dexterity.content import DexterityContent
+from typing import Any
 from zope.component import getUtility
 from zope.schema.interfaces import IVocabulary
 from zope.schema.interfaces import IVocabularyFactory
@@ -35,3 +37,28 @@ def get_vocabulary_for_attr(attr: str, context: DexterityContent) -> IVocabulary
     """
     name = ATTRIBUTE_VOCABULARY.get(attr)
     return get_vocabulary(name, context) if name else None
+
+
+def serialize_terms(
+    attr: str, value: str | Iterable[str], context: DexterityContent
+) -> list[dict[str, Any]]:
+    """Return the title and the token of each value of an attribute.
+
+    A value without a term is left out: a room that is gone or that the user
+    can't see, or a track that the event no longer has.
+
+    :param attr: Attribute name, a key of ``ATTRIBUTE_VOCABULARY``.
+    :param value: One value, or several.
+    :param context: Context used to build the vocabulary.
+    :returns: The title and the token of each value that has a term.
+    """
+    # zope-stubs omit getTerm
+    vocabulary: Any = get_vocabulary_for_attr(attr, context)
+    response = []
+    for item in [value] if isinstance(value, str) else value:
+        try:
+            term = vocabulary.getTerm(item)
+        except LookupError:
+            continue
+        response.append({"title": term.title, "token": term.token})
+    return response

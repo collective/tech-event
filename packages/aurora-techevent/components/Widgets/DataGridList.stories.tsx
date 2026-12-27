@@ -41,7 +41,12 @@ const meta = {
     label: 'Steps',
     schema,
     value: [
-      { '@id': 'row-1', title: 'Welcome', level: 'beginner' },
+      {
+        '@id': 'row-1',
+        title: 'Welcome',
+        level: 'beginner',
+        color: '#be28bb',
+      },
       { '@id': 'row-2', title: 'Hands-on lab', level: 'advanced' },
     ],
     onChange: () => undefined,
@@ -54,7 +59,7 @@ type Story = StoryObj<typeof meta>;
 /** Rows that can be edited, reordered and removed. */
 export const Default: Story = {};
 
-/** A list without rows: only the add button shows. */
+/** A list without rows says so. */
 export const Empty: Story = {
   args: { value: [] },
 };

@@ -18,4 +18,12 @@ describe('SlotView', () => {
     const { container } = renderInVolto(<SlotView content={slotContent} />);
     expect(container.querySelector('.slotRoom')).toBeNull();
   });
+
+  it('has one h1, and nothing below the header', () => {
+    const { getAllByRole, container } = renderInVolto(
+      <SlotView content={slotContent} />,
+    );
+    expect(getAllByRole('heading').map((el) => el.tagName)).toEqual(['H1']);
+    expect(container.querySelector('.sessionWrapper')).toBeNull();
+  });
 });

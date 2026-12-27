@@ -41,3 +41,34 @@ export const Compact: Story = {
     shortDate: true,
   },
 };
+
+const all = { showDescription: true, showAudience: true, showLevel: true };
+
+/** Without a track, the card is grey. */
+export const NoTrack: Story = {
+  args: { ...all, item: { ...brainSession, session_track: [] } },
+};
+
+/** A keynote has the primary color, as in the schedule. */
+export const Keynote: Story = {
+  args: { ...all, item: { ...brainSession, '@type': 'Keynote' } },
+};
+
+/** What a session doesn't have leaves no space behind. */
+export const TitleOnly: Story = {
+  args: {
+    ...all,
+    item: {
+      ...brainSession,
+      '@type': 'OpenSpace',
+      description: '',
+      start: null,
+      end: null,
+      room: null,
+      presenters: [],
+      session_audience: [],
+      session_level: [],
+      session_track: [],
+    },
+  },
+};

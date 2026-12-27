@@ -1,9 +1,10 @@
-// Tests the stories of a Storybook build: the stories of the Aurora add-on.
+// Tests the stories of a Storybook build: the one of the Aurora add-on, or the
+// one of the Volto add-on.
 //
 //   node scripts/test-storybooks.mjs [folder] [--globals theme:none] [--json file]
 //
-// The folder is a build of this app's Storybook, `.storybook-build` by
-// default, as `pnpm storybook-build` writes it. The script serves the folder,
+// The folder is a build of a Storybook, by default this app's
+// `.storybook-build`, as `pnpm storybook-build` writes it. The script serves the folder,
 // then opens every story alone, and fails when:
 // - the story doesn't render, or throws;
 // - its play function throws, or an assertion in it fails;

@@ -32,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 /** The benefits that the level lists, each with its value. */
 export const Default: Story = {};
 
-/** No benefit of the level: the block shows nothing but its title. */
-export const WithoutBenefits: Story = {
-  args: blockProps({ content: { benefits: [] } }),
+/** What an editor sees before there is something to show. */
+export const EmptyInTheEditor: Story = {
+  args: blockProps({ data: {}, content: { benefits: [] }, isEditMode: true }),
 };

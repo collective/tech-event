@@ -34,7 +34,7 @@ describe('Registration block edit', () => {
       registrationStore(null),
     );
     expect(container.textContent).toContain(
-      'This event does not take registrations.',
+      'This event has no Attendees container',
     );
   });
 });

@@ -7,6 +7,13 @@ const noop = () => undefined;
 const meta = {
   title: 'Aurora add-on/Registration Summary',
   component: RegistrationSummary,
+  decorators: [
+    (Story) => (
+      <div className="techevent">
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     registration: ADA_REGISTRATION,
     canCancel: true,

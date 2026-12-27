@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter, trackColor } from '../testing';
 import { SessionAudience, SessionLevel, SessionTracks } from './SessionTerms';
 import { withEventSettings } from './fixtures';
 
@@ -17,33 +18,33 @@ beforeEach(() => {
 });
 
 describe('SessionTracks', () => {
-  it('shows each track, painted with its color of the event settings', () => {
-    render(<SessionTracks terms={[{ token: 'plone', title: 'Plone' }]} />);
+  it('shows each track with its color of the event settings', () => {
+    renderInRouter(
+      <SessionTracks terms={[{ token: 'plone', title: 'Plone' }]} />,
+    );
 
     expect(screen.getByText('Plone').closest('.sessionTrack')).toHaveClass(
       'sessionTrack',
     );
-    expect(screen.getByText('Plone')).toHaveStyle({
-      backgroundColor: '#0000ff',
-    });
+    expect(trackColor('Plone')).toBe('#0000ff');
   });
 
   it('leaves out a term without a token', () => {
-    const { container } = render(
+    const { container } = renderInRouter(
       <SessionTracks terms={[{ title: 'Unknown' }]} />,
     );
     expect(container).toBeEmptyDOMElement();
   });
 
   it('shows nothing without tracks', () => {
-    const { container } = render(<SessionTracks terms={null} />);
+    const { container } = renderInRouter(<SessionTracks terms={null} />);
     expect(container).toBeEmptyDOMElement();
   });
 });
 
 describe('SessionAudience and SessionLevel', () => {
   it('lists the audiences and the levels in their own lists', () => {
-    const { container } = render(
+    const { container } = renderInRouter(
       <>
         <SessionAudience
           terms={[{ token: 'developers', title: 'Developers' }]}
@@ -57,13 +58,13 @@ describe('SessionAudience and SessionLevel', () => {
     expect(container.querySelector('ul.sessionLevels')).toHaveTextContent(
       'Beginner',
     );
-    expect(screen.getByText('Beginner')).toHaveStyle({
-      backgroundColor: '#00ff00',
-    });
+    expect(trackColor('Beginner')).toBe('#00ff00');
   });
 
   it('gives no color to a term that has none in the event settings', () => {
-    render(<SessionLevel terms={[{ token: 'expert', title: 'Expert' }]} />);
+    renderInRouter(
+      <SessionLevel terms={[{ token: 'expert', title: 'Expert' }]} />,
+    );
     expect(screen.getByText('Expert').getAttribute('style')).toBeNull();
   });
 });

@@ -1,13 +1,13 @@
 import React from 'react';
-import { Container } from '@plone/components';
 import UniversalLink from '@plone/volto/components/manage/UniversalLink/UniversalLink';
 import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
+import { sessionTone } from '@plone-collective/techevent/helpers/sessions';
 import type { BrainSessionInfo } from '@plone-collective/techevent/types/schedule';
+import { useVocabularyColors } from '@plone-collective/volto-techevent/hooks/useVocabularyColors';
+import SessionHead from '@plone-collective/volto-techevent/components/Schedule/SessionHead';
 import SessionMetadata from '@plone-collective/volto-techevent/components/Schedule/SessionMetadata';
-import SessionTrack from '@plone-collective/volto-techevent/components/Schedule/SessionTrack';
-import SessionAudience from '@plone-collective/volto-techevent/components/Schedule/SessionAudience';
-import SessionLevel from '@plone-collective/volto-techevent/components/Schedule/SessionLevel';
 import SessionPresenters from '@plone-collective/volto-techevent/components/Schedule/SessionPresenters';
+import SessionTerms from '@plone-collective/volto-techevent/components/Schedule/SessionTerms';
 
 interface SessionTileProps {
   item: BrainSessionInfo;
@@ -16,46 +16,58 @@ interface SessionTileProps {
   showLevel?: boolean;
   shortDate?: boolean;
   showRoom?: boolean;
+  /** The level of the title, one below the heading that the card is under. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
+/**
+ * The card of a session. The Aurora add-on renders the same elements and
+ * classes, which `@plone-collective/techevent/styles/sessions.css` styles.
+ */
 const SessionTile: React.FC<SessionTileProps> = ({
   item,
-  showDescription,
-  showAudience,
-  showLevel,
+  showDescription = false,
+  showAudience = false,
+  showLevel = false,
   shortDate = false,
   showRoom = true,
+  headingLevel = 3,
 }) => {
-  const uid = item.UID;
-  const type = item['@type'];
+  const tone = sessionTone(item.session_track, useVocabularyColors('tracks'));
+  const Heading = `h${headingLevel}` as 'h3';
+  const description = item.description?.trim();
 
   return (
-    <Container
-      className={`sessionTile ${type} ${uid} state-${item.review_state}`}
+    <article
+      className={[
+        'techevent',
+        'sessionTile',
+        item['@type'],
+        item.UID,
+        `state-${item.review_state}`,
+        tone.className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      style={tone.style as React.CSSProperties}
     >
-      <SessionTrack item={item} />
+      <SessionHead item={item} />
+      <Heading className="sessionTitle">
+        <UniversalLink href={flattenToAppURL(item['@id'])} className="title">
+          {item.title}
+        </UniversalLink>
+      </Heading>
+      {showDescription && description && (
+        <p className="sessionDescription">{description}</p>
+      )}
       <SessionMetadata item={item} shortDate={shortDate} showRoom={showRoom} />
-      <Container className="sessionData">
-        <Container className="sessionHeader">
-          <div className="sessionTitle">
-            <UniversalLink
-              href={flattenToAppURL(item['@id'])}
-              className={'title'}
-            >
-              {item.title}
-            </UniversalLink>
-          </div>
-          {showDescription && (
-            <div className="sessionDescription">{item.description}</div>
-          )}
-          {showAudience && <SessionAudience item={item} />}
-          {showLevel && <SessionLevel item={item} />}
-        </Container>
-        <Container className="sessionBody">
-          {item.presenters && <SessionPresenters item={item} />}
-        </Container>
-      </Container>
-    </Container>
+      <SessionTerms
+        item={item}
+        showAudience={showAudience}
+        showLevel={showLevel}
+      />
+      <SessionPresenters item={item} />
+    </article>
   );
 };
 

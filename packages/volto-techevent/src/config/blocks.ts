@@ -27,6 +27,7 @@ import ScheduleBlockInfo from '@plone-collective/volto-techevent/components/Bloc
 
 import SessionGridItem from '@plone-collective/volto-techevent/components/Blocks/Listing/SessionGridItem';
 import PresenterGridItem from '@plone-collective/volto-techevent/components/Blocks/Listing/PresenterGridItem';
+import GridTemplate from '@plone-collective/volto-techevent/components/Blocks/Listing/GridTemplate';
 
 declare module '@plone/types' {
   export interface BlocksConfigData {
@@ -37,6 +38,34 @@ declare module '@plone/types' {
     sponsorLevelBlock: BlockConfigBase;
     sponsorsShowcaseBlock: BlockConfigBase;
   }
+}
+
+const LIGHT_THEME = '@kitconcept/volto-light-theme';
+
+/**
+ * Add the `grid` variation to the Listing block, unless the theme has it.
+ * Volto Light Theme does, and it may add it after this add-on runs. The id is
+ * the same, so a page keeps its listings when the project changes its theme.
+ */
+function installGridListing(config: ConfigType) {
+  const { listing } = config.blocks.blocksConfig;
+  const addons = (config.settings?.addonsInfo ?? []) as Array<{
+    name?: string;
+  }>;
+  if (
+    !listing ||
+    addons.some(({ name }) => name === LIGHT_THEME) ||
+    listing.variations?.some(({ id }) => id === 'grid')
+  ) {
+    return;
+  }
+  config.blocks.blocksConfig.listing = {
+    ...listing,
+    variations: [
+      ...(listing.variations ?? []),
+      { id: 'grid', title: 'Grid', template: GridTemplate },
+    ],
+  } as typeof listing;
 }
 
 export default function install(config: ConfigType) {
@@ -72,6 +101,7 @@ export default function install(config: ConfigType) {
   });
 
   // Variations
+  installGridListing(config);
   config.registerComponent({
     name: 'GridListingItemTemplate',
     component: PresenterGridItem,
@@ -81,6 +111,11 @@ export default function install(config: ConfigType) {
     name: 'GridListingItemTemplate',
     component: SessionGridItem,
     dependencies: 'Keynote',
+  });
+  config.registerComponent({
+    name: 'GridListingItemTemplate',
+    component: SessionGridItem,
+    dependencies: 'OpenSpace',
   });
   config.registerComponent({
     name: 'GridListingItemTemplate',

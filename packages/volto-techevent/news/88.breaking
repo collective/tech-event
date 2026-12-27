@@ -1,0 +1,1 @@
+`DataGridList` renders rows with the classes `techeventRow*` instead of `olw-*`, and its add button is in `techeventRows-head` instead of `add-item-button-wrapper`, and `Schedule` no longer has the property `isEditMode`. @ericof

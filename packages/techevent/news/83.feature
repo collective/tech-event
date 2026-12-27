@@ -1,0 +1,1 @@
+Add `styles/tokens.css`, with the CSS properties that every component shares. The other styles need it, and the class `techevent` on the root element of each component. Add `helpers/colors`, with the text color that reads on a track, and `helpers/iconPaths`, with the icons of both add-ons. @ericof

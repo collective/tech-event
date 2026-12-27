@@ -6,8 +6,10 @@ import { brainSession, eventStore } from './fixtures';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous customStore={eventStore}>
-    <div style={{ padding: 24, maxWidth: 480 }}>
-      <Story />
+    <div className="techevent" style={{ padding: 24, maxWidth: 480 }}>
+      <div className="sessionTerms">
+        <Story />
+      </div>
     </div>
   </Wrapper>
 );

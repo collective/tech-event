@@ -68,6 +68,17 @@ class TestSponsorsGet:
             assert level["has_sponsors"] is bool(level["items"])
         assert isinstance(body["benefits"], list)
 
+    def test_logos_and_prices(self, api_anon_request):
+        """Each sponsor has the measures of its logo, and each level its price.
+
+        :param api_anon_request: Anonymous REST session.
+        """
+        body = api_anon_request.get("@sponsors").json()
+
+        gold = next(level for level in body["items"] if level["id"] == "gold")
+        assert gold["price"] == "USD 500"
+        assert gold["items"][0]["sponsor_logo"]["background"] == "light"
+
     def test_only_published_sponsors(self, api_anon_request, api_manager_request):
         """A sponsor that is not published is left out for anonymous users.
 

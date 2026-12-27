@@ -90,6 +90,27 @@ describe('useEventRoot', () => {
     );
   });
 
+  it('asks for the page, not for its form, in the editor', async () => {
+    const fetchMock = vi.fn(async () => new Response('{}'));
+    vi.stubGlobal('fetch', fetchMock);
+    const askedAt = async (path: string) => {
+      fetchMock.mockClear();
+      const { unmount } = renderHook(() => useEventRoot(undefined), {
+        wrapper: ({ children }: { children: ReactNode }) => (
+          <MemoryRouter initialEntries={[path]}>{children}</MemoryRouter>
+        ),
+      });
+      await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+      unmount();
+      return (fetchMock.mock.calls as unknown[][])[0][0];
+    };
+    expect(await askedAt('/@@edit/event/schedule')).toBe(
+      '/@techevent-event-root/event/schedule',
+    );
+    expect(await askedAt('/@@edit')).toBe('/@techevent-event-root/');
+    expect(await askedAt('/@@add/event')).toBe('/@techevent-event-root/event');
+  });
+
   it('has no event root when the server has none', async () => {
     const fetchMock = vi.fn(
       async () =>

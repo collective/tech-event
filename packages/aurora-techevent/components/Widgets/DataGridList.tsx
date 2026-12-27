@@ -1,10 +1,6 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import config from '@plone/registry';
 import {
-  Accordion,
-  AccordionItem,
-  AccordionItemTrigger,
-  AccordionPanel,
   Button,
   Checkbox,
   Label,
@@ -12,16 +8,19 @@ import {
   Select,
   TextField,
 } from '@plone/quanta';
-import { AddIcon, ArrowdownIcon, ArrowupIcon, BinIcon } from '@plone/icons';
+import { AddIcon, ArrowdownIcon, ArrowupIcon } from '@plone/icons';
 import {
   createRow,
   moveRow,
   removeRow,
+  rowColor,
   rowTitle,
+  titleInSentence,
   withRowIds,
   type DataGridRow,
 } from '@plone-collective/techevent/helpers/dataGrid';
-import { translate } from '../../helpers/i18n';
+import { currentLanguage, translate } from '../../helpers/i18n';
+import { TechEventIcon } from '../Icons/TechEventIcon';
 import { DndSortableList, sortableUid } from './DndSortableList';
 
 /** A field of a row: the schema properties the row editor reads. */
@@ -193,8 +192,8 @@ function RowField(props: {
 
 /**
  * The widget of a list of objects, such as the sponsor levels or the
- * benefits of the tech event: each row is a collapsible panel with the
- * fields of the row, which can be added, removed and moved up or down.
+ * benefits of the tech event: each row opens to show its fields, and can be
+ * added, removed and moved. The Volto add-on has the same rows.
  *
  * The value is the list of rows, each with the `@id` the Volto add-on's
  * DataGridList gives it, so both frontends store the same data. Registered
@@ -223,17 +222,50 @@ export function DataGridList(props: DataGridListProps) {
 
   const labelId = useId();
   const descriptionId = useId();
+  const panelId = useId();
+  const container = useRef<HTMLDivElement>(null);
+  /** The index of the row that gets the focus once the rows have changed. */
+  const focusOn = useRef<number | null>(null);
   const [expanded, setExpanded] = useState<string | null>(() =>
     rows.length ? sortableUid(rows[rows.length - 1], rows.length - 1) : null,
   );
 
+  // A new row takes the focus, and so does the one after a removed row. After
+  // the last one, it is the add button that does.
+  useEffect(() => {
+    const index = focusOn.current;
+    if (index === null) return undefined;
+    focusOn.current = null;
+    // The list of react-aria shows its new rows after this render
+    const frame = requestAnimationFrame(() => {
+      const titles = container.current?.querySelectorAll<HTMLElement>(
+        '.techeventRow-title',
+      );
+      const target =
+        titles?.[index] ??
+        container.current?.querySelector<HTMLElement>('[data-add-row]');
+      // The list gives the focus back to its current row, so it comes first
+      target?.closest<HTMLElement>('[role="row"]')?.focus();
+      target?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [rows.length]);
+
+  const nameOf = (row: DataGridRow, index: number) =>
+    rowTitle(row, rowSchema?.title || label, index);
+
+  const named = (message: string, name: string) =>
+    translate(message).replace('{name}', () => name);
+
   const addRow = () => {
     const row = createRow(rowSchema?.properties ?? {});
+    focusOn.current = rows.length;
     onChange([...rows, row]);
     setExpanded(sortableUid(row, rows.length));
   };
 
   const removeAt = (index: number) => {
+    focusOn.current = index;
     if (expanded === sortableUid(rows[index], index)) setExpanded(null);
     onChange(removeRow(rows, index));
   };
@@ -247,7 +279,11 @@ export function DataGridList(props: DataGridListProps) {
   };
 
   return (
-    <div className="flex flex-col gap-3" data-slot="data-grid-list">
+    <div
+      className="flex flex-col gap-3"
+      data-slot="data-grid-list"
+      ref={container}
+    >
       <div
         role="group"
         aria-labelledby={labelId}
@@ -261,76 +297,112 @@ export function DataGridList(props: DataGridListProps) {
           </p>
         )}
         {!locked && (
-          <Button variant="neutral" className="self-start" onPress={addRow}>
+          <Button
+            variant="neutral"
+            className="self-start"
+            data-add-row=""
+            onPress={addRow}
+          >
             <AddIcon aria-hidden="true" />
-            {rowSchema?.addMessage ??
-              `${translate('Add')} ${rowSchema?.title ?? label ?? ''}`.trim()}
+            {rowSchema?.addMessage ||
+              `${translate('Add')} ${rowSchema?.title || label || ''}`.trim()}
           </Button>
         )}
+        {rows.length === 0 && (
+          <p className="techevent techeventRows-empty">
+            {translate('No {list} yet.').replace('{list}', () =>
+              titleInSentence(label, currentLanguage()),
+            )}
+          </p>
+        )}
         {rows.length > 0 && (
-          <Accordion
-            expandedKeys={expanded ? [expanded] : []}
-            onExpandedChange={(keys) => {
-              const [first] = [...keys];
-              setExpanded(first === undefined ? null : String(first));
-            }}
+          <DndSortableList
+            items={rows}
+            label={label}
+            nameOf={nameOf}
+            disabled={locked}
+            onMove={(from, to) => onChange(moveRow(rows, from, to))}
           >
-            <DndSortableList
-              items={rows}
-              label={label}
-              disabled={locked}
-              onMove={(from, to) => onChange(moveRow(rows, from, to))}
-            >
-              {({
-                uid,
-                item,
-                index,
-                canMoveUp,
-                canMoveDown,
-                moveUp,
-                moveDown,
-              }) => (
-                <AccordionItem
-                  id={uid}
-                  className="rounded-md border border-quanta-silver px-3"
-                >
-                  <div className="flex items-center gap-1">
-                    <AccordionItemTrigger className="flex-1">
-                      {rowTitle(item, rowSchema?.title, index)}
-                    </AccordionItemTrigger>
+            {({
+              uid,
+              item,
+              index,
+              handle,
+              canMoveUp,
+              canMoveDown,
+              moveUp,
+              moveDown,
+            }) => {
+              const isOpen = expanded === uid;
+              const itemName = nameOf(item, index);
+              const color = rowColor(item);
+              return (
+                <div className={`techeventRow${isOpen ? ' is-open' : ''}`}>
+                  <div className="techevent techeventRow-bar">
+                    {handle}
+                    <button
+                      type="button"
+                      className="techeventRow-title"
+                      aria-expanded={isOpen}
+                      aria-controls={`${panelId}-${uid}`}
+                      onClick={() => setExpanded(isOpen ? null : uid)}
+                    >
+                      {color && (
+                        <span
+                          className="techeventRow-color"
+                          style={{ backgroundColor: color }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="techeventRow-text">
+                        {itemName}{' '}
+                        {!!item.title && (
+                          <span className="techeventHidden">
+                            {`#${index + 1}`}
+                          </span>
+                        )}
+                      </span>
+                      <TechEventIcon name="chevron" size={20} />
+                    </button>
                     {!locked && (
                       <>
-                        <Button
-                          variant="icon"
-                          aria-label={`${translate('Move up')} #${index + 1}`}
-                          isDisabled={!canMoveUp}
-                          onPress={moveUp}
+                        {/* A disabled button would lose the focus at the end */}
+                        <button
+                          type="button"
+                          className="techeventRow-action"
+                          aria-label={named('Move {name} up', itemName)}
+                          aria-disabled={!canMoveUp}
+                          onClick={() => canMoveUp && moveUp()}
                         >
                           <ArrowupIcon aria-hidden="true" />
-                        </Button>
-                        <Button
-                          variant="icon"
-                          aria-label={`${translate('Move down')} #${index + 1}`}
-                          isDisabled={!canMoveDown}
-                          onPress={moveDown}
+                        </button>
+                        <button
+                          type="button"
+                          className="techeventRow-action"
+                          aria-label={named('Move {name} down', itemName)}
+                          aria-disabled={!canMoveDown}
+                          onClick={() => canMoveDown && moveDown()}
                         >
                           <ArrowdownIcon aria-hidden="true" />
-                        </Button>
-                        <Button
-                          variant="icon"
-                          aria-label={`${translate('Remove item')} #${
-                            index + 1
-                          }`}
-                          onPress={() => removeAt(index)}
+                        </button>
+                        <button
+                          type="button"
+                          className="techeventRow-action is-danger"
+                          aria-label={named('Remove {name}', itemName)}
+                          onClick={() => removeAt(index)}
                         >
-                          <BinIcon aria-hidden="true" />
-                        </Button>
+                          <TechEventIcon name="trash" size={20} />
+                        </button>
                       </>
                     )}
                   </div>
-                  <AccordionPanel>
-                    <div className="flex flex-col gap-4 pb-3">
-                      {fieldNames.map((field) => (
+                  <div
+                    className="techeventRow-panel flex flex-col gap-4"
+                    id={`${panelId}-${uid}`}
+                    hidden={!isOpen}
+                  >
+                    {isOpen &&
+                      fieldNames.map((field) => (
                         <RowField
                           key={field}
                           name={`${name}.${index}.${field}`}
@@ -345,12 +417,11 @@ export function DataGridList(props: DataGridListProps) {
                           }
                         />
                       ))}
-                    </div>
-                  </AccordionPanel>
-                </AccordionItem>
-              )}
-            </DndSortableList>
-          </Accordion>
+                  </div>
+                </div>
+              );
+            }}
+          </DndSortableList>
         )}
         {invalid && errorMessage && (
           <p className="text-sm text-quanta-cherry">{errorMessage}</p>

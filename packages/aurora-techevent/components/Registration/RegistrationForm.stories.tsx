@@ -11,6 +11,13 @@ const noop = () => undefined;
 const meta = {
   title: 'Aurora add-on/Registration Form',
   component: RegistrationForm,
+  decorators: [
+    (Story) => (
+      <div className="techevent">
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     defaults: {
       first_name: 'Ada',
@@ -36,7 +43,7 @@ export const ChooseTicket: Story = {
   },
 };
 
-/** The submission in progress: the fields are disabled. */
+/** The submission in progress: the button says so, and a second press does nothing. */
 export const Submitting: Story = {
   args: { submitting: true },
 };

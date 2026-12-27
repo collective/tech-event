@@ -183,6 +183,9 @@ export const sponsorWithLogo = {
       preview: {
         download: `${EVENT_ROOT}/sponsors/acme/@@images/image-400.png`,
       },
+      large: {
+        download: `${EVENT_ROOT}/sponsors/acme/@@images/image-800.png`,
+      },
     },
   },
   image_caption: 'Acme logo',

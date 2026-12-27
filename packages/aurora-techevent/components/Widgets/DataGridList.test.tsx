@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import {
   DataGridList,
@@ -59,8 +60,10 @@ describe('DataGridList', () => {
     renderWidget({
       value: [{ '@id': 'a', title: 'Intro' }, { '@id': 'b' }],
     });
-    expect(screen.getByRole('button', { name: /Intro/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Step #2/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Intro #1' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Step #2' })).toBeInTheDocument();
   });
 
   it('adds an empty row with an id, and opens it', () => {
@@ -93,7 +96,7 @@ describe('DataGridList', () => {
       ],
       onChange,
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Remove item #2' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Deep dive' }));
 
     expect(onChange).toHaveBeenCalledWith([{ '@id': 'a', title: 'Intro' }]);
   });
@@ -107,7 +110,7 @@ describe('DataGridList', () => {
       ],
       onChange,
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Move up #2' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Move Deep dive up' }));
 
     expect(onChange).toHaveBeenCalledWith([
       { '@id': 'b', title: 'Deep dive' },
@@ -116,14 +119,21 @@ describe('DataGridList', () => {
   });
 
   it('does not move the first row up or the last row down', () => {
+    const onChange = vi.fn();
     renderWidget({
+      onChange,
       value: [
         { '@id': 'a', title: 'Intro' },
         { '@id': 'b', title: 'Deep dive' },
       ],
     });
-    expect(screen.getByRole('button', { name: 'Move up #1' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Move down #2' })).toBeDisabled();
+    // They stay in reach, so the focus isn't lost at the end of the list
+    for (const name of ['Move Intro up', 'Move Deep dive down']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveAttribute('aria-disabled', 'true');
+      fireEvent.click(button);
+    }
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it('reports the whole list when a field of an open row changes', () => {
@@ -152,7 +162,7 @@ describe('DataGridList', () => {
       screen.getByRole('button', { name: 'Add step' }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole('button', { name: /Remove item/ }),
+      screen.queryByRole('button', { name: /^Remove/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -165,9 +175,69 @@ describe('DataGridList', () => {
       screen.queryByRole('button', { name: 'Add step' }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole('button', { name: 'Remove item #1' }),
+      screen.queryByRole('button', { name: 'Remove Intro' }),
     ).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Intro/ })).toBeInTheDocument();
+  });
+});
+
+/** The widget in a form, which gives it the value that it reports. */
+const Form = () => {
+  const [value, setValue] = useState<DataGridListProps['value']>([
+    { '@id': 'a', title: 'Intro', color: '#be28bb' },
+    { '@id': 'b' },
+  ]);
+  return (
+    <DataGridList
+      name="steps"
+      label="Steps"
+      schema={schema}
+      value={value}
+      onChange={setValue}
+    />
+  );
+};
+
+describe('DataGridList in a form', () => {
+  const button = (name: string) => screen.getByRole('button', { name });
+
+  it('says that the list is empty', () => {
+    renderWidget();
+    expect(screen.getByText('No steps yet.')).toBeInTheDocument();
+  });
+
+  it('has a handle, a color and a panel in each row', () => {
+    const { container } = render(<Form />);
+    expect(button('Move Intro')).toBeInTheDocument();
+    expect(button('Move Step #2')).toBeInTheDocument();
+    expect(container.querySelectorAll('.techeventRow-color')).toHaveLength(1);
+    const title = button('Intro #1');
+    const panel = document.getElementById(
+      title.getAttribute('aria-controls') ?? '',
+    );
+    expect(panel).not.toBeVisible();
+    fireEvent.click(title);
+    expect(title).toHaveAttribute('aria-expanded', 'true');
+    expect(panel).toBeVisible();
+  });
+
+  it('puts the focus on the next row after a removal, or on the add button', async () => {
+    render(<Form />);
+    fireEvent.click(button('Remove Intro'));
+    await waitFor(() => expect(button('Step #1')).toHaveFocus());
+    fireEvent.click(button('Remove Step #1'));
+    await waitFor(() => expect(button('Add step')).toHaveFocus());
+    fireEvent.click(button('Add step'));
+    await waitFor(() => expect(button('Step #1')).toHaveFocus());
+  });
+
+  it('says the new position of a row that moves', () => {
+    render(<Form />);
+    fireEvent.click(button('Move Intro down'));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Intro is at position 2 of 2.',
+    );
+    expect(button('Intro #2')).toBeInTheDocument();
   });
 });
 

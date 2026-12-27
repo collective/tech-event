@@ -1,0 +1,1 @@
+Dropping a row outside its list no longer throws an error. @ericof

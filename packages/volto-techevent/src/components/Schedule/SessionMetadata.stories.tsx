@@ -6,7 +6,7 @@ import { sessionContent } from './fixtures';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous>
-    <div style={{ padding: 24, maxWidth: 480 }}>
+    <div className="techevent" style={{ padding: 24, maxWidth: 480 }}>
       <Story />
     </div>
   </Wrapper>

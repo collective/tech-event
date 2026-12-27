@@ -9,10 +9,11 @@ Existing Attendees keep their state, ``registered`` or ``cancelled``, which
 the new workflow still has.
 """
 
+from Acquisition import aq_parent
 from collective.techevent import logger
 from collective.techevent.users.code import prefix_from_id
 from collective.techevent.users.content.blocks import add_default_blocks
-from collective.techevent.utils import get_event_root
+from collective.techevent.utils import find_event_root
 from collective.techevent.utils import setup_tech_event
 from DateTime import DateTime
 from plone import api
@@ -62,8 +63,10 @@ def upgrade(setup_tool: SetupTool) -> None:
     for brain in api.content.find(portal_type="Attendees", unrestricted=True):
         container = brain._unrestrictedGetObject()
         if not getattr(container, "registration_prefix", None):
-            event_root = get_event_root(container)
-            container.registration_prefix = prefix_from_id(event_root.getId())
+            # 1000 kept the container at the site root, outside of the events
+            # of a site that has more than one.
+            source = find_event_root(container) or aq_parent(container)
+            container.registration_prefix = prefix_from_id(source.getId())
             logger.info(
                 f"{container.absolute_url()}: registration prefix set to "
                 f"{container.registration_prefix}"

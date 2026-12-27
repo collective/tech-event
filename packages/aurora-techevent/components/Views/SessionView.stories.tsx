@@ -35,3 +35,22 @@ export const Training: Story = {
     },
   },
 };
+
+/** Without a track, the header is grey. Without a text, it is all there is. */
+export const NoTrack: Story = {
+  parameters: {
+    root: {
+      content: {
+        ...sessionContent,
+        '@type': 'OpenSpace',
+        description: '',
+        room: null,
+        session_track: [],
+        text: null,
+        session_video: null,
+        items: [],
+        presenters: [],
+      },
+    },
+  },
+};

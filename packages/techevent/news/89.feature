@@ -1,0 +1,1 @@
+Add `styles/volto.css`, with the rules that only the Volto add-on needs: the width and the title of the schedule block, the cards of a listing in Volto Light Theme, and the values of the alignment widget. @ericof

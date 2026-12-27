@@ -15,7 +15,7 @@ export interface PresenterGridItemProps {
  */
 export function PresenterGridItem({ item }: PresenterGridItemProps) {
   return (
-    <div className="card-container presenter">
+    <div className="card-container presenter techevent">
       <div className="item">
         <PresenterTile item={item} />
       </div>

@@ -21,3 +21,24 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { args: { content: slotContent } };
+
+export const Break: Story = {
+  args: {
+    content: {
+      ...slotContent,
+      '@type': 'Break',
+      slot_category: { token: 'lunch', title: 'Lunch' },
+    },
+  },
+};
+
+export const Meeting: Story = {
+  args: {
+    content: {
+      ...slotContent,
+      '@type': 'Meeting',
+      title: 'Steering committee',
+      room: [{ token: 'room-a', title: 'Room A' }],
+    },
+  },
+};

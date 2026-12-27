@@ -7,6 +7,17 @@ import installSettings from './config/settings';
 import installToolbar from './config/toolbar';
 import installViews from './config/views';
 import installWidgets from './config/widgets';
+// The styles that the Aurora add-on uses too. The shared values come first.
+import '@plone-collective/techevent/styles/tokens.css';
+import '@plone-collective/techevent/styles/schedule.css';
+import '@plone-collective/techevent/styles/sessions.css';
+import '@plone-collective/techevent/styles/presenters.css';
+import '@plone-collective/techevent/styles/listing.css';
+import '@plone-collective/techevent/styles/sponsors.css';
+import '@plone-collective/techevent/styles/showcase.css';
+import '@plone-collective/techevent/styles/registration.css';
+import '@plone-collective/techevent/styles/editor.css';
+import '@plone-collective/techevent/styles/volto.css';
 
 export function applyConfig(config: ConfigType) {
   installSettings(config);

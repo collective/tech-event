@@ -5,8 +5,12 @@ import SessionPill from './SessionPill';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous>
-    <div style={{ padding: 24, maxWidth: 480 }}>
-      <Story />
+    <div className="techevent" style={{ padding: 24, maxWidth: 480 }}>
+      <div className="sessionTerms">
+        <ul className="sessionAudiences">
+          <Story />
+        </ul>
+      </div>
     </div>
   </Wrapper>
 );

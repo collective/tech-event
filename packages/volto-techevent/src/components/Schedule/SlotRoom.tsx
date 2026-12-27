@@ -1,21 +1,22 @@
-import Icon from '@plone/volto/components/theme/Icon/Icon';
-import locationSVG from '@plone/volto/icons/map.svg';
+import { roomTitle } from '@plone-collective/techevent/helpers/sessions';
+import TechEventIcon from '@plone-collective/volto-techevent/components/primitives/TechEventIcon/TechEventIcon';
 import type { RoomField } from './fields';
 
 interface SlotRoomProps {
   item: RoomField;
-  className: string;
+  className?: string;
 }
 
+/** The first room of a slot, as an item of the list of facts. */
 const SlotRoom: React.FC<SlotRoomProps> = ({ item, className }) => {
-  const room = item.room?.length > 0 ? item.room[0] : null;
+  const title = roomTitle(item.room);
+  if (!title) return null;
+  const token = item.room[0].token ?? '';
   return (
-    room && (
-      <div className={`slotRoom ${room.token} ${className || ''}`.trim()}>
-        <Icon name={locationSVG} className={'categoryIcon'} />
-        <span className={'title'}>{room.title}</span>
-      </div>
-    )
+    <li className={['slotRoom', token, className].filter(Boolean).join(' ')}>
+      <TechEventIcon name="pin" size={18} />
+      <span className="title">{title}</span>
+    </li>
   );
 };
 

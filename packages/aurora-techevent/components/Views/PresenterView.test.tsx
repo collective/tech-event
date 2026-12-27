@@ -1,6 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  expectedPresenterMarkup,
+  fullPresenterPage,
+  oneActivityPage,
+  outline,
+} from '../../../techevent/testing/presenterMarkup';
+import { renderInRouter } from '../testing';
 import { PresenterView } from './PresenterView';
 import { activityGroups, presenterAda } from './fixtures';
 
@@ -17,23 +24,35 @@ beforeEach(() => {
 });
 
 describe('PresenterView', () => {
-  it('shows the name as the page heading, and each line of the description', () => {
-    const { container } = render(<PresenterView />);
+  it.each([
+    ['fullPage', fullPresenterPage],
+    ['oneActivityPage', oneActivityPage],
+  ] as const)(
+    'has the same elements and classes as in Volto: %s',
+    (key, page) => {
+      showContent(page);
+      const { container } = renderInRouter(<PresenterView />);
+      expect(outline(container.querySelector('.wrapper')!)).toBe(
+        expectedPresenterMarkup[key],
+      );
+    },
+  );
+
+  it('shows the name as the only h1, and keeps the lines of the description', () => {
+    const { container } = renderInRouter(<PresenterView />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Ada Lovelace' }),
-    ).toBeInTheDocument();
-    const lines = container.querySelectorAll('.presenterDescription span');
-    expect(Array.from(lines).map((line) => line.textContent)).toEqual([
-      'Mathematician',
-      'Writer of the first program',
-    ]);
+      screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent),
+    ).toEqual(['Ada Lovelace']);
+    expect(container.querySelector('.presenterDescription')?.textContent).toBe(
+      'Mathematician\nWriter of the first program',
+    );
   });
 
   it('shows the categories as a list of labels', () => {
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
 
-    const labels = container.querySelectorAll('ul.presenter-labels > li');
+    const labels = container.querySelectorAll('ul.presenterCategories > li');
     expect(Array.from(labels).map((label) => label.textContent)).toEqual([
       'Speaker',
       'Plone Foundation Member',
@@ -41,7 +60,7 @@ describe('PresenterView', () => {
   });
 
   it('shows the biography and the social networks', () => {
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
 
     expect(container.querySelector('.presenterText')).toHaveTextContent(
       'She wrote the first program.',
@@ -53,7 +72,7 @@ describe('PresenterView', () => {
   });
 
   it('shows the tabs of the activities', () => {
-    render(<PresenterView />);
+    renderInRouter(<PresenterView />);
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
       'Talks',
       'Training',
@@ -67,17 +86,20 @@ describe('PresenterView', () => {
       social_links: null,
       categories: [],
     });
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
 
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
     expect(container.querySelector('.social-networks')).toBeNull();
-    expect(container.querySelector('.presenter-labels')).toBeNull();
-    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(container.querySelector('.presenterCategories')).toBeNull();
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('.presenterInitials')).toHaveTextContent(
+      'AL',
+    );
   });
 
   it('renders nothing outside of the root route', () => {
     showContent(undefined);
-    const { container } = render(<PresenterView />);
+    const { container } = renderInRouter(<PresenterView />);
     expect(container).toBeEmptyDOMElement();
   });
 });

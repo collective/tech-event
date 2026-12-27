@@ -1,14 +1,16 @@
-import { Fragment } from 'react';
-import { Container, Heading } from '@plone/quanta';
-import { imageSource, useViewContent } from './content';
+import { Container } from '@plone/quanta';
+import { linkedNetworks } from '@plone-collective/techevent/helpers/presenters';
+import { useViewContent } from './content';
 import { PresenterActivities } from './PresenterActivities';
 import { PresenterCategories } from './PresenterCategories';
+import { PresenterPhoto } from './PresenterPhoto';
 import { SocialLinks } from './SocialLinks';
 import type { PresenterItem } from './types';
 
 /**
- * The page of a presenter: the picture, the name, the categories, the
- * biography, the social networks, and the tabs of the activities.
+ * The page of a presenter: the photo, the roles, the name, the biography and
+ * the social networks, and then the activities. The Volto add-on renders the
+ * same elements and classes.
  *
  * @returns The presenter page, or nothing outside of the root route.
  */
@@ -17,40 +19,26 @@ export function PresenterView() {
   if (!content) {
     return null;
   }
-  const { title, description, text, social_links, activities, categories } =
-    content;
-  const src = imageSource(content, 'image');
-  const descriptionLines = description ? description.split('\n') : [];
+  const { title, text, activities, categories } = content;
+  const description = content.description?.trim();
+  const networks = linkedNetworks(content.social_links);
 
   return (
     <Container
       id="page-document"
       width="default"
-      className="view-wrapper presenter-view"
+      className="view-wrapper presenter-view techevent"
     >
-      <Container width="default" className="wrapper has--align--left">
-        <div className="profile">
-          {src && (
-            <div className="presenter-image">
-              <img src={src} alt={title} />
-            </div>
-          )}
-          <div className="presenter-summary">
+      <div className="wrapper">
+        <div className="presenterProfile">
+          <div className="imgWrapper">
+            <PresenterPhoto item={content} scale="teaser" alt={title} />
+          </div>
+          <div className="presenterSummary">
             <PresenterCategories categories={categories} />
-            <Heading level={1} className="presenter-name">
-              {title}
-            </Heading>
-            {descriptionLines.length > 0 && (
-              <div className="presenterDescription">
-                <p className="documentDescription">
-                  {descriptionLines.map((line, index) => (
-                    <Fragment key={index}>
-                      <span>{line}</span>
-                      <br />
-                    </Fragment>
-                  ))}
-                </p>
-              </div>
+            <h1 className="presenter-name">{title}</h1>
+            {description && (
+              <p className="presenterDescription">{description}</p>
             )}
             {text?.data && (
               <div
@@ -58,17 +46,15 @@ export function PresenterView() {
                 dangerouslySetInnerHTML={{ __html: text.data }}
               />
             )}
-            <div className="presenterLinks">
-              <SocialLinks networks={social_links} />
-            </div>
+            {networks.length > 0 && (
+              <div className="presenterLinks">
+                <SocialLinks networks={networks} />
+              </div>
+            )}
           </div>
         </div>
-        {activities && activities.length > 0 && (
-          <div className="presenterActivities">
-            <PresenterActivities activities={activities} />
-          </div>
-        )}
-      </Container>
+        <PresenterActivities key={content['@id']} activities={activities} />
+      </div>
     </Container>
   );
 }

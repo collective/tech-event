@@ -1,8 +1,13 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ReactElement } from 'react';
 import type { BlockViewProps } from '@plone/types';
+import config from '@plone/registry';
+import { PageRouter } from '../../../testing/PageRouter';
 import { LevelBenefitsView } from './View';
 
+// The app's site URL, which the event root is below
+config.settings.apiPath = 'http://localhost:8080/Plone';
 const eventRoot = 'http://localhost:8080/Plone/event';
 const properties = {
   '@components': {
@@ -28,6 +33,10 @@ const response = {
   ],
 };
 
+/** Renders a block on a page of the app. */
+const renderBlock = (block: ReactElement) =>
+  render(block, { wrapper: PageRouter });
+
 afterEach(() => vi.unstubAllGlobals());
 
 describe('LevelBenefitsView', () => {
@@ -38,7 +47,7 @@ describe('LevelBenefitsView', () => {
         async () => new Response(JSON.stringify(response), { status: 200 }),
       ),
     );
-    render(
+    renderBlock(
       <LevelBenefitsView
         {...({
           data: { title: 'Benefits' },
@@ -51,7 +60,7 @@ describe('LevelBenefitsView', () => {
     expect(await screen.findByText('Logo')).toBeInTheDocument();
     expect(screen.getByText('Booth')).toBeInTheDocument();
     expect(screen.getByText('2')).toBeInTheDocument();
-    expect(screen.getByText('✅')).toBeInTheDocument();
+    expect(screen.getByText('Included')).toBeInTheDocument();
     expect(screen.getByText('Benefits')).toBeInTheDocument();
   });
 
@@ -62,7 +71,7 @@ describe('LevelBenefitsView', () => {
         async () => new Response(JSON.stringify(response), { status: 200 }),
       ),
     );
-    render(
+    renderBlock(
       <LevelBenefitsView
         {...({
           data: {},
@@ -74,5 +83,22 @@ describe('LevelBenefitsView', () => {
     );
     await waitFor(() => expect(fetch).toHaveBeenCalled());
     expect(screen.queryByText('Logo')).not.toBeInTheDocument();
+  });
+
+  it('lists the benefits of the page when it only gets its settings', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('@techevent-event-root')
+          ? new Response(JSON.stringify({ eventRootUrl: eventRoot }))
+          : new Response(JSON.stringify(response)),
+      ),
+    );
+    render(
+      <PageRouter content={{ benefits: properties.benefits }}>
+        <LevelBenefitsView {...({ data: {} } as unknown as BlockViewProps)} />
+      </PageRouter>,
+    );
+    expect(await screen.findByText('Booth')).toBeInTheDocument();
   });
 });

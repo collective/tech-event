@@ -89,23 +89,27 @@ export default function install(config: ConfigType) {
 
   // The pages: the verification link, and the desk, at any depth below the
   // site root (React Router only takes a splat at the end of a path, so each
-  // depth is its own route)
-  for (const page of pagePaths(VERIFY_ROUTE)) {
-    config.registerRoute({
-      type: 'route',
-      path: page.path,
-      file: `${PACKAGE}/routes/verifyPage.tsx`,
-      options: { id: `techevent-registration-verify-${page.depth}` },
-    });
-  }
-  for (const page of pagePaths(MANAGE_ROUTE)) {
-    config.registerRoute({
-      type: 'route',
-      path: page.path,
-      file: `${PACKAGE}/routes/manageRegistrationsPage.tsx`,
-      options: { id: `techevent-manage-registrations-${page.depth}` },
-    });
-  }
+  // depth is its own route). They are inside the layout of the public pages,
+  // which gives them the document, the header, the styles and the scripts.
+  config.registerRoute({
+    type: 'layout',
+    file: '@plone/publicui/routes/index.tsx',
+    options: { id: 'techevent-pages' },
+    children: [
+      ...pagePaths(VERIFY_ROUTE).map(({ path, depth }) => ({
+        type: 'route' as const,
+        path,
+        file: `${PACKAGE}/routes/verifyPage.tsx`,
+        options: { id: `techevent-registration-verify-${depth}` },
+      })),
+      ...pagePaths(MANAGE_ROUTE).map(({ path, depth }) => ({
+        type: 'route' as const,
+        path,
+        file: `${PACKAGE}/routes/manageRegistrationsPage.tsx`,
+        options: { id: `techevent-manage-registrations-${depth}` },
+      })),
+    ],
+  });
 
   return config;
 }

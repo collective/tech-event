@@ -1,0 +1,51 @@
+/*
+ * The values that every component of the tech event shares, for the Volto and
+ * the Aurora add-ons. Both load it before the other styles of the package.
+ *
+ * A theme sets the `--techevent-*` properties, on `:root` or on any element.
+ * The components read the private `--te-*` ones, which are worked out on the
+ * root element of each component: a block with colors of its own, as in Volto
+ * Light Theme, then has the right ones.
+ *
+ * Never set a `--techevent-*` property here. It would win over the theme's.
+ */
+.techevent {
+  --te-surface: var(
+    --techevent-color-surface,
+    var(--theme-color, var(--background, #fff))
+  );
+  --te-ink: var(
+    --techevent-color-text,
+    var(--theme-foreground-color, var(--foreground, #16191a))
+  );
+  --te-primary: var(--techevent-color-primary, rgb(1, 106, 173));
+  --te-on-primary: var(--techevent-color-on-primary, #fff);
+  --te-soft-ink: var(
+    --techevent-color-text-soft,
+    color-mix(in srgb, var(--te-ink) 78%, var(--te-surface))
+  );
+  --te-line: var(
+    --techevent-color-line,
+    color-mix(in srgb, var(--te-ink) 16%, var(--te-surface))
+  );
+  --te-quiet: var(
+    --techevent-color-quiet,
+    color-mix(in srgb, var(--te-ink) 6%, var(--te-surface))
+  );
+  --te-success: var(--techevent-color-success, #0f5132);
+  --te-info: var(--techevent-color-info, #0b3b6f);
+  --te-warning: var(--techevent-color-warning, #5c3b00);
+  --te-danger: var(--techevent-color-danger, #8a1c1c);
+  --te-font-size: var(--techevent-font-size, 16px);
+  --te-radius: var(--techevent-radius, 6px);
+  --te-space: var(--techevent-space, 8px);
+  --te-tint: var(--techevent-tint, 13%);
+
+  color: var(--te-ink);
+  font-size: var(--te-font-size);
+}
+
+.techevent :is(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--te-primary);
+  outline-offset: 2px;
+}

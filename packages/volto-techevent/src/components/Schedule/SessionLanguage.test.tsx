@@ -3,7 +3,7 @@ import SessionLanguage from './SessionLanguage';
 import { renderInVolto } from '../../testing/render';
 
 describe('SessionLanguage', () => {
-  it('shows the language token with the given class', () => {
+  it('shows the name of the language with the given class', () => {
     const { container } = renderInVolto(
       <SessionLanguage
         item={{ session_language: { token: 'en', title: 'English' } }}
@@ -12,7 +12,7 @@ describe('SessionLanguage', () => {
     );
     const language = container.querySelector('.sessionLanguage');
     expect(language?.className).toBe('sessionLanguage en sessionInfoItem');
-    expect(language?.querySelector('.token')?.textContent).toBe('en');
+    expect(language?.querySelector('.title')?.textContent).toBe('English');
   });
 
   it('takes the first language when given a list', () => {
@@ -27,17 +27,17 @@ describe('SessionLanguage', () => {
       />,
     );
     expect(
-      container.querySelector('.sessionLanguage .token')?.textContent,
-    ).toBe('pt');
+      container.querySelector('.sessionLanguage .title')?.textContent,
+    ).toBe('Português');
   });
 
-  it('accepts a bare token', () => {
+  it('names a bare token in the language of the interface', () => {
     const { container } = renderInVolto(
       <SessionLanguage item={{ session_language: 'de' }} />,
     );
     expect(
-      container.querySelector('.sessionLanguage .token')?.textContent,
-    ).toBe('de');
+      container.querySelector('.sessionLanguage .title')?.textContent,
+    ).toBe('German');
   });
 
   it('renders nothing without a language', () => {

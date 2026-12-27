@@ -1,37 +1,19 @@
 ---
 myst:
   html_meta:
-    "description": "Blocks, views and listing templates of the Volto add-on Tech Event Support for Plone."
-    "property=og:description": "Blocks, views and listing templates of the Volto add-on Tech Event Support for Plone."
-    "property=og:title": "Blocks and views"
-    "keywords": "Volto, tech event, blocks, views, listing, reference"
+    "description": "Views and routes of the frontend add-ons of Tech Event Support for Plone."
+    "property=og:description": "Views and routes of the frontend add-ons of Tech Event Support for Plone."
+    "property=og:title": "Views and routes"
+    "keywords": "Volto, tech event, Aurora, views, routes, reference"
 ---
 
 (blocks-and-views)=
 
-# Blocks and views
+# Views and routes
 
-The Volto add-on `@plone-collective/volto-techevent` registers these blocks, views and listing templates.
-The Aurora add-on `@plone-collective/aurora-techevent` offers the same components, with the same data.
-See {doc}`components` for each of them, side by side with its screenshots.
-
-## Blocks
-
-The blocks are in two groups: **Event** and **Event Sponsors**.
-
-| Block | Group | Block type | Description |
-| --- | --- | --- | --- |
-| Schedule | Event | `scheduleBlock` | Shows the schedule from the `@schedule` endpoint. Options: title, show the day index, filter by day. |
-| Event Registration | Event | `eventRegistration` | Shows a button that opens the registration form, or the visitor's registration, in a modal, from the `@registration` endpoint. Options: title, button label. |
-| Sponsors Showcase | Event Sponsors | `sponsorsShowcaseBlock` | Shows the sponsors of all levels. |
-| Sponsor Level | Event Sponsors | `sponsorLevelBlock` | Shows the sponsors of one level. |
-| Level Benefits | Event Sponsors | `levelBenefitsBlock` | Shows the benefits of one level. |
-| Level Comparison | Event Sponsors | `levelComparisonBlock` | Shows a table that compares the levels and their benefits. |
-
-The sponsor blocks read the data from the `@sponsors` endpoint.
-The Schedule block reads the data from the `@schedule` endpoint.
-
-The Event Registration block takes its modal and its form from the component registry, as `TechEventRegistrationModal` and `TechEventRegistrationForm`, so another add-on can replace them.
+The Volto add-on `@plone-collective/volto-techevent` registers these views and routes.
+The Aurora add-on `@plone-collective/aurora-techevent` offers the same ones.
+See {doc}`components` for each view in both frontends, and {doc}`blocks/index` for the blocks.
 
 ## Views
 
@@ -55,24 +37,12 @@ The views are registered for these portal types.
 | Talk | Session view |
 | Training | Session view |
 
-## Listing templates
-
-The Listing block can show presenters and sessions in a grid.
-These templates are registered for the types below.
-
-| Portal type | Template |
-| --- | --- |
-| Presenter | Presenter grid item |
-| Keynote | Session grid item |
-| Talk | Session grid item |
-| Training | Session grid item |
-
 ## Routes
 
 The add-on registers the route `registration/verify`, at the site root and below any event root, which is also excluded from the content routes.
 It is the target of the link in the confirmation email, and verifies the registrant's email address.
 
 It also registers the route `manage-registrations`, also excluded from the content routes.
-Below an Attendees database, it is the registration desk: the registrations, with their tickets, filters by state, a search, and the workflow actions.
+Below an Attendees database, it is the registration desk: the registrations, with their tickets, filters by state, a search, and the workflow actions. On a narrow page, each registration is a card.
 Anywhere else, it shows the page not found.
 On an Attendees database, a **Manage registrations** button in the toolbar leads to it, for the organizers.

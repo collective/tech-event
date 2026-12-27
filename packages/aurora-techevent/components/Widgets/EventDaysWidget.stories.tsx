@@ -39,19 +39,11 @@ type Story = StoryObj<typeof meta>;
 /** The days of the event that the page inherits, with the chosen one checked. */
 export const Default: Story = {};
 
-/** The page doesn't carry the settings: the days come from the page's own endpoint. */
+/** The page doesn't carry the settings: the server gives the days. */
 export const FetchedDays: Story = {
   parameters: {
     root: { content: { '@id': PAGE, '@type': 'Document' } },
-    api: {
-      '/programme': {
-        body: {
-          '@components': {
-            inherit: { 'collective.techevent.event_settings': settings },
-          },
-        },
-      },
-    },
+    api: { '/@techevent-event-root/': { body: { days: DAYS } } },
   },
   args: { value: [] },
 };

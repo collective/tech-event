@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 
 /**
  * The registration of the demo event, as a visitor makes it: the registration
- * block of the registration page shows the form inline, and the form registers
- * the visitor without an account (the demo desk allows it). Each run registers
+ * block of the registration page opens the form in a dialog, and the form
+ * registers the visitor without an account (the demo desk allows it). Each run registers
  * a new address, so the runs do not meet.
  */
 test('a visitor registers for the event from the registration block', async ({
@@ -18,12 +18,9 @@ test('a visitor registers for the event from the registration block', async ({
   const form = page.locator('form', { has: page.getByLabel('First name') });
   await expect(form.getByLabel('First name')).toBeVisible();
 
-  // Colour contrast is left out: the placeholders and hints of the form are
-  // Semantic UI's own colours, which fall short of 4.5:1 on this theme.
   const results = await new AxeBuilder({ page })
-    .include('form')
+    .include('[role="dialog"]')
     .withTags(['wcag2a', 'wcag2aa'])
-    .disableRules(['color-contrast'])
     .analyze();
   expect(
     results.violations.map((v) => `${v.id}: ${v.help}`),
@@ -35,8 +32,14 @@ test('a visitor registers for the event from the registration block', async ({
   await form.getByLabel('Email').fill(email);
   await form.getByRole('button', { name: 'Register' }).click();
 
-  // The registration is made: the block shows the visitor's registration
-  await expect(page.getByText('Your registration').first()).toBeVisible();
+  // The registration is made: the dialog shows it, and then the block does
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('Your registration code')).toBeVisible();
+  await expect(dialog.getByText('Pending')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(
+    page.getByRole('button', { name: 'Your registration' }),
+  ).toBeFocused();
 });
 
 test('a visitor is not sent a form with an email that is not valid', async ({
@@ -49,12 +52,25 @@ test('a visitor is not sent a form with an email that is not valid', async ({
   await form.getByLabel('Last name').fill('Lovelace');
   await form.getByLabel('Email').fill('not-an-address');
   await form.getByRole('button', { name: 'Register' }).click();
-  // The browser refuses the address before the form is sent: the form stays,
-  // and the email field reports that it is not an email address
-  await expect(form.getByLabel('Email')).toBeVisible();
-  const emailValid = await form
-    .getByLabel('Email')
-    .evaluate((input: HTMLInputElement) => input.validity.valid);
-  expect(emailValid).toBe(false);
+  // The form stays, says how to correct the address, and keeps the text
+  await expect(
+    form.getByText('Enter an email address, such as ada@example.org'),
+  ).toBeVisible();
+  await expect(form.getByLabel('Email')).toHaveValue('not-an-address');
   await expect(page.getByText('Your registration')).toHaveCount(0);
+});
+
+test('the link of the email has a page, which says when it does not work', async ({
+  page,
+}) => {
+  await page.goto('/registration/verify?token=not-a-token', {
+    waitUntil: 'load',
+  });
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Confirm your email address' }),
+  ).toBeVisible();
+  // The answer comes from the server, so the page has its scripts too
+  await expect(
+    page.getByText('This link is invalid or has expired.'),
+  ).toBeVisible();
 });

@@ -6,7 +6,7 @@ import { tickets } from './fixtures';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous>
-    <div style={{ padding: 24, maxWidth: 480 }}>
+    <div className="techevent" style={{ padding: 24, maxWidth: 480 }}>
       <Story />
     </div>
   </Wrapper>
@@ -37,6 +37,10 @@ export const LoggedIn: Story = {
 
 export const Refused: Story = {
   args: { error: 'This email is already registered for this event.' },
+};
+
+export const Sending: Story = {
+  args: { ...LoggedIn.args, submitting: true },
 };
 
 export const WithTickets: Story = {

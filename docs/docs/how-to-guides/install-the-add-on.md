@@ -16,7 +16,7 @@ It assumes that you have a working Plone 6.2 backend.
 The frontend is one of two: Volto, with the Volto add-on, or Plone Aurora, with the Aurora add-on.
 Both frontends show the same content, so you can pick the one that fits your project.
 
-Supported versions are Plone 6.2 on Python 3.11 to 3.14, Volto 19.9, and Plone Aurora 1.0.0-alpha.39.
+Supported versions are Plone 6.2 on Python 3.11 to 3.14, Volto 19.9, and Plone Aurora 1.0.0-alpha.40.
 
 ## Choose the frontend
 
@@ -73,8 +73,8 @@ Add the add-on to the `addons` list in the project's `package.json`.
 }
 ```
 
-Your project also brings its own theme.
-See {doc}`configure-the-volto-add-on` for the theme that the add-on is tested with.
+The add-on works on plain Volto, so a theme is optional.
+See {doc}`configure-the-volto-add-on` to use it with Volto Light Theme or with your own theme.
 
 ## Install the Aurora add-on
 
@@ -95,7 +95,7 @@ export { addons };
 ```
 
 The Aurora add-on reads the same `@schedule` and `@sponsors` endpoints as the Volto add-on, so the content is the same.
-See {doc}`/reference/components` for the components that it offers.
+See {doc}`/reference/blocks/index` and {doc}`/reference/components` for the blocks and the components that it offers.
 
 ## Check the installation
 

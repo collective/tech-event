@@ -88,6 +88,7 @@ class GetSponsors(Service):
                     "items": sponsors,
                     "has_sponsors": bool(sponsors),
                     "exclude_from_nav": level.exclude_from_nav,
+                    "price": level.price or "",
                     "image_scales": image_scales,
                 })
             )

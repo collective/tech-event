@@ -13,7 +13,7 @@ describe('LevelBenefits edit', () => {
       <Edit
         {...blockEditProps({
           data: { title: 'Our Packages' },
-          content: { benefits: [] },
+          content: { benefits: [{ code: { token: 'logo' } }] },
         })}
       />,
       sponsorsStore,

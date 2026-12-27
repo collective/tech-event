@@ -31,7 +31,7 @@ describe('AttendeeView', () => {
     expect(screen.getByText('Early bird')).toBeInTheDocument();
     expect(screen.getByText('ada@example.org')).toBeInTheDocument();
     expect(screen.getByText('Registered')).toBeInTheDocument();
-    expect(screen.getByText('(Email confirmed)')).toBeInTheDocument();
+    expect(screen.getByText('Email confirmed')).toBeInTheDocument();
   });
 
   it('says when the email address is not confirmed', () => {
@@ -39,7 +39,7 @@ describe('AttendeeView', () => {
       content: { ...attendee, email_verified: false },
     } as never);
     render(<AttendeeView />);
-    expect(screen.getByText('(Email not confirmed)')).toBeInTheDocument();
+    expect(screen.getByText('Email not confirmed')).toBeInTheDocument();
   });
 
   it('renders nothing outside of the content', () => {

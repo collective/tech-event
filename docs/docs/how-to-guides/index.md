@@ -23,6 +23,7 @@ https://diataxis.fr/how-to-guides/
 :hidden: true
 
 install-the-add-on
+upgrade-the-add-on
 configure-the-volto-add-on
 enable-multiple-events
 set-up-the-schedule
@@ -40,6 +41,13 @@ plan-the-content-structure
 :link-type: doc
 
 Add the backend and frontend add-ons to an existing Plone 6 and Volto project.
+````
+
+````{grid-item-card} ⬆️ Upgrade the add-on
+:link: upgrade-the-add-on
+:link-type: doc
+
+Move a site from version 1.0.0b5 or earlier to the next release, step by step.
 ````
 
 ````{grid-item-card} 🎨 Configure the Volto add-on

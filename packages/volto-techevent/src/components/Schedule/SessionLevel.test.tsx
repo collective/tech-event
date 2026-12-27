@@ -3,7 +3,7 @@ import SessionLevel from './SessionLevel';
 import { brainSession, eventStore } from './fixtures';
 import { renderInVolto } from '../../testing/render';
 
-const VAR = '--vocabulary-background-color';
+const VAR = '--techevent-track-color';
 
 describe('SessionLevel', () => {
   it('shows each level as a pill colored from the event settings', () => {
@@ -13,12 +13,12 @@ describe('SessionLevel', () => {
     );
     const pill = container.querySelector<HTMLElement>('.sessionLevel');
     expect(pill?.style.getPropertyValue(VAR)).toBe('#00ff00');
-    expect(container.querySelector('.audience.beginner')?.textContent).toBe(
+    expect(container.querySelector('.sessionLevel.beginner')?.textContent).toBe(
       'Beginner',
     );
   });
 
-  it('uses "unset" for a level without a color', () => {
+  it('leaves the property out for a level without a color', () => {
     const { container } = renderInVolto(
       <SessionLevel
         item={{ session_level: [{ token: 'expert', title: 'Expert' }] }}
@@ -26,7 +26,7 @@ describe('SessionLevel', () => {
       eventStore,
     );
     const pill = container.querySelector<HTMLElement>('.sessionLevel');
-    expect(pill?.style.getPropertyValue(VAR)).toBe('unset');
+    expect(pill?.style.getPropertyValue(VAR)).toBe('');
   });
 
   it('renders nothing without a level', () => {

@@ -1,15 +1,16 @@
-import React from 'react';
-import { Button, Dialog, Heading, Modal } from '@plone/quanta';
+import React, { useEffect, useRef } from 'react';
+import { Dialog, Heading, Modal, ModalOverlay } from 'react-aria-components';
 import config from '@plone/registry';
+import { TechEventIcon } from '../Icons/TechEventIcon';
 import { REGISTRATION_FORM } from '../../constants/registration';
+import { translate } from '../../helpers/i18n';
+import RegistrationDeadline from './RegistrationDeadline';
+import RegistrationForm from './RegistrationForm';
+import RegistrationSummary from './RegistrationSummary';
 import type {
   RegistrationFormProps,
   RegistrationModalProps,
 } from '@plone-collective/techevent/types/registration';
-import RegistrationDeadline from './RegistrationDeadline';
-import RegistrationForm from './RegistrationForm';
-import RegistrationSummary from './RegistrationSummary';
-import { translate } from '../../helpers/i18n';
 
 /**
  * The form registered as `TechEventRegistrationForm`, or the default one.
@@ -22,17 +23,10 @@ export function registrationFormComponent(): React.ComponentType<RegistrationFor
   return registered ?? RegistrationForm;
 }
 
-/**
- * The modal of the registration block: the form, or the user's registration
- * once there is one. Its dialog has a title, and a button closes it.
- *
- * @param props - The status of the event, and the handlers of the form.
- * @returns The modal, closed unless `open` is set.
- */
-export const RegistrationModal: React.FC<RegistrationModalProps> = ({
-  open,
-  onClose,
-  title,
+/** The form, or the user's registration once there is one. */
+const ModalBody: React.FC<
+  Omit<RegistrationModalProps, 'open' | 'onClose' | 'title'>
+> = ({
   status,
   isLoggedIn,
   submitting = false,
@@ -42,55 +36,91 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 }) => {
   const Form = registrationFormComponent();
   const { registration } = status;
-  const heading =
-    title ||
-    (registration
-      ? translate('Your registration')
-      : translate('Event Registration'));
+  const body = useRef<HTMLDivElement>(null);
+  const hadRegistration = useRef(Boolean(registration));
+
+  // The button that had the focus goes away with the form
+  useEffect(() => {
+    if (registration && !hadRegistration.current) body.current?.focus();
+    hadRegistration.current = Boolean(registration);
+  }, [registration]);
 
   return (
-    <Modal
+    <div className="registration-modal-body" ref={body} tabIndex={-1}>
+      {registration ? (
+        <RegistrationSummary
+          registration={registration}
+          canCancel={isLoggedIn}
+          submitting={submitting}
+          error={error}
+          onCancel={onCancel}
+        />
+      ) : (
+        <>
+          <RegistrationDeadline closesAt={status.closes_at} />
+          <Form
+            defaults={status.defaults}
+            tickets={status.tickets}
+            submitting={submitting}
+            error={error}
+            onSubmit={onRegister}
+          />
+        </>
+      )}
+    </div>
+  );
+};
+
+/**
+ * The modal of the registration block: the form, or the user's registration
+ * once there is one. The default `TechEventRegistrationModal` of the
+ * component registry.
+ *
+ * @param props - The status of the event, and the handlers of the form.
+ * @returns The modal, closed unless `open` is set.
+ */
+export const RegistrationModal: React.FC<RegistrationModalProps> = ({
+  open,
+  onClose,
+  title,
+  ...body
+}) => {
+  const heading =
+    title ||
+    translate(
+      body.status.registration ? 'Your registration' : 'Event Registration',
+    );
+
+  return (
+    <ModalOverlay
+      className="registration-overlay"
       isOpen={open}
-      onOpenChange={(isOpen: boolean) => {
-        if (!isOpen) onClose();
-      }}
+      onOpenChange={(isOpen) => !isOpen && onClose()}
       isDismissable
     >
-      <Dialog className="registration-modal">
-        {({ close }) => (
-          <>
-            <Heading slot="title" level={2}>
+      <Modal className="registration-modal techevent">
+        <Dialog className="registration-dialog">
+          <div className="registration-modal-head">
+            <Heading
+              slot="title"
+              level={2}
+              className="registration-modal-title"
+            >
               {heading}
             </Heading>
-            <div className="registration-modal-body">
-              {registration ? (
-                <RegistrationSummary
-                  registration={registration}
-                  canCancel={isLoggedIn}
-                  submitting={submitting}
-                  error={error}
-                  onCancel={onCancel}
-                />
-              ) : (
-                <>
-                  <RegistrationDeadline closesAt={status.closes_at} />
-                  <Form
-                    defaults={status.defaults}
-                    tickets={status.tickets}
-                    submitting={submitting}
-                    error={error}
-                    onSubmit={onRegister}
-                  />
-                </>
-              )}
-            </div>
-            <Button variant="neutral" onPress={close}>
-              {translate('Close')}
-            </Button>
-          </>
-        )}
-      </Dialog>
-    </Modal>
+            <button
+              type="button"
+              className="registration-close"
+              aria-label={translate('Close')}
+              onClick={onClose}
+            >
+              <TechEventIcon name="cross" />
+            </button>
+          </div>
+          <ModalBody {...body} />
+        </Dialog>
+      </Modal>
+    </ModalOverlay>
   );
 };
 

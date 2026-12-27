@@ -1,0 +1,1 @@
+Remove `styles/components.css`, with the style of the list of social networks. The styles of the add-on are in `@plone-collective/techevent/styles`, and `styles/content.css` only imports them. @ericof

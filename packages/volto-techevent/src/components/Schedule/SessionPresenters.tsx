@@ -1,42 +1,36 @@
+import { useIntl } from 'react-intl';
 import UniversalLink from '@plone/volto/components/manage/UniversalLink/UniversalLink';
-import type { BrainSessionInfo } from '@plone-collective/techevent/types/schedule';
+import { listParts } from '@plone-collective/techevent/helpers/sessions';
 
 interface SessionPresentersProps {
-  item: BrainSessionInfo;
+  item: { presenters?: Array<{ '@id': string; title: string }> | null };
 }
 
+/**
+ * The names of the presenters of a session, each with a link to its page,
+ * joined by the rules of the language of the interface.
+ */
 const SessionPresenters: React.FC<SessionPresentersProps> = ({ item }) => {
-  let presenters = [];
-  if (item.presenters?.length === 1) {
-    presenters = [...item.presenters];
-  }
-  if (item.presenters?.length > 1) {
-    presenters = item.presenters.slice(0, -1);
-  }
+  const intl = useIntl();
+  const presenters = item.presenters ?? [];
+  if (presenters.length === 0) return null;
+  const names = presenters.map(({ title }) => title);
   return (
-    <div className="presenters">
-      {presenters.map((presenter, index) => {
-        return (
-          <span key={presenter['@id']}>
-            <UniversalLink href={presenter['@id']} className={'presenter'}>
-              {presenter.title}
-            </UniversalLink>
-            {presenters.length !== index + 1 && ', '}
-          </span>
-        );
-      })}
-      {item.presenters.length > 1 && (
-        <span key={item.presenters[item.presenters.length - 1]['@id']}>
-          {' & '}
+    <p className="presenters">
+      {listParts(names, intl.locale).map((part) =>
+        part.type === 'element' ? (
           <UniversalLink
-            href={item.presenters[item.presenters.length - 1]['@id']}
-            className={'presenter'}
+            key={presenters[part.index]['@id']}
+            href={presenters[part.index]['@id']}
+            className="presenter"
           >
-            {item.presenters[item.presenters.length - 1].title}
+            {names[part.index]}
           </UniversalLink>
-        </span>
+        ) : (
+          part.value
+        ),
       )}
-    </div>
+    </p>
   );
 };
 

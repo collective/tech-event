@@ -1,75 +1,70 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+/* The roles of the table are written out: on a narrow page its rows are
+   cards, and a browser may forget what a table is with another `display` */
+/* eslint-disable jsx-a11y/no-redundant-roles, jsx-a11y/no-interactive-element-to-noninteractive-role */
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from '@plone/quanta';
 import {
-  Button,
-  Cell,
-  Column,
-  Container,
-  Heading,
-  Link,
-  Row,
-  Table,
-  TableBody,
-  TableHeader,
-  TextField,
-} from '@plone/quanta';
+  REGISTRATION_STATES,
+  matches,
+  rowAfterAction,
+  transitionsOf,
+} from '@plone-collective/techevent/helpers/registration';
+import type { DeskTransition } from '@plone-collective/techevent/helpers/registration';
 import type {
   AttendeeItem,
   AttendeesListing,
   RegistrationState,
 } from '@plone-collective/techevent/types/registration';
 import { REGISTRATION_ROUTES } from '../../constants/registration';
-import { RequestFailure, requestJSON, toAppPath } from '../../helpers/api';
+import {
+  RequestFailure,
+  apiBase,
+  requestJSON,
+  siteUrlOf,
+  toAppPath,
+} from '../../helpers/api';
 import { resourceUrl } from '../../helpers/registration';
 import { translate } from '../../helpers/i18n';
+import { TechEventIcon } from '../Icons/TechEventIcon';
 import RegistrationDeadline from '../Registration/RegistrationDeadline';
-import RegistrationStateLabel from '../Registration/RegistrationStateLabel';
+import RegistrationNotice from '../Registration/RegistrationNotice';
+import RegistrationStateLabel, {
+  stateLabel,
+} from '../Registration/RegistrationStateLabel';
 
-const STATES: RegistrationState[] = [
-  'pending',
-  'registered',
-  'attended',
-  'cancelled',
-];
-
-/** A workflow transition the desk offers: its id, and its button text. */
-export interface DeskTransition {
-  id: string;
-  label: () => string;
-}
-
-/** The workflow transitions the desk offers, per state, as the Volto add-on has them. */
-export const TRANSITIONS: Record<RegistrationState, DeskTransition[]> = {
-  pending: [
-    { id: 'confirm', label: () => translate('Confirm') },
-    { id: 'cancel', label: () => translate('Cancel') },
-  ],
-  registered: [
-    { id: 'check_in', label: () => translate('Check in') },
-    { id: 'cancel', label: () => translate('Cancel') },
-  ],
-  attended: [{ id: 'undo_check_in', label: () => translate('Undo check-in') }],
-  cancelled: [{ id: 'revert', label: () => translate('Revert') }],
+const TRANSITION_LABELS: Record<DeskTransition['id'], string> = {
+  confirm: 'Confirm',
+  check_in: 'Check in',
+  undo_check_in: 'Undo check-in',
+  cancel: 'Cancel',
+  revert: 'Revert',
 };
 
-/**
- * Whether an attendee matches a search: by name, email or code.
- *
- * @param item - The attendee.
- * @param search - The search text.
- * @returns True when the text is empty, or part of the name, email or code.
- */
-export function matches(item: AttendeeItem, search: string): boolean {
-  const text = search.trim().toLowerCase();
-  if (!text) return true;
-  return [item.title, item.email, item.code].some((value) =>
-    (value ?? '').toLowerCase().includes(text),
-  );
+/** What came of the last action. */
+interface DeskResult {
+  name: string;
+  /** The new state, or nothing when the action failed. */
+  state?: RegistrationState;
 }
 
 interface ManageRegistrationsProps {
   /** The app path of the Attendees container, such as `/event/attendees`. */
   container: string;
 }
+
+/** The desk when there is nothing to manage, and why. */
+const Refused: React.FC<{ children: string }> = ({ children }) => (
+  <div className="view-wrapper registration-page manage-registrations techevent">
+    <div className="wrapper">
+      <h1 className="registration-page-title">
+        {translate('Manage registrations')}
+      </h1>
+      <RegistrationNotice kind="danger" role="alert">
+        <p>{children}</p>
+      </RegistrationNotice>
+    </div>
+  </div>
+);
 
 /**
  * The registration desk of the organizers, for an Attendees container: its
@@ -84,211 +79,326 @@ export const ManageRegistrations: React.FC<ManageRegistrationsProps> = ({
 }) => {
   const [reviewState, setReviewState] = useState<RegistrationState | ''>('');
   const [search, setSearch] = useState('');
+  const [version, setVersion] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<DeskResult | null>(null);
   const [data, setData] = useState<AttendeesListing | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errorStatus, setErrorStatus] = useState<number | null>(null);
+  const rows = useRef<HTMLTableSectionElement>(null);
+  const searchField = useRef<HTMLInputElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const acted = useRef<{ uid: string; index: number } | null>(null);
 
-  const load = useCallback(
-    async (signal?: AbortSignal) => {
-      const query = reviewState
-        ? `?review_state=${encodeURIComponent(reviewState)}`
-        : '';
-      setLoading(true);
-      try {
-        const listing = await requestJSON<AttendeesListing>(
-          'GET',
-          `${resourceUrl(REGISTRATION_ROUTES.attendees, container)}${query}`,
-          undefined,
-          signal,
-        );
-        if (signal?.aborted) return;
-        setData(listing);
-        setError(null);
-        setErrorStatus(null);
-      } catch (failure) {
-        if (signal?.aborted) return;
-        setData(null);
-        setErrorStatus(
-          failure instanceof RequestFailure ? failure.status : null,
-        );
-        setError(failure instanceof Error ? failure.message : String(failure));
-      } finally {
-        if (!signal?.aborted) setLoading(false);
-      }
-    },
-    [container, reviewState],
-  );
-
+  // Each action adds one to the version, to load the list again with the
+  // filter of that moment
   useEffect(() => {
     const controller = new AbortController();
-    load(controller.signal);
-    return () => controller.abort();
-  }, [load]);
-
-  const transition = async (item: AttendeeItem, transitionId: string) => {
+    const query = reviewState
+      ? `?review_state=${encodeURIComponent(reviewState)}`
+      : '';
+    const finish = (
+      listing: AttendeesListing | null,
+      failure: unknown = null,
+    ) => {
+      if (controller.signal.aborted) return;
+      setData(listing);
+      setErrorStatus(failure instanceof RequestFailure ? failure.status : null);
+      setError(listing ? null : String(failure));
+      setLoading(false);
+    };
     setLoading(true);
-    try {
-      await requestJSON(
-        'POST',
-        resourceUrl(
-          REGISTRATION_ROUTES.transition,
-          toAppPath(item['@id'] ?? ''),
-        ),
-        { transition: transitionId },
-      );
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : String(failure));
-    }
-    await load();
-  };
+    requestJSON<AttendeesListing>(
+      'GET',
+      `${resourceUrl(REGISTRATION_ROUTES.attendees, container)}${query}`,
+      undefined,
+      controller.signal,
+    ).then(
+      (listing) => finish(listing),
+      (failure) => finish(null, failure),
+    );
+    return () => controller.abort();
+  }, [container, reviewState, version]);
 
   const items = useMemo(
     () => (data?.items ?? []).filter((item) => matches(item, search)),
     [data, search],
   );
+
+  // Once the list loaded again, go on from where the action was. Nothing
+  // scrolls: who works through a queue keeps their place.
+  useEffect(() => {
+    const last = acted.current;
+    if (!last || loading) return;
+    acted.current = null;
+    setBusy(false);
+    const index = rowAfterAction(items, last.uid, last.index);
+    const target =
+      rows.current?.rows[index]?.querySelector<HTMLElement>('button') ??
+      searchField.current ??
+      retryButton.current;
+    target?.focus({ preventScroll: true });
+    // Only an answer ends an action, not a search
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, error, loading]);
+
+  const transition = async (
+    item: AttendeeItem,
+    { id, target }: DeskTransition,
+  ) => {
+    if (busy || loading) return;
+    setBusy(true);
+    setResult(null);
+    const index = items.indexOf(item);
+    try {
+      await requestJSON(
+        'POST',
+        resourceUrl(REGISTRATION_ROUTES.transition, pathOf(item)),
+        { transition: id },
+      );
+      setResult({ name: item.title, state: target });
+    } catch {
+      setResult({ name: item.title });
+    }
+    acted.current = { uid: item.UID, index };
+    setVersion((current) => current + 1);
+  };
+
+  // The browser doesn't know the URL of the site, but the listing has the one
+  // of the container
+  const pathOf = (item: AttendeeItem) =>
+    toAppPath(
+      item['@id'] ?? '',
+      apiBase() || siteUrlOf(data?.['@id'], `${container}/@attendees`),
+    );
+
   const hasTickets = Boolean(data?.requires_ticket);
   const total = data
-    ? STATES.reduce((sum, state) => sum + data.counts[state], 0)
+    ? REGISTRATION_STATES.reduce((sum, state) => sum + data.counts[state], 0)
     : 0;
   const title = translate('Manage registrations');
 
   if (errorStatus === 404) {
     return (
-      <Container className="manage-registrations">
-        <Heading level={1}>{title}</Heading>
-        <p role="alert">
-          {translate('This event does not take registrations.')}
-        </p>
-      </Container>
+      <Refused>{translate('This event does not take registrations.')}</Refused>
     );
   }
   if (errorStatus === 401 || errorStatus === 403) {
     return (
-      <Container className="manage-registrations">
-        <Heading level={1}>{title}</Heading>
-        <p role="alert">
-          {translate('You are not allowed to manage these registrations.')}
-        </p>
-      </Container>
+      <Refused>
+        {translate('You are not allowed to manage these registrations.')}
+      </Refused>
     );
   }
 
-  const filterButton = (
-    key: string,
-    label: React.ReactNode,
+  const filter = (
     state: RegistrationState | '',
+    name: string,
     count: number,
   ) => (
-    <Button
-      key={key}
-      variant={reviewState === state ? 'primary' : 'neutral'}
+    <button
+      type="button"
+      key={state}
       aria-pressed={reviewState === state}
-      onPress={() => setReviewState(state)}
+      onClick={() => setReviewState(state)}
     >
-      {label} ({count})
-    </Button>
+      {name} {count}
+    </button>
   );
 
   return (
-    <Container className="view-wrapper manage-registrations">
-      <Link href={container}>{translate('Back')}</Link>
-      <Heading level={1}>{title}</Heading>
-      {data && (
-        <p className="registration-message">
-          {translate(
-            data.open
-              ? 'Registration is open.'
-              : data.expired
-                ? 'The registration deadline has passed.'
-                : 'Registration is not open.',
-          )}
-        </p>
-      )}
-      {data && !data.expired && (
-        <RegistrationDeadline closesAt={data.closes_at} />
-      )}
-      {error && (
-        <p role="alert" className="registration-error">
-          {error}
-        </p>
-      )}
-      {data && (
-        <div
-          className="attendees-filter"
-          role="group"
-          aria-label={translate('Attendees')}
-        >
-          {filterButton('all', translate('All'), '', total)}
-          {STATES.map((state) =>
-            filterButton(
-              state,
-              <RegistrationStateLabel state={state} />,
-              state,
-              data.counts[state],
-            ),
+    <div
+      id="page-manage-registrations"
+      className="view-wrapper registration-page manage-registrations techevent"
+    >
+      <div className="wrapper">
+        <Link className="registration-back" href={container}>
+          {translate('Back')}
+        </Link>
+        <h1 className="registration-page-title">{title}</h1>
+        {data && (
+          <p className="registration-message">
+            {translate(
+              data.open
+                ? 'Registration is open.'
+                : data.expired
+                  ? 'The registration deadline has passed.'
+                  : 'Registration is not open.',
+            )}
+          </p>
+        )}
+        {data && !data.expired && (
+          <RegistrationDeadline closesAt={data.closes_at} />
+        )}
+        {error && (
+          <>
+            <RegistrationNotice
+              kind="danger"
+              role="alert"
+              title={translate("The registrations didn't load")}
+            >
+              <p>{translate('Try again in a few minutes.')}</p>
+            </RegistrationNotice>
+            <div>
+              <button
+                type="button"
+                ref={retryButton}
+                className="registration-button"
+                onClick={() => {
+                  acted.current = { uid: '', index: -1 };
+                  setVersion((current) => current + 1);
+                }}
+              >
+                {translate('Try again')}
+              </button>
+            </div>
+          </>
+        )}
+        {data && (
+          <>
+            <div className="registration-field attendees-search">
+              <label htmlFor="attendees-search">
+                {translate('Search by name, email or code')}
+              </label>
+              <input
+                id="attendees-search"
+                type="search"
+                ref={searchField}
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+              <TechEventIcon name="search" size={20} />
+            </div>
+            <div
+              className="attendees-filter"
+              role="group"
+              aria-label={translate('Filter by status')}
+            >
+              {filter('', translate('All'), total)}
+              {REGISTRATION_STATES.map((state) =>
+                filter(state, stateLabel(state), data.counts[state]),
+              )}
+            </div>
+          </>
+        )}
+        <div className="attendees-result" role="status">
+          {result?.state && (
+            <RegistrationNotice
+              kind="success"
+              title={`${result.name}: ${stateLabel(result.state)}`}
+            />
           )}
         </div>
-      )}
-      {data && (
-        <TextField
-          className="attendees-search"
-          type="search"
-          label={translate('Search by name, email or code')}
-          value={search}
-          onChange={setSearch}
-        />
-      )}
-      {!loading && data && items.length === 0 && (
-        <p>{translate('No registrations.')}</p>
-      )}
-      {items.length > 0 && (
-        <Table aria-label={translate('Attendees')} className="attendees-table">
-          <TableHeader>
-            <Column isRowHeader>{translate('Code')}</Column>
-            <Column>{translate('Name')}</Column>
-            {hasTickets && <Column>{translate('Ticket')}</Column>}
-            <Column>{translate('Email')}</Column>
-            <Column>{translate('Status')}</Column>
-            {data?.can_review && <Column>{translate('Actions')}</Column>}
-          </TableHeader>
-          <TableBody items={items}>
-            {(item: AttendeeItem) => (
-              <Row id={item.UID}>
-                <Cell className="registration-code">
-                  {item['@id'] ? (
-                    <Link href={toAppPath(item['@id'])}>{item.code}</Link>
-                  ) : (
-                    item.code
+        {result && !result.state && (
+          <RegistrationNotice
+            kind="danger"
+            role="alert"
+            title={translate(
+              'The registration of {name} did not change',
+            ).replace('{name}', () => result.name)}
+          >
+            <p>{translate('Check its state, and try again.')}</p>
+          </RegistrationNotice>
+        )}
+        {!loading && data && items.length === 0 && (
+          <p className="registration-message">
+            {translate('No registrations.')}
+          </p>
+        )}
+        {items.length > 0 && (
+          <div className="attendees-list">
+            <table
+              className="attendees-table"
+              role="table"
+              aria-label={translate('Attendees')}
+            >
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">
+                    {translate('Code')}
+                  </th>
+                  <th role="columnheader" scope="col">
+                    {translate('Name')}
+                  </th>
+                  {hasTickets && (
+                    <th role="columnheader" scope="col">
+                      {translate('Ticket')}
+                    </th>
                   )}
-                </Cell>
-                <Cell>{item.title}</Cell>
-                {hasTickets && <Cell>{item.ticket?.title ?? ''}</Cell>}
-                <Cell>{item.email}</Cell>
-                <Cell>
-                  <RegistrationStateLabel state={item.state} />
-                </Cell>
-                {data?.can_review && (
-                  <Cell>
-                    {TRANSITIONS[item.state].map(({ id, label }) => (
-                      <Button
-                        key={id}
-                        variant={id === 'check_in' ? 'primary' : 'neutral'}
-                        isDisabled={loading}
-                        aria-label={`${label()} ${item.title}`}
-                        onPress={() => transition(item, id)}
-                      >
-                        {label()}
-                      </Button>
-                    ))}
-                  </Cell>
-                )}
-              </Row>
-            )}
-          </TableBody>
-        </Table>
-      )}
-    </Container>
+                  <th role="columnheader" scope="col">
+                    {translate('Email')}
+                  </th>
+                  <th role="columnheader" scope="col">
+                    {translate('Status')}
+                  </th>
+                  {data?.can_review && (
+                    <th role="columnheader" scope="col">
+                      {translate('Actions')}
+                    </th>
+                  )}
+                </tr>
+              </thead>
+              <tbody role="rowgroup" ref={rows}>
+                {items.map((item) => (
+                  <tr role="row" key={item.UID}>
+                    <td
+                      role="cell"
+                      className="attendees-code registration-code"
+                    >
+                      {item['@id'] ? (
+                        <Link href={pathOf(item)}>{item.code}</Link>
+                      ) : (
+                        item.code
+                      )}
+                    </td>
+                    <td role="cell" className="attendees-name">
+                      {item.title}
+                    </td>
+                    {hasTickets && (
+                      <td role="cell" className="attendees-ticket">
+                        {item.ticket?.title}
+                      </td>
+                    )}
+                    <td role="cell" className="attendees-email">
+                      {item.email}
+                    </td>
+                    <td role="cell" className="attendees-state">
+                      <RegistrationStateLabel state={item.state} />
+                    </td>
+                    {data?.can_review && (
+                      <td role="cell" className="attendees-actions">
+                        <div className="registration-actions">
+                          {transitionsOf(item.state).map((action) => {
+                            const label = translate(
+                              TRANSITION_LABELS[action.id],
+                            );
+                            return (
+                              <button
+                                type="button"
+                                key={action.id}
+                                className={`registration-button${
+                                  action.primary ? ' is-primary' : ''
+                                }`}
+                                aria-label={`${label} ${item.title}`}
+                                aria-disabled={busy || loading || undefined}
+                                onClick={() => transition(item, action)}
+                              >
+                                {label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 

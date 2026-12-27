@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter } from '../testing';
 import { SessionView } from './SessionView';
 import { sessionContent } from './fixtures';
 
@@ -18,7 +19,7 @@ beforeEach(() => {
 
 describe('SessionView', () => {
   it('shows the title as the page heading, with the description and the room', () => {
-    const { container } = render(<SessionView />);
+    const { container } = renderInRouter(<SessionView />);
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Building with Volto' }),
@@ -30,7 +31,7 @@ describe('SessionView', () => {
   });
 
   it('shows the details, the video, the materials and the presenters', () => {
-    const { container } = render(<SessionView />);
+    const { container } = renderInRouter(<SessionView />);
 
     expect(
       screen.getByRole('heading', { level: 2, name: 'Details' }),
@@ -66,7 +67,7 @@ describe('SessionView', () => {
         encoding: 'utf-8',
       },
     });
-    render(<SessionView />);
+    renderInRouter(<SessionView />);
 
     expect(
       screen.getByRole('heading', { level: 2, name: 'Requirements' }),
@@ -81,7 +82,7 @@ describe('SessionView', () => {
       session_video: null,
       items: [],
     });
-    render(<SessionView />);
+    renderInRouter(<SessionView />);
 
     expect(
       screen.queryByRole('heading', { name: 'Details' }),
@@ -96,7 +97,7 @@ describe('SessionView', () => {
 
   it('renders nothing outside of the root route', () => {
     showContent(undefined);
-    const { container } = render(<SessionView />);
+    const { container } = renderInRouter(<SessionView />);
     expect(container).toBeEmptyDOMElement();
   });
 });

@@ -16,12 +16,11 @@ describe('SponsorTile', () => {
     expect(tile?.classList.contains('gold')).toBe(true);
   });
 
-  it('gives the logo the title as its text when the sponsor has no description', () => {
+  it('gives the logo the name of the sponsor as its text', () => {
     const { container } = renderInVolto(
       <SponsorTile
         item={{
           ...sponsorAcme,
-          description: '',
           image: { download: 'logo.png' },
         }}
       />,
@@ -29,6 +28,55 @@ describe('SponsorTile', () => {
     expect(container.querySelector('img')?.getAttribute('alt')).toBe(
       sponsorAcme.title,
     );
+  });
+
+  it('shows the name of a sponsor without a logo', () => {
+    const { getByRole } = renderInVolto(
+      <SponsorTile item={{ ...sponsorAcme, image_scales: null }} />,
+    );
+    expect(getByRole('link').textContent).toBe(sponsorAcme.title);
+  });
+
+  it('leaves the reading and the tab order to the link that follows it', () => {
+    const { container, queryByRole } = renderInVolto(
+      <SponsorTile
+        item={{ ...sponsorAcme, image: { download: 'logo.png' } }}
+        isDuplicate
+      />,
+    );
+    expect(queryByRole('link')).toBeNull();
+    const link = container.querySelector('.sponsorTile-link');
+    expect(link?.getAttribute('tabindex')).toBe('-1');
+    expect(container.querySelector('img')?.getAttribute('alt')).toBe('');
+  });
+
+  it('fits the logo in the shape of the tile', () => {
+    const item = {
+      ...sponsorAcme,
+      image: { download: 'logo.png' },
+      sponsor_logo: { box: [0, 0, 1, 1], width: 800, ratio: 1 },
+    };
+    const width = (ratio?: number) => {
+      const { container, unmount } = renderInVolto(
+        <SponsorTile item={item} ratio={ratio} />,
+      );
+      const frame = container.querySelector<HTMLElement>('.sponsorTile-frame');
+      unmount();
+      return frame?.style.getPropertyValue('--sponsor-logo-width');
+    };
+    expect(width()).toBe('61.24%');
+    expect(width(3 / 2)).toBe('57.74%');
+  });
+
+  it('has the background that the logo reads on', () => {
+    const { container } = renderInVolto(
+      <SponsorTile
+        item={{ ...sponsorAcme, sponsor_logo: { background: 'dark' } }}
+      />,
+    );
+    expect(
+      container.querySelector('.sponsorTile')?.classList.contains('is-dark'),
+    ).toBe(true);
   });
 
   it('uses the id sent by the API as the tile id', () => {

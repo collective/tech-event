@@ -27,24 +27,24 @@ describe('SessionPresenters', () => {
     );
   });
 
-  it('joins several presenters with commas and an ampersand before the last', () => {
+  it('joins several presenters by the rules of the language', () => {
     const { container } = render(
       <SessionPresenters
         presenters={[presenter('ada'), presenter('grace'), presenter('alan')]}
       />,
     );
     expect(container.querySelector('.presenters')?.textContent).toBe(
-      'ada, grace & alan',
+      'ada, grace, and alan',
     );
     expect(screen.getAllByRole('link')).toHaveLength(3);
   });
 
-  it('joins two presenters with an ampersand', () => {
+  it('joins two presenters', () => {
     const { container } = render(
       <SessionPresenters presenters={[presenter('ada'), presenter('grace')]} />,
     );
     expect(container.querySelector('.presenters')?.textContent).toBe(
-      'ada & grace',
+      'ada and grace',
     );
   });
 

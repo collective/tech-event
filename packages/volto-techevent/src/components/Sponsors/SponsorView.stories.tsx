@@ -3,10 +3,11 @@ import type { Decorator, Meta, StoryObj } from '@storybook/react';
 import Wrapper from '@plone/volto/storybook';
 import SponsorView from './SponsorView';
 import { sponsorsStore } from './fixtures';
+import { sponsorPages } from '../../../../techevent/testing/sponsorMarkup';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous customStore={sponsorsStore}>
-    <div style={{ padding: 24, maxWidth: 720 }}>
+    <div style={{ padding: 24, maxWidth: 1168 }}>
       <Story />
     </div>
   </Wrapper>
@@ -33,12 +34,9 @@ export const TextOnly: Story = {
   },
 };
 
-export const WithLinks: Story = {
+/** The logo beside the level, the name, the text and the links. */
+export const WithLogo: Story = {
   args: {
-    content: {
-      title: 'Acme Corp',
-      description: 'Makes everything',
-      social_links: [],
-    },
+    content: sponsorPages.full as unknown as Story['args']['content'],
   },
 };

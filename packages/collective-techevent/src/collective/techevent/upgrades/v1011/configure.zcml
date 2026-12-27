@@ -1,0 +1,18 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+
+  <genericsetup:upgradeSteps
+      profile="collective.techevent:default"
+      source="1010"
+      destination="1011"
+      >
+    <genericsetup:upgradeStep
+        title="Send the roles of the presenters in listings"
+        description="Adds the roles of each presenter to the metadata of the catalog."
+        handler=".store_presenter_categories"
+        />
+  </genericsetup:upgradeSteps>
+
+</configure>

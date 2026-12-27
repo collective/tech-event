@@ -1,0 +1,144 @@
+{
+  "sponsorsShowcaseBlock": {
+    "title": "Packages and Sponsors",
+    "group": "event-sponsors",
+    "settings": {
+      "title": {
+        "title": "Title",
+        "type": "text",
+        "default": ""
+      },
+      "layout": {
+        "title": "Layout",
+        "type": "choice",
+        "default": "wall",
+        "choices": {
+          "wall": "Wall: a row for each level",
+          "featured": "Featured: the top level with its description",
+          "strip": "Strip: logos only"
+        }
+      },
+      "levels": {
+        "title": "Levels to show",
+        "description": "Without a choice, every level shows.",
+        "type": "list",
+        "default": []
+      },
+      "href": {
+        "title": "Link target",
+        "type": "link"
+      },
+      "label": {
+        "title": "Link text",
+        "description": "Without a text: “Become a sponsor”, or “All sponsors” in the strip.",
+        "type": "text"
+      }
+    }
+  },
+  "sponsorLevelBlock": {
+    "title": "Sponsors List",
+    "group": "event-sponsors",
+    "settings": {
+      "title": {
+        "title": "Title",
+        "type": "text"
+      },
+      "href": {
+        "title": "Sponsorship Form",
+        "type": "link"
+      },
+      "displayCTA": {
+        "title": "Display CTA?",
+        "type": "boolean"
+      },
+      "label": {
+        "title": "CTA Label",
+        "type": "text"
+      },
+      "styles": {
+        "title": "Styling",
+        "type": "object"
+      }
+    }
+  },
+  "levelBenefitsBlock": {
+    "title": "Package Benefits",
+    "group": "event-sponsors",
+    "settings": {
+      "title": {
+        "title": "Heading",
+        "type": "text",
+        "default": "Our Packages"
+      },
+      "tableTitle": {
+        "title": "Title",
+        "type": "text",
+        "default": "Compare"
+      }
+    }
+  },
+  "levelComparisonBlock": {
+    "title": "Package Comparison",
+    "group": "event-sponsors",
+    "settings": {
+      "title": {
+        "title": "Heading",
+        "type": "text",
+        "default": "Our Packages"
+      },
+      "tableTitle": {
+        "title": "Title",
+        "type": "text",
+        "default": "Compare"
+      }
+    }
+  },
+  "scheduleBlock": {
+    "title": "Schedule",
+    "group": "event",
+    "settings": {
+      "title": {
+        "title": "Title",
+        "type": "text",
+        "default": ""
+      },
+      "displayDayIndex": {
+        "title": "Display Headline?",
+        "type": "boolean",
+        "default": true
+      },
+      "filterByDay": {
+        "title": "Filter by Day",
+        "description": "With no day selected, the block shows them all.",
+        "type": "list",
+        "default": []
+      },
+      "styles": {
+        "title": "Styling",
+        "type": "object"
+      }
+    }
+  },
+  "eventRegistration": {
+    "title": "Event Registration",
+    "group": "event",
+    "settings": {
+      "title": {
+        "title": "Title",
+        "type": "text",
+        "default": ""
+      },
+      "buttonLabel": {
+        "title": "Button label",
+        "description": "Shown on the button that opens the registration form.",
+        "type": "text",
+        "default": ""
+      }
+    }
+  },
+  "listing/grid": {
+    "title": "Grid",
+    "group": "common",
+    "settings": {}
+  }
+}

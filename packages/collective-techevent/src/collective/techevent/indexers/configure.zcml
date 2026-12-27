@@ -36,6 +36,10 @@
       factory=".sponsor.level_indexer"
       name="level"
       />
+  <adapter
+      factory=".sponsor.sponsor_logo_indexer"
+      name="sponsor_logo"
+      />
 
   <!-- -*- extra stuff goes here -*- -->
 

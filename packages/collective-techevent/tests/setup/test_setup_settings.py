@@ -1,6 +1,7 @@
 """The support_multiple_events setting makes the Tech Event type addable."""
 
 from collective.techevent.subscribers.settings import SUPPORT_MULTIPLE_EVENTS
+from collective.techevent.utils import find_event_root
 from plone import api
 
 import pytest
@@ -66,6 +67,14 @@ class TestSupportMultipleEvents:
 
         assert self.fti.global_allow is False
         assert _addable_in_portal(self.portal) is False
+
+    def test_the_portal_stops_and_starts_being_an_event_root(self):
+        """The change takes effect at once, without clearing any cache."""
+        assert find_event_root(self.portal) == self.portal
+        _set_support(True)
+        assert find_event_root(self.portal) is None
+        _set_support(False)
+        assert find_event_root(self.portal) == self.portal
 
     def test_other_records_do_not_reapply_the_setup(self, monkeypatch):
         """Only a change to support_multiple_events runs the event setup.

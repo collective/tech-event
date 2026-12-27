@@ -1,0 +1,1 @@
+Keep the schedule and the listings working when a session has a room that is private or deleted, or a track, level or audience that the event no longer has. The value is left out, where the request failed with an error 500 before. @ericof

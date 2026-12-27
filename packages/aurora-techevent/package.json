@@ -35,6 +35,7 @@
     "hooks",
     "locales",
     "routes",
+    "styles",
     "!**/*.test.ts",
     "!**/*.test.tsx",
     "!**/*.stories.tsx",
@@ -45,8 +46,7 @@
     "@plone-collective/techevent": "workspace:*"
   },
   "peerDependencies": {
-    "@plone/aurora": ">=1.0.0-alpha.39 <2",
-    "@plone/components": ">=5.0.0-alpha.10 <6",
+    "@plone/aurora": ">=1.0.0-alpha.40 <2",
     "@plone/icons": ">=1.0.0-alpha.7 <2",
     "@plone/quanta": ">=1.0.0-alpha.10 <2",
     "@plone/registry": ">=4.0.0-alpha.12 <5",
@@ -63,7 +63,6 @@
     "typecheck": "tsc --noEmit -p tsconfig.check.json"
   },
   "devDependencies": {
-    "@plone/components": "catalog:",
     "@plone/icons": "catalog:",
     "@plone/quanta": "catalog:",
     "@plone/registry": "catalog:",

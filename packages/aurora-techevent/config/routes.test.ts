@@ -36,7 +36,17 @@ describe('installRoutes', () => {
   });
 
   it('registers the verification and desk pages at any depth up to the maximum', () => {
-    const pages = registeredRoutes().filter((entry) => entry.type === 'route');
+    const [layout, ...others] = registeredRoutes().filter(
+      (entry) => entry.type !== 'prefix',
+    );
+    // Without a layout, a page has no document, and no script runs
+    expect(others).toEqual([]);
+    expect(layout).toMatchObject({
+      type: 'layout',
+      file: '@plone/publicui/routes/index.tsx',
+      options: { id: 'techevent-pages' },
+    });
+    const pages = layout.children as Record<string, unknown>[];
     const verify = pages.filter((entry) =>
       String(entry.path).endsWith('registration/verify'),
     );

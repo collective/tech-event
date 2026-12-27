@@ -64,6 +64,10 @@ install: ## Installs the add-on in a development environment
 start: ## Starts Volto, allowing reloading of the add-on during development
 	pnpm start
 
+.PHONY: start-plain
+start-plain: ## Starts plain Volto, without the Volto Light Theme
+	PLAIN_VOLTO=1 pnpm start
+
 .PHONY: build
 build: build-deps ## Build a production bundle for distribution of the project with the add-on
 	pnpm build
@@ -131,11 +135,13 @@ storybook-start: ## Start Storybook server on port 6006
 	@echo "$(GREEN)==> Start Storybook$(RESET)"
 	pnpm run storybook
 
+STORYBOOK_BUILD_DIR ?= $(CURRENT_DIR)/.storybook-build
+
 .PHONY: storybook-build
 storybook-build: ## Build Storybook
 	@echo "$(GREEN)==> Build Storybook$(RESET)"
-	mkdir -p $(CURRENT_DIR)/.storybook-build
-	pnpm run storybook-build -o $(CURRENT_DIR)/.storybook-build
+	mkdir -p $(STORYBOOK_BUILD_DIR)
+	pnpm run storybook-build -o $(STORYBOOK_BUILD_DIR)
 
 ## Acceptance
 .PHONY: acceptance-frontend-dev-start

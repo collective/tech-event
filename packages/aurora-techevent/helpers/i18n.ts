@@ -1,6 +1,15 @@
 import i18next from 'i18next';
 
 /**
+ * The language of the interface, for the dates and the times.
+ *
+ * @returns The language code, such as `pt-br`. English before the app sets one.
+ */
+export function currentLanguage(): string {
+  return i18next.language || 'en';
+}
+
+/**
  * The translation of a message of the add-on. The message is its English
  * text, which the catalogs in `locales` translate, as the Volto add-on does
  * with its message ids. Without a translation, the English text shows.

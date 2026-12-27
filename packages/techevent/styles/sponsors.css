@@ -1,0 +1,501 @@
+/*
+ * The tiles of the sponsors, for the Volto and the Aurora add-ons. Both render
+ * the same elements and classes.
+ *
+ * A tile has a background of its own, on every page: a logo that reads on
+ * white wouldn't on a dark page. The backend measures each logo, and
+ * `helpers/sponsorLogo` turns the measures into the `--sponsor-logo-*`
+ * properties of the frame.
+ *
+ * The names after `--techevent-sponsortile-` are the ones of the releases
+ * before; they go away in the next one.
+ */
+.sponsorList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: var(--block-alignment, flex-start);
+  gap: calc(var(--te-space) * 2.5);
+}
+
+.sponsorTile {
+  --sponsor-width: 180px;
+
+  width: var(
+    --techevent-sponsor-width,
+    var(--techevent-sponsortile-max-width, var(--sponsor-width))
+  );
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--te-line);
+  border-radius: var(--te-radius);
+  aspect-ratio: 4 / 3;
+  background: var(
+    --techevent-sponsor-background,
+    var(--techevent-sponsortile-background-main, #fff)
+  );
+  color: #16191a;
+}
+
+.sponsorTile.silver {
+  --sponsor-width: 260px;
+}
+
+.sponsorTile.gold {
+  --sponsor-width: 320px;
+}
+
+.sponsorTile:is(.platinum, .organizer) {
+  --sponsor-width: 400px;
+}
+
+.sponsorTile.diamond {
+  --sponsor-width: 480px;
+}
+
+/* Keep these two in sync with `BACKGROUNDS`, in `utils/logo.py` */
+.sponsorTile.is-mid {
+  background: #6b7680;
+  color: #fff;
+}
+
+.sponsorTile.is-dark {
+  background: #16191a;
+  color: #fff;
+}
+
+.sponsorTile .sponsorTile-link {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  /* In these percentages, the space that is left is 4 by 3 too */
+  padding: var(
+    --techevent-sponsor-padding,
+    var(--techevent-sponsortile-padding, 6% 8%)
+  );
+  border-radius: inherit;
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sponsorTile:hover {
+  border-color: var(--te-primary);
+}
+
+.sponsorTile .sponsorTile-link:focus-visible {
+  outline: 3px solid var(--te-primary);
+  outline-offset: 3px;
+}
+
+/* A logo without measures: all of the image, as large as it fits */
+.sponsorTile .sponsorTile-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sponsorTile .sponsorTile-frame img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  /* A theme may crop every image of a page, as Volto Light Theme does */
+  object-fit: contain !important;
+  object-position: center;
+}
+
+/* A measured logo: the frame is the artwork, and the image goes over it */
+.sponsorTile .sponsorTile-frame.is-measured {
+  position: relative;
+  overflow: hidden;
+  width: var(--sponsor-logo-width);
+  max-width: var(--sponsor-logo-max-width);
+  height: auto;
+  aspect-ratio: var(--sponsor-logo-ratio);
+}
+
+.sponsorTile .sponsorTile-frame.is-measured img {
+  position: absolute;
+  top: var(--sponsor-logo-top);
+  left: var(--sponsor-logo-left);
+  width: var(--sponsor-logo-image-width);
+  height: var(--sponsor-logo-image-height);
+  object-fit: fill !important;
+}
+
+/*
+ * The blocks of the sponsors are as wide as the text of the page. Volto Light
+ * Theme sets the widths, and the margins of a narrow page, by the id of the page
+ */
+.block:is(.techeventShowcase, .sponsorLevelBlock, .benefits, .levelComparison) {
+  max-width: var(
+    --block-width,
+    var(--default-container-width, none)
+  ) !important;
+  box-sizing: border-box;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.techevent
+  :is(h2, h3):is(
+    .sponsorLevelBlock .title,
+    .benefits.title,
+    .levelComparison.title
+  ) {
+  padding: 0;
+  border: 0;
+  margin: 0 0 calc(var(--te-space) * 2);
+  color: inherit;
+  font-size: 1.625em;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* What the sponsors have to say while they load, and when they don't */
+.techevent .sponsorsStatus {
+  margin: 0;
+  color: var(--te-soft-ink);
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+/* The price of a level, with the call to action */
+.techevent .sponsorPanel {
+  display: flex;
+  max-width: 410px;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: calc(var(--te-space) * 3);
+  border-radius: var(--te-radius);
+  margin: 0 0 calc(var(--te-space) * 4);
+  background: var(--te-quiet);
+  color: var(--te-ink);
+  gap: calc(var(--te-space) * 2);
+}
+
+.techevent .sponsorPanel:last-child {
+  margin-bottom: 0;
+}
+
+.techevent .sponsorPanel p.sponsorPrice {
+  margin: 0;
+  color: inherit;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.techevent .sponsorCTA a.cta {
+  display: flex;
+  min-height: 48px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 8px calc(var(--te-space) * 2.5);
+  border-radius: var(--te-radius);
+  background: var(--te-primary);
+  color: var(--te-on-primary) !important;
+  font-size: 1.0625em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none !important;
+}
+
+.techevent .sponsorCTA a.cta:hover {
+  text-decoration: underline !important;
+}
+
+/* What a benefit means for a level: a value, a check or nothing */
+.techevent .benefitText {
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.techevent .benefitText:is(.is-included, .is-missing) {
+  font-size: 0.9375em;
+  line-height: 1.5;
+}
+
+.techevent .benefitText.is-included {
+  display: inline-flex;
+  align-items: center;
+  /* Some ink, so it also reads on a dark page */
+  color: color-mix(in srgb, var(--te-success) 60%, var(--te-ink));
+  font-weight: 600;
+  gap: 6px;
+  /* One word, which a narrow column must not break */
+  overflow-wrap: normal;
+}
+
+.benefitText.is-included svg {
+  flex: none;
+  stroke-width: 2.5;
+}
+
+.techevent .benefitText.is-missing {
+  color: var(--te-soft-ink);
+  font-weight: 400;
+}
+
+/* The benefits of a level, and of a card of the comparison */
+.techevent ul.benefitsList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.techevent .benefitsList > li.benefit {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--te-line);
+  margin: 0;
+  font-size: 1.0625em;
+  gap: 4px 16px;
+  line-height: 1.5;
+}
+
+.techevent .benefitsList > li.benefit::before {
+  content: none;
+}
+
+.techevent .benefitsList .benefit > .title {
+  min-width: 0;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.techevent .benefitsList .benefit > .value {
+  min-width: 0;
+  text-align: end;
+}
+
+/* The title of the panel of an accordion is the title of its benefits */
+.accordion-block .block.benefits .benefits.title {
+  display: none;
+}
+
+/* The comparison: a table, or a card for each level where it doesn't fit */
+.block.levelComparison {
+  container: techevent-comparison / inline-size;
+}
+
+.levelComparison .tableContainer {
+  overflow-x: auto;
+}
+
+.levelComparison .comparisonCards {
+  display: none;
+}
+
+.techevent.levelComparison table.table {
+  width: 100%;
+  /* From here on, the levels scroll instead of getting narrower */
+  min-width: calc(200px + var(--levels, 3) * 116px);
+  border: 0;
+  margin: 0;
+  background: var(--te-surface);
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--te-ink);
+  font-size: 1em;
+  table-layout: fixed;
+  text-align: start;
+}
+
+.techevent.levelComparison .table :is(th, td).cell {
+  padding: 16px;
+  border: 0;
+  border-bottom: 1px solid var(--te-line);
+  background: none;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: start;
+  vertical-align: top;
+}
+
+.techevent.levelComparison .table .tableHeader th.cell {
+  border-bottom: 2px solid var(--te-primary);
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The names of the benefits stay in place while the levels scroll */
+.techevent.levelComparison .table th.cell:first-child {
+  position: sticky;
+  z-index: 1;
+  width: 38%;
+  min-width: 200px;
+  background: var(--te-surface);
+  inset-inline-start: 0;
+}
+
+.techevent.levelComparison .benefitTitle .title {
+  display: block;
+  font-weight: 700;
+}
+
+.techevent.levelComparison .benefitTitle .description {
+  color: var(--te-soft-ink);
+  font-size: 0.875em;
+}
+
+.techevent.levelComparison .table tfoot .cell {
+  border-bottom: 0;
+}
+
+.levelComparison .levelPrice {
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.techevent .comparisonCard {
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid var(--te-line);
+  border-radius: var(--te-radius);
+}
+
+.comparisonCard .comparisonCard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.techevent .comparisonCard :is(h2, h3).comparisonCard-title {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  color: inherit;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.techevent .comparisonCard p {
+  margin: 0;
+  color: inherit;
+  line-height: 1.5;
+}
+
+.techevent .comparisonCard p.levelPrice {
+  font-size: 1.125em;
+}
+
+.techevent .comparisonCard p.comparisonCard-empty {
+  margin-top: 8px;
+  color: var(--te-soft-ink);
+  font-size: 0.9375em;
+}
+
+.techevent .comparisonCard .benefitsList > li.benefit {
+  padding: 10px 0;
+  font-size: 1em;
+}
+
+@container techevent-comparison (max-width: 640px) {
+  .levelComparison .tableContainer {
+    display: none;
+  }
+
+  .levelComparison .comparisonCards {
+    display: grid;
+    gap: 16px;
+  }
+}
+
+/* A text that only a screen reader gets */
+.techevent .techeventHidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The page of a sponsor. `sessions.css` has its width and its margins */
+.sponsor-view .sponsorProfile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px clamp(24px, 4vw, 48px);
+}
+
+.sponsor-view #sponsorLogo {
+  min-width: 0;
+  max-width: 410px;
+  flex: 1 1 260px;
+}
+
+.sponsor-view #sponsorLogo .sponsorTile {
+  --sponsor-width: 100%;
+}
+
+.sponsor-view #sponsorLogo .sponsorTile:hover {
+  border-color: var(--te-line);
+}
+
+.sponsor-view .sponsorSummary {
+  display: flex;
+  min-width: 0;
+  flex: 2 1 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+
+.techevent .sponsorSummary p.sponsorLevelName {
+  margin: 0;
+  color: var(--te-soft-ink);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.techevent .sponsorSummary h1.sponsor-name {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.techevent .sponsorSummary p.sponsorDescription {
+  margin: 0;
+  color: inherit;
+  font-size: 1.25em;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: pre-line;
+}

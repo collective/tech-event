@@ -6,8 +6,10 @@ import { slotContent } from './fixtures';
 
 const withWrapper: Decorator = (Story) => (
   <Wrapper anonymous>
-    <div style={{ padding: 24, maxWidth: 480 }}>
-      <Story />
+    <div className="techevent" style={{ padding: 24, maxWidth: 480 }}>
+      <ul className="sessionInfo">
+        <Story />
+      </ul>
     </div>
   </Wrapper>
 );
@@ -23,9 +25,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Short: Story = {
-  args: { item: slotContent, shortFormat: true, locale: 'pt' },
+  args: { item: slotContent, shortFormat: true },
 };
 
 export const Long: Story = {
-  args: { item: slotContent, shortFormat: false, locale: 'pt' },
+  args: { item: slotContent, shortFormat: false },
 };

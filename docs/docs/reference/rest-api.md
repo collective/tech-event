@@ -116,7 +116,21 @@ Each level in `items` has these keys:
 | `items` | The published sponsors of the level, as summaries. |
 | `has_sponsors` | `true` when the level has at least one published sponsor. |
 | `exclude_from_nav` | Whether the level is excluded from navigation. |
+| `price` | The investment for the level, as text. |
 | `image_scales` | The image scales of the level. |
+
+Anyone can read this answer, prices included.
+It also has the levels with `exclude_from_nav`, which the level comparison block leaves out.
+
+Each sponsor has a `sponsor_logo`, or `null` when it has no image.
+A logo that the site can't measure, such as an SVG file, has only the `background`:
+
+| Key | Description |
+| --- | --- |
+| `background` | The background that the logo reads on: `light`, `mid` or `dark`. |
+| `box` | Left, top, width and height of the artwork, as fractions of the image. |
+| `ratio` | Width of the artwork divided by its height. |
+| `width` | Width of the artwork in the file, in pixels. |
 
 Each benefit in `benefits` has these keys:
 
@@ -125,7 +139,7 @@ Each benefit in `benefits` has these keys:
 | `id` | ID of the benefit. |
 | `title` | Title of the benefit. |
 | `description` | Description of the benefit. |
-| `levels` | An object that maps the ID of each level to the value of the benefit for that level. |
+| `levels` | An object that maps the ID of each level to the value of the benefit for that level. An empty value or `null` means that the level includes the benefit. A level that doesn't have it is not in the object. |
 
 The following example shows the structure of the response, with one level and one benefit.
 
@@ -140,6 +154,7 @@ The following example shows the structure of the response, with one level and on
       "items": [],
       "has_sponsors": false,
       "exclude_from_nav": false,
+      "price": "USD 500",
       "image_scales": {}
     }
   ],
@@ -252,3 +267,34 @@ The answer has the keys of the registration status, and these:
 | `items_total` | The number of registrations listed. |
 | `counts` | The number of registrations in each state. |
 | `can_review` | Whether the current user can change the state of the registrations. |
+
+## Presenters in listings
+
+The summary of a presenter, as `@search` and a Listing block return it, has these keys besides the ones of other content.
+
+| Key | Description |
+| --- | --- |
+| `categories` | The roles of the presenter, as a list of terms. It is empty without any. |
+| `image_field`, `image_scales` | The photo. |
+| `social_links` | The social networks. |
+
+Each term has a `token` and a `title`.
+The title is in the language of the request, and a role that the vocabulary doesn't have shows its token.
+
+## Sessions in listings
+
+The summary of a keynote, a talk, a training or an open space, as `@search` and a Listing block return it, has more keys than the summary of other content.
+A key without a value is left out.
+
+| Key | Description |
+| --- | --- |
+| `presenters` | The presenters of the session. |
+| `room` | The room, as a list of terms. |
+| `session_audience` | The target audience, as a list of terms. |
+| `session_language` | The language, as a list of one term. |
+| `session_level` | The level, as a list of terms. |
+| `session_track` | The tracks, as a list of terms. |
+
+Each term has a `token` and a `title`.
+An open space has only `presenters` and `room`.
+The `start` and the `end` need `metadata_fields=_all`.

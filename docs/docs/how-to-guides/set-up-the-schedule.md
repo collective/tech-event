@@ -54,7 +54,38 @@ Publish each slot that should appear on the schedule.
 
 Add a page and add a **Schedule** block.
 Set the title, choose whether to show the day index, and filter the days that the block shows.
-A block without a day filter shows all the days of the schedule.
+A block without a day filter shows all the days of the schedule, one tab each.
+A block with one day shows the date in place of the tabs.
+
+A day with four or more rooms has a room filter.
+When the rooms don't fit in the page, they scroll sideways and the times stay in view.
+On a small screen, the day is a list in the order of the times.
+
+## Change the look of the schedule
+
+The Volto and the Aurora add-ons share the styles of the block.
+Set these CSS properties in your theme, on `:root` or on any element around the block:
+
+| Property | Default | Use |
+|---|---|---|
+| `--techevent-color-primary` | `rgb(1, 106, 173)` | The selected day and rooms, and the keynotes. |
+| `--techevent-color-on-primary` | `#fff` | The text on that color. |
+| `--techevent-color-surface` | The background of the page | The background of the block. |
+| `--techevent-color-text` | The text color of the page | The text of the block. |
+| `--techevent-font-size` | `16px` | The text size that the others derive from. |
+| `--techevent-radius` | `6px` | The corners of the slots and the tabs. |
+| `--techevent-tint` | `13%` | How much of the color of its track a slot takes. |
+| `--techevent-schedule-minute` | `2.4px` | The height of a minute. |
+| `--techevent-schedule-room-min-width` | `200px` | The width under which the rooms scroll. |
+| `--techevent-schedule-column-gap` | `8px` | The space between the rooms. |
+| `--techevent-schedule-times-width` | `56px` | The width of the time column. |
+| `--techevent-schedule-sticky-top` | `0` | The height of a fixed page header, above the names of the rooms. |
+
+The properties without `schedule` in their name change the other components too.
+To change the schedule only, set them on `.techeventSchedule`.
+
+The color of each session comes from its track, in the event settings.
+The dates and the times follow the language of the site.
 
 The schedule endpoint returns the same data that the block uses.
 See {doc}`/reference/rest-api` for its response.

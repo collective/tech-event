@@ -1,0 +1,1 @@
+Add three layouts to the Sponsors Showcase block: a wall, the first level featured, and a strip of logos. The block can show only some of the levels, and a link beside its title. A saved block shows as a wall. @ericof

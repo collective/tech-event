@@ -7,8 +7,8 @@ Shows the sessions and breaks of the event as a schedule, one day at a time. The
 ### Fields
 
 - `title`: a heading above the schedule. Without a value, no heading is shown.
-- `displayDayIndex`: `true` shows an index of the days above the schedule. Without a value, the index is not shown. The sidebar stores `true` when a block is opened without one, so the index appears in a block stored before this field existed once it is edited.
-- `filterByDay`: a list of day values to show. An empty list, the default, shows every day. The day values are the days of the event, taken from the event settings. Outside the sidebar, where there is no event, the schema lists no choices, but any day value can be stored.
+- `displayDayIndex`: `true` numbers the days in their tabs, as in `Day 1`. Without a value, or with `false`, a tab shows the day of the week instead. An event with a single day has no tabs. The sidebar stores `true` when a block is opened without a value, so the numbers appear once such a block is edited.
+- `filterByDay`: a list with the dates of the days to show, such as `["2026-11-06"]`. An empty list, the default, shows every day. Use the days of the event, from the event settings. The schema lists them as choices only in the sidebar.
 - `styles`: the styling options of the block, such as its alignment, as set by Volto's styling widget.
 
 ### Examples

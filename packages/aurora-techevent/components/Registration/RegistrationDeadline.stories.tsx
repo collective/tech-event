@@ -4,6 +4,13 @@ import { RegistrationDeadline } from './RegistrationDeadline';
 const meta = {
   title: 'Aurora add-on/Registration Deadline',
   component: RegistrationDeadline,
+  decorators: [
+    (Story) => (
+      <div className="techevent">
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     closesAt: '2026-09-30T23:59:00-03:00',
   },

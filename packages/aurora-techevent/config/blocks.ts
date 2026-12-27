@@ -6,6 +6,43 @@ import SponsorLevelBlockInfo from '../components/Blocks/SponsorLevel';
 import SponsorsShowcaseBlockInfo from '../components/Blocks/SponsorsShowcase';
 import ScheduleBlockInfo from '../components/Blocks/Schedule';
 import RegistrationBlockInfo from '../components/Blocks/Registration';
+import { GridTemplate } from '../components/Listing/GridTemplate';
+import { PresenterGridItem } from '../components/Listing/PresenterGridItem';
+import { SessionGridItem } from '../components/Listing/SessionGridItem';
+
+/** The card of each type of content in the grid of a Listing block. */
+const GRID_ITEMS = {
+  Presenter: PresenterGridItem,
+  Keynote: SessionGridItem,
+  OpenSpace: SessionGridItem,
+  Talk: SessionGridItem,
+  Training: SessionGridItem,
+};
+
+/**
+ * Adds the grid variation to the Listing block. Volto saves the same one, and
+ * without it Aurora shows the titles only.
+ */
+function installGridListing(config: ConfigType) {
+  const listing = config.blocks.blocksConfig.listing;
+  // Another add-on may bring a grid of its own, which then stays
+  if (listing && !listing.variations?.some(({ id }) => id === 'grid')) {
+    config.blocks.blocksConfig.listing = {
+      ...listing,
+      variations: [
+        ...(listing.variations ?? []),
+        { id: 'grid', title: 'Grid', template: GridTemplate },
+      ],
+    } as typeof listing;
+  }
+  Object.entries(GRID_ITEMS).forEach(([type, component]) => {
+    config.registerComponent({
+      name: 'GridListingItemTemplate',
+      component,
+      dependencies: type,
+    });
+  });
+}
 
 /**
  * The blocks of the tech event. Each one keeps the id and the data of its
@@ -32,6 +69,8 @@ export default function install(config: ConfigType) {
 
   config.blocks.blocksConfig.eventRegistration =
     RegistrationBlockInfo as unknown as BlockConfigBase;
+
+  installGridListing(config);
 
   return config;
 }

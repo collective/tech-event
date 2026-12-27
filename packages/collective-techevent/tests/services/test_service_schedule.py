@@ -104,6 +104,84 @@ class TestScheduleGet:
         assert rooms == ["_all_", "Beta Room", "Main Room"]
 
 
+class TestScheduleMissingTerm:
+    """A value that isn't in its vocabulary doesn't break the schedule."""
+
+    @pytest.fixture(autouse=True)
+    def _setup(self, portal):
+        """Take a published Talk, with a room and a track.
+
+        :param portal: The Plone site, with the demo content.
+        """
+        self.portal = portal
+        brains = api.content.find(portal["schedule"], portal_type="Talk")
+        self.talk = next(
+            talk
+            for talk in (brain.getObject() for brain in brains)
+            if talk.room and talk.session_track
+        )
+        self.room = api.content.get(UID=next(iter(self.talk.room)))
+
+    def _slot(self, response) -> dict:
+        """Return the Talk in a response of the service.
+
+        :param response: The response of ``@schedule``.
+        :returns: The serialized Talk.
+        """
+        assert response.status_code == 200
+        uid = self.talk.UID()
+        return next(
+            slot
+            for day in response.json()["items"]
+            for slot in day["items"]
+            if slot["UID"] == uid
+        )
+
+    def test_private_room(self, api_anon_request, api_manager_request):
+        """Visitors get the Talk without its room, and nothing of the room."""
+        with api.env.adopt_roles(["Manager"]):
+            api.content.transition(self.room, to_state="private")
+        transaction.commit()
+
+        response = api_anon_request.get("@schedule")
+        assert self._slot(response)["room"] == []
+        assert self.room.UID() not in response.text
+        assert self.room.title not in response.text
+
+        slot = self._slot(api_manager_request.get("@schedule"))
+        assert [room["token"] for room in slot["room"]] == [self.room.UID()]
+
+    def test_private_room_in_other_responses(self, api_anon_request):
+        """The listing, the Talk and its presenter answer visitors too."""
+        with api.env.adopt_roles(["Manager"]):
+            api.content.transition(self.room, to_state="private")
+        transaction.commit()
+
+        search = f"@search?UID={self.talk.UID()}&metadata_fields=_all"
+        path = "/".join(self.talk.getPhysicalPath()[2:])
+        presenter = self.talk.presenters[0].to_object
+        presenter_path = "/".join(presenter.getPhysicalPath()[2:])
+        for url in (search, path, presenter_path):
+            response = api_anon_request.get(url)
+            assert response.status_code == 200, url
+            assert self.room.title not in response.text, url
+
+    def test_deleted_room(self, api_anon_request):
+        """A room that is gone leaves the Talk without a room."""
+        with api.env.adopt_roles(["Manager"]):
+            api.content.delete(self.room, check_linkintegrity=False)
+        transaction.commit()
+
+        assert self._slot(api_anon_request.get("@schedule"))["room"] == []
+
+    def test_removed_track(self, api_anon_request):
+        """A track that the event no longer has isn't sent."""
+        find_event_root(self.talk).tracks = []
+        transaction.commit()
+
+        assert self._slot(api_anon_request.get("@schedule"))["session_track"] == []
+
+
 class TestScheduleMultipleEvents:
     """Each Tech Event's @schedule lists only the slots inside it (#36)."""
 

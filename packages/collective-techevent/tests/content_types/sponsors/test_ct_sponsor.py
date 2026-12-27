@@ -1,5 +1,9 @@
 from Acquisition import aq_parent
 from collective.techevent.content.sponsors.sponsor import Sponsor
+from io import BytesIO
+from PIL import Image
+from plone import api
+from plone.namedfile.file import NamedBlobImage
 
 import pytest
 
@@ -48,6 +52,22 @@ class TestContentType:
         assert len(results) > 0
         uids = [brain.UID for brain in results]
         assert content_instance.UID() in uids
+
+    def test_sponsor_logo_metadata(self, content_instance):
+        """The background that the editor chose wins over the measured one."""
+        stream = BytesIO()
+        Image.new("RGBA", (200, 100), (20, 60, 120, 255)).save(stream, "PNG")
+        content_instance.image = NamedBlobImage(stream.getvalue(), "image/png")
+        content_instance.reindexObject()
+        uid = content_instance.UID()
+        assert api.content.find(UID=uid)[0].sponsor_logo["background"] == "light"
+
+        content_instance.logo_background = "dark"
+        content_instance.reindexObject()
+
+        info = api.content.find(UID=uid)[0].sponsor_logo
+        assert info["background"] == "dark"
+        assert info["ratio"] == 2
 
 
 class TestVersioning:

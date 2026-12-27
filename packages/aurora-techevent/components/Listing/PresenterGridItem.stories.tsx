@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { PresenterTile } from '../Views/PresenterTile';
 import { PresenterGridItem } from './PresenterGridItem';
 import { presenterAda } from '../Views/fixtures';
 import { PHOTO_URL } from '../../.storybook/fixtures';
@@ -21,6 +22,11 @@ type Story = StoryObj<typeof meta>;
 
 /** A presenter in a grid, with the categories and the description. */
 export const Default: Story = {};
+
+/** The small form of the tile, for a sidebar or a long list. */
+export const Compact: Story = {
+  render: ({ item }) => <PresenterTile item={item} isCompact />,
+};
 
 /** A presenter with a picture. */
 export const WithPicture: Story = {

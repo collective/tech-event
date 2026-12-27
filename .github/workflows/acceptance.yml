@@ -20,11 +20,17 @@ on:
         description: "Address of the production frontend that the tests run against"
         type: string
         required: true
+      plain-volto:
+        description: "Whether to leave the Volto Light Theme out of the Volto app"
+        type: boolean
+        default: false
 
 jobs:
   acceptance:
     name: "${{ inputs.name }}: Acceptance tests"
     runs-on: ubuntu-latest
+    env:
+      PLAIN_VOLTO: ${{ inputs.plain-volto && '1' || '0' }}
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
@@ -85,7 +91,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
-          name: playwright-acceptance-report-${{ inputs.working-directory }}
+          name: playwright-acceptance-report-${{ inputs.working-directory }}${{ inputs.plain-volto && '-plain' || '' }}
           path: |
             ${{ inputs.working-directory }}/playwright-report
             ${{ inputs.working-directory }}/acceptance/results

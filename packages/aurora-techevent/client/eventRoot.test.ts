@@ -11,7 +11,7 @@ afterEach(() => {
 });
 
 describe('getEventRootOf', () => {
-  it('reads the page with the inherit expansion and gives the event root it takes', async () => {
+  it('reads the page with the inherit expansion and gives its event root, its colors and its days', async () => {
     const fetchMock = vi.fn(
       async () =>
         new Response(
@@ -20,7 +20,10 @@ describe('getEventRootOf', () => {
               inherit: {
                 'collective.techevent.event_settings': {
                   from: { '@id': root },
-                  data: { days: [] },
+                  data: {
+                    days: ['2026-06-10'],
+                    tracks: [{ id: 'plone', color: '#0000ff' }],
+                  },
                 },
               },
             },
@@ -30,7 +33,11 @@ describe('getEventRootOf', () => {
     );
     vi.stubGlobal('fetch', fetchMock);
     const { data } = await getEventRootOf.call(client, '/registration');
-    expect(data).toEqual({ eventRoot: root });
+    expect(data).toEqual({
+      eventRoot: root,
+      colors: { audience: {}, levels: {}, tracks: { plone: '#0000ff' } },
+      days: ['2026-06-10'],
+    });
     expect(fetchMock).toHaveBeenCalledWith(
       'http://localhost:8080/Plone/registration?expand=inherit&expand.inherit.behaviors=collective.techevent.event_settings',
       expect.anything(),
@@ -43,6 +50,10 @@ describe('getEventRootOf', () => {
       vi.fn(async () => new Response(JSON.stringify({}), { status: 200 })),
     );
     const { data } = await getEventRootOf.call(client, '/about');
-    expect(data).toEqual({ eventRoot: '' });
+    expect(data).toEqual({
+      eventRoot: '',
+      colors: { audience: {}, levels: {}, tracks: {} },
+      days: [],
+    });
   });
 });

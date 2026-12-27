@@ -1,4 +1,5 @@
 import { addStyling } from '@plone/volto/helpers/Extensions/withBlockSchemaEnhancer';
+import { formatFullDay } from '@plone-collective/techevent/helpers/scheduleLayout';
 import messages from '@plone-collective/volto-techevent/messages';
 import type { IntlShape } from 'react-intl';
 import type { JSONSchema } from '@plone/types';
@@ -11,7 +12,10 @@ export interface ScheduleSchemaArgs {
 export const scheduleSchema = (props: ScheduleSchemaArgs): JSONSchema => {
   const { intl, days } = props;
 
-  const daysChoices = days !== undefined ? days.map((day) => [day, day]) : [];
+  const daysChoices = (days ?? []).map((day) => [
+    day,
+    formatFullDay(day, intl.locale),
+  ]);
 
   const schema: JSONSchema = {
     title: intl.formatMessage(messages.scheduleBlockTitle),
@@ -34,6 +38,7 @@ export const scheduleSchema = (props: ScheduleSchemaArgs): JSONSchema => {
       },
       filterByDay: {
         title: props.intl.formatMessage(messages.filterByDay),
+        description: intl.formatMessage(messages.filterByDayHelp),
         isMulti: true,
         default: [],
         choices: daysChoices,

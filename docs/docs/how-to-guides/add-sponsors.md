@@ -34,16 +34,31 @@ For each level, fill in these fields:
 
 -   **Color**, which the level uses in the page.
 -   **Investment**, the price of the level as text.
+    It is public: it shows on the page of the level and in the comparison of the levels.
+    Leave it empty to keep it to yourself.
 -   **Benefits**, with one row for each benefit of the level.
     Choose the benefit, and add extra information if the benefit needs it.
 
-A benefit that the level does not list is not shown as included in that level.
+The page of the level shows a benefit without extra information as **Included**.
+The comparison shows a benefit that the level does not list as **Not included**.
 
 ## Add the sponsors
 
 Add a **Sponsor** inside the sponsorship level that the sponsor pays for.
 Give the sponsor a title, a summary and a text.
 The summary appears in the listings, and the text appears on the sponsor page.
+
+Add the logo in the **Image** field.
+Upload the file as you got it: you don't need to add margins or to resize it.
+When you save the sponsor, the site measures the logo:
+
+-   It leaves the transparent and the white margins of the file out, and gives every logo of a level the same area, whatever its shape.
+-   It shows the logo on white, on grey or on black, whichever the logo reads on.
+-   It never enlarges a logo beyond the size of its file.
+    A file at least 800 pixels wide is sharp in every level.
+
+The site can't measure an SVG file, so it shows all of it, on white.
+If a logo doesn't read well, choose its **Logo background** by hand.
 
 Publish each sponsor that should appear on the event site.
 The sponsors endpoint returns only the published sponsors.
@@ -52,9 +67,29 @@ The sponsors endpoint returns only the published sponsors.
 
 Add a page and add one of these blocks, from the **Event Sponsors** group:
 
--   **Sponsors Showcase**, to show the sponsors of all levels.
--   **Sponsor Level**, to show the sponsors of one level.
--   **Level Benefits**, to show the benefits of one level.
--   **Level Comparison**, to show a table that compares the levels.
+-   {doc}`/reference/blocks/sponsors-showcase`, to show the sponsors of all levels, or of the levels you choose.
+-   {doc}`/reference/blocks/sponsor-level`, on the page of a level, to show its price, a button and its sponsors.
+-   {doc}`/reference/blocks/level-benefits`, on the page of a level, to show its benefits.
+-   {doc}`/reference/blocks/level-comparison`, to compare the levels, their benefits and their prices.
+    It leaves out the levels that are excluded from navigation.
+
+(choose-the-showcase-layout)=
+
+### Choose the layout of the showcase
+
+The Sponsors Showcase block has three layouts:
+
+| Layout | Use it for | What it shows |
+| --- | --- | --- |
+| Wall | The page of the sponsors | A row for each level. The logos get smaller as the levels go down. |
+| Featured | An event with one main sponsor | The sponsors of the first level with their summary and a link, and the other levels as a wall. |
+| Strip | The front page | The logos of all the sponsors, without the names of the levels. |
+
+The order of the levels in the sponsors database sets the size of the logos.
+When each level has one sponsor, the levels stand side by side.
+
+See {ref}`block-sponsors-showcase-layouts` for an image of each layout, and {ref}`block-sponsors-showcase-settings` for the other settings.
+You can choose the levels to show.
+You can also add a link beside the title, for example to the page that explains how to become a sponsor.
 
 See {doc}`/reference/rest-api` for the data that the sponsors endpoint returns.

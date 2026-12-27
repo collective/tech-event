@@ -1,0 +1,12 @@
+/* The names in the tables of the upgrade guide are long: they break anywhere,
+   so the column with what to do keeps its width. */
+table.upgrades {
+  table-layout: fixed;
+  width: 100%;
+}
+
+table.upgrades code,
+table.upgrades code .pre {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

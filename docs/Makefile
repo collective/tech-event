@@ -54,6 +54,11 @@ linkcheck:  ## Check every link, in the documentation and in its pages
 .PHONY: linkcheckbroken
 linkcheckbroken: linkcheck  ## Check the links, and fail on the broken ones
 
+.PHONY: test
+test:  ## Compare the documentation with the code
+	@test -x $(VENV)/bin/pytest || (echo "Run make install first." && exit 1)
+	$(PYTHON) -m pytest -c /dev/null --rootdir $(CURDIR) -p no:cacheprovider tests
+
 .PHONY: vale
 vale:  ## Run the Vale style checks, when the repository has a Vale configuration
 	@if [ -f .vale.ini ]; then \

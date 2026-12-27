@@ -5,21 +5,17 @@ import {
   waitFor,
   within,
 } from '@testing-library/react';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import config from '@plone/registry';
 import type { AttendeesListing } from '@plone-collective/techevent/types/registration';
-import {
-  ManageRegistrations,
-  matches,
-  TRANSITIONS,
-} from './ManageRegistrations';
+import { ManageRegistrations } from './ManageRegistrations';
 
 const BASE = 'http://localhost:8080/Plone/event/attendees';
 
 const listing = (
   overrides: Partial<AttendeesListing> = {},
 ): AttendeesListing => ({
-  '@id': BASE,
+  '@id': `${BASE}/@attendees`,
   state: 'open',
   open: true,
   closes_at: null,
@@ -74,23 +70,12 @@ const answer = (value: AttendeesListing | number) =>
     return json(200, value);
   });
 
-beforeAll(() => {
+beforeEach(() => {
   config.settings.apiPath = 'http://localhost:8080/Plone';
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
-});
-
-describe('matches', () => {
-  const item = listing().items[0];
-  it('matches the name, the email or the code, ignoring case', () => {
-    expect(matches(item, 'LOVELACE')).toBe(true);
-    expect(matches(item, 'ada@')).toBe(true);
-    expect(matches(item, 'abc')).toBe(true);
-    expect(matches(item, 'grace')).toBe(false);
-    expect(matches(item, '  ')).toBe(true);
-  });
 });
 
 describe('ManageRegistrations', () => {
@@ -100,7 +85,7 @@ describe('ManageRegistrations', () => {
     render(<ManageRegistrations container="/event/attendees" />);
 
     expect(
-      await screen.findByRole('grid', { name: 'Attendees' }),
+      await screen.findByRole('table', { name: 'Attendees' }),
     ).toBeInTheDocument();
     expect(fetchMock.mock.calls[0][0]).toBe(
       '/@techevent-attendees/event/attendees',
@@ -109,9 +94,9 @@ describe('ManageRegistrations', () => {
       'href',
       '/event/attendees/ada',
     );
-    expect(screen.getByRole('button', { name: 'All (2)' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'All 2' })).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /Pending \(1\)/ }),
+      screen.getByRole('button', { name: 'Pending 1' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute(
       'href',
@@ -123,24 +108,25 @@ describe('ManageRegistrations', () => {
     const fetchMock = answer(listing());
     vi.stubGlobal('fetch', fetchMock);
     render(<ManageRegistrations container="/event/attendees" />);
-    await screen.findByRole('grid', { name: 'Attendees' });
+    await screen.findByRole('table', { name: 'Attendees' });
 
-    fireEvent.click(screen.getByRole('button', { name: /Pending \(1\)/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pending 1' }));
     await waitFor(() =>
       expect(fetchMock).toHaveBeenLastCalledWith(
         '/@techevent-attendees/event/attendees?review_state=pending',
         expect.anything(),
       ),
     );
-    expect(
-      screen.getByRole('button', { name: /Pending \(1\)/ }),
-    ).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Pending 1' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   it('searches by name, email or code', async () => {
     vi.stubGlobal('fetch', answer(listing()));
     render(<ManageRegistrations container="/event/attendees" />);
-    await screen.findByRole('grid', { name: 'Attendees' });
+    await screen.findByRole('table', { name: 'Attendees' });
 
     fireEvent.change(
       screen.getByRole('searchbox', { name: 'Search by name, email or code' }),
@@ -148,7 +134,7 @@ describe('ManageRegistrations', () => {
         target: { value: 'grace' },
       },
     );
-    const table = screen.getByRole('grid', { name: 'Attendees' });
+    const table = screen.getByRole('table', { name: 'Attendees' });
     expect(within(table).getByText('Grace Hopper')).toBeInTheDocument();
     expect(within(table).queryByText('Ada Lovelace')).not.toBeInTheDocument();
   });
@@ -157,7 +143,7 @@ describe('ManageRegistrations', () => {
     const fetchMock = answer(listing());
     vi.stubGlobal('fetch', fetchMock);
     render(<ManageRegistrations container="/event/attendees" />);
-    await screen.findByRole('grid', { name: 'Attendees' });
+    await screen.findByRole('table', { name: 'Attendees' });
 
     fireEvent.click(
       screen.getByRole('button', { name: 'Confirm Ada Lovelace' }),
@@ -179,26 +165,33 @@ describe('ManageRegistrations', () => {
     );
   });
 
+  it('finds the paths in the browser, which has no URL of the site', async () => {
+    config.settings.apiPath = undefined as never;
+    const fetchMock = answer(listing());
+    vi.stubGlobal('fetch', fetchMock);
+    render(<ManageRegistrations container="/event/attendees" />);
+    expect(await screen.findByRole('link', { name: 'ABC123' })).toHaveAttribute(
+      'href',
+      '/event/attendees/ada',
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Confirm Ada Lovelace' }),
+    );
+    await waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith(
+        '/@techevent-transition/event/attendees/ada',
+        expect.anything(),
+      ),
+    );
+  });
+
   it('offers no transitions without the permission to review', async () => {
     vi.stubGlobal('fetch', answer(listing({ can_review: false })));
     render(<ManageRegistrations container="/event/attendees" />);
-    await screen.findByRole('grid', { name: 'Attendees' });
+    await screen.findByRole('table', { name: 'Attendees' });
     expect(
       screen.queryByRole('button', { name: 'Confirm Ada Lovelace' }),
     ).not.toBeInTheDocument();
-  });
-
-  it('offers the transitions of each state', () => {
-    expect(TRANSITIONS.pending.map(({ id }) => id)).toEqual([
-      'confirm',
-      'cancel',
-    ]);
-    expect(TRANSITIONS.registered.map(({ id }) => id)).toEqual([
-      'check_in',
-      'cancel',
-    ]);
-    expect(TRANSITIONS.attended.map(({ id }) => id)).toEqual(['undo_check_in']);
-    expect(TRANSITIONS.cancelled.map(({ id }) => id)).toEqual(['revert']);
   });
 
   it('says that the event takes no registrations when it has no Attendees container', async () => {
@@ -217,5 +210,106 @@ describe('ManageRegistrations', () => {
         'You are not allowed to manage these registrations.',
       ),
     ).toBeInTheDocument();
+  });
+
+  /** A desk whose server keeps the states, and may refuse the transitions. */
+  function setup({ refuse = false } = {}) {
+    const targets = { confirm: 'registered', check_in: 'attended' } as const;
+    let { items } = listing();
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') {
+        if (refuse) return json(400, { message: 'Internal details' });
+        const { transition } = JSON.parse(String(init.body)) as {
+          transition: keyof typeof targets;
+        };
+        items = items.map((item) =>
+          url.endsWith(item['@id']!.split('/').pop()!)
+            ? { ...item, state: targets[transition] }
+            : item,
+        );
+        return json(200, {});
+      }
+      const state = url.split('review_state=')[1];
+      return json(
+        200,
+        listing({ items: items.filter((i) => !state || i.state === state) }),
+      );
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<ManageRegistrations container="/event/attendees" />);
+    return fetchMock;
+  }
+  const press = (name: string) =>
+    fireEvent.click(screen.getByRole('button', { name }));
+
+  it('checks a person in, says so, and stays on that person', async () => {
+    const fetchMock = setup();
+    await screen.findByText('Grace Hopper');
+    press('Check in Grace Hopper');
+    press('Check in Grace Hopper');
+    const undo = await screen.findByRole('button', {
+      name: 'Undo check-in Grace Hopper',
+    });
+    await waitFor(() => expect(undo).toHaveFocus());
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Grace Hopper: Attended',
+    );
+    // The second press came while the first one was on its way
+    const posts = fetchMock.mock.calls.filter(([, i]) => i?.method === 'POST');
+    expect(posts).toHaveLength(1);
+  });
+
+  it('goes on with the search when nobody is left in the filter', async () => {
+    setup();
+    await screen.findByText('Ada Lovelace');
+    press('Pending 1');
+    await waitFor(() =>
+      expect(screen.queryByText('Grace Hopper')).not.toBeInTheDocument(),
+    );
+    press('Confirm Ada Lovelace');
+    expect(await screen.findByText('No registrations.')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
+  });
+
+  it('says that an action failed, and keeps the message', async () => {
+    const fetchMock = setup({ refuse: true });
+    await screen.findByText('Grace Hopper');
+    press('Check in Grace Hopper');
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(
+      'The registration of Grace Hopper did not change',
+    );
+    expect(alert).not.toHaveTextContent('Internal details');
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Check in Grace Hopper' }),
+      ).toHaveFocus(),
+    );
+    expect(alert).toBeInTheDocument();
+  });
+
+  it('keeps the search when the filter changes', async () => {
+    setup();
+    fireEvent.change(await screen.findByRole('searchbox'), {
+      target: { value: 'grace' },
+    });
+    press('Registered 1');
+    await waitFor(() =>
+      expect(screen.getByText('Grace Hopper')).toBeInTheDocument(),
+    );
+    expect(screen.getByRole('searchbox')).toHaveValue('grace');
+  });
+
+  it('offers to load the list again after an error', async () => {
+    vi.stubGlobal('fetch', answer(500));
+    render(<ManageRegistrations container="/event/attendees" />);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      "The registrations didn't load",
+    );
+    vi.stubGlobal('fetch', answer(listing()));
+    press('Try again');
+    expect(await screen.findByText('Ada Lovelace')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('searchbox')).toHaveFocus());
   });
 });

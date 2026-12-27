@@ -178,9 +178,6 @@ importers:
       react:
         specifier: 18.2.0
         version: 18.2.0
-      react-animate-height:
-        specifier: 2.0.17
-        version: 2.0.17(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-dom:
         specifier: 18.2.0
         version: 18.2.0(react@18.2.0)
@@ -190,9 +187,6 @@ importers:
       semantic-ui-react:
         specifier: '*'
         version: 2.1.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      uuid:
-        specifier: ^14.0.0
-        version: 14.0.3
     devDependencies:
       '@plone/registry':
         specifier: workspace:*

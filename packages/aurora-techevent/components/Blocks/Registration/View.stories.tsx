@@ -66,7 +66,7 @@ export const Closed: Story = {
   },
 };
 
-/** Anonymous registration is off: the visitor is told to log in. */
+/** Anonymous registration is off: a link leads to the login page. */
 export const LoginRequired: Story = {
   parameters: {
     api: {
@@ -75,4 +75,35 @@ export const LoginRequired: Story = {
       },
     },
   },
+};
+
+/** The event has tickets, and none is available now. */
+export const NoTickets: Story = {
+  parameters: {
+    api: {
+      '/@techevent-registration/event': {
+        body: { ...OPEN_STATUS, requires_ticket: true, tickets: [] },
+      },
+    },
+  },
+};
+
+/** The status of the event didn't load: the visitor can try again. */
+export const NotLoaded: Story = {
+  parameters: {
+    api: {
+      '/@techevent-registration/event': {
+        status: 502,
+        body: { message: 'Bad gateway' },
+      },
+    },
+  },
+};
+
+/** What an editor sees in an event without an Attendees container. */
+export const EmptyInTheEditor: Story = {
+  parameters: {
+    api: { '/@techevent-registration/event': { status: 404, body: {} } },
+  },
+  args: blockProps({ data: {}, isEditMode: true }),
 };

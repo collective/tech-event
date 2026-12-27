@@ -172,6 +172,8 @@ module.exports = {
       /preview\.jsx/,
       ...resultConfig.module.rules[13].include,
       ...addonPaths,
+      // The content that the tests and the stories of both add-ons share
+      path.resolve(__dirname, '../../packages/techevent/testing'),
     ];
 
     const addonExtenders = registry.getAddonExtenders().map((m) => require(m));

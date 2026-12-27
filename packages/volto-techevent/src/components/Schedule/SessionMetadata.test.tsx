@@ -13,8 +13,8 @@ describe('SessionMetadata', () => {
       'Room A',
     );
     expect(
-      container.querySelector('.sessionLanguage .token')?.textContent,
-    ).toBe('en');
+      container.querySelector('.sessionLanguage .title')?.textContent,
+    ).toBe('English');
   });
 
   it('hides the room when showRoom is false', () => {
@@ -23,5 +23,15 @@ describe('SessionMetadata', () => {
     );
     expect(container.querySelector('.slotRoom')).toBeNull();
     expect(container.querySelector('.sessionLanguage')).not.toBeNull();
+  });
+
+  it('renders nothing without a date, a room and a language', () => {
+    const { container } = renderInVolto(
+      <SessionMetadata
+        item={{ start: null, end: null, room: null, session_language: null }}
+        shortDate={false}
+      />,
+    );
+    expect(container.querySelector('.sessionInfo')).toBeNull();
   });
 });

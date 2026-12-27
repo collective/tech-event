@@ -1,11 +1,13 @@
 import type { BlockViewProps } from '@plone/types';
-import { Container, Link, Text } from '@plone/quanta';
-import type { SponsorLevel as SponsorLevelType } from '@plone-collective/techevent/types/sponsors';
-import { getEventRoot } from '@plone-collective/techevent/helpers/eventSettings';
+import { Link } from '@plone/quanta';
 import { toLinkHref } from '../../../helpers/api';
-import { useSponsors } from '../../../hooks/useSponsors';
-import { SponsorTile } from '../../Sponsors/SponsorTile';
 import { translate } from '../../../helpers/i18n';
+import { useBlockPage } from '../../../hooks/useBlockPage';
+import { useEventRootUrl } from '../../../hooks/useEventRoot';
+import { useSponsors } from '../../../hooks/useSponsors';
+import { SponsorsStatus } from '../../Sponsors/SponsorsStatus';
+import { SponsorTile } from '../../Sponsors/SponsorTile';
+import { EmptyBlock } from '../EmptyBlock';
 
 interface SponsorLevelBlockData {
   title?: string;
@@ -15,46 +17,58 @@ interface SponsorLevelBlockData {
 }
 
 /**
- * The sponsors of the level that holds the block, with an optional call to
- * action. The level is the content the block sits in.
+ * The level that holds the block: its price with the call to action, and then
+ * its sponsors. The title is the one of the sponsors, so it needs them. The Volto add-on renders the same elements and classes.
  */
 export function SponsorLevelView(props: BlockViewProps) {
   const data = (props.data ?? {}) as SponsorLevelBlockData;
-  const levelId =
-    (props.content?.id as string | undefined) ||
-    (props.properties?.id as string | undefined) ||
-    '';
-  const eventRoot = getEventRoot(props.properties);
-  const { levels, loading } = useSponsors(eventRoot);
-  const level: SponsorLevelType | undefined = levels.find(
-    (item) => item.id === levelId,
-  );
-  const ctaHref = data.href?.[0]?.['@id'];
+  const levelId = useBlockPage(props, 'id').id;
+  const { url, isKnown } = useEventRootUrl(props.properties);
+  const { levels, loading, error, settled } = useSponsors(url, isKnown);
+  const level = levels.find((item) => item.id === levelId);
+  const price = level?.price?.trim();
+  const ctaHref = data.displayCTA ? data.href?.[0]?.['@id'] : undefined;
+  const hasPanel = Boolean(price || ctaHref);
+  const isEmpty = settled && !error && !level?.has_sponsors;
+
+  if (isEmpty && !hasPanel && !props.isEditMode) return null;
 
   return (
-    <Container
-      className={`block sponsorLevelBlock ${props.className ?? ''}`.trim()}
+    <div
+      className={`block sponsorLevelBlock techevent ${props.className ?? ''}`.trim()}
     >
-      {!loading && (
-        <Container className="level wrapper">
-          {data.title && <Container className="title">{data.title}</Container>}
-          {level?.has_sponsors && (
-            <Container className="sponsorList">
-              {level.items.map((sponsor, index) => (
-                <SponsorTile key={sponsor['@id'] ?? index} item={sponsor} />
-              ))}
-            </Container>
-          )}
-          {data.displayCTA && ctaHref && (
-            <Container className="sponsorCTA">
-              <Link href={toLinkHref(ctaHref)} className="cta">
-                {data.label || <Text>{translate('Sponsor')}</Text>}
-              </Link>
-            </Container>
-          )}
-        </Container>
-      )}
-    </Container>
+      <div className="level wrapper">
+        {hasPanel && (
+          <div className="sponsorPanel">
+            {price && <p className="sponsorPrice">{price}</p>}
+            {ctaHref && (
+              <div className="sponsorCTA">
+                <Link href={toLinkHref(ctaHref)} className="cta">
+                  {data.label || translate('Sponsor Us')}
+                </Link>
+              </div>
+            )}
+          </div>
+        )}
+        {data.title && !isEmpty && <h2 className="title">{data.title}</h2>}
+        <SponsorsStatus loading={loading} error={error} />
+        {level?.has_sponsors && (
+          <div className="sponsorList">
+            {level.items.map((sponsor) => (
+              <SponsorTile key={sponsor['@id']} item={sponsor} />
+            ))}
+          </div>
+        )}
+        {isEmpty && props.isEditMode && (
+          <EmptyBlock
+            title={data.title || translate('Sponsor Level')}
+            icon="heart"
+          >
+            {translate('This level has no published sponsor.')}
+          </EmptyBlock>
+        )}
+      </div>
+    </div>
   );
 }
 

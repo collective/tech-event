@@ -3,7 +3,7 @@
 The Aurora frontend of a tech event (conference, symposium or seminar) site for Plone 6.
 It offers the same components and the same data as the Volto add-on, [@plone-collective/volto-techevent](https://www.npmjs.com/package/@plone-collective/volto-techevent), so the content of a site shows in either frontend.
 
-It is built with Quanta and `@plone/components`, and it uses the types and helpers of [@plone-collective/techevent](https://www.npmjs.com/package/@plone-collective/techevent), the core package that both frontends share.
+It is built with Quanta, and it uses the types and helpers of [@plone-collective/techevent](https://www.npmjs.com/package/@plone-collective/techevent), the core package that both frontends share.
 
 | Volto | Aurora |
 |---|---|

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import RegistrationForm, { validateRegistration } from './RegistrationForm';
+import RegistrationForm from './RegistrationForm';
 import type { Ticket } from '@plone-collective/techevent/types/registration';
 
 const ticket = (UID: string, title: string, description = ''): Ticket => ({
@@ -14,40 +14,6 @@ const fill = (label: string, value: string) =>
   fireEvent.change(screen.getByRole('textbox', { name: label }), {
     target: { value },
   });
-
-describe('validateRegistration', () => {
-  it('asks for both names and a valid email', () => {
-    expect(
-      validateRegistration(
-        { first_name: ' ', last_name: '', email: 'ada' },
-        '',
-        false,
-      ),
-    ).toEqual({
-      first_name: 'Enter your first name.',
-      last_name: 'Enter your last name.',
-      email: 'Enter a valid email address.',
-    });
-  });
-
-  it('accepts a complete form without tickets', () => {
-    expect(
-      validateRegistration(
-        { first_name: 'Ada', last_name: 'Lovelace', email: 'ada@example.org' },
-        '',
-        false,
-      ),
-    ).toEqual({});
-  });
-
-  it('asks for a ticket only when the event has several', () => {
-    const data = { first_name: 'Ada', last_name: 'L', email: 'a@b.org' };
-    expect(validateRegistration(data, '', true)).toEqual({
-      ticket: 'Choose a ticket.',
-    });
-    expect(validateRegistration(data, 'uid', true)).toEqual({});
-  });
-});
 
 describe('RegistrationForm', () => {
   it('labels each field, and fills in the defaults of a logged-in user', () => {
@@ -74,18 +40,21 @@ describe('RegistrationForm', () => {
     expect(screen.getByRole('textbox', { name: 'Email' })).toBeRequired();
   });
 
-  it('shows each error next to its field and does not submit', () => {
+  it('shows each error below its field, takes the focus and does not submit', () => {
     const onSubmit = vi.fn();
     render(<RegistrationForm tickets={[]} onSubmit={onSubmit} />);
     fireEvent.click(screen.getByRole('button', { name: 'Register' }));
 
     expect(onSubmit).not.toHaveBeenCalled();
+    const alert = screen.getByRole('alert');
+    expect(alert).toHaveTextContent('Check the fields marked below.');
+    expect(alert.parentElement).toHaveFocus();
     const email = screen.getByRole('textbox', { name: 'Email' });
     expect(email).toHaveAttribute('aria-invalid', 'true');
     const errorId = email.getAttribute('aria-describedby');
     expect(errorId).toBeTruthy();
     expect(document.getElementById(errorId as string)).toHaveTextContent(
-      'Enter a valid email address.',
+      'Enter an email address, such as ada@example.org',
     );
     expect(screen.getByRole('textbox', { name: 'First name' })).toHaveAttribute(
       'aria-invalid',
@@ -107,7 +76,7 @@ describe('RegistrationForm', () => {
     });
   });
 
-  it('chooses one of several tickets before it can register', () => {
+  it('asks to choose one of several tickets', () => {
     const onSubmit = vi.fn();
     render(
       <RegistrationForm
@@ -118,7 +87,11 @@ describe('RegistrationForm', () => {
         onSubmit={onSubmit}
       />,
     );
-    expect(screen.getByRole('button', { name: 'Register' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Register' }));
+    expect(
+      screen.getByRole('radiogroup', { name: 'Ticket' }),
+    ).toHaveAccessibleDescription('Choose a ticket');
+    expect(onSubmit).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('radio', { name: /Early bird/ }));
     fill('First name', 'Ada');
     fill('Last name', 'Lovelace');
@@ -147,18 +120,37 @@ describe('RegistrationForm', () => {
     );
   });
 
-  it('shows the error of a refused registration, and waits while sending', () => {
-    render(
+  it('shows why the server refused it, and keeps the text', () => {
+    const { rerender } = render(
+      <RegistrationForm tickets={[]} onSubmit={vi.fn()} />,
+    );
+    fill('Email', 'ada@example.org');
+    rerender(
       <RegistrationForm
         tickets={[]}
-        submitting
         error="The registration is not open."
         onSubmit={vi.fn()}
       />,
     );
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'The registration is not open.',
+    const alert = screen.getByRole('alert');
+    expect(alert).toHaveTextContent('The registration is not open.');
+    expect(alert.parentElement).toHaveFocus();
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveValue(
+      'ada@example.org',
     );
-    expect(screen.getByRole('button', { name: 'Register' })).toBeDisabled();
+  });
+
+  it('says that it is sending, and does not send twice', () => {
+    const onSubmit = vi.fn();
+    render(<RegistrationForm tickets={[]} submitting onSubmit={onSubmit} />);
+    const button = screen.getByRole('button', { name: 'Registering…' });
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    // It keeps the focus, which a disabled button would lose
+    expect(button).toBeEnabled();
+    fill('First name', 'Ada');
+    fill('Last name', 'Lovelace');
+    fill('Email', 'ada@example.org');
+    fireEvent.click(button);
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 });

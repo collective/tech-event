@@ -1,0 +1,1 @@
+`createRow` now works on a page without HTTPS, where the browser makes no UUID. @ericof

@@ -14,6 +14,9 @@
 /* Quanta's colours, which the components take, as the CMS UI loads them */
 @import '@plone/quanta/src/styles/colors.css' layer(theme);
 
+/* The add-on's styles, in the layer that the app gives them */
+@import '../../packages/aurora-techevent/styles/content.css' layer(plone-content);
+
 /*
  * The classes of Quanta's components, and of the add-on's, which Tailwind
  * finds in its build: the app's Tailwind finds them the same way.

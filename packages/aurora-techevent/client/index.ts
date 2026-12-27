@@ -1,6 +1,11 @@
 import {
+  eventColors,
+  type VocabularyColors,
+} from '@plone-collective/techevent/helpers/colors';
+import {
   EVENT_SETTINGS_BEHAVIOR,
   getEventRoot,
+  getEventSettingsBehavior,
 } from '@plone-collective/techevent/helpers/eventSettings';
 import type { WithComponents } from '@plone-collective/techevent/helpers/eventSettings';
 import type {
@@ -149,28 +154,43 @@ export async function transitionAttendee(
   );
 }
 
-/** The endpoints, added to the Plone client of each request by `config/server.ts`. */
 /**
- * The event root that a content item takes its event settings from: the item
+ * The event root that a content item takes its event settings from, the colors
+ * that they give to the tracks, the levels and the audience, and the days: the item
  * is read with the inherit expansion the Volto add-on asks for, on the server,
  * so the browser never needs the REST API.
  *
  * @param this - The Plone client of the request.
  * @param path - The content path, such as `/registration`.
- * @returns The URL of the event root, or an empty string when the item has none.
+ * @returns The URL of the event root, or an empty string when the item has
+ *   none, the colors of each vocabulary, and the days of the event.
  */
 export async function getEventRootOf(
   this: EndpointClient,
   path: string,
-): Promise<EndpointResponse<{ eventRoot: string }>> {
+): Promise<
+  EndpointResponse<{
+    eventRoot: string;
+    colors: VocabularyColors;
+    days: string[];
+  }>
+> {
   const { data } = await callEndpoint<WithComponents>(
     this,
     'GET',
     `${contentPath(path)}?expand=inherit&expand.inherit.behaviors=${EVENT_SETTINGS_BEHAVIOR}`,
   );
-  return { status: 200, data: { eventRoot: getEventRoot(data) } };
+  return {
+    status: 200,
+    data: {
+      eventRoot: getEventRoot(data),
+      colors: eventColors(data),
+      days: getEventSettingsBehavior(data)?.data?.days ?? [],
+    },
+  };
 }
 
+/** The endpoints, added to the Plone client of each request by `config/server.ts`. */
 export const clientEndpoints = {
   getRegistration,
   postRegistration,

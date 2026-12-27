@@ -4,6 +4,13 @@ import { RegistrationStateLabel } from './RegistrationStateLabel';
 const meta = {
   title: 'Aurora add-on/Registration State Label',
   component: RegistrationStateLabel,
+  decorators: [
+    (Story) => (
+      <div className="techevent">
+        <Story />
+      </div>
+    ),
+  ],
   args: { state: 'pending' },
 } satisfies Meta<typeof RegistrationStateLabel>;
 

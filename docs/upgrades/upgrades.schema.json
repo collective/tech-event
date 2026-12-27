@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://collective.github.io/tech-event/upgrades.schema.json",
+  "title": "Upgrades of Tech Event Support for Plone",
+  "description": "What changes between two releases, and what a site or a project does about it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "baseline", "profiles", "changes"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The address of this schema."
+    },
+    "schema_version": {
+      "const": "1.0",
+      "description": "The version of this format. The first number changes when a tool that reads the file has to change."
+    },
+    "baseline": {
+      "type": "string",
+      "description": "The oldest release that the file covers. Every change arrives after it."
+    },
+    "profiles": {
+      "type": "array",
+      "description": "The GenericSetup profiles that have upgrade steps.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/profile" }
+    },
+    "changes": {
+      "type": "array",
+      "description": "The changes, one entry for each name that changes.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/change" }
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "baseline_version", "version"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The ID of the profile, without the `profile-` prefix."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title that the Add-ons control panel shows."
+        },
+        "baseline_version": {
+          "type": "string",
+          "description": "The version of the profile in the `baseline` release."
+        },
+        "version": {
+          "type": "string",
+          "description": "The version of the profile after the upgrade."
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "package",
+        "kind",
+        "change",
+        "old",
+        "new",
+        "required",
+        "action",
+        "issues"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "A unique identifier, which never changes once released."
+        },
+        "version": {
+          "type": "string",
+          "description": "The release of the repository that the change arrives in, or `unreleased` until there is one."
+        },
+        "package": {
+          "enum": [
+            "collective.techevent",
+            "@plone-collective/techevent",
+            "@plone-collective/volto-techevent",
+            "@plone-collective/aurora-techevent"
+          ],
+          "description": "The package that changes."
+        },
+        "kind": {
+          "enum": [
+            "requirement",
+            "python-extra",
+            "profile",
+            "upgrade-step",
+            "rest-api",
+            "route",
+            "block",
+            "module",
+            "css-property",
+            "css-class",
+            "sass-mixin",
+            "sass-variable",
+            "source-file",
+            "export",
+            "block-setting",
+            "message",
+            "npm-dependency"
+          ],
+          "description": "What the entry is about."
+        },
+        "change": {
+          "enum": ["added", "changed", "renamed", "removed"],
+          "description": "What happens to it. A renamed name can still work, see `old_name_works`. A changed module has the same `old` and `new`: it keeps its name, and a customized copy of it needs a comparison."
+        },
+        "subject": {
+          "type": "string",
+          "description": "What `old` and `new` are values of, such as the product of a requirement or the profile of an upgrade step."
+        },
+        "old": {
+          "type": ["string", "null"],
+          "description": "The name or the value before the change, or null when it is new."
+        },
+        "new": {
+          "type": ["string", "null"],
+          "description": "The name or the value after the change, or null when nothing takes its place."
+        },
+        "old_name_works": {
+          "type": "boolean",
+          "description": "Whether the old name still works in this release. Without it, the old name does nothing."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Whether a site or a project that uses the old name or value has to act. When false, the action is a recommendation or information."
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What to do, or what the change does, as Markdown."
+        },
+        "issues": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "description": "The issues of the change, in `collective/tech-event`."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "change": { "const": "added" } } },
+          "then": {
+            "properties": {
+              "old": { "type": "null" },
+              "new": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "change": { "const": "removed" } } },
+          "then": {
+            "properties": {
+              "old": { "type": "string" },
+              "new": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "change": { "enum": ["changed", "renamed"] } } },
+          "then": {
+            "properties": {
+              "old": { "type": "string" },
+              "new": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "kind": { "enum": ["requirement", "upgrade-step"] } }
+          },
+          "then": { "required": ["subject"] }
+        }
+      ]
+    }
+  }
+}

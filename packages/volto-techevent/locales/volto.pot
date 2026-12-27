@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-10-30T22:03:02.559Z\n"
+"POT-Creation-Date: 2026-12-27T00:13:38.769Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -13,9 +13,19 @@ msgstr ""
 "Preferred-Encodings: utf-8\n"
 "Domain: volto\n"
 
+#. Default: "About {name}"
+#: messages
+msgid "About {name}"
+msgstr ""
+
 #. Default: "Actions"
 #: components/Registration/messages
 msgid "Actions"
+msgstr ""
+
+#. Default: "Activities"
+#: messages
+msgid "Activities"
 msgstr ""
 
 #. Default: "Add"
@@ -33,6 +43,16 @@ msgstr ""
 msgid "All"
 msgstr ""
 
+#. Default: "All rooms"
+#: messages
+msgid "All rooms"
+msgstr ""
+
+#. Default: "All sponsors"
+#: messages
+msgid "All sponsors"
+msgstr ""
+
 #. Default: "Attended"
 #: components/Registration/messages
 msgid "Attended"
@@ -43,14 +63,19 @@ msgstr ""
 msgid "Attendees"
 msgstr ""
 
+#. Default: "Audience"
+#: messages
+msgid "Audience"
+msgstr ""
+
 #. Default: "Back"
 #: components/Registration/messages
 msgid "Back"
 msgstr ""
 
-#. Default: "Be the first!"
+#. Default: "Become a sponsor"
 #: messages
-msgid "Be the first!"
+msgid "Become a sponsor"
 msgstr ""
 
 #. Default: "Benefit"
@@ -78,9 +103,9 @@ msgstr ""
 msgid "Cancel my registration"
 msgstr ""
 
-#. Default: "Cancel your registration for this event?"
+#. Default: "Cancel your registration?"
 #: components/Registration/messages
-msgid "Cancel your registration for this event?"
+msgid "Cancel your registration?"
 msgstr ""
 
 #. Default: "Cancelled"
@@ -88,9 +113,24 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
+#. Default: "Cancelling…"
+#: components/Registration/messages
+msgid "Cancelling…"
+msgstr ""
+
 #. Default: "Check in"
 #: components/Registration/messages
 msgid "Check in"
+msgstr ""
+
+#. Default: "Check its state, and try again."
+#: components/Registration/messages
+msgid "Check its state, and try again."
+msgstr ""
+
+#. Default: "Check the fields marked below."
+#: components/Registration/messages
+msgid "Check the fields marked below."
 msgstr ""
 
 #. Default: "Check your email: follow the link we sent to confirm your registration."
@@ -98,19 +138,29 @@ msgstr ""
 msgid "Check your email: follow the link we sent to confirm your registration."
 msgstr ""
 
+#. Default: "Choose a ticket"
+#: components/Registration/messages
+msgid "Choose a ticket"
+msgstr ""
+
+#. Default: "Close"
+#: components/Registration/messages
+msgid "Close"
+msgstr ""
+
 #. Default: "Code"
 #: components/Registration/messages
 msgid "Code"
 msgstr ""
 
-#. Default: "Collapse item"
-#: components/Widgets/DataGridList
-msgid "Collapse item"
-msgstr ""
-
 #. Default: "Confirm"
 #: components/Registration/messages
 msgid "Confirm"
+msgstr ""
+
+#. Default: "Confirm your email address"
+#: components/Registration/messages
+msgid "Confirm your email address"
 msgstr ""
 
 #. Default: "Confirming your email address…"
@@ -119,8 +169,13 @@ msgid "Confirming your email address…"
 msgstr ""
 
 #. Default: "Day"
-#: components/Schedule/Schedule
+#: messages
 msgid "Day"
+msgstr ""
+
+#. Default: "Days"
+#: messages
+msgid "Days"
 msgstr ""
 
 #. Default: "Details"
@@ -153,9 +208,19 @@ msgstr ""
 msgid "Email not confirmed"
 msgstr ""
 
-#. Default: "Empty object list"
-#: components/Widgets/DataGridList
-msgid "Empty object list"
+#. Default: "Enter an email address, such as ada@example.org"
+#: components/Registration/messages
+msgid "Enter an email address, such as ada@example.org"
+msgstr ""
+
+#. Default: "Enter your first name"
+#: components/Registration/messages
+msgid "Enter your first name"
+msgstr ""
+
+#. Default: "Enter your last name"
+#: components/Registration/messages
+msgid "Enter your last name"
 msgstr ""
 
 #. Default: "Event Registration"
@@ -163,9 +228,19 @@ msgstr ""
 msgid "Event Registration"
 msgstr ""
 
+#. Default: "Featured: the top level with its description"
+#: messages
+msgid "Featured: the top level with its description"
+msgstr ""
+
 #. Default: "Filter by Day"
 #: messages
 msgid "Filter by Day"
+msgstr ""
+
+#. Default: "Filter by status"
+#: components/Registration/messages
+msgid "Filter by status"
 msgstr ""
 
 #. Default: "First name"
@@ -178,6 +253,11 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
+#. Default: "Included"
+#: messages
+msgid "Included"
+msgstr ""
+
 #. Default: "Keep my registration"
 #: components/Registration/messages
 msgid "Keep my registration"
@@ -188,9 +268,39 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#. Default: "Layout"
+#: messages
+msgid "Layout"
+msgstr ""
+
+#. Default: "Level"
+#: messages
+msgid "Level"
+msgstr ""
+
+#. Default: "Levels to show"
+#: messages
+msgid "Levels to show"
+msgstr ""
+
+#. Default: "Link target"
+#: messages
+msgid "Link target"
+msgstr ""
+
+#. Default: "Link text"
+#: messages
+msgid "Link text"
+msgstr ""
+
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
+msgstr ""
+
+#. Default: "Loading sponsors…"
+#: messages
+msgid "Loading sponsors…"
 msgstr ""
 
 #. Default: "Log in"
@@ -213,9 +323,39 @@ msgstr ""
 msgid "Materials"
 msgstr ""
 
+#. Default: "Move {name}"
+#: components/Widgets/DataGridList
+msgid "Move {name}"
+msgstr ""
+
 #. Default: "Name"
 #: components/Registration/messages
 msgid "Name"
+msgstr ""
+
+#. Default: "No benefits are set. Add them in the Benefits field of the Sponsors Database."
+#: messages
+msgid "No benefits are set. Add them in the Benefits field of the Sponsors Database."
+msgstr ""
+
+#. Default: "No benefits listed yet."
+#: messages
+msgid "No benefits listed yet."
+msgstr ""
+
+#. Default: "No level has a published sponsor. Add one below a sponsor level."
+#: messages
+msgid "No level has a published sponsor. Add one below a sponsor level."
+msgstr ""
+
+#. Default: "No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it."
+#: messages
+msgid "No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it."
+msgstr ""
+
+#. Default: "No published slot has a start time. Add slots to the schedule, and publish them."
+#: messages
+msgid "No published slot has a start time. Add slots to the schedule, and publish them."
 msgstr ""
 
 #. Default: "No registrations."
@@ -226,6 +366,36 @@ msgstr ""
 #. Default: "No tickets are available."
 #: components/Registration/messages
 msgid "No tickets are available."
+msgstr ""
+
+#. Default: "No {list} yet."
+#: components/Widgets/DataGridList
+msgid "No {list} yet."
+msgstr ""
+
+#. Default: "None of the levels that this block shows has a published sponsor. Choose other levels in its settings."
+#: messages
+msgid "None of the levels that this block shows has a published sponsor. Choose other levels in its settings."
+msgstr ""
+
+#. Default: "Not given"
+#: messages
+msgid "Not given"
+msgstr ""
+
+#. Default: "Not included"
+#: messages
+msgid "Not included"
+msgstr ""
+
+#. Default: "Not registered yet"
+#: components/Registration/messages
+msgid "Not registered yet"
+msgstr ""
+
+#. Default: "Open the link in the email again, or register once more."
+#: components/Registration/messages
+msgid "Open the link in the email again, or register once more."
 msgstr ""
 
 #. Default: "Package Benefits"
@@ -253,6 +423,31 @@ msgstr ""
 msgid "Presentations"
 msgstr ""
 
+#. Default: "Presenter"
+#: messages
+msgid "Presenter"
+msgstr ""
+
+#. Default: "Presenter Activities"
+#: messages
+msgid "Presenter Activities"
+msgstr ""
+
+#. Default: "Presenters"
+#: messages
+msgid "Presenters"
+msgstr ""
+
+#. Default: "Press Space or Enter to lift the row, the arrow keys to move it, Space or Enter to drop it, and Escape to put it back."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "Press Space or Enter to lift the row, the arrow keys to move it, Space or Enter to drop it, and Escape to put it back."
+msgstr ""
+
+#. Default: "Price"
+#: messages
+msgid "Price"
+msgstr ""
+
 #. Default: "Register"
 #: components/Registration/messages
 msgid "Register"
@@ -263,9 +458,9 @@ msgstr ""
 msgid "Registered"
 msgstr ""
 
-#. Default: "Registration"
+#. Default: "Registering…"
 #: components/Registration/messages
-msgid "Registration"
+msgid "Registering…"
 msgstr ""
 
 #. Default: "Registration closes on {date}."
@@ -288,9 +483,9 @@ msgstr ""
 msgid "Registration is open."
 msgstr ""
 
-#. Default: "Remove item"
+#. Default: "Remove {name}"
 #: components/Widgets/DataGridList
-msgid "Remove item"
+msgid "Remove {name}"
 msgstr ""
 
 #. Default: "Requirements"
@@ -303,6 +498,16 @@ msgstr ""
 msgid "Revert"
 msgstr ""
 
+#. Default: "Rooms"
+#: messages
+msgid "Rooms"
+msgstr ""
+
+#. Default: "Schedule"
+#: messages
+msgid "Schedule"
+msgstr ""
+
 #. Default: "Schedule Block"
 #: messages
 msgid "Schedule Block"
@@ -311,11 +516,6 @@ msgstr ""
 #. Default: "Search by name, email or code"
 #: components/Registration/messages
 msgid "Search by name, email or code"
-msgstr ""
-
-#. Default: "Show item"
-#: components/Widgets/DataGridList
-msgid "Show item"
 msgstr ""
 
 #. Default: "Shown on the button that opens the registration form."
@@ -348,6 +548,16 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+#. Default: "Strip: logos only"
+#: messages
+msgid "Strip: logos only"
+msgstr ""
+
+#. Default: "The benefits of this level are no longer in the Sponsors Database. Choose them again in its Benefits field."
+#: messages
+msgid "The benefits of this level are no longer in the Sponsors Database. Choose them again in its Benefits field."
+msgstr ""
+
 #. Default: "The organizers will confirm your registration."
 #: components/Registration/messages
 msgid "The organizers will confirm your registration."
@@ -358,9 +568,44 @@ msgstr ""
 msgid "The registration deadline has passed."
 msgstr ""
 
-#. Default: "This event does not take registrations."
+#. Default: "The registration didn't load"
 #: components/Registration/messages
-msgid "This event does not take registrations."
+msgid "The registration didn't load"
+msgstr ""
+
+#. Default: "The registration of {name} did not change"
+#: components/Registration/messages
+msgid "The registration of {name} did not change"
+msgstr ""
+
+#. Default: "The registrations didn't load"
+#: components/Registration/messages
+msgid "The registrations didn't load"
+msgstr ""
+
+#. Default: "The schedule has nothing on the days that this block shows. Choose other days in its settings."
+#: messages
+msgid "The schedule has nothing on the days that this block shows. Choose other days in its settings."
+msgstr ""
+
+#. Default: "The sponsors can’t be shown right now."
+#: messages
+msgid "The sponsors can’t be shown right now."
+msgstr ""
+
+#. Default: "This event has no Attendees container, so visitors don't see this block."
+#: components/Registration/messages
+msgid "This event has no Attendees container, so visitors don't see this block."
+msgstr ""
+
+#. Default: "This level has no benefits. Add them in its Benefits field."
+#: messages
+msgid "This level has no benefits. Add them in its Benefits field."
+msgstr ""
+
+#. Default: "This level has no published sponsor."
+#: messages
+msgid "This level has no published sponsor."
 msgstr ""
 
 #. Default: "This link is invalid or has expired."
@@ -379,6 +624,16 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
+#. Default: "Try again"
+#: components/Registration/messages
+msgid "Try again"
+msgstr ""
+
+#. Default: "Try again in a few minutes."
+#: components/Registration/messages
+msgid "Try again in a few minutes."
+msgstr ""
+
 #. Default: "Undo check-in"
 #: components/Registration/messages
 msgid "Undo check-in"
@@ -389,9 +644,34 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
+#. Default: "Wall: a row for each level"
+#: messages
+msgid "Wall: a row for each level"
+msgstr ""
+
+#. Default: "With no day selected, the block shows them all."
+#: messages
+msgid "With no day selected, the block shows them all."
+msgstr ""
+
+#. Default: "Without a choice, every level shows."
+#: messages
+msgid "Without a choice, every level shows."
+msgstr ""
+
+#. Default: "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+#: messages
+msgid "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+msgstr ""
+
 #. Default: "Yes, cancel it"
 #: components/Registration/messages
 msgid "Yes, cancel it"
+msgstr ""
+
+#. Default: "You lose your place, and your code stops working."
+#: components/Registration/messages
+msgid "You lose your place, and your code stops working."
 msgstr ""
 
 #. Default: "Your email address is confirmed."
@@ -409,22 +689,57 @@ msgstr ""
 msgid "Your registration code"
 msgstr ""
 
+#. Default: "Your registration is cancelled."
+#: components/Registration/messages
+msgid "Your registration is cancelled."
+msgstr ""
+
+#. Default: "Your registration is not cancelled"
+#: components/Registration/messages
+msgid "Your registration is not cancelled"
+msgstr ""
+
 #. Default: "Instructor"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "instructor"
 msgstr ""
 
 #. Default: "Keynote Speaker"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "keynote-speaker"
 msgstr ""
 
 #. Default: "Plone Foundation Member"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "pf-member"
 msgstr ""
 
+#. Default: "sortable"
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "sortable"
+msgstr ""
+
 #. Default: "Speaker"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "speaker"
+msgstr ""
+
+#. Default: "{name} is at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is at position {position} of {count}."
+msgstr ""
+
+#. Default: "{name} is back at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is back at position {position} of {count}."
+msgstr ""
+
+#. Default: "{name} is dropped at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is dropped at position {position} of {count}."
+msgstr ""
+
+#. Default: "{name} is lifted, at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is lifted, at position {position} of {count}."
 msgstr ""

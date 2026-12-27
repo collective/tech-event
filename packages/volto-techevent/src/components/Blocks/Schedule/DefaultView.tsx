@@ -14,16 +14,17 @@ const View: React.FC<ScheduleViewProps> = ({
   items,
   className,
   style,
-  isEditMode,
 }) => {
   const title = data.title as string | undefined;
   return (
-    <Container className={cx('block schedule', className)} style={style}>
+    <Container
+      className={cx('block schedule techevent', className)}
+      style={style}
+    >
       {title && <Container className="title">{title}</Container>}
       <Schedule
-        filterByDay={data.filterByDay}
-        displayDayIndex={data.displayDayIndex}
-        isEditMode={Boolean(isEditMode || data.isEditMode)}
+        filterByDay={data.filterByDay as string[] | undefined}
+        displayDayIndex={Boolean(data.displayDayIndex)}
         items={items}
       />
     </Container>

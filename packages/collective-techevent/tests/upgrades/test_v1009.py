@@ -54,7 +54,7 @@ class TestUpgrade:
         steps: list[dict] = []
         for entry in self.setup_tool.listUpgrades(PROFILE):
             steps.extend(entry if isinstance(entry, list) else [entry])
-        return steps
+        return [step for step in steps if step["ssource"] == SOURCE]
 
     def test_available(self):
         """The site at the source version is offered exactly this step."""

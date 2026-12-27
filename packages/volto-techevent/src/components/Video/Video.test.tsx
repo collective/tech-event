@@ -19,4 +19,11 @@ describe('Video', () => {
     );
     expect(embedSrc(container)).toContain('/embed/xyz789');
   });
+
+  it('shows nothing for an address that is not of a video', () => {
+    const { container } = renderInVolto(
+      <Video url="https://example.org/recording" />,
+    );
+    expect(container.querySelector('.video')).toBeNull();
+  });
 });

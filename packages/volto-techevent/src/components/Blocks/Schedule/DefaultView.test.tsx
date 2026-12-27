@@ -25,7 +25,7 @@ describe('Schedule block DefaultView', () => {
     expect(
       container.querySelector('.block.schedule > .title')?.textContent,
     ).toBe('Programme');
-    expect(container.querySelectorAll('.day-label')).toHaveLength(1);
+    expect(container.querySelectorAll('.scheduleDayTitle')).toHaveLength(1);
   });
 
   it('omits the title when the block has none', () => {
@@ -44,38 +44,8 @@ describe('Schedule block DefaultView', () => {
       eventStore,
     );
     expect(container.querySelector('.block.schedule > .title')).toBeNull();
-    expect(container.querySelector('.block.schedule .schedule')).not.toBeNull();
-  });
-
-  it('shows edit mode when the editor passes isEditMode', () => {
-    const { container } = renderInVolto(
-      <DefaultView
-        {...asProps<Props>({
-          data: { '@type': 'scheduleBlock', title: '', filterByDay: [] },
-          items: [day],
-          isEditMode: true,
-        })}
-      />,
-      eventStore,
-    );
-    expect(container.textContent).toContain('Schedule Edit Mode');
-  });
-
-  it('shows edit mode when the stored block data says so', () => {
-    const { container } = renderInVolto(
-      <DefaultView
-        {...asProps<Props>({
-          data: {
-            '@type': 'scheduleBlock',
-            title: '',
-            filterByDay: [],
-            isEditMode: true,
-          },
-          items: [day],
-        })}
-      />,
-      eventStore,
-    );
-    expect(container.textContent).toContain('Schedule Edit Mode');
+    expect(
+      container.querySelector('.block.schedule .techeventSchedule'),
+    ).not.toBeNull();
   });
 });

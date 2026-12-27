@@ -30,8 +30,9 @@ const messages = defineMessages({
     defaultMessage: 'Loading registration…',
   },
   noRegistration: {
-    id: 'This event does not take registrations.',
-    defaultMessage: 'This event does not take registrations.',
+    id: "This event has no Attendees container, so visitors don't see this block.",
+    defaultMessage:
+      "This event has no Attendees container, so visitors don't see this block.",
   },
   notOpen: {
     id: 'Registration is not open.',
@@ -82,10 +83,6 @@ const messages = defineMessages({
     id: 'Keep my registration',
     defaultMessage: 'Keep my registration',
   },
-  reallyCancel: {
-    id: 'Cancel your registration for this event?',
-    defaultMessage: 'Cancel your registration for this event?',
-  },
   verifying: {
     id: 'Confirming your email address…',
     defaultMessage: 'Confirming your email address…',
@@ -93,10 +90,6 @@ const messages = defineMessages({
   verified: {
     id: 'Your email address is confirmed.',
     defaultMessage: 'Your email address is confirmed.',
-  },
-  verifyTitle: {
-    id: 'Registration',
-    defaultMessage: 'Registration',
   },
   missingToken: {
     id: 'This link is invalid or has expired.',
@@ -209,6 +202,94 @@ const messages = defineMessages({
   noTickets: {
     id: 'No tickets are available.',
     defaultMessage: 'No tickets are available.',
+  },
+  loadFailed: {
+    id: "The registration didn't load",
+    defaultMessage: "The registration didn't load",
+  },
+  loadFailedHelp: {
+    id: 'Try again in a few minutes.',
+    defaultMessage: 'Try again in a few minutes.',
+  },
+  tryAgain: {
+    id: 'Try again',
+    defaultMessage: 'Try again',
+  },
+  notRegistered: {
+    id: 'Not registered yet',
+    defaultMessage: 'Not registered yet',
+  },
+  checkFields: {
+    id: 'Check the fields marked below.',
+    defaultMessage: 'Check the fields marked below.',
+  },
+  firstNameError: {
+    id: 'Enter your first name',
+    defaultMessage: 'Enter your first name',
+  },
+  lastNameError: {
+    id: 'Enter your last name',
+    defaultMessage: 'Enter your last name',
+  },
+  emailError: {
+    id: 'Enter an email address, such as ada@example.org',
+    defaultMessage: 'Enter an email address, such as ada@example.org',
+  },
+  ticketError: {
+    id: 'Choose a ticket',
+    defaultMessage: 'Choose a ticket',
+  },
+  registering: {
+    id: 'Registering…',
+    defaultMessage: 'Registering…',
+  },
+  close: {
+    id: 'Close',
+    defaultMessage: 'Close',
+  },
+  cancelQuestion: {
+    id: 'Cancel your registration?',
+    defaultMessage: 'Cancel your registration?',
+  },
+  cancelConsequence: {
+    id: 'You lose your place, and your code stops working.',
+    defaultMessage: 'You lose your place, and your code stops working.',
+  },
+  cancelling: {
+    id: 'Cancelling…',
+    defaultMessage: 'Cancelling…',
+  },
+  cancelFailed: {
+    id: 'Your registration is not cancelled',
+    defaultMessage: 'Your registration is not cancelled',
+  },
+  cancelled: {
+    id: 'Your registration is cancelled.',
+    defaultMessage: 'Your registration is cancelled.',
+  },
+  verifyTitle: {
+    id: 'Confirm your email address',
+    defaultMessage: 'Confirm your email address',
+  },
+  verifyHelp: {
+    id: 'Open the link in the email again, or register once more.',
+    defaultMessage: 'Open the link in the email again, or register once more.',
+  },
+  listFailed: {
+    id: "The registrations didn't load",
+    defaultMessage: "The registrations didn't load",
+  },
+  actionFailed: {
+    id: 'The registration of {name} did not change',
+    defaultMessage: 'The registration of {name} did not change',
+  },
+  actionFailedHelp: {
+    id: 'Check its state, and try again.',
+    defaultMessage: 'Check its state, and try again.',
+  },
+  filterByStatus: {
+    id: 'Filter by status',
+    defaultMessage: 'Filter by status',
   },
 });
 

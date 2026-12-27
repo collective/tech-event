@@ -18,10 +18,20 @@ msgstr ""
 "X-Is-Fallback-For: es-ar es-bo es-cl es-co es-cr es-do es-ec es-es es-sv es-gt es-hn es-mx es-ni es-pa es-py es-pe es-pr es-us es-uy es-ve\n"
 "X-Generator: Poedit 2.2.1\n"
 
+#. Default: "About {name}"
+#: messages
+msgid "About {name}"
+msgstr "Acerca de {name}"
+
 #. Default: "Actions"
 #: components/Registration/messages
 msgid "Actions"
-msgstr ""
+msgstr "Acciones"
+
+#. Default: "Activities"
+#: messages
+msgid "Activities"
+msgstr "Actividades"
 
 #. Default: "Add"
 #: components/Widgets/DataGridList
@@ -36,27 +46,42 @@ msgstr ""
 #. Default: "All"
 #: components/Registration/messages
 msgid "All"
+msgstr "Todas"
+
+#. Default: "All rooms"
+#: messages
+msgid "All rooms"
 msgstr ""
+
+#. Default: "All sponsors"
+#: messages
+msgid "All sponsors"
+msgstr "Todos los patrocinadores"
 
 #. Default: "Attended"
 #: components/Registration/messages
 msgid "Attended"
-msgstr ""
+msgstr "Asistió"
 
 #. Default: "Attendees"
 #: components/Registration/messages
 msgid "Attendees"
-msgstr ""
+msgstr "Asistentes"
+
+#. Default: "Audience"
+#: messages
+msgid "Audience"
+msgstr "Público"
 
 #. Default: "Back"
 #: components/Registration/messages
 msgid "Back"
-msgstr ""
+msgstr "Volver"
 
-#. Default: "Be the first!"
+#. Default: "Become a sponsor"
 #: messages
-msgid "Be the first!"
-msgstr ""
+msgid "Become a sponsor"
+msgstr "Sea patrocinador"
 
 #. Default: "Benefit"
 #: messages
@@ -66,7 +91,7 @@ msgstr ""
 #. Default: "Button label"
 #: components/Registration/messages
 msgid "Button label"
-msgstr ""
+msgstr "Texto del botón"
 
 #. Default: "CTA Label"
 #: messages
@@ -76,62 +101,92 @@ msgstr ""
 #. Default: "Cancel"
 #: components/Registration/messages
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. Default: "Cancel my registration"
 #: components/Registration/messages
 msgid "Cancel my registration"
-msgstr ""
+msgstr "Cancelar mi inscripción"
 
-#. Default: "Cancel your registration for this event?"
+#. Default: "Cancel your registration?"
 #: components/Registration/messages
-msgid "Cancel your registration for this event?"
-msgstr ""
+msgid "Cancel your registration?"
+msgstr "¿Cancelar su inscripción?"
 
 #. Default: "Cancelled"
 #: components/Registration/messages
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelada"
+
+#. Default: "Cancelling…"
+#: components/Registration/messages
+msgid "Cancelling…"
+msgstr "Cancelando…"
 
 #. Default: "Check in"
 #: components/Registration/messages
 msgid "Check in"
-msgstr ""
+msgstr "Registrar entrada"
+
+#. Default: "Check its state, and try again."
+#: components/Registration/messages
+msgid "Check its state, and try again."
+msgstr "Compruebe su estado y vuelva a intentarlo."
+
+#. Default: "Check the fields marked below."
+#: components/Registration/messages
+msgid "Check the fields marked below."
+msgstr "Revise los campos marcados abajo."
 
 #. Default: "Check your email: follow the link we sent to confirm your registration."
 #: components/Registration/messages
 msgid "Check your email: follow the link we sent to confirm your registration."
-msgstr ""
+msgstr "Revise su correo: siga el enlace que le enviamos para confirmar su inscripción."
+
+#. Default: "Choose a ticket"
+#: components/Registration/messages
+msgid "Choose a ticket"
+msgstr "Elija una entrada"
+
+#. Default: "Close"
+#: components/Registration/messages
+msgid "Close"
+msgstr "Cerrar"
 
 #. Default: "Code"
 #: components/Registration/messages
 msgid "Code"
-msgstr ""
-
-#. Default: "Collapse item"
-#: components/Widgets/DataGridList
-msgid "Collapse item"
-msgstr ""
+msgstr "Código"
 
 #. Default: "Confirm"
 #: components/Registration/messages
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
+
+#. Default: "Confirm your email address"
+#: components/Registration/messages
+msgid "Confirm your email address"
+msgstr "Confirme su correo electrónico"
 
 #. Default: "Confirming your email address…"
 #: components/Registration/messages
 msgid "Confirming your email address…"
-msgstr ""
+msgstr "Confirmando su correo electrónico…"
 
 #. Default: "Day"
-#: components/Schedule/Schedule
+#: messages
 msgid "Day"
+msgstr ""
+
+#. Default: "Days"
+#: messages
+msgid "Days"
 msgstr ""
 
 #. Default: "Details"
 #: messages
 msgid "Details"
-msgstr ""
+msgstr "Detalles"
 
 #. Default: "Display CTA?"
 #: messages
@@ -146,92 +201,207 @@ msgstr ""
 #. Default: "Email"
 #: components/Registration/messages
 msgid "Email"
-msgstr ""
+msgstr "Correo electrónico"
 
 #. Default: "Email confirmed"
 #: components/Registration/messages
 msgid "Email confirmed"
-msgstr ""
+msgstr "Correo confirmado"
 
 #. Default: "Email not confirmed"
 #: components/Registration/messages
 msgid "Email not confirmed"
-msgstr ""
+msgstr "Correo sin confirmar"
 
-#. Default: "Empty object list"
-#: components/Widgets/DataGridList
-msgid "Empty object list"
-msgstr ""
+#. Default: "Enter an email address, such as ada@example.org"
+#: components/Registration/messages
+msgid "Enter an email address, such as ada@example.org"
+msgstr "Escriba un correo electrónico, como ada@example.org"
+
+#. Default: "Enter your first name"
+#: components/Registration/messages
+msgid "Enter your first name"
+msgstr "Escriba su nombre"
+
+#. Default: "Enter your last name"
+#: components/Registration/messages
+msgid "Enter your last name"
+msgstr "Escriba sus apellidos"
 
 #. Default: "Event Registration"
 #: components/Registration/messages
 msgid "Event Registration"
-msgstr ""
+msgstr "Inscripción en el evento"
+
+#. Default: "Featured: the top level with its description"
+#: messages
+msgid "Featured: the top level with its description"
+msgstr "Destacado: el nivel principal con su descripción"
 
 #. Default: "Filter by Day"
 #: messages
 msgid "Filter by Day"
 msgstr ""
 
+#. Default: "Filter by status"
+#: components/Registration/messages
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
 #. Default: "First name"
 #: components/Registration/messages
 msgid "First name"
-msgstr ""
+msgstr "Nombre"
 
 #. Default: "Heading"
 #: messages
 msgid "Heading"
 msgstr ""
 
+#. Default: "Included"
+#: messages
+msgid "Included"
+msgstr "Incluido"
+
 #. Default: "Keep my registration"
 #: components/Registration/messages
 msgid "Keep my registration"
-msgstr ""
+msgstr "Mantener mi inscripción"
 
 #. Default: "Last name"
 #: components/Registration/messages
 msgid "Last name"
-msgstr ""
+msgstr "Apellidos"
+
+#. Default: "Layout"
+#: messages
+msgid "Layout"
+msgstr "Diseño"
+
+#. Default: "Level"
+#: messages
+msgid "Level"
+msgstr "Nivel"
+
+#. Default: "Levels to show"
+#: messages
+msgid "Levels to show"
+msgstr "Niveles que se muestran"
+
+#. Default: "Link target"
+#: messages
+msgid "Link target"
+msgstr "Destino del enlace"
+
+#. Default: "Link text"
+#: messages
+msgid "Link text"
+msgstr "Texto del enlace"
 
 #. Default: "Loading registration…"
 #: components/Registration/messages
 msgid "Loading registration…"
-msgstr ""
+msgstr "Cargando la inscripción…"
+
+#. Default: "Loading sponsors…"
+#: messages
+msgid "Loading sponsors…"
+msgstr "Cargando patrocinadores…"
 
 #. Default: "Log in"
 #: components/Registration/messages
 msgid "Log in"
-msgstr ""
+msgstr "Iniciar sesión"
 
 #. Default: "Log in to register for this event."
 #: components/Registration/messages
 msgid "Log in to register for this event."
-msgstr ""
+msgstr "Inicie sesión para inscribirse en este evento."
 
 #. Default: "Manage registrations"
 #: components/Registration/messages
 msgid "Manage registrations"
-msgstr ""
+msgstr "Gestionar inscripciones"
 
 #. Default: "Materials"
 #: messages
 msgid "Materials"
-msgstr ""
+msgstr "Materiales"
+
+#. Default: "Move {name}"
+#: components/Widgets/DataGridList
+msgid "Move {name}"
+msgstr "Mover {name}"
 
 #. Default: "Name"
 #: components/Registration/messages
 msgid "Name"
-msgstr ""
+msgstr "Nombre"
+
+#. Default: "No benefits are set. Add them in the Benefits field of the Sponsors Database."
+#: messages
+msgid "No benefits are set. Add them in the Benefits field of the Sponsors Database."
+msgstr "No hay beneficios definidos. Añádalos en el campo Beneficios de la base de datos de patrocinadores."
+
+#. Default: "No benefits listed yet."
+#: messages
+msgid "No benefits listed yet."
+msgstr "Todavía no hay beneficios."
+
+#. Default: "No level has a published sponsor. Add one below a sponsor level."
+#: messages
+msgid "No level has a published sponsor. Add one below a sponsor level."
+msgstr "Ningún nivel tiene un patrocinador publicado. Añada uno dentro de un nivel de patrocinio."
+
+#. Default: "No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it."
+#: messages
+msgid "No level shows in the navigation. Add a Sponsorship Level to the Sponsors Database, and publish it."
+msgstr "Ningún nivel aparece en la navegación. Añada un nivel de patrocinio a la base de datos de patrocinadores y publíquelo."
+
+#. Default: "No published slot has a start time. Add slots to the schedule, and publish them."
+#: messages
+msgid "No published slot has a start time. Add slots to the schedule, and publish them."
+msgstr "Ningún espacio publicado tiene hora de inicio. Añada espacios al programa y publíquelos."
 
 #. Default: "No registrations."
 #: components/Registration/messages
 msgid "No registrations."
-msgstr ""
+msgstr "No hay inscripciones."
 
 #. Default: "No tickets are available."
 #: components/Registration/messages
 msgid "No tickets are available."
-msgstr ""
+msgstr "No hay entradas disponibles."
+
+#. Default: "No {list} yet."
+#: components/Widgets/DataGridList
+msgid "No {list} yet."
+msgstr "Aún no hay {list}."
+
+#. Default: "None of the levels that this block shows has a published sponsor. Choose other levels in its settings."
+#: messages
+msgid "None of the levels that this block shows has a published sponsor. Choose other levels in its settings."
+msgstr "Ninguno de los niveles que muestra este bloque tiene un patrocinador publicado. Elija otros niveles en su configuración."
+
+#. Default: "Not given"
+#: messages
+msgid "Not given"
+msgstr "No indicado"
+
+#. Default: "Not included"
+#: messages
+msgid "Not included"
+msgstr "No incluido"
+
+#. Default: "Not registered yet"
+#: components/Registration/messages
+msgid "Not registered yet"
+msgstr "Todavía no está inscrito"
+
+#. Default: "Open the link in the email again, or register once more."
+#: components/Registration/messages
+msgid "Open the link in the email again, or register once more."
+msgstr "Abra de nuevo el enlace del correo, o inscríbase otra vez."
 
 #. Default: "Package Benefits"
 #: messages
@@ -251,61 +421,96 @@ msgstr ""
 #. Default: "Pending"
 #: components/Registration/messages
 msgid "Pending"
-msgstr ""
+msgstr "Pendiente"
 
 #. Default: "Presentations"
 #: messages
 msgid "Presentations"
-msgstr ""
+msgstr "Presentaciones"
+
+#. Default: "Presenter"
+#: messages
+msgid "Presenter"
+msgstr "Ponente"
+
+#. Default: "Presenter Activities"
+#: messages
+msgid "Presenter Activities"
+msgstr "Actividades del ponente"
+
+#. Default: "Presenters"
+#: messages
+msgid "Presenters"
+msgstr "Ponentes"
+
+#. Default: "Press Space or Enter to lift the row, the arrow keys to move it, Space or Enter to drop it, and Escape to put it back."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "Press Space or Enter to lift the row, the arrow keys to move it, Space or Enter to drop it, and Escape to put it back."
+msgstr "Pulse Espacio o Intro para levantar la fila, las flechas para moverla, Espacio o Intro para soltarla, y Escape para devolverla a su lugar."
+
+#. Default: "Price"
+#: messages
+msgid "Price"
+msgstr "Precio"
 
 #. Default: "Register"
 #: components/Registration/messages
 msgid "Register"
-msgstr ""
+msgstr "Inscribirse"
 
 #. Default: "Registered"
 #: components/Registration/messages
 msgid "Registered"
-msgstr ""
+msgstr "Inscrito"
 
-#. Default: "Registration"
+#. Default: "Registering…"
 #: components/Registration/messages
-msgid "Registration"
-msgstr ""
+msgid "Registering…"
+msgstr "Enviando la inscripción…"
 
 #. Default: "Registration closes on {date}."
 #: components/Registration/messages
 msgid "Registration closes on {date}."
-msgstr ""
+msgstr "La inscripción cierra el {date}."
 
 #. Default: "Registration code"
 #: components/Registration/messages
 msgid "Registration code"
-msgstr ""
+msgstr "Código de inscripción"
 
 #. Default: "Registration is not open."
 #: components/Registration/messages
 msgid "Registration is not open."
-msgstr ""
+msgstr "La inscripción no está abierta."
 
 #. Default: "Registration is open."
 #: components/Registration/messages
 msgid "Registration is open."
-msgstr ""
+msgstr "La inscripción está abierta."
 
-#. Default: "Remove item"
+#. Default: "Remove {name}"
 #: components/Widgets/DataGridList
-msgid "Remove item"
-msgstr ""
+msgid "Remove {name}"
+msgstr "Eliminar {name}"
 
 #. Default: "Requirements"
 #: messages
 msgid "Requirements"
-msgstr ""
+msgstr "Requisitos"
 
 #. Default: "Revert"
 #: components/Registration/messages
 msgid "Revert"
+msgstr "Revertir"
+
+#. Default: "Rooms"
+#: messages
+msgid "Rooms"
+msgstr ""
+
+#. Default: "Schedule"
+#: messages
+msgid "Schedule"
 msgstr ""
 
 #. Default: "Schedule Block"
@@ -316,17 +521,12 @@ msgstr ""
 #. Default: "Search by name, email or code"
 #: components/Registration/messages
 msgid "Search by name, email or code"
-msgstr ""
-
-#. Default: "Show item"
-#: components/Widgets/DataGridList
-msgid "Show item"
-msgstr ""
+msgstr "Buscar por nombre, correo o código"
 
 #. Default: "Shown on the button that opens the registration form."
 #: components/Registration/messages
 msgid "Shown on the button that opens the registration form."
-msgstr ""
+msgstr "Se muestra en el botón que abre el formulario de inscripción."
 
 #. Default: "Sponsor Level"
 #: messages
@@ -351,85 +551,200 @@ msgstr ""
 #. Default: "Status"
 #: components/Registration/messages
 msgid "Status"
-msgstr ""
+msgstr "Estado"
+
+#. Default: "Strip: logos only"
+#: messages
+msgid "Strip: logos only"
+msgstr "Franja: solo logotipos"
+
+#. Default: "The benefits of this level are no longer in the Sponsors Database. Choose them again in its Benefits field."
+#: messages
+msgid "The benefits of this level are no longer in the Sponsors Database. Choose them again in its Benefits field."
+msgstr "Los beneficios de este nivel ya no están en la base de datos de patrocinadores. Elíjalos de nuevo en su campo Beneficios."
 
 #. Default: "The organizers will confirm your registration."
 #: components/Registration/messages
 msgid "The organizers will confirm your registration."
-msgstr ""
+msgstr "La organización confirmará su inscripción."
 
 #. Default: "The registration deadline has passed."
 #: components/Registration/messages
 msgid "The registration deadline has passed."
-msgstr ""
+msgstr "El plazo de inscripción ha terminado."
 
-#. Default: "This event does not take registrations."
+#. Default: "The registration didn't load"
 #: components/Registration/messages
-msgid "This event does not take registrations."
-msgstr ""
+msgid "The registration didn't load"
+msgstr "La inscripción no se cargó"
+
+#. Default: "The registration of {name} did not change"
+#: components/Registration/messages
+msgid "The registration of {name} did not change"
+msgstr "La inscripción de {name} no cambió"
+
+#. Default: "The registrations didn't load"
+#: components/Registration/messages
+msgid "The registrations didn't load"
+msgstr "Las inscripciones no se cargaron"
+
+#. Default: "The schedule has nothing on the days that this block shows. Choose other days in its settings."
+#: messages
+msgid "The schedule has nothing on the days that this block shows. Choose other days in its settings."
+msgstr "El programa no tiene nada en los días que muestra este bloque. Elija otros días en su configuración."
+
+#. Default: "The sponsors can’t be shown right now."
+#: messages
+msgid "The sponsors can’t be shown right now."
+msgstr "Los patrocinadores no se pueden mostrar en este momento."
+
+#. Default: "This event has no Attendees container, so visitors don't see this block."
+#: components/Registration/messages
+msgid "This event has no Attendees container, so visitors don't see this block."
+msgstr "Este evento no tiene la carpeta Asistentes, así que los visitantes no ven este bloque."
+
+#. Default: "This level has no benefits. Add them in its Benefits field."
+#: messages
+msgid "This level has no benefits. Add them in its Benefits field."
+msgstr "Este nivel no tiene beneficios. Añádalos en su campo Beneficios."
+
+#. Default: "This level has no published sponsor."
+#: messages
+msgid "This level has no published sponsor."
+msgstr "Este nivel no tiene ningún patrocinador publicado."
 
 #. Default: "This link is invalid or has expired."
 #: components/Registration/messages
 msgid "This link is invalid or has expired."
-msgstr ""
+msgstr "Este enlace no es válido o ha caducado."
 
 #. Default: "Ticket"
 #: components/Registration/messages
 msgid "Ticket"
-msgstr ""
+msgstr "Entrada"
 
 #. Default: "Title"
 #: components/Registration/messages
 #: messages
 msgid "Title"
-msgstr ""
+msgstr "Título"
+
+#. Default: "Try again"
+#: components/Registration/messages
+msgid "Try again"
+msgstr "Intentar de nuevo"
+
+#. Default: "Try again in a few minutes."
+#: components/Registration/messages
+msgid "Try again in a few minutes."
+msgstr "Vuelva a intentarlo en unos minutos."
 
 #. Default: "Undo check-in"
 #: components/Registration/messages
 msgid "Undo check-in"
-msgstr ""
+msgstr "Deshacer la entrada"
 
 #. Default: "Video"
 #: messages
 msgid "Video"
-msgstr ""
+msgstr "Vídeo"
+
+#. Default: "Wall: a row for each level"
+#: messages
+msgid "Wall: a row for each level"
+msgstr "Mural: una fila por nivel"
+
+#. Default: "With no day selected, the block shows them all."
+#: messages
+msgid "With no day selected, the block shows them all."
+msgstr "Sin ningún día seleccionado, el bloque los muestra todos."
+
+#. Default: "Without a choice, every level shows."
+#: messages
+msgid "Without a choice, every level shows."
+msgstr "Sin una selección, se muestran todos los niveles."
+
+#. Default: "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+#: messages
+msgid "Without a text: “Become a sponsor”, or “All sponsors” in the strip."
+msgstr "Sin texto: «Sea patrocinador», o «Todos los patrocinadores» en la franja."
 
 #. Default: "Yes, cancel it"
 #: components/Registration/messages
 msgid "Yes, cancel it"
-msgstr ""
+msgstr "Sí, cancelarla"
+
+#. Default: "You lose your place, and your code stops working."
+#: components/Registration/messages
+msgid "You lose your place, and your code stops working."
+msgstr "Pierde su plaza y su código deja de funcionar."
 
 #. Default: "Your email address is confirmed."
 #: components/Registration/messages
 msgid "Your email address is confirmed."
-msgstr ""
+msgstr "Su correo electrónico está confirmado."
 
 #. Default: "Your registration"
 #: components/Registration/messages
 msgid "Your registration"
-msgstr ""
+msgstr "Su inscripción"
 
 #. Default: "Your registration code"
 #: components/Registration/messages
 msgid "Your registration code"
-msgstr ""
+msgstr "Su código de inscripción"
+
+#. Default: "Your registration is cancelled."
+#: components/Registration/messages
+msgid "Your registration is cancelled."
+msgstr "Su inscripción está cancelada."
+
+#. Default: "Your registration is not cancelled"
+#: components/Registration/messages
+msgid "Your registration is not cancelled"
+msgstr "Su inscripción no está cancelada"
 
 #. Default: "Instructor"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "instructor"
-msgstr ""
+msgstr "Instructor/a"
 
 #. Default: "Keynote Speaker"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "keynote-speaker"
-msgstr ""
+msgstr "Conferencia principal"
 
 #. Default: "Plone Foundation Member"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "pf-member"
-msgstr ""
+msgstr "Miembro de la Plone Foundation"
+
+#. Default: "sortable"
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "sortable"
+msgstr "ordenable"
 
 #. Default: "Speaker"
-#: components/Presenter/PresenterCategory
+#: components/Presenter/PresenterCategories
 msgid "speaker"
-msgstr ""
+msgstr "Ponente"
+
+#. Default: "{name} is at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is at position {position} of {count}."
+msgstr "{name} está en la posición {position} de {count}."
+
+#. Default: "{name} is back at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is back at position {position} of {count}."
+msgstr "{name} ha vuelto a la posición {position} de {count}."
+
+#. Default: "{name} is dropped at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is dropped at position {position} of {count}."
+msgstr "{name} soltado en la posición {position} de {count}."
+
+#. Default: "{name} is lifted, at position {position} of {count}."
+#: components/Widgets/DndSortableList/DndSortableList
+msgid "{name} is lifted, at position {position} of {count}."
+msgstr "{name} levantado, en la posición {position} de {count}."

@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useRouteLoaderData } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderInRouter } from '../testing';
 import { SessionGridItem } from './SessionGridItem';
 import { sessionTalk, withEventSettings } from '../Views/fixtures';
 
@@ -17,7 +18,9 @@ beforeEach(() => {
 
 describe('SessionGridItem', () => {
   it('shows the session as a tile of the grid, with its description, audience and level', () => {
-    const { container } = render(<SessionGridItem item={sessionTalk} />);
+    const { container } = renderInRouter(
+      <SessionGridItem item={sessionTalk} />,
+    );
 
     expect(
       container.querySelector('.card-container.session .item .sessionTile'),

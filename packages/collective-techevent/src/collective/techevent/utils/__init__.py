@@ -8,6 +8,7 @@ from plone import api
 from plone.dexterity.content import DexterityContent
 from plone.dexterity.fti import DexterityFTI
 from plone.dexterity.interfaces import IDexterityFTI
+from plone.dexterity.schema import SCHEMA_CACHE
 from zope.component import queryUtility
 
 
@@ -80,6 +81,9 @@ def _modify_conference_behavior(portal_type: str, enable: bool) -> None:
         behaviors.remove(behavior)
         logger.info(f"Removed `{behavior}` from {portal_type}")
     fti.behaviors = tuple(behaviors)
+    # The cache still holds the old behaviors: without this, the content of the
+    # type doesn't get, or lose, the fields and the marker of the behavior yet.
+    SCHEMA_CACHE.invalidate(portal_type)
 
 
 def _modify_permissions(context: DexterityContent, enable: bool) -> None:

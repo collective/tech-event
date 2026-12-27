@@ -18,9 +18,17 @@ describe('SponsorsShowcase edit', () => {
       />,
       sponsorsStore,
     );
-    expect(container.querySelector('.sponsors.title')?.textContent).toBe(
+    expect(container.querySelector('.showcaseTitle')?.textContent).toBe(
       'Packages',
     );
-    expect(container.querySelectorAll('.sponsorLevel')).toHaveLength(1);
+    expect(container.querySelectorAll('.showcaseLevel')).toHaveLength(1);
+  });
+
+  it('says what to add when no level has sponsors', () => {
+    const { container } = renderInVolto(
+      <Edit {...blockEditProps({ type: 'sponsorsShowcaseBlock', data: {} })} />,
+      { ...sponsorsStore, sponsors: { ...sponsorsStore.sponsors, levels: [] } },
+    );
+    expect(container.querySelector('.techeventEmpty')).not.toBeNull();
   });
 });

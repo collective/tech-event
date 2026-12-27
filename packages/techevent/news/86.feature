@@ -1,0 +1,1 @@
+Add `helpers/sponsorsShowcase`, which decides what each layout of the sponsors showcase shows, and `styles/showcase.css`, with its styles. `styles/sponsors.css` has the styles of the sponsor level, the benefits, the level comparison and the page of a sponsor. `styles/editor.css` has the message of an empty block. @ericof
