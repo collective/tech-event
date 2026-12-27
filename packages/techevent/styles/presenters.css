@@ -9,7 +9,6 @@
 
 /* The photo, or the initials of who has none */
 .techevent .imgWrapper :is(img.presenterImage, .presenterInitials) {
-  display: block;
   width: 100% !important;
   height: auto;
   box-sizing: border-box;
@@ -19,6 +18,7 @@
 }
 
 .techevent .imgWrapper img.presenterImage {
+  display: block;
   /* A head is in the top third of a photo */
   object-fit: cover !important;
   object-position: 50% 25%;

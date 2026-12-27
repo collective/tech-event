@@ -237,6 +237,8 @@
   color: color-mix(in srgb, var(--te-success) 60%, var(--te-ink));
   font-weight: 600;
   gap: 6px;
+  /* One word, which a narrow column must not break */
+  overflow-wrap: normal;
 }
 
 .benefitText.is-included svg {
