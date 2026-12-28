@@ -39,52 +39,12 @@ updates:
       - "dependencies"
       - "skip changelog"
 
-  # The Volto app, and its Docker image
-
-  - package-ecosystem: "npm"
-    directory: "/volto"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    labels:
-      - "dependencies"
-      - "skip changelog"
-    # Keep the ranges of the package.json files while they still match: the
-    # packages in packages/ are in the lock files of both apps, and an update
-    # here changes only one of them.
-    versioning-strategy: "increase-if-necessary"
-    groups:
-      volto:
-        update-types:
-          - "minor"
-          - "patch"
-    ignore:
-      # Volto decides these major versions
-      - dependency-name: "react"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react-dom"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/react"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/react-dom"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react-redux"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react-router-dom"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "storybook"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@storybook/*"
-        update-types: ["version-update:semver-major"]
-      # packages/techevent uses them, so an upgrade changes the lock files of
-      # both apps: upgrade them by hand
-      - dependency-name: "tsup"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "vitest"
-        update-types: ["version-update:semver-major"]
+  # The Docker image of the Volto app
+  #
+  # The app itself has no npm entry. Its workspace includes Volto's packages and
+  # its overrides use Volto's catalog, both from volto/core, which is not in git.
+  # Dependabot does not have that folder, so pnpm fails on every update. Upgrade
+  # the dependencies of volto/package.json by hand, together with Volto.
 
   - package-ecosystem: "docker"
     directory: "/volto"
