@@ -7,7 +7,7 @@ It is built with Quanta, and it uses the types and helpers of [@plone-collective
 
 | Volto | Aurora |
 |---|---|
-| ![A session in Volto](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/volto/talk.png) | ![A session in Aurora](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/aurora/talk.png) |
+| ![A session in Volto](https://raw.githubusercontent.com/collective/tech-event/main/docs/docs/_static/screenshots/volto/talk.png) | ![A session in Aurora](https://raw.githubusercontent.com/collective/tech-event/main/docs/docs/_static/screenshots/aurora/talk.png) |
 
 The documentation shows every component of this add-on next to its Volto counterpart: [Components, side by side](https://collective.github.io/tech-event/reference/components.html).
 

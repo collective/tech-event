@@ -12,7 +12,7 @@ The two frontends show the same content, so you choose the one that fits your pr
 
 | Volto | Aurora |
 |---|---|
-| ![A session in Volto](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/volto/talk.png) | ![A session in Aurora](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/aurora/talk.png) |
+| ![A session in Volto](https://raw.githubusercontent.com/collective/tech-event/main/docs/docs/_static/screenshots/volto/talk.png) | ![A session in Aurora](https://raw.githubusercontent.com/collective/tech-event/main/docs/docs/_static/screenshots/aurora/talk.png) |
 
 Read the documentation at [collective.github.io/tech-event](https://collective.github.io/tech-event/), which shows every component of both frontends side by side.
 

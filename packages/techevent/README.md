@@ -11,7 +11,7 @@ The screenshots show the home page of the event in each frontend, which both add
 
 | Volto | Aurora |
 |---|---|
-| ![The home page in Volto](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/volto/home.png) | ![The home page in Aurora](https://raw.githubusercontent.com/collective/tech-event/issues-57-58-59/docs/docs/_static/screenshots/aurora/home.png) |
+| ![The home page in Volto](https://raw.githubusercontent.com/collective/tech-event/main/docs/docs/_static/screenshots/volto/home.png) | ![The home page in Aurora](https://raw.githubusercontent.com/collective/tech-event/main/docs/docs/_static/screenshots/aurora/home.png) |
 
 ## Installation
 
