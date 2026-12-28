@@ -53,7 +53,7 @@ install: ## Installs the add-on in a development environment
 .PHONY: build-deps
 build-deps: ../packages/techevent/dist ## Build dependencies
 .PHONY: start
-start: ## Starts Plone Aurora on port 5195 against the backend's site, reloading the add-on on changes
+start: ## Starts Plone Aurora on port 3100 against the backend's site, reloading the add-on on changes
 	PLONE_API_PATH=$(PLONE_API_PATH) pnpm start
 .PHONY: build
 build: build-deps ## Build a production bundle for distribution of the project with the add-on

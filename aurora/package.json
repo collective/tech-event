@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev",
-    "start": "react-router dev --port 5195",
+    "start": "react-router dev",
     "start:prod": "node server.js ./build/server/index.js",
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc && tsc -p .storybook",

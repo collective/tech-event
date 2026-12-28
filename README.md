@@ -67,10 +67,16 @@ Start the backend at http://localhost:8080/.
 make backend-start
 ```
 
-In a new terminal, start the frontend at http://localhost:3000/.
+In a new terminal, start the Volto frontend at http://localhost:3000/.
 
 ```shell
-make frontend-start
+make volto-start
+```
+
+Or start the Aurora frontend at http://localhost:3100/.
+
+```shell
+make aurora-start
 ```
 
 To learn more, follow the [first event tutorial](https://collective.github.io/tech-event/tutorials/first-event.html).
@@ -100,7 +106,8 @@ Run `make help` to list all the commands.
 | `make install` | Install the backend and the frontend. |
 | `make backend-create-site` | Create a Plone site, with the example content. |
 | `make backend-start` | Start the backend at http://localhost:8080/. |
-| `make frontend-start` | Start the frontend at http://localhost:3000/. |
+| `make volto-start` | Start the Volto frontend at http://localhost:3000/. |
+| `make aurora-start` | Start the Aurora frontend at http://localhost:3100/. |
 | `make format` | Format the backend and the frontend. |
 | `make lint` | Lint the backend and the frontend. |
 | `make check` | Format and lint the code base. |

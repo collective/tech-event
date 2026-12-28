@@ -58,7 +58,7 @@ make volto-start
 make aurora-start
 ```
 
-Open the address that the frontend prints, on port 3000 for Volto by default, in your browser and log in as `admin`.
+Open the address that the frontend prints, by default on port 3000 for Volto and port 3100 for Aurora, in your browser and log in as `admin`.
 You see the Plone site with its example content.
 
 ## Create a venue and a room

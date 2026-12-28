@@ -92,7 +92,7 @@ volto-test:  ## Test the Volto add-on and the core
 	$(MAKE) -C "./volto/" ci-test
 
 ###########################################
-# Aurora frontend (port 5195)
+# Aurora frontend (port 3100)
 ###########################################
 .PHONY: aurora-install
 aurora-install:  ## Install the Aurora frontend
@@ -103,7 +103,7 @@ aurora-build:  ## Build the Aurora frontend
 	$(MAKE) -C "./aurora/" build
 
 .PHONY: aurora-start
-aurora-start:  ## Start the Aurora frontend on port 5195
+aurora-start:  ## Start the Aurora frontend on port 3100
 	$(MAKE) -C "./aurora/" start
 
 .PHONY: aurora-test
