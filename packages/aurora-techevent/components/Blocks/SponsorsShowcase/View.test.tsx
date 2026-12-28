@@ -151,8 +151,11 @@ describe('SponsorsShowcaseView', () => {
       await screen.findByText('The sponsors can’t be shown right now.'),
     ).toHaveAttribute('role', 'status');
     expect(screen.queryByText(/500/)).not.toBeInTheDocument();
-    expect(log).toHaveBeenCalledWith(
-      expect.stringContaining('500 Server Error'),
+    // The reason is logged in an effect, which may run after the text shows
+    await waitFor(() =>
+      expect(log).toHaveBeenCalledWith(
+        expect.stringContaining('500 Server Error'),
+      ),
     );
     log.mockRestore();
   });
