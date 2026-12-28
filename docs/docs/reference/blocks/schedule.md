@@ -40,6 +40,27 @@ The settings show in the sidebar of the editor.
 The settings of the Schedule block
 ```
 
+(block-schedule-presenters)=
+
+## Picture and description of the presenters
+
+**Show presenter picture** and **Show presenter description** add the picture and the description of each presenter to the sessions.
+Both are off by default.
+A presenter without a picture shows initials.
+
+```{screenshots} blocks/schedule-presenters
+The sessions of a day with both settings on, for a presenter with a picture and one without
+```
+
+A session of 20 minutes or less shows the names only.
+A session of 21 to 40 minutes shows two lines of each description at most.
+
+On a small screen, the sessions show the same details in a list.
+
+```{screenshots} blocks/schedule-presenters-narrow
+The same day on a small screen
+```
+
 (block-schedule-data)=
 
 ## Stored data

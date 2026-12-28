@@ -13,6 +13,8 @@ interface ScheduleBlockData {
   title?: string;
   displayDayIndex?: boolean;
   filterByDay?: string[];
+  showPresenterPicture?: boolean;
+  showPresenterDescription?: boolean;
 }
 
 const NO_SLOTS =
@@ -65,7 +67,12 @@ export const ScheduleView: React.FC<BlockViewProps> = (props) => {
         <p className="loading">{translate('Loading the schedule')}</p>
       )}
       {!loading && visibleDays.length > 0 && (
-        <Schedule days={visibleDays} displayDayIndex={data.displayDayIndex} />
+        <Schedule
+          days={visibleDays}
+          displayDayIndex={data.displayDayIndex}
+          showPresenterPicture={Boolean(data.showPresenterPicture)}
+          showPresenterDescription={Boolean(data.showPresenterDescription)}
+        />
       )}
     </Container>
   );

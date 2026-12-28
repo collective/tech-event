@@ -23,7 +23,13 @@ export const scheduleSchema = (props: ScheduleSchemaArgs): JSONSchema => {
       {
         id: 'default',
         title: 'Default',
-        fields: ['title', 'displayDayIndex', 'filterByDay'],
+        fields: [
+          'title',
+          'displayDayIndex',
+          'filterByDay',
+          'showPresenterPicture',
+          'showPresenterDescription',
+        ],
       },
     ],
     properties: {
@@ -34,6 +40,16 @@ export const scheduleSchema = (props: ScheduleSchemaArgs): JSONSchema => {
       displayDayIndex: {
         title: props.intl.formatMessage(messages.displayMenuHeadline),
         default: true,
+        type: 'boolean',
+      },
+      showPresenterPicture: {
+        title: intl.formatMessage(messages.showPresenterPicture),
+        default: false,
+        type: 'boolean',
+      },
+      showPresenterDescription: {
+        title: intl.formatMessage(messages.showPresenterDescription),
+        default: false,
         type: 'boolean',
       },
       filterByDay: {

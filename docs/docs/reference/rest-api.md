@@ -50,6 +50,9 @@ The endpoint also adds these layout keys:
 
 Trainings that last more than four hours are split into two slots for the display.
 
+Each presenter of a session has the summary fields of the presenter, and three more: `description`, the bio, which is `null` when the bio is private to the visitor; `image_field`, the name of the picture field, or `null` without a picture; and `image_scales`, the scales of the picture, by field.
+Only the scales of the picture are sent, not the presenter itself, so the endpoint stays fast.
+
 The following example shows the structure of the response, with one slot.
 
 ```json

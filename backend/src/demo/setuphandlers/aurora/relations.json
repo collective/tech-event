@@ -45,6 +45,21 @@
     "to_uuid": "3b1f6e0d92a84c7eb5d1f04c6a7e8b92"
   },
   {
+    "from_attribute": "presenters",
+    "from_uuid": "c47d90b16e5a4f3b8a2d5e7f1c3069ab",
+    "to_uuid": "3b1f6e0d92a84c7eb5d1f04c6a7e8b92"
+  },
+  {
+    "from_attribute": "presenters",
+    "from_uuid": "c47d90b16e5a4f3b8a2d5e7f1c3069ab",
+    "to_uuid": "51296283d3dc41b0aac636c7e6999eb1"
+  },
+  {
+    "from_attribute": "presenters",
+    "from_uuid": "c47d90b16e5a4f3b8a2d5e7f1c3069ab",
+    "to_uuid": "5c8e2b7a41d94f0c9e63a17d0b5f8c24"
+  },
+  {
     "from_attribute": "preview_image_link",
     "from_uuid": "da90e786e9af4f9d8181fa691d2c65b7",
     "to_uuid": "ef65877906c84dfa929d97c172c3bd4a"

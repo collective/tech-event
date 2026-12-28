@@ -210,6 +210,14 @@ const messages = defineMessages({
     id: 'With no day selected, the block shows them all.',
     defaultMessage: 'With no day selected, the block shows them all.',
   },
+  showPresenterPicture: {
+    id: 'Show presenter picture',
+    defaultMessage: 'Show presenter picture',
+  },
+  showPresenterDescription: {
+    id: 'Show presenter description',
+    defaultMessage: 'Show presenter description',
+  },
   requirements: {
     id: 'Requirements',
     defaultMessage: 'Requirements',

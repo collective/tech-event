@@ -25,6 +25,8 @@ const View: React.FC<ScheduleViewProps> = ({
       <Schedule
         filterByDay={data.filterByDay as string[] | undefined}
         displayDayIndex={Boolean(data.displayDayIndex)}
+        showPresenterPicture={Boolean(data.showPresenterPicture)}
+        showPresenterDescription={Boolean(data.showPresenterDescription)}
         items={items}
       />
     </Container>

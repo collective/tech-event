@@ -61,6 +61,11 @@ A day with four or more rooms has a room filter.
 When the rooms don't fit in the page, they scroll sideways and the times stay in view.
 On a small screen, the day is a list in the order of the times.
 
+To show the picture of each presenter beside the name, or the bio under the name, turn on **Show presenter picture** or **Show presenter description** in the block.
+Both are off by default.
+A presenter without a picture shows initials.
+A session of 20 minutes or less has no room for either, so it keeps the names only; a session of 21 to 40 minutes shows the first two lines of each bio.
+
 ## Change the look of the schedule
 
 The Volto and the Aurora add-ons share the styles of the block.

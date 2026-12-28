@@ -175,6 +175,13 @@ PAGES = [
 
 BLOCKS = [
     Shot("blocks/schedule", "/schedule", ".block.schedule"),
+    Shot("blocks/schedule-presenters", "/schedule/2025-08-02", ".block.schedule"),
+    Shot(
+        "blocks/schedule-presenters-narrow",
+        "/schedule/2025-08-02",
+        ".block.schedule",
+        width=NARROW,
+    ),
     Shot("blocks/event-registration", "/registration", ".block.registration"),
     Shot(
         "blocks/event-registration-form",

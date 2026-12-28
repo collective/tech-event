@@ -192,3 +192,76 @@ describe('ScheduleView', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 });
+
+describe('ScheduleView presenter picture and bio', () => {
+  const withBio = () => {
+    const copy = JSON.parse(JSON.stringify(response));
+    copy.items[0].items[0].presenters = [
+      {
+        '@id': `${eventRoot}/presenters/ana`,
+        title: 'Ana Silva',
+        description: 'Maintains the Plone docs.',
+      },
+      {
+        '@id': `${eventRoot}/presenters/bruno`,
+        title: 'Bruno Lima',
+        description: null,
+      },
+    ];
+    return copy;
+  };
+
+  const renderWith = async (data: Record<string, unknown>, body = response) => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(body), { status: 200 })),
+    );
+    const { container } = render(
+      <MemoryRouter>
+        <ScheduleView {...blockProps(data)} />
+      </MemoryRouter>,
+    );
+    await waitFor(() =>
+      expect(
+        screen.getByRole('link', { name: 'Opening talk' }),
+      ).toBeInTheDocument(),
+    );
+    return container;
+  };
+
+  it('keeps the names on one line when both settings are off', async () => {
+    const container = await renderWith({}, withBio());
+    expect(container.querySelector('.scheduleTile-speakers')).toBeNull();
+    expect(screen.queryByText('Maintains the Plone docs.')).toBeNull();
+    expect(screen.getByText('Ana Silva')).toBeInTheDocument();
+  });
+
+  it('shows the bio of each presenter that the schedule sends one', async () => {
+    const container = await renderWith(
+      { showPresenterDescription: true },
+      withBio(),
+    );
+    expect(container.querySelectorAll('.scheduleTile-speaker')).toHaveLength(2);
+    expect(screen.getByText('Maintains the Plone docs.')).toBeInTheDocument();
+    expect(
+      container.querySelectorAll('.scheduleTile-speakerDescription'),
+    ).toHaveLength(1);
+    expect(container.querySelector('.scheduleTile-speakerPhoto')).toBeNull();
+  });
+
+  it('shows initials for a presenter with no picture', async () => {
+    const container = await renderWith(
+      { showPresenterPicture: true },
+      withBio(),
+    );
+    expect(
+      container.querySelectorAll('.scheduleTile-speakerPhoto'),
+    ).toHaveLength(2);
+    expect(
+      container.querySelectorAll(
+        '.scheduleTile-speakerPhoto .presenterInitials',
+      ),
+    ).toHaveLength(2);
+    expect(screen.queryByText('Maintains the Plone docs.')).toBeNull();
+  });
+});

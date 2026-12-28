@@ -14,6 +14,10 @@ interface ScheduleProps {
   /** The days to show, as `YYYY-MM-DD`; empty shows them all. */
   filterByDay?: string[];
   displayDayIndex?: boolean;
+  /** Show each presenter's picture beside the name. */
+  showPresenterPicture?: boolean;
+  /** Show each presenter's bio under the name. */
+  showPresenterDescription?: boolean;
 }
 
 /**
@@ -24,6 +28,8 @@ const Schedule: React.FC<ScheduleProps> = ({
   items,
   filterByDay,
   displayDayIndex = false,
+  showPresenterPicture = false,
+  showPresenterDescription = false,
 }) => {
   const intl = useIntl();
   const locale = intl.locale;
@@ -107,6 +113,8 @@ const Schedule: React.FC<ScheduleProps> = ({
           day={day}
           selectedRooms={selectedRooms}
           onSelectRooms={setSelectedRooms}
+          showPresenterPicture={showPresenterPicture}
+          showPresenterDescription={showPresenterDescription}
         />
       </div>
     </div>

@@ -334,7 +334,8 @@
 }
 
 .techeventSchedule .scheduleTile-title a:hover,
-.techeventSchedule .scheduleTile-presenters a:hover {
+.techeventSchedule .scheduleTile-presenters a:hover,
+.techeventSchedule .scheduleTile-speaker a:hover {
   text-decoration: underline !important;
 }
 
@@ -345,7 +346,8 @@
   line-height: 1.38;
 }
 
-.techeventSchedule .scheduleTile-presenters a {
+.techeventSchedule .scheduleTile-presenters a,
+.techeventSchedule .scheduleTile-speaker a {
   position: relative;
 }
 
@@ -534,4 +536,75 @@
   .techeventSchedule .scheduleTile-track::before {
     forced-color-adjust: none;
   }
+}
+
+/* Presenters with a picture or a bio: a list under the session title. */
+.techeventSchedule .scheduleTile-speakers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125em;
+  line-height: 1.38;
+}
+
+.techeventSchedule .scheduleTile-speaker {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* A theme may size its lists and links, as the Volto Light Theme does. */
+.techeventSchedule .scheduleTile-speaker,
+.techeventSchedule .scheduleTile-speaker a {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.techeventSchedule .scheduleTile .scheduleTile-speaker a {
+  font-weight: 600 !important;
+}
+
+.techeventSchedule .scheduleTile-speakerPhoto {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.techeventSchedule .scheduleTile-speakerPhoto .presenterImage,
+.techeventSchedule .scheduleTile-speakerPhoto .presenterInitials {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.techeventSchedule .scheduleTile-speakerPhoto .presenterInitials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, currentcolor 14%, transparent);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.techeventSchedule .scheduleTile-speakerText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.techeventSchedule .scheduleTile-speakerDescription {
+  overflow-wrap: anywhere;
+}
+
+/* A short tile has room for two lines of a bio, then an ellipsis. */
+.techeventSchedule .scheduleTile.is-s .scheduleTile-speakerDescription {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }

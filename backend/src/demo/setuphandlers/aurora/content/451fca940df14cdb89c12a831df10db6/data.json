@@ -38,6 +38,8 @@
             "2025-08-01"
           ],
           "id": "d5c9e7a4-198c-4bff-bcf8-d3af8d294bbb",
+          "showPresenterDescription": true,
+          "showPresenterPicture": true,
           "styles": {
             "align:noprefix": "left"
           },

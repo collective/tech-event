@@ -662,6 +662,16 @@ msgstr "Mural: uma linha para cada cota"
 msgid "With no day selected, the block shows them all."
 msgstr "Sem nenhum dia selecionado, o bloco mostra todos."
 
+#. Default: "Show presenter picture"
+#: messages
+msgid "Show presenter picture"
+msgstr "Exibir foto do apresentador"
+
+#. Default: "Show presenter description"
+#: messages
+msgid "Show presenter description"
+msgstr "Exibir descrição do apresentador"
+
 #. Default: "Without a choice, every level shows."
 #: messages
 msgid "Without a choice, every level shows."

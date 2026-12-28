@@ -657,6 +657,16 @@ msgstr "Wand: eine Zeile je Stufe"
 msgid "With no day selected, the block shows them all."
 msgstr "Ohne ausgewählten Tag zeigt der Block alle Tage."
 
+#. Default: "Show presenter picture"
+#: messages
+msgid "Show presenter picture"
+msgstr "Bild der Referierenden anzeigen"
+
+#. Default: "Show presenter description"
+#: messages
+msgid "Show presenter description"
+msgstr "Beschreibung der Referierenden anzeigen"
+
 #. Default: "Without a choice, every level shows."
 #: messages
 msgid "Without a choice, every level shows."

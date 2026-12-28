@@ -7,7 +7,14 @@ import {
 } from '@plone-collective/techevent/helpers/scheduleLayout';
 import type { ScheduleSlot } from '@plone-collective/techevent/types/schedule';
 import ScheduleTile from './ScheduleTile';
-import { day, eventStore, scheduleSlot, scheduleTalk } from './fixtures';
+import {
+  day,
+  eventStore,
+  presenterPrivateBio,
+  presenterWithPicture,
+  scheduleSlot,
+  scheduleTalk,
+} from './fixtures';
 
 const cellOf = (slot: Partial<ScheduleSlot>) =>
   layoutDay({
@@ -64,3 +71,45 @@ export const Meeting: Story = {
   args: { cell: cellOf({ ...scheduleSlot, '@type': 'Meeting' }) },
 };
 export const Slot: Story = { args: { cell: cellOf(scheduleSlot) } };
+
+// The fixtures are presenters as the schedule sends them, without their types
+const twoPresenters = [
+  presenterWithPicture,
+  presenterPrivateBio,
+] as unknown as ScheduleSlot['presenters'];
+
+/** The picture of each presenter, with a presenter who has no photo. */
+export const PresenterPicture: Story = {
+  args: {
+    cell: cellOf({ presenters: twoPresenters }),
+    showPresenterPicture: true,
+  },
+};
+
+/** The bio of each presenter whose bio the schedule sends. */
+export const PresenterDescription: Story = {
+  args: {
+    cell: cellOf({ presenters: twoPresenters }),
+    showPresenterDescription: true,
+  },
+};
+
+export const PresenterPictureAndDescription: Story = {
+  args: {
+    cell: cellOf({ presenters: twoPresenters }),
+    showPresenterPicture: true,
+    showPresenterDescription: true,
+  },
+};
+
+/** A 30 minute session shows the picture, and the bio in two lines at most. */
+export const ShortTalkWithPresenters: Story = {
+  args: {
+    cell: cellOf({
+      presenters: twoPresenters,
+      end: '2026-10-13T09:30:00-03:00',
+    }),
+    showPresenterPicture: true,
+    showPresenterDescription: true,
+  },
+};

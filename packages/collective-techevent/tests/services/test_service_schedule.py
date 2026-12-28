@@ -392,3 +392,54 @@ class TestProcessTrainings:
         )
         assert first["start"] == slots[0]["start"]
         assert second["end"] == slots[0]["end"]
+
+
+class TestSessionPresenters:
+    """The presenters of a session: the description and the picture, for a visitor who may view them."""
+
+    @pytest.fixture(autouse=True)
+    def _setup(self, portal, api_anon_request):
+        self.portal = portal
+        self.api = api_anon_request
+
+    def _slot(self, title: str) -> dict:
+        """Return the slot with a title, from the schedule of the visitor."""
+        response = self.api.get("@schedule")
+        assert response.status_code == 200
+        for day in response.json()["items"]:
+            for slot in day["items"]:
+                if slot["title"] == title:
+                    return slot
+        raise AssertionError(f"No slot titled {title!r}")
+
+    def test_presenter_with_picture(self):
+        """The presenter keeps the link and the title, and gains the description and the picture."""
+        (presenter,) = self._slot("Pytest + Plone")["presenters"]
+        assert presenter["@id"].endswith("/presenters/erico-andrei")
+        assert presenter["title"] == "Érico Andrei"
+        assert presenter["description"] == "Just a geek from Brazil"
+        assert presenter["image_field"] == "image"
+        (picture,) = presenter["image_scales"]["image"]
+        assert picture["download"].startswith("http")
+        assert picture["width"] > 0
+        assert "scales" in picture
+
+    def test_presenter_without_picture(self):
+        (presenter,) = self._slot("Reading a schedule without a mouse")["presenters"]
+        assert presenter["title"] == "Lia Monteiro"
+        assert presenter["description"] == "Maintains a small open source library"
+        assert presenter["image_field"] is None
+        assert presenter["image_scales"] is None
+
+    def test_private_presenter_gives_no_description_or_picture(self):
+        """A visitor who may not view the presenter gets the link and the title only."""
+        presenter = self.portal["presenters"]["erico-andrei"]
+        with api.env.adopt_roles(["Manager"]):
+            api.content.transition(obj=presenter, transition="retract")
+        transaction.commit()
+        (answer,) = self._slot("Pytest + Plone")["presenters"]
+        assert answer["@id"].endswith("/presenters/erico-andrei")
+        assert answer["title"] == "Érico Andrei"
+        assert answer["description"] is None
+        assert answer["image_field"] is None
+        assert answer["image_scales"] is None

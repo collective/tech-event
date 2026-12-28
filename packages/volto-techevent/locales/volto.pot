@@ -659,6 +659,16 @@ msgstr ""
 msgid "With no day selected, the block shows them all."
 msgstr ""
 
+#. Default: "Show presenter picture"
+#: messages
+msgid "Show presenter picture"
+msgstr ""
+
+#. Default: "Show presenter description"
+#: messages
+msgid "Show presenter description"
+msgstr ""
+
 #. Default: "Without a choice, every level shows."
 #: messages
 msgid "Without a choice, every level shows."

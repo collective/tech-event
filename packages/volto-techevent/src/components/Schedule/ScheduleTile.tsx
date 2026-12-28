@@ -9,6 +9,8 @@ import {
   slotLanguage,
   type LayoutCell,
 } from '@plone-collective/techevent/helpers/scheduleLayout';
+import PresenterPhoto from '@plone-collective/volto-techevent/components/Presenter/PresenterPhoto';
+import type { PresenterItem } from '@plone-collective/volto-techevent/components/Presenter/types';
 import TechEventIcon from '@plone-collective/volto-techevent/components/primitives/TechEventIcon/TechEventIcon';
 import { useVocabularyColors } from '@plone-collective/volto-techevent/hooks/useVocabularyColors';
 
@@ -16,6 +18,10 @@ interface ScheduleTileProps {
   cell: LayoutCell;
   /** Show the language, for a day with sessions in more than one. */
   showLanguage?: boolean;
+  /** Show each presenter's picture beside the name. */
+  showPresenterPicture?: boolean;
+  /** Show each presenter's bio under the name. */
+  showPresenterDescription?: boolean;
 }
 
 /**
@@ -25,6 +31,8 @@ interface ScheduleTileProps {
 const ScheduleTile: React.FC<ScheduleTileProps> = ({
   cell,
   showLanguage = false,
+  showPresenterPicture = false,
+  showPresenterDescription = false,
 }) => {
   const { slot, variant, density, minutes, isSession, isWide } = cell;
   const { locale } = useIntl();
@@ -36,6 +44,13 @@ const ScheduleTile: React.FC<ScheduleTileProps> = ({
   const presenters = slot.presenters ?? [];
   const isKeynote = variant === 'keynote';
   const isShort = density === 'xs';
+  // The picture and the bio go in a list of presenters, in sessions only.
+  // An extra-short tile has no room for either.
+  const showDetails =
+    isSession &&
+    !isShort &&
+    presenters.length > 0 &&
+    (showPresenterPicture || showPresenterDescription);
 
   const time = (
     <span className="scheduleTile-time">
@@ -60,7 +75,7 @@ const ScheduleTile: React.FC<ScheduleTileProps> = ({
       <TechEventIcon name={cell.icon} size={22} />
     </span>
   );
-  const names = presenters.length > 0 && (
+  const names = presenters.length > 0 && !showDetails && (
     <span className="scheduleTile-names">
       {presenters.map((presenter, index) => (
         <React.Fragment key={presenter['@id'] ?? index}>
@@ -71,6 +86,30 @@ const ScheduleTile: React.FC<ScheduleTileProps> = ({
         </React.Fragment>
       ))}
     </span>
+  );
+
+  const speakers = showDetails && (
+    <ul className="scheduleTile-speakers">
+      {presenters.map((presenter, index) => (
+        <li className="scheduleTile-speaker" key={presenter['@id'] ?? index}>
+          {showPresenterPicture && (
+            <span className="scheduleTile-speakerPhoto">
+              <PresenterPhoto item={presenter as unknown as PresenterItem} />
+            </span>
+          )}
+          <span className="scheduleTile-speakerText">
+            <UniversalLink href={flattenToAppURL(presenter['@id'])}>
+              {presenter.title}
+            </UniversalLink>
+            {showPresenterDescription && presenter.description?.trim() && (
+              <span className="scheduleTile-speakerDescription">
+                {presenter.description}
+              </span>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 
   return (
@@ -118,6 +157,7 @@ const ScheduleTile: React.FC<ScheduleTileProps> = ({
       {isSession && !isKeynote && !isShort && names && (
         <div className="scheduleTile-presenters">{names}</div>
       )}
+      {speakers}
       {room && !isKeynote && <div className="scheduleTile-room">{room}</div>}
       {(!isSession || variant === 'lightning') &&
         !isShort &&

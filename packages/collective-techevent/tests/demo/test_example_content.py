@@ -20,8 +20,8 @@ VOLTO_FOLDER = SETUP / "volto"
 AURORA_FOLDER = SETUP / "aurora"
 
 #: The items of each folder, the Plone site root not included: the registration desk is one.
-VOLTO_ITEMS = 42
-AURORA_ITEMS = 42
+VOLTO_ITEMS = 44
+AURORA_ITEMS = 44
 
 
 def _items(folder: Path) -> list[dict]:

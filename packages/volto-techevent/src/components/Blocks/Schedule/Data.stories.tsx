@@ -35,3 +35,17 @@ export const Default: Story = {
     onChangeBlock: () => {},
   },
 };
+
+/** Both settings of the presenters turned on. */
+export const WithPresenters: Story = {
+  args: {
+    ...Default.args,
+    data: {
+      '@type': 'scheduleBlock',
+      title: 'Programme',
+      filterByDay: [],
+      showPresenterPicture: true,
+      showPresenterDescription: true,
+    },
+  },
+};

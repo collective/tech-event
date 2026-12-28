@@ -99,6 +99,16 @@
         "type": "boolean",
         "default": false
       },
+      "showPresenterPicture": {
+        "title": "Show presenter picture",
+        "type": "boolean",
+        "default": false
+      },
+      "showPresenterDescription": {
+        "title": "Show presenter description",
+        "type": "boolean",
+        "default": false
+      },
       "filterByDay": {
         "title": "Filter by Day",
         "description": "With no day selected, the block shows them all.",
