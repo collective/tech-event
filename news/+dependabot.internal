@@ -1,1 +1,1 @@
-Group the minor and patch updates of Dependabot for the Volto and Aurora apps, and leave out the major versions that Volto and Plone Aurora decide. @ericof
+Group the minor and patch updates of Dependabot for the Aurora app, leave out the major versions that Plone Aurora decides, and stop the npm updates of the Volto app, which fail without the Volto checkout. @ericof
