@@ -23,8 +23,8 @@ export function LevelBenefitsView(props: BlockViewProps) {
   const data = (props.data ?? {}) as LevelBenefitsData;
   const localBenefits = useBlockPage(props, 'benefits').benefits as
     LocalBenefit[] | undefined;
-  const { url, isKnown } = useEventRootUrl(props.properties);
-  const { benefits, error, settled } = useSponsors(url, isKnown);
+  const { url, site, isKnown } = useEventRootUrl(props.properties);
+  const { benefits, error, settled } = useSponsors(url, isKnown, site);
   const rows = benefitRows(localBenefits, benefits);
 
   if (settled && !error && rows.length === 0) {

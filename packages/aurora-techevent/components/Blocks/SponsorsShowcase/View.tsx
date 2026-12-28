@@ -40,8 +40,8 @@ const Tiles = ({ sponsors }: { sponsors: SponsorInfo[] }) => (
 export function SponsorsShowcaseView(props: BlockViewProps) {
   const { className, isEditMode } = props;
   const data = (props.data ?? {}) as SponsorsShowcaseData;
-  const { url, isKnown } = useEventRootUrl(props.properties);
-  const { levels, loading, error, settled } = useSponsors(url, isKnown);
+  const { url, site, isKnown } = useEventRootUrl(props.properties);
+  const { levels, loading, error, settled } = useSponsors(url, isKnown, site);
   const { layout, featured, rows, isShared, strip, isFilteredOut } = showcase(
     levels,
     data,

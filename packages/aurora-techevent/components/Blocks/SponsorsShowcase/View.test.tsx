@@ -133,7 +133,7 @@ describe('SponsorsShowcaseView', () => {
     renderBlock(<SponsorsShowcaseView {...props({})} />);
     expect(await screen.findByRole('img')).toHaveAttribute(
       'src',
-      `${acme['@id']}/${image}`,
+      `/event/sponsors/gold/acme/${image}`,
     );
   });
 

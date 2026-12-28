@@ -145,13 +145,14 @@ function useEventRootOf(
  * whether it is known: an empty URL then means that the page has no event.
  *
  * @param content - The content of the page, as the root route has it.
- * @returns The URL, empty while it is asked, and whether it is known.
+ * @returns The URL, empty while it is asked, the URL of its site, which makes
+ *   app paths of the answers of the REST API, and whether the root is known.
  */
 export function useEventRootUrl(
   content: (WithComponents & { '@id'?: string }) | null | undefined,
-): { url: string; isKnown: boolean } {
-  const { url, isKnown } = useEventRootOf(content);
-  return { url, isKnown };
+): { url: string; site: string; isKnown: boolean } {
+  const { url, path, isKnown } = useEventRootOf(content);
+  return { url, site: siteUrlOf(url, path), isKnown };
 }
 
 /**
