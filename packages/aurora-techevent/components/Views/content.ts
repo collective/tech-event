@@ -73,8 +73,11 @@ export function imageSource(
     return '';
   }
   let download = '';
+  let base = (item as Record<string, unknown>)['@id'];
   if (item.image_scales) {
     const entry = item.image_scales[field]?.[0];
+    // An image that the item only refers to, as its preview, has its own path
+    base = entry?.base_path || base;
     download = entry?.scales?.[scale]?.download || entry?.download || '';
   } else {
     const image = (item as Record<string, unknown>)[field] as
@@ -83,16 +86,9 @@ export function imageSource(
   }
   // A catalog brain gives its image relative to the item: the app must not
   // resolve it against its own address, so it takes the item's URL
-  const base = (item as Record<string, unknown>)['@id'];
   if (download && !/^https?:\/\//.test(download) && typeof base === 'string') {
-    // The item is a folder for its image: `@@images` is below it. The item's
-    // URL is an app path when the app has no site URL: the placeholder origin
-    // only resolves it, and the result keeps the form of the base.
-    const folder = base.endsWith('/') ? base : `${base}/`;
-    const resolved = new URL(download, new URL(folder, 'http://app.invalid'));
-    return /^https?:\/\//.test(folder)
-      ? resolved.toString()
-      : `${resolved.pathname}${resolved.search}${resolved.hash}`;
+    // The item is a folder for its image: `@@images` is below it
+    return `${base.replace(/\/$/, '')}/${download.replace(/^\//, '')}`;
   }
   return download;
 }

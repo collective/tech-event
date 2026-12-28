@@ -24,7 +24,7 @@ Returns the slots of the event, grouped by day.
 **Request**
 
 ```http
-GET /Plone/@schedule HTTP/1.1
+GET /volto/@schedule HTTP/1.1
 Accept: application/json
 ```
 
@@ -94,7 +94,7 @@ Returns the published sponsors, grouped by level, and the benefits of each level
 **Request**
 
 ```http
-GET /Plone/@sponsors HTTP/1.1
+GET /volto/@sponsors HTTP/1.1
 Accept: application/json
 ```
 
@@ -145,10 +145,10 @@ The following example shows the structure of the response, with one level and on
 
 ```json
 {
-  "@id": "https://example.org/Plone/sponsors-db",
+  "@id": "https://example.org/volto/sponsors-db",
   "items": [
     {
-      "@id": "https://example.org/Plone/sponsors-db/gold",
+      "@id": "https://example.org/volto/sponsors-db/gold",
       "id": "gold",
       "title": "Gold",
       "items": [],
@@ -181,7 +181,7 @@ It answers `404` when the event has no Attendees database.
 ### Get the registration status
 
 ```http
-GET /Plone/@registration HTTP/1.1
+GET /volto/@registration HTTP/1.1
 Accept: application/json
 ```
 
@@ -209,7 +209,7 @@ The other keys are the same whether or not the email address was already registe
 ### Register
 
 ```http
-POST /Plone/@registration HTTP/1.1
+POST /volto/@registration HTTP/1.1
 Accept: application/json
 Content-Type: application/json
 
@@ -237,12 +237,12 @@ An anonymous visitor gets the same answer whether or not the email address is al
 
 ### Cancel a registration
 
-`POST /Plone/@registration/cancel` cancels the registration of the logged-in user.
+`POST /volto/@registration/cancel` cancels the registration of the logged-in user.
 It answers `401` for anonymous visitors, `404` without a registration, and `409` once the attendee checked in.
 
 ### Confirm an email address
 
-`POST /Plone/@registration/verify` with `{"token": "…"}` confirms the email address of a registration.
+`POST /volto/@registration/verify` with `{"token": "…"}` confirms the email address of a registration.
 The token comes from the link in the email and expires after 48 hours.
 Under the `automatic` and `email` policies, this also confirms the registration.
 It answers `400` with the `InvalidToken` error type for an invalid or expired token.
@@ -258,7 +258,7 @@ The database is public once opened, so viewing it is not enough; other users get
 Only an Attendees database has this endpoint; anywhere else it answers `404`.
 
 ```http
-GET /Plone/registrations/@attendees?review_state=pending HTTP/1.1
+GET /volto/registrations/@attendees?review_state=pending HTTP/1.1
 Accept: application/json
 ```
 

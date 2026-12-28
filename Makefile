@@ -119,8 +119,12 @@ backend-install:  ## Create virtualenv and install Plone with collective.techeve
 	$(MAKE) -C "./backend/" install
 
 .PHONY: backend-create-site
-backend-create-site: ## Create a Plone site with collective.techevent
+backend-create-site: ## Create the volto and aurora sites with collective.techevent
 	$(MAKE) -C "./backend/" create-site
+
+.PHONY: backend-update-example-content
+backend-update-example-content: ## Export the example content of the volto and aurora sites
+	$(MAKE) -C "./backend/" update-example-content
 
 .PHONY: backend-start
 backend-start: ## Start Plone Backend on port 8080

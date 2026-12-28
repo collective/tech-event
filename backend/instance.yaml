@@ -3,3 +3,6 @@
 default_context:
     initial_user_password: 'admin'
     zcml_package_includes: 'collective.techevent,demo'
+    # The browser reads the schedule from the backend: allow both frontends
+    cors_enabled: true
+    cors_allow_origin: 'http://localhost:3000,http://127.0.0.1:3000,http://localhost:3100,http://127.0.0.1:3100'

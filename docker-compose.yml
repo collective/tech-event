@@ -45,7 +45,7 @@ services:
       args:
         - VOLTO_VERSION=${VOLTO_VERSION:-19.9.0}
     environment:
-      RAZZLE_INTERNAL_API_PATH: http://backend:8080/Plone
+      RAZZLE_INTERNAL_API_PATH: http://backend:8080/volto
     depends_on:
       - backend
     labels:
@@ -68,7 +68,7 @@ services:
       args:
         - AURORA_VERSION=${AURORA_VERSION:-1.0.0-alpha.40}
     environment:
-      PLONE_API_PATH: http://backend:8080/Plone
+      PLONE_API_PATH: http://backend:8080/aurora
     depends_on:
       - backend
     labels:
@@ -102,11 +102,11 @@ services:
       # Middlewares
       ## VHM rewrite /++api++/
       - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.regex=^/\\+\\+api\\+\\+($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-tech-event.localhost}/Plone/++api++/VirtualHostRoot$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-tech-event.localhost}/volto/++api++/VirtualHostRoot$$1"
 
       ## VHM rewrite /ClassicUI/
       - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.regex=^/ClassicUI($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-tech-event.localhost}/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-tech-event.localhost}/volto/VirtualHostRoot/_vh_ClassicUI$$1"
 
       ## Basic Authentication
       ### Note: all dollar signs in the hash need to be doubled for escaping.

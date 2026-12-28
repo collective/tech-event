@@ -92,7 +92,7 @@ Publishing the talk is therefore required.
 ## Check the schedule endpoint
 
 The schedule is also available as JSON.
-Open http://localhost:8080/Plone/@schedule in your browser.
+Open `http://localhost:8080/volto/@schedule` in your browser.
 The response has an `items` list with one entry for each day that contains a slot.
 Each day lists its slots and the rooms it uses, and your talk appears under its start date.
 

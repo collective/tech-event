@@ -65,6 +65,8 @@ export interface ImageScale {
   width: number;
 }
 export interface ImageScales {
+  /** The path of the image, when it isn't the item's own, as a preview. */
+  base_path?: string;
   'content-type': string;
   download: string;
   filename: string;

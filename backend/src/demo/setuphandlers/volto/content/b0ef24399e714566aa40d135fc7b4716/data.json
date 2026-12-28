@@ -1,0 +1,67 @@
+{
+  "@id": "/registration",
+  "@type": "Attendees",
+  "UID": "b0ef24399e714566aa40d135fc7b4716",
+  "allow_anonymous_registration": true,
+  "allow_discussion": null,
+  "blocks": {
+    "05d61ac0-3bd6-4be5-94a3-df46a63939e4": {
+      "@type": "eventRegistration"
+    },
+    "8e6f16a8-b048-4ff6-bb0c-8d0b8f496e7c": {
+      "@type": "title"
+    }
+  },
+  "blocks_layout": {
+    "items": [
+      "8e6f16a8-b048-4ff6-bb0c-8d0b8f496e7c",
+      "05d61ac0-3bd6-4be5-94a3-df46a63939e4"
+    ]
+  },
+  "contributors": [],
+  "created": "2026-12-28T18:57:39+00:00",
+  "creators": [
+    "admin"
+  ],
+  "description": "",
+  "effective": null,
+  "exclude_from_nav": false,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "registration",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "modified": "2026-12-28T18:58:02+00:00",
+  "registration_confirmation": "automatic",
+  "registration_deadline": null,
+  "registration_prefix": "DEMO",
+  "review_state": "open",
+  "rights": "",
+  "subjects": [],
+  "title": "Registration",
+  "type_title": "Attendees",
+  "version": "current",
+  "workflow_history": {
+    "attendees_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "created",
+        "time": "2026-12-28T18:57:39+00:00"
+      },
+      {
+        "action": "open",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "open",
+        "time": "2026-12-28T18:57:39+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

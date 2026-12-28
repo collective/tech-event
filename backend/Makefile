@@ -34,14 +34,15 @@ IMAGE_NAME_PREFIX_WITH_SEPARATOR := $(IMAGE_NAME_PREFIX)$(IMAGE_NAME_SEPARATOR)
 IMAGE_TAG=latest
 IMAGE_NAME=$(IMAGE_NAME_PREFIX_WITH_SEPARATOR)backend:$(IMAGE_TAG)
 
-PLONE_SITE_ID=Plone
 BACKEND_FOLDER=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 REPOSITORY_FOLDER=$(realpath $(BACKEND_FOLDER)/..)
 
 # The add-on this app installs and develops, in packages/
 PACKAGE_NAME := collective.techevent
 ADDON_FOLDER := $(REPOSITORY_FOLDER)/packages/collective-techevent
-EXAMPLE_CONTENT_FOLDER := $(BACKEND_FOLDER)/src/demo/examplecontent
+# One folder of example content for each site: a complete export of the site
+PLONE_SITES := volto aurora
+EXAMPLE_CONTENT_FOLDER := $(BACKEND_FOLDER)/src/demo/setuphandlers
 
 # The virtual environment is at the root of the repository
 VENV_FOLDER=$(REPOSITORY_FOLDER)/.venv
@@ -128,11 +129,22 @@ create-site: $(VENV_FOLDER) instance/etc/zope.ini ## Create a new site from scra
 	@$(BIN_FOLDER)/zconsole run instance/etc/zope.conf ./scripts/create_site.py
 
 # Example Content
+# Each site is exported into a temporary folder first. Its folder is replaced
+# only when the export succeeded, so a missing site never empties a folder.
 .PHONY: update-example-content
-update-example-content: $(VENV_FOLDER) ## Export example content inside package
-	@echo "$(GREEN)==> Export example content into $(EXAMPLE_CONTENT_FOLDER) $(RESET)"
-	if [ -d $(EXAMPLE_CONTENT_FOLDER)/content ]; then rm -r $(EXAMPLE_CONTENT_FOLDER)/* ;fi
-	@$(BIN_FOLDER)/plone-exporter instance/etc/zope.conf $(PLONE_SITE_ID) $(EXAMPLE_CONTENT_FOLDER)
+update-example-content: $(VENV_FOLDER) ## Export the example content of each site into its folder
+	@for site in $(PLONE_SITES); do \
+		folder=$(EXAMPLE_CONTENT_FOLDER)/$${site}; \
+		tmp=$(EXAMPLE_CONTENT_FOLDER)/.$${site}-export; \
+		echo "$(GREEN)==> Export example content of $${site} into $${folder} $(RESET)"; \
+		rm -rf $${tmp}; mkdir -p $${tmp}; \
+		if $(BIN_FOLDER)/plone-exporter instance/etc/zope.conf $${site} $${tmp} && \
+			$(BIN_FOLDER)/python $(BACKEND_FOLDER)/scripts/check_example_content.py $${tmp} $${site}; then \
+			rm -rf $${folder}; mv $${tmp} $${folder}; \
+		else \
+			rm -rf $${tmp}; exit 1; \
+		fi; \
+	done
 
 # QA
 .PHONY: lint
@@ -187,7 +199,7 @@ build-image:  ## Build Docker Images
 DEMO_PROFILE ?= volto
 
 acceptance-backend-start: ## Start backend acceptance server
-	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 LISTEN_PORT=55001 APPLY_PROFILES="$(PACKAGE_NAME):default,demo:$(DEMO_PROFILE),demo:registration" CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,$(PACKAGE_NAME),demo" $(BIN_FOLDER)/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
+	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 LISTEN_PORT=55001 APPLY_PROFILES="$(PACKAGE_NAME):default,demo:$(DEMO_PROFILE)" CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,$(PACKAGE_NAME),demo" $(BIN_FOLDER)/robot-server plone.app.robotframework.testing.VOLTO_ROBOT_TESTING
 
 .PHONY: acceptance-image-build
 acceptance-image-build:  ## Build Docker Images

@@ -30,7 +30,7 @@ IMAGE_NAME=$(call setting,$(COMPONENT) | .image_name):$(IMAGE_TAG)
 export AURORA_VERSION := $(call setting,$(COMPONENT) | .base_package_version)
 export PLONE_VERSION := $(call setting,.components[] | select(.name == "backend") | .base_package_version)
 # The Plone site of the demo project in `../backend`
-PLONE_API_PATH ?= http://localhost:8080/Plone
+PLONE_API_PATH ?= http://localhost:8080/aurora
 .PHONY: help
 help: ## Show this help
 	@echo -e "$$(grep -hE '^\S+:.*##' $(MAKEFILE_LIST) | sed -e 's/:.*##\s*/:/' -e 's/^\(.\+\):\(.*\)/\\x1b[36m\1\\x1b[m:\2/' | column -c2 -t -s :)"

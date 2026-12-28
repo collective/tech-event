@@ -34,6 +34,24 @@ describe('imageSource', () => {
     expect(imageSource(item, 'image')).toBe('preview.png');
   });
 
+  it('takes the path of an image that the item only refers to', () => {
+    const brain = {
+      '@id': '/sponsor-us/gold',
+      image_scales: {
+        preview_image_link: [
+          {
+            base_path: '/images/gold.png',
+            download: '@@images/full.png',
+            scales: { preview: { download: '@@images/preview.png' } },
+          },
+        ],
+      },
+    } as unknown as ImageItem;
+    expect(imageSource(brain, 'preview_image_link')).toBe(
+      '/images/gold.png/@@images/preview.png',
+    );
+  });
+
   it('gives an empty string without an image', () => {
     expect(imageSource({ image: null } as ImageItem, 'image')).toBe('');
     expect(
