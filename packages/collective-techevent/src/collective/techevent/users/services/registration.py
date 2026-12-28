@@ -103,9 +103,10 @@ class PostRegistration(RegistrationService):
         try:
             container = self._container()
             if action == "":
-                attendee = registration.register(container, json_body(self.request))
+                answer = registration.register(container, json_body(self.request))
                 self.request.response.setStatus(201)
-            elif action == "cancel":
+                return answer
+            if action == "cancel":
                 attendee = registration.cancel(container)
             elif action == "verify":
                 token = json_body(self.request).get("token", "")

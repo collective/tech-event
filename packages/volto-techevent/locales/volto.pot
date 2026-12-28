@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-27T00:13:38.769Z\n"
+"POT-Creation-Date: 2026-12-28T17:51:10.306Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -251,6 +251,11 @@ msgstr ""
 #. Default: "Heading"
 #: messages
 msgid "Heading"
+msgstr ""
+
+#. Default: "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+#: components/Registration/messages
+msgid "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
 msgstr ""
 
 #. Default: "Included"

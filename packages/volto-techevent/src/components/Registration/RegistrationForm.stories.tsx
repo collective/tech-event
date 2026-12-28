@@ -36,7 +36,7 @@ export const LoggedIn: Story = {
 };
 
 export const Refused: Story = {
-  args: { error: 'This email is already registered for this event.' },
+  args: { error: 'This ticket is not available.' },
 };
 
 export const Sending: Story = {

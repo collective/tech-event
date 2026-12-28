@@ -251,6 +251,11 @@ msgstr "Vorname"
 msgid "Heading"
 msgstr ""
 
+#. Default: "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+#: components/Registration/messages
+msgid "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+msgstr "Wenn Sie sich gerade mit dieser Adresse angemeldet haben, prüfen Sie Ihre E-Mails: Sie enthält den Link zur Bestätigung Ihrer Anmeldung und Ihren Code. Hatte die Adresse bereits eine Anmeldung, hat deren Inhaber eine E-Mail dazu erhalten."
+
 #. Default: "Included"
 #: messages
 msgid "Included"

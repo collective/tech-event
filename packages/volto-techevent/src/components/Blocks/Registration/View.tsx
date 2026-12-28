@@ -141,10 +141,18 @@ const View: React.FC<BlockViewProps & { isEditMode?: boolean }> = ({
             <>
               {status.registration ? (
                 <p className="registration-line">
-                  <span className="registration-code">
-                    {status.registration.code}
-                  </span>
-                  <RegistrationStateLabel state={status.registration.state} />
+                  {status.registration.code ? (
+                    <>
+                      <span className="registration-code">
+                        {status.registration.code}
+                      </span>
+                      <RegistrationStateLabel
+                        state={status.registration.state}
+                      />
+                    </>
+                  ) : (
+                    intl.formatMessage(messages.anonymousSent)
+                  )}
                 </p>
               ) : (
                 <RegistrationDeadline closesAt={status.closes_at} />

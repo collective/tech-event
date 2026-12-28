@@ -67,34 +67,59 @@ export const RegistrationSummary: React.FC<RegistrationSummaryProps> = ({
           />
         </div>
       )}
-      <dl className="registration-facts">
-        <div className="registration-code-box">
-          <dt>{translate('Your registration code')}</dt>
-          <dd className="registration-code">{code}</dd>
-        </div>
-        {ticket && (
-          <div>
-            <dt>{translate('Ticket')}</dt>
-            <dd className="registration-ticket">{ticket.title}</dd>
-          </div>
-        )}
-        <div>
-          <dt>{translate('Status')}</dt>
-          <dd>
-            <RegistrationStateLabel state={state} />
-          </dd>
-        </div>
-      </dl>
-      {state === 'pending' && (
-        <RegistrationNotice kind="info" className="registration-next-step">
-          <p>
-            {translate(
-              email_verified
-                ? 'The organizers will confirm your registration.'
-                : 'Check your email: follow the link we sent to confirm your registration.',
+      {/* An anonymous registration has no code: the answer does not tell
+          whether the address was already registered, so it says what happens
+          in both cases instead */}
+      {code ? (
+        <>
+          <dl className="registration-facts">
+            <div className="registration-code-box">
+              <dt>{translate('Your registration code')}</dt>
+              <dd className="registration-code">{code}</dd>
+            </div>
+            {ticket && (
+              <div>
+                <dt>{translate('Ticket')}</dt>
+                <dd className="registration-ticket">{ticket.title}</dd>
+              </div>
             )}
-          </p>
-        </RegistrationNotice>
+            <div>
+              <dt>{translate('Status')}</dt>
+              <dd>
+                <RegistrationStateLabel state={state} />
+              </dd>
+            </div>
+          </dl>
+          {state === 'pending' && (
+            <RegistrationNotice kind="info" className="registration-next-step">
+              <p>
+                {translate(
+                  email_verified
+                    ? 'The organizers will confirm your registration.'
+                    : 'Check your email: follow the link we sent to confirm your registration.',
+                )}
+              </p>
+            </RegistrationNotice>
+          )}
+        </>
+      ) : (
+        <>
+          {ticket && (
+            <dl className="registration-facts">
+              <div>
+                <dt>{translate('Ticket')}</dt>
+                <dd className="registration-ticket">{ticket.title}</dd>
+              </div>
+            </dl>
+          )}
+          <RegistrationNotice kind="info" className="registration-next-step">
+            <p>
+              {translate(
+                'If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it.',
+              )}
+            </p>
+          </RegistrationNotice>
+        </>
       )}
       {cancellable && !confirming && (
         <button

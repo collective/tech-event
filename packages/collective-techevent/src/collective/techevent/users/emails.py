@@ -67,7 +67,7 @@ def _send(attendee: Any, subject: Message, body: Message) -> bool:
             subject=subject_text,
             body=body_text,
         )
-    except (ValueError, SMTPException) as exc:
+    except (OSError, SMTPException, ValueError) as exc:
         logger.warning(
             f"Could not email {attendee.absolute_url()} ({exc}): {subject_text}"
         )
@@ -103,6 +103,55 @@ def send_verification(attendee: Any) -> bool:
             "code": attendee.getId(),
         },
     )
+    return _send(attendee, subject, body)
+
+
+def send_duplicate_notice(attendee: Any) -> bool:
+    """Tell the owner of an address that it already has a registration.
+
+    The email holds nothing that a visitor typed. Its wording is true for
+    every state of the registration, cancelled included. When the address is
+    not verified yet, it carries a fresh verification link.
+
+    :param attendee: The Attendee that already holds the address.
+    :returns: ``True`` when the email was sent.
+    """
+    event_title = get_event_root(attendee).title
+    subject = _(
+        "There is already a registration for ${event}",
+        mapping={"event": event_title},
+    )
+    if attendee.email_verified:
+        body = _(
+            "email_duplicate_body",
+            default=(
+                "Hello ${name},\n\n"
+                "Someone asked to register this email address for ${event}, "
+                "but there is already a registration for the event with this "
+                "address.\n\n"
+                "If you did not ask for it, you can ignore this message."
+            ),
+            mapping={"name": attendee.first_name, "event": event_title},
+        )
+    else:
+        body = _(
+            "email_duplicate_unverified_body",
+            default=(
+                "Hello ${name},\n\n"
+                "Someone asked to register this email address for ${event}, "
+                "but there is already a registration for the event with this "
+                "address.\n\n"
+                "If you want to verify this address for that registration, "
+                "follow this link within 48 hours:\n\n"
+                "${url}\n\n"
+                "If you did not ask for it, you can ignore this message."
+            ),
+            mapping={
+                "name": attendee.first_name,
+                "event": event_title,
+                "url": verification_url(attendee),
+            },
+        )
     return _send(attendee, subject, body)
 
 

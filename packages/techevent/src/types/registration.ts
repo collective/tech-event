@@ -20,7 +20,8 @@ export interface Ticket {
 
 export interface Registration {
   '@id'?: string;
-  code: string;
+  /** The registration code. Absent in the answer to an anonymous registration. */
+  code?: string;
   state: RegistrationState;
   first_name: string;
   last_name: string;
@@ -81,6 +82,7 @@ export interface RegistrationModalProps {
 }
 
 export interface AttendeeItem extends Registration {
+  code: string;
   title: string;
   UID: string;
 }

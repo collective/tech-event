@@ -442,13 +442,13 @@ class TestBackend:
 
     @pytest.mark.parametrize("change", changes("rest-api"), ids=lambda c: c["id"])
     def test_rest_api(self, change):
-        """The name is an endpoint, or ``endpoint: key``."""
+        """The name is an endpoint, or ``endpoint: key``; a removed key has only ``old``."""
         text = "\n".join(
             path.read_text()
             for path in (BACKEND / "src").rglob("*")
             if path.suffix in {".py", ".zcml"}
         )
-        endpoint, _, key = change["new"].partition(": ")
+        endpoint, _, key = (change["new"] or change["old"]).partition(": ")
         # `@search` stands for the listings of plone.restapi
         assert endpoint == "@search" or f'name="{endpoint}"' in text
         assert not key or f'"{key}"' in text

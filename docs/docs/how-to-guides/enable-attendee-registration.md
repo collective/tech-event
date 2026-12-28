@@ -99,7 +99,7 @@ Its settings are a title, shown above the button and as the title of the modal, 
 Depending on the visitor and the state of registration, the block shows:
 
 -   the **Register** button and the deadline. The button opens the form, pre-filled from the account for logged-in users, with a choice of ticket when several are available;
--   the registration code, its state and a **Your registration** button once registered. The button opens the code, the ticket and the state, and lets a logged-in user cancel;
+-   the registration code, its state and a **Your registration** button once registered. The button opens the code, the ticket and the state, and lets a logged-in user cancel. A visitor without an account sees no code: the message says that the code and the confirmation link were sent by email to the address they typed;
 -   a **Log in** button, when anonymous registration is off. After logging in, the visitor is back on the page;
 -   a message, when registration is not open, the deadline passed, or no ticket is available;
 -   a message and a **Try again** button, when the state of registration did not load.
@@ -107,7 +107,8 @@ Depending on the visitor and the state of registration, the block shows:
 The block shows nothing to visitors when the event has no Attendees database.
 
 When a field is missing or wrong, the form says below the field how to correct it, and keeps what the visitor typed.
-A message from the site, such as an address that is already registered, shows above the fields.
+A message from the site, such as a ticket that is no longer available, shows above the fields.
+A visitor without an account gets the same answer for an address that is already registered: the owner of the address gets an email saying so, and the visitor sees the same message as for a new address.
 
 The confirmation link in the emails leads to the `registration/verify` route of the event, such as `https://example.org/event/registration/verify`.
 The emails use the frontend address from the `VOLTO_FRONTEND_DOMAIN` environment variable or the `volto.frontend_domain` registry record, and the backend address without them.

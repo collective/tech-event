@@ -302,6 +302,20 @@
       ]
     },
     {
+      "id": "api-registration-code-anonymous",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "rest-api",
+      "change": "removed",
+      "old": "@registration: code",
+      "new": null,
+      "required": false,
+      "action": "Do not read the registration code from the answer to an anonymous registration: it is in the email the visitor receives. The answer to a logged-in user keeps it.",
+      "issues": [
+        97
+      ]
+    },
+    {
       "id": "route-attendee-login",
       "version": "unreleased",
       "package": "@plone-collective/volto-techevent",
@@ -4266,6 +4280,30 @@
       "issues": [
         48
       ]
+    },
+    {
+      "id": "message-create-example-content-to-showcase-this-add-on",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Create example content to showcase this add-on",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": []
+    },
+    {
+      "id": "message-tech-event-for-plone-demo-content",
+      "version": "unreleased",
+      "package": "collective.techevent",
+      "kind": "message",
+      "change": "removed",
+      "old": "Tech Event for Plone: Demo content",
+      "new": null,
+      "required": false,
+      "action": "Remove your translation of it. Nothing shows the text.",
+      "issues": []
     }
   ]
 }

@@ -15,6 +15,7 @@ import {
   closedStatus,
   ticketsStatus,
   expiredStatus,
+  anonymousRegistration,
   memberStatus,
   openStatus,
   registeredStatus,
@@ -270,10 +271,9 @@ describe('Registration block with a server', () => {
     await waitFor(() => expect(document.activeElement).toBe(button(container)));
   });
 
-  it('shows the code in place of the form, with the focus on it', async () => {
+  it('shows what happens next in place of the form, with the focus on it', async () => {
     setup(
-      (request) =>
-        request.op === 'get' ? openStatus : registeredStatus.registration,
+      (request) => (request.op === 'get' ? openStatus : anonymousRegistration),
       anonymous,
     );
     fireEvent.click(await screen.findByRole('button', { name: 'Register' }));
@@ -286,7 +286,10 @@ describe('Registration block with a server', () => {
         }),
     );
     fireEvent.click(within(dialog).getByRole('button', { name: 'Register' }));
-    expect(await within(dialog).findByText('PYC26-7KQ3M9XD')).toBeTruthy();
+    expect(
+      await within(dialog).findByText(/check your email/i, { exact: false }),
+    ).toBeTruthy();
+    expect(dialog.querySelector('.registration-code')).toBeNull();
     const body = dialog.querySelector('.registration-modal-body');
     await waitFor(() => expect(document.activeElement).toBe(body));
     // Without an account, there is no way to know who cancels
@@ -296,7 +299,7 @@ describe('Registration block with a server', () => {
   it('keeps what the visitor typed when the server refuses it', async () => {
     setup((request) => {
       if (request.op === 'get') return openStatus;
-      throw new Error('This email is already registered for this event.');
+      throw new Error('This ticket is not available.');
     }, anonymous);
     fireEvent.click(await screen.findByRole('button', { name: 'Register' }));
     const dialog = screen.getByRole('dialog');
@@ -307,7 +310,7 @@ describe('Registration block with a server', () => {
     );
     fireEvent.click(within(dialog).getByRole('button', { name: 'Register' }));
     const alert = await within(dialog).findByRole('alert');
-    expect(alert.textContent).toContain('already registered');
+    expect(alert.textContent).toContain('not available');
     expect(document.activeElement).toBe(alert.parentElement);
     const email = within(dialog).getByLabelText('Email') as HTMLInputElement;
     expect(email.value).toBe('ada@example.org');

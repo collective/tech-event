@@ -32,10 +32,13 @@ test('a visitor registers for the event from the registration block', async ({
   await form.getByLabel('Email').fill(email);
   await form.getByRole('button', { name: 'Register' }).click();
 
-  // The registration is made: the dialog shows it, and then the block does
+  // The registration is made: the dialog says what happens next, and then the block does.
+  // Without an account, the answer has no code: it arrives by email.
   const dialog = page.getByRole('dialog');
-  await expect(dialog.getByText('Your registration code')).toBeVisible();
-  await expect(dialog.getByText('Pending')).toBeVisible();
+  await expect(
+    dialog.getByText(/If you just registered this address/),
+  ).toBeVisible();
+  await expect(dialog.getByText('Your registration code')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(
     page.getByRole('button', { name: 'Your registration' }),

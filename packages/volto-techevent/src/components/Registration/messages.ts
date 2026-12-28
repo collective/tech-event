@@ -67,6 +67,11 @@ const messages = defineMessages({
     defaultMessage:
       'Check your email: follow the link we sent to confirm your registration.',
   },
+  anonymousSent: {
+    id: 'If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it.',
+    defaultMessage:
+      'If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it.',
+  },
   awaitingConfirmation: {
     id: 'The organizers will confirm your registration.',
     defaultMessage: 'The organizers will confirm your registration.',

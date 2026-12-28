@@ -9,6 +9,7 @@ from datetime import UTC
 from plone import api
 from plone.app.testing import login
 from plone.app.testing import logout
+from smtplib import SMTPException
 
 import pytest
 import re
@@ -17,6 +18,21 @@ import re
 PAYLOAD = {"first_name": "Grace", "last_name": "Hopper", "email": "grace@example.org"}
 
 URL_PATTERN = re.compile(r"(http\S+registration/verify\?token=\S+)")
+
+
+def _stored(container, email: str | None = None):
+    """Return the Attendee stored in a container, by its address when given.
+
+    :param container: The Attendees container.
+    :param email: The address to look for, if the container has several.
+    :returns: The Attendee.
+    """
+    query = {"attendee_email": email.lower()} if email else {}
+    brains = api.content.find(
+        context=container, depth=1, portal_type="Attendee", unrestricted=True, **query
+    )
+    assert len(brains) == 1
+    return brains[0]._unrestrictedGetObject()
 
 
 def _token_from(message: bytes) -> str:
@@ -50,7 +66,8 @@ class TestRegisterMember:
 
     def test_defaults_from_account(self):
         container = self.factory(self.portal)
-        attendee = registration.register(container, {})
+        registration.register(container, {})
+        attendee = _stored(container)
         assert attendee.first_name == "Ada"
         assert attendee.last_name == "Lovelace"
         assert attendee.email == "ada@example.org"
@@ -59,13 +76,15 @@ class TestRegisterMember:
 
     def test_owner(self):
         container = self.factory(self.portal)
-        attendee = registration.register(container, {})
+        registration.register(container, {})
+        attendee = _stored(container)
         assert dict(attendee.get_local_roles()) == {"ada": ("Owner",)}
 
     def test_other_email(self):
         """A member may register with another address, which is not verified."""
         container = self.factory(self.portal)
-        attendee = registration.register(container, {"email": "work@example.org"})
+        registration.register(container, {"email": "work@example.org"})
+        attendee = _stored(container)
         assert attendee.email == "work@example.org"
         assert attendee.email_verified is False
 
@@ -79,20 +98,23 @@ class TestRegisterMember:
     )
     def test_policy(self, policy, state, emails):
         container = self.factory(self.portal, registration_confirmation=policy)
-        attendee = registration.register(container, {})
+        registration.register(container, {})
+        attendee = _stored(container)
         assert api.content.get_state(attendee) == state
         assert len(self.mailhost.messages) == emails
 
     def test_automatic_sends_confirmation(self, run_commit_hooks):
         container = self.factory(self.portal)
-        attendee = registration.register(container, {})
+        registration.register(container, {})
+        attendee = _stored(container)
         run_commit_hooks()
         assert len(self.mailhost.messages) == 1
         assert attendee.getId() in self.mailhost.messages[0].decode()
 
     def test_named_with_prefix(self):
         container = self.factory(self.portal, registration_prefix="PLONE")
-        attendee = registration.register(container, {})
+        registration.register(container, {})
+        attendee = _stored(container)
         assert attendee.getId().startswith("PLONE-")
 
     def test_duplicate_user(self):
@@ -149,7 +171,8 @@ class TestRegistrationWindow:
     def test_before_deadline(self):
         deadline = datetime.now(UTC) + timedelta(days=1)
         container = self.factory(self.portal, registration_deadline=deadline)
-        attendee = registration.register(container, {})
+        registration.register(container, {})
+        attendee = _stored(container)
         assert api.content.get_state(attendee) == "registered"
 
     def test_closed_checked_before_deadline(self):
@@ -207,7 +230,8 @@ class TestRegisterAnonymous:
             registration_confirmation=policy,
         )
         logout()
-        attendee = registration.register(container, PAYLOAD)
+        registration.register(container, PAYLOAD)
+        attendee = _stored(container)
         assert api.content.get_state(attendee) == "pending"
         assert attendee.user_id is None
         assert attendee.email_verified is False
@@ -216,7 +240,8 @@ class TestRegisterAnonymous:
     def test_verification_email(self):
         container = self.factory(self.portal, allow_anonymous_registration=True)
         logout()
-        attendee = registration.register(container, PAYLOAD)
+        registration.register(container, PAYLOAD)
+        attendee = _stored(container)
         assert len(self.mailhost.messages) == 1
         message = self.mailhost.messages[0]
         assert b"To: grace@example.org" in message
@@ -230,6 +255,159 @@ class TestRegisterAnonymous:
         with pytest.raises(RegistrationError) as exc:
             registration.register(container, {"email": "grace@example.org"})
         assert exc.value.status == 400
+
+
+class TestAnonymousRegisteredAddress:
+    """An anonymous visitor cannot learn whether an address is registered."""
+
+    @pytest.fixture(autouse=True)
+    def _setup(
+        self, portal, attendees_factory, attendee_factory, ticket_factory, mailhost
+    ):
+        self.portal = portal
+        self.factory = attendees_factory
+        self.attendee_factory = attendee_factory
+        self.ticket_factory = ticket_factory
+        self.mailhost = mailhost
+
+    def _container(self, **settings):
+        container = self.factory(
+            self.portal, allow_anonymous_registration=True, **settings
+        )
+        logout()
+        return container
+
+    @pytest.mark.parametrize("with_ticket", [False, True])
+    def test_same_answer(self, with_ticket):
+        container = self._container()
+        if with_ticket:
+            self.ticket_factory(container, title="Full conference")
+        new = registration.register(container, PAYLOAD)
+        registered = registration.register(container, PAYLOAD)
+        assert new == registered
+        assert "code" not in new
+        assert new["state"] == "pending"
+        assert new["email_verified"] is False
+        assert (new["ticket"] is not None) is with_ticket
+
+    def test_answer_has_no_code_for_new_address(self):
+        container = self._container()
+        answer = registration.register(container, PAYLOAD)
+        assert "code" not in answer
+        assert "@id" not in answer
+        assert answer["email"] == PAYLOAD["email"]
+
+    def test_no_new_attendee_and_existing_unchanged(self):
+        container = self._container()
+        registration.register(container, PAYLOAD)
+        before = _stored(container)
+        snapshot = (
+            before.getId(),
+            before.first_name,
+            before.email,
+            api.content.get_state(before),
+            before.email_verified,
+        )
+        registration.register(container, {**PAYLOAD, "first_name": "Mallory"})
+        brains = api.content.find(
+            context=container, depth=1, portal_type="Attendee", unrestricted=True
+        )
+        assert len(brains) == 1
+        after = _stored(container)
+        assert (
+            after.getId(),
+            after.first_name,
+            after.email,
+            api.content.get_state(after),
+            after.email_verified,
+        ) == snapshot
+
+    def test_one_email_each(self, run_commit_hooks):
+        container = self._container()
+        registration.register(container, PAYLOAD)
+        run_commit_hooks()
+        assert len(self.mailhost.messages) == 1
+        assert b"To: grace@example.org" in self.mailhost.messages[0]
+        self.mailhost.reset()
+        registration.register(container, PAYLOAD)
+        run_commit_hooks()
+        assert len(self.mailhost.messages) == 1
+        assert b"To: grace@example.org" in self.mailhost.messages[0]
+
+    def test_owner_notice_for_unverified_address_has_link(self, run_commit_hooks):
+        container = self._container()
+        registration.register(container, PAYLOAD)
+        self.mailhost.reset()
+        registration.register(container, PAYLOAD)
+        run_commit_hooks()
+        text = self.mailhost.messages[0].decode().replace("=\r\n", "")
+        assert "already a registration" in text
+        assert _token_from(self.mailhost.messages[0])
+
+    def test_owner_notice_for_verified_address_has_no_link(self, run_commit_hooks):
+        container = self._container()
+        attendee = self.attendee_factory(
+            container, email="grace@example.org", email_verified=True
+        )
+        registration.register(container, PAYLOAD)
+        run_commit_hooks()
+        assert len(self.mailhost.messages) == 1
+        text = self.mailhost.messages[0].decode().replace("=\r\n", "")
+        assert "already a registration" in text
+        assert "registration/verify" not in text
+        assert attendee.getId() not in text
+
+    def test_owner_notice_has_no_visitor_data(self, run_commit_hooks):
+        container = self._container()
+        self.attendee_factory(container, email="grace@example.org")
+        visitor = {**PAYLOAD, "first_name": "Mallory", "last_name": "Visitor"}
+        registration.register(container, visitor)
+        run_commit_hooks()
+        text = self.mailhost.messages[0].decode()
+        assert "Mallory" not in text
+        assert "Visitor" not in text
+
+    def test_mail_failure_same_answer(self, monkeypatch):
+        container = self._container()
+        registration.register(container, PAYLOAD)
+
+        def refuse(**kwargs):
+            raise SMTPException("no mail host")
+
+        monkeypatch.setattr(api.portal, "send_email", refuse)
+        registered = registration.register(container, PAYLOAD)
+        assert registered["state"] == "pending"
+        assert "code" not in registered
+
+    def test_ticket_error_before_duplicate(self):
+        """A duplicate is answered as a new address, so ticket errors come first."""
+        container = self._container()
+        self.attendee_factory(container, email="grace@example.org")
+        self.ticket_factory(
+            container,
+            title="Past",
+            available_until=datetime.now(UTC) - timedelta(hours=1),
+        )
+        with pytest.raises(RegistrationError) as exc:
+            registration.register(container, PAYLOAD)
+        assert exc.value.status == 403
+        assert exc.value.type == "TicketsUnavailable"
+
+    def test_invalid_data_before_duplicate(self):
+        container = self._container()
+        self.attendee_factory(container, email="grace@example.org")
+        with pytest.raises(RegistrationError) as exc:
+            registration.register(container, {**PAYLOAD, "email": "not-an-email"})
+        assert exc.value.status == 400
+
+    def test_logged_in_keeps_specific_message(self, ada, attendee_factory):
+        container = self._container()
+        attendee_factory(container, email="ada@example.org")
+        login(self.portal, "ada")
+        with pytest.raises(RegistrationError) as exc:
+            registration.register(container, {})
+        assert exc.value.status == 409
+        assert exc.value.message == "This email is already registered for this event."
 
 
 class TestVerify:
@@ -246,7 +424,8 @@ class TestVerify:
             registration_confirmation=policy,
         )
         logout()
-        attendee = registration.register(container, PAYLOAD)
+        registration.register(container, PAYLOAD)
+        attendee = _stored(container)
         return container, attendee
 
     @pytest.mark.parametrize(
@@ -315,14 +494,16 @@ class TestCancel:
         assert exc.value.status == 404
 
     def test_cancel(self, ada):
-        attendee = registration.register(self.container, {})
+        registration.register(self.container, {})
+        attendee = _stored(self.container)
         result = registration.cancel(self.container)
         assert result.UID() == attendee.UID()
         assert api.content.get_state(attendee) == "cancelled"
 
     @pytest.mark.parametrize("transitions", [["check_in"], ["cancel"]])
     def test_cannot_cancel(self, ada, transitions):
-        attendee = registration.register(self.container, {})
+        registration.register(self.container, {})
+        attendee = _stored(self.container)
         with api.env.adopt_roles(["Manager"]):
             for transition in transitions:
                 api.content.transition(obj=attendee, transition=transition)

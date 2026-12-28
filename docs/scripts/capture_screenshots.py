@@ -352,11 +352,21 @@ class Site:
                 "last_name": last,
                 "email": f"{first.lower()}@example.org",
             }
-            made = self.call("POST", "/@registration", person, anonymous=True)
-            path = f"/registration/{made['code']}"
+            # The answer to an anonymous registration has no code: the organizers' listing has it
+            self.call("POST", "/@registration", person, anonymous=True)
+            path = f"/registration/{self.code_of(person['email'])}"
             paths.append(path)
             for transition in transitions:
                 self.call("POST", f"{path}/@workflow/{transition}", {})
+
+    def code_of(self, email: str) -> str:
+        """Return the registration code of a registration, from the organizers' listing.
+
+        :param email: The email address of the registration.
+        :returns: Its code.
+        """
+        listing = self.call("GET", "/registration/@attendees")["items"]
+        return next(item["code"] for item in listing if item["email"] == email)
 
     def unlock(self, path: str) -> None:
         """Remove the lock that an editor left on an item.

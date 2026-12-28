@@ -203,6 +203,9 @@ A ticket has the keys `UID`, `title`, `description` and `admission`.
 A registration has the keys `code`, `state`, `first_name`, `last_name`, `email`, `email_verified` and `ticket`.
 Its `ticket` is `null` when it has none.
 
+The answer to an anonymous registration has no `code`: the code arrives by email.
+The other keys are the same whether or not the email address was already registered, so the answer does not tell who is registered.
+
 ### Register
 
 ```http
@@ -220,6 +223,7 @@ Content-Type: application/json
 A logged-in user may leave out any field to use the value of the account.
 For an event with tickets, send the `UID` of the chosen ticket as `ticket`; with only one available, you may leave it out.
 The answer is `201`, with the registration.
+An anonymous visitor gets the same answer whether or not the email address is already registered: when it is, the owner of the address gets an email instead, and nothing is created or changed.
 
 | Status | Error type | When |
 | --- | --- | --- |
@@ -229,7 +233,7 @@ The answer is `201`, with the registration.
 | `403` | `RegistrationDeadlinePassed` | The registration deadline has passed. |
 | `403` | `TicketsUnavailable` | The event has tickets, but none is available now. |
 | `404` | `NotFound` | The event has no Attendees database. |
-| `409` | `Conflict` | The email address, or the account, is already registered for the event. |
+| `409` | `Conflict` | A logged-in user, whose account or email address is already registered for the event. Anonymous visitors never get this error. |
 
 ### Cancel a registration
 
