@@ -16,10 +16,10 @@ configDependencies:
 # `storybook` and every `@storybook/*` package at one exact version: a
 # Storybook that mixes versions fails to build.
 catalog:
-  '@storybook/addon-a11y': 10.4.0
-  '@storybook/addon-docs': 10.4.0
-  '@storybook/react-vite': 10.4.0
-  storybook: 10.4.0
+  '@storybook/addon-a11y': 10.6.11
+  '@storybook/addon-docs': 10.6.11
+  '@storybook/react-vite': 10.6.11
+  storybook: 10.6.11
 
 # pnpm waits a day before it installs a new release (`minimumReleaseAge`).
 # Install a Plone Aurora release, and the `@plone/*` packages that go with it,
