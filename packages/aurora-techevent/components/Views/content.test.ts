@@ -52,6 +52,17 @@ describe('imageSource', () => {
     );
   });
 
+  it.each(['https://example.org/a.png', 'data:image/png;base64,AAAA'])(
+    'keeps a complete address: %s',
+    (download) => {
+      const brain = {
+        '@id': '/presenters/ada',
+        image_scales: { image: [{ download, scales: {} }] },
+      } as unknown as ImageItem;
+      expect(imageSource(brain, 'image')).toBe(download);
+    },
+  );
+
   it('gives an empty string without an image', () => {
     expect(imageSource({ image: null } as ImageItem, 'image')).toBe('');
     expect(

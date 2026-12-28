@@ -86,7 +86,9 @@ export function imageSource(
   }
   // A catalog brain gives its image relative to the item: the app must not
   // resolve it against its own address, so it takes the item's URL
-  if (download && !/^https?:\/\//.test(download) && typeof base === 'string') {
+  // An address with a scheme, as `https:` or `data:`, is complete
+  const isRelative = download && !/^[a-z][a-z\d+.-]*:/i.test(download);
+  if (isRelative && typeof base === 'string') {
     // The item is a folder for its image: `@@images` is below it
     return `${base.replace(/\/$/, '')}/${download.replace(/^\//, '')}`;
   }
