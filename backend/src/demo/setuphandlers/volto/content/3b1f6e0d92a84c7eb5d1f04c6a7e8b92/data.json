@@ -1,0 +1,230 @@
+{
+  "@id": "/presenters/lia-monteiro",
+  "@type": "Presenter",
+  "UID": "3b1f6e0d92a84c7eb5d1f04c6a7e8b92",
+  "activities": [
+    {
+      "@id": "Talk",
+      "@type": "Talk",
+      "items": [
+        {
+          "@id": "/schedule/2025-08-02/schedule-without-a-mouse",
+          "@type": "Talk",
+          "Subject": [],
+          "UID": "a91e5c7d3b2f4860b7e4d8c1f6a02b35",
+          "description": "What a keyboard and a screen reader need from the page of an event",
+          "effective": "1969-12-31T03:00:00+00:00",
+          "end": "2025-08-02T13:40:00+00:00",
+          "getObjSize": null,
+          "getRemoteUrl": null,
+          "head_title": null,
+          "image_field": null,
+          "image_scales": {},
+          "mime_type": null,
+          "nav_title": null,
+          "portal_type": [
+            {
+              "title": "Talk",
+              "token": "Talk"
+            }
+          ],
+          "presenters": [
+            {
+              "@id": "/presenters/lia-monteiro",
+              "description": "Maintains a small open source library",
+              "image_field": null,
+              "image_scales": null,
+              "title": "Lia Monteiro"
+            }
+          ],
+          "review_state": "published",
+          "room": [
+            {
+              "title": "Beta Room",
+              "token": "145bd2eda2ba493e857734c02fcda68d"
+            }
+          ],
+          "session_audience": [
+            {
+              "title": "Developers",
+              "token": "developers"
+            }
+          ],
+          "session_language": [
+            {
+              "title": "English",
+              "token": "en"
+            }
+          ],
+          "session_level": [
+            {
+              "title": "General",
+              "token": "general"
+            }
+          ],
+          "session_track": [
+            {
+              "title": "Main Track",
+              "token": "main"
+            }
+          ],
+          "slot_category": "activity",
+          "social_links": null,
+          "start": "2025-08-02T13:00:00+00:00",
+          "title": "Reading a schedule without a mouse",
+          "type_title": "Talk"
+        },
+        {
+          "@id": "/schedule/2025-08-02/running-a-community-conference",
+          "@type": "Talk",
+          "Subject": [],
+          "UID": "c47d90b16e5a4f3b8a2d5e7f1c3069ab",
+          "description": "Three organizers compare what worked, what did not, and what they would do again",
+          "effective": "1969-12-31T03:00:00+00:00",
+          "end": "2025-08-02T18:00:00+00:00",
+          "getObjSize": null,
+          "getRemoteUrl": null,
+          "head_title": null,
+          "image_field": null,
+          "image_scales": {},
+          "mime_type": null,
+          "nav_title": null,
+          "portal_type": [
+            {
+              "title": "Talk",
+              "token": "Talk"
+            }
+          ],
+          "presenters": [
+            {
+              "@id": "/presenters/lia-monteiro",
+              "description": "Maintains a small open source library",
+              "image_field": null,
+              "image_scales": null,
+              "title": "Lia Monteiro"
+            },
+            {
+              "@id": "/presenters/erico-andrei",
+              "description": "Just a geek from Brazil",
+              "image_field": "image",
+              "image_scales": {
+                "image": [
+                  {
+                    "blob_path": "51296283d3dc41b0aac636c7e6999eb1/image/github.jpg",
+                    "content-type": "image/jpeg",
+                    "filename": "github.jpg",
+                    "height": 800,
+                    "size": 414156,
+                    "width": 800
+                  }
+                ]
+              },
+              "title": "\u00c9rico Andrei"
+            },
+            {
+              "@id": "/presenters/noa-lindqvist",
+              "description": "Organizes community conferences and writes about how volunteers plan, run and survive them",
+              "image_field": null,
+              "image_scales": null,
+              "title": "Noa Lindqvist"
+            }
+          ],
+          "review_state": "published",
+          "room": [
+            {
+              "title": "Main Room",
+              "token": "3bc34856166b45199360f6699bb102f4"
+            }
+          ],
+          "session_audience": [
+            {
+              "title": "Developers",
+              "token": "developers"
+            }
+          ],
+          "session_language": [
+            {
+              "title": "English",
+              "token": "en"
+            }
+          ],
+          "session_level": [
+            {
+              "title": "General",
+              "token": "general"
+            }
+          ],
+          "session_track": [
+            {
+              "title": "Main Track",
+              "token": "main"
+            }
+          ],
+          "slot_category": "activity",
+          "social_links": null,
+          "start": "2025-08-02T17:00:00+00:00",
+          "title": "Panel: Running a community conference",
+          "type_title": "Talk"
+        }
+      ],
+      "title": "Talk"
+    }
+  ],
+  "allow_discussion": null,
+  "categories": [
+    "speaker"
+  ],
+  "changeNote": "",
+  "created": "2025-08-25T04:01:33+00:00",
+  "description": "Maintains a small open source library",
+  "email": "lia@example.org",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "lia-monteiro",
+  "image": null,
+  "image_caption": null,
+  "is_folderish": false,
+  "labels": [
+    {
+      "title": "Speaker",
+      "token": "speaker"
+    }
+  ],
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "modified": "2025-08-25T04:01:33+00:00",
+  "review_state": "published",
+  "social_links": [],
+  "subjects": [],
+  "text": {
+    "content-type": "text/html",
+    "data": "<p>Lia Monteiro is a made-up presenter of the example content. The profile has no photo, so the site shows the initials.</p>",
+    "encoding": "utf8"
+  },
+  "title": "Lia Monteiro",
+  "type_title": "Presenter",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2025-08-25T04:01:33+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2025-08-25T04:01:33+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

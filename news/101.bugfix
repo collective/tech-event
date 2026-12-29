@@ -1,0 +1,1 @@
+Give the Aurora frontend example content of its own, stored the way Aurora stores its pages: `demo:aurora` imports its own folder as it is, and `make backend-update-example-content` exports the `volto` and `aurora` sites into their folders. Before, the Aurora pages were a converted copy of the Volto content, and some of them lacked their texts and listings. @ericof

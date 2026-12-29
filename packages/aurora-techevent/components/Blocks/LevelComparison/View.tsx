@@ -23,8 +23,8 @@ interface LevelComparisonData {
  */
 export function LevelComparisonView(props: BlockViewProps) {
   const data = (props.data ?? {}) as LevelComparisonData;
-  const { url, isKnown } = useEventRootUrl(props.properties);
-  const sponsors = useSponsors(url, isKnown);
+  const { url, site, isKnown } = useEventRootUrl(props.properties);
+  const sponsors = useSponsors(url, isKnown, site);
   const { loading, error, settled } = sponsors;
   const comparison = levelComparison(sponsors.levels, sponsors.benefits);
   const Heading = data.title ? 'h3' : 'h2';

@@ -258,6 +258,11 @@ msgstr "Nombre"
 msgid "Heading"
 msgstr ""
 
+#. Default: "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+#: components/Registration/messages
+msgid "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+msgstr "Si acaba de inscribirse con esta dirección, revise su correo: contiene el enlace para confirmar su inscripción y su código. Si la dirección ya tenía una inscripción, su titular ha recibido un correo al respecto."
+
 #. Default: "Included"
 #: messages
 msgid "Included"
@@ -658,6 +663,16 @@ msgstr "Mural: una fila por nivel"
 #: messages
 msgid "With no day selected, the block shows them all."
 msgstr "Sin ningún día seleccionado, el bloque los muestra todos."
+
+#. Default: "Show presenter picture"
+#: messages
+msgid "Show presenter picture"
+msgstr "Mostrar la foto del ponente"
+
+#. Default: "Show presenter description"
+#: messages
+msgid "Show presenter description"
+msgstr "Mostrar la descripción del ponente"
 
 #. Default: "Without a choice, every level shows."
 #: messages

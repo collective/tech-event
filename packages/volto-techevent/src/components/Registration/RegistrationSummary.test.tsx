@@ -3,7 +3,12 @@ import React, { useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import RegistrationSummary from './RegistrationSummary';
-import { pendingRegistration, registration, tickets } from './fixtures';
+import {
+  anonymousRegistration,
+  pendingRegistration,
+  registration,
+  tickets,
+} from './fixtures';
 import { renderInVolto } from '../../testing/render';
 
 describe('RegistrationSummary', () => {
@@ -18,6 +23,20 @@ describe('RegistrationSummary', () => {
       'Registered',
     );
     expect(container.querySelector('.registration-next-step')).toBeNull();
+  });
+
+  it('shows no code to an anonymous registrant, and what happens next', () => {
+    const { container } = renderInVolto(
+      <RegistrationSummary registration={anonymousRegistration} />,
+    );
+    expect(container.querySelector('.registration-code')).toBeNull();
+    expect(container.querySelector('.registration-state')).toBeNull();
+    expect(
+      container.querySelector('.registration-next-step')?.textContent,
+    ).toMatch(/check your email/i);
+    expect(
+      container.querySelector('.registration-next-step')?.textContent,
+    ).toMatch(/already had a registration/);
   });
 
   it('asks an unverified registrant to check the email', () => {

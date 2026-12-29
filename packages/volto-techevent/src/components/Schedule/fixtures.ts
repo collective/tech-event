@@ -63,6 +63,34 @@ export const presenterGrace = {
   title: 'Grace Hopper',
 };
 
+/** A presenter with a bio, and a picture in the schedule's data. */
+export const presenterWithPicture = {
+  ...presenterAda,
+  description: 'Writes the first program, in 1843.',
+  image_field: 'image',
+  image_scales: {
+    image: [
+      {
+        'content-type': 'image/svg+xml',
+        // Together, the address of an inline picture: a story loads none
+        base_path: 'data:image',
+        download: `svg+xml,${encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><path fill="#fde8d7" d="M0 0h4v4H0z"/><circle cx="2" cy="1.5" r=".8" fill="#7a4a1f"/><path fill="#7a4a1f" d="M.6 4a1.4 1.4 0 0 1 2.8 0z"/></svg>',
+        )}`,
+        width: 320,
+        height: 320,
+        scales: {},
+      },
+    ],
+  },
+};
+
+/** A presenter whose bio is private to the viewer: the schedule sends null. */
+export const presenterPrivateBio = {
+  ...presenterGrace,
+  description: null,
+};
+
 export const presenterKatherine = {
   ...presenterAda,
   '@id': `${EVENT_ROOT}/presenters/katherine`,

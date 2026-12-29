@@ -23,8 +23,8 @@ interface SponsorLevelBlockData {
 export function SponsorLevelView(props: BlockViewProps) {
   const data = (props.data ?? {}) as SponsorLevelBlockData;
   const levelId = useBlockPage(props, 'id').id;
-  const { url, isKnown } = useEventRootUrl(props.properties);
-  const { levels, loading, error, settled } = useSponsors(url, isKnown);
+  const { url, site, isKnown } = useEventRootUrl(props.properties);
+  const { levels, loading, error, settled } = useSponsors(url, isKnown, site);
   const level = levels.find((item) => item.id === levelId);
   const price = level?.price?.trim();
   const ctaHref = data.displayCTA ? data.href?.[0]?.['@id'] : undefined;

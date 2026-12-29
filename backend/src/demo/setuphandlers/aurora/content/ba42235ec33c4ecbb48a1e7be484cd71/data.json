@@ -1,0 +1,120 @@
+{
+  "@id": "/schedule",
+  "@type": "Schedule",
+  "UID": "ba42235ec33c4ecbb48a1e7be484cd71",
+  "allow_discussion": null,
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Schedule"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Conference Schedule"
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "@type": "listing",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "headlineTag": "h2",
+          "id": "03e1538e-846e-4b6f-bf2a-b1d348270e92",
+          "querystring": {
+            "query": [
+              {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.any",
+                "v": [
+                  "Talk",
+                  "Training",
+                  "Keynote"
+                ]
+              }
+            ],
+            "sort_on": "sortable_title",
+            "sort_order": "ascending"
+          },
+          "styles": {},
+          "theme": "default",
+          "type": "ploneBlock",
+          "variation": "grid"
+        },
+        {
+          "@type": "scheduleBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "displayDayIndex": false,
+          "filterByDay": [],
+          "id": "02b56318-11f1-464e-883f-b179d9aed874",
+          "styles": {
+            "align:noprefix": "left"
+          },
+          "title": "Schedule",
+          "type": "ploneBlock"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "changeNote": "",
+  "created": "2025-05-26T14:16:52+00:00",
+  "description": "Conference Schedule",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "schedule",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "modified": "2026-12-28T18:36:45+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "review_state": "published",
+  "title": "Schedule",
+  "type_title": "Schedule",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2025-05-26T14:16:52+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2025-05-26T14:16:55+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

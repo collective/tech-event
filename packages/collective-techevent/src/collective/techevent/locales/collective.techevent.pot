@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-30 22:02+0000\n"
+"POT-Creation-Date: 2026-12-28 17:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,6 +166,10 @@ msgstr ""
 msgid "Benefits of this level."
 msgstr ""
 
+#: collective/techevent/content/sponsors/sponsor.py:19
+msgid "Black"
+msgstr ""
+
 #: collective/techevent/profiles/default/types/Break.xml
 msgid "Break"
 msgstr ""
@@ -204,6 +208,10 @@ msgstr ""
 
 #: collective/techevent/users/profiles/default/workflows/attendee_workflow/definition.xml
 msgid "Check the attendee in at the event"
+msgstr ""
+
+#: collective/techevent/content/sponsors/sponsor.py:16
+msgid "Chosen from the logo"
 msgstr ""
 
 #: collective/techevent/users/profiles/default/workflows/attendees_workflow/definition.xml
@@ -262,10 +270,6 @@ msgstr ""
 
 #: collective/techevent/users/emails.py:85
 msgid "Confirm your registration for ${event}"
-msgstr ""
-
-#: collective/techevent/profiles.zcml:23
-msgid "Create example content to showcase this add-on"
 msgstr ""
 
 #: collective/techevent/users/profiles/default/workflows/attendees_workflow/definition.xml
@@ -364,6 +368,10 @@ msgstr ""
 msgid "Grants admission"
 msgstr ""
 
+#: collective/techevent/content/sponsors/sponsor.py:18
+msgid "Grey"
+msgstr ""
+
 #: collective/techevent/users/content/attendees.py:77
 msgid "How a new registration gets confirmed."
 msgstr ""
@@ -386,7 +394,7 @@ msgstr ""
 msgid "Instructor"
 msgstr ""
 
-#: collective/techevent/users/registration.py:247
+#: collective/techevent/users/registration.py:251
 msgid "Invalid email address."
 msgstr ""
 
@@ -448,12 +456,16 @@ msgstr ""
 msgid "Lightning Talks slot in the Event."
 msgstr ""
 
-#: collective/techevent/users/registration.py:343
+#: collective/techevent/users/registration.py:436
 msgid "Log in to cancel your registration."
 msgstr ""
 
-#: collective/techevent/users/registration.py:299
+#: collective/techevent/users/registration.py:383
 msgid "Log in to register for this event."
+msgstr ""
+
+#: collective/techevent/content/sponsors/sponsor.py:45
+msgid "Logo background"
 msgstr ""
 
 #: collective/techevent/vocabularies/slot.py:32
@@ -469,11 +481,11 @@ msgstr ""
 msgid "Meeting"
 msgstr ""
 
-#: collective/techevent/users/registration.py:240
+#: collective/techevent/users/registration.py:244
 msgid "Missing value: ${field}"
 msgstr ""
 
-#: collective/techevent/users/registration.py:268
+#: collective/techevent/users/registration.py:272
 msgid "No tickets are available."
 msgstr ""
 
@@ -578,7 +590,7 @@ msgstr ""
 msgid "Registration ends at this date and time, even while the attendees database is open. Leave empty to close registration by hand."
 msgstr ""
 
-#: collective/techevent/users/registration.py:213
+#: collective/techevent/users/registration.py:217
 msgid "Registration is not open."
 msgstr ""
 
@@ -743,15 +755,11 @@ msgstr ""
 msgid "Tech Event for Plone: Attendee support"
 msgstr ""
 
-#: collective/techevent/profiles.zcml:23
-msgid "Tech Event for Plone: Demo content"
-msgstr ""
-
 #: collective/techevent/profiles.zcml:14
 msgid "Tech Event for Plone: Install"
 msgstr ""
 
-#: collective/techevent/profiles.zcml:31
+#: collective/techevent/profiles.zcml:22
 msgid "Tech Event for Plone: Uninstall"
 msgstr ""
 
@@ -767,12 +775,20 @@ msgstr ""
 msgid "The attendee was at the event."
 msgstr ""
 
-#: collective/techevent/users/registration.py:219
+#: collective/techevent/content/sponsors/sponsor.py:46
+msgid "The color behind the logo. Change it when the logo doesn't read well, such as an SVG file with white letters."
+msgstr ""
+
+#: collective/techevent/users/registration.py:223
 msgid "The registration deadline has passed."
 msgstr ""
 
 #: collective/techevent/users/content/attendee.py:43
 msgid "The ticket of this registration, if the event has tickets."
+msgstr ""
+
+#: collective/techevent/users/emails.py:120
+msgid "There is already a registration for ${event}"
 msgstr ""
 
 #: collective/techevent/users/utils.py:129
@@ -783,15 +799,15 @@ msgstr ""
 msgid "This event does not take registrations."
 msgstr ""
 
-#: collective/techevent/users/registration.py:372
+#: collective/techevent/users/registration.py:465
 msgid "This link is invalid or has expired."
 msgstr ""
 
-#: collective/techevent/users/registration.py:352
+#: collective/techevent/users/registration.py:445
 msgid "This registration can no longer be cancelled."
 msgstr ""
 
-#: collective/techevent/users/registration.py:278
+#: collective/techevent/users/registration.py:282
 msgid "This ticket is not available."
 msgstr ""
 
@@ -860,7 +876,7 @@ msgstr ""
 msgid "Undo the check-in"
 msgstr ""
 
-#: collective/techevent/profiles.zcml:31
+#: collective/techevent/profiles.zcml:22
 msgid "Uninstall Tech Event for Plone setup."
 msgstr ""
 
@@ -898,6 +914,10 @@ msgstr ""
 msgid "Whether this ticket grants entry to the event."
 msgstr ""
 
+#: collective/techevent/content/sponsors/sponsor.py:17
+msgid "White"
+msgstr ""
+
 #: collective/techevent/behaviors/tech_event.py:296
 msgid "Workflow states to include in the schedule in addition to 'published'."
 msgstr ""
@@ -906,17 +926,27 @@ msgstr ""
 msgid "You are already registered for this event."
 msgstr ""
 
-#: collective/techevent/users/registration.py:348
+#: collective/techevent/users/registration.py:441
 msgid "You are not registered for this event."
 msgstr ""
 
-#: collective/techevent/users/emails.py:116
+#: collective/techevent/users/emails.py:165
 msgid "Your registration for ${event} is confirmed"
 msgstr ""
 
 #. Default: "Hello ${name},\n\nYour registration for ${event} is confirmed.\n\nYour registration code is ${code}. Please have it with you at the registration desk."
-#: collective/techevent/users/emails.py:120
+#: collective/techevent/users/emails.py:169
 msgid "email_confirmation_body"
+msgstr ""
+
+#. Default: "Hello ${name},\n\nSomeone asked to register this email address for ${event}, but there is already a registration for the event with this address.\n\nIf you did not ask for it, you can ignore this message."
+#: collective/techevent/users/emails.py:125
+msgid "email_duplicate_body"
+msgstr ""
+
+#. Default: "Hello ${name},\n\nSomeone asked to register this email address for ${event}, but there is already a registration for the event with this address.\n\nIf you want to verify this address for that registration, follow this link within 48 hours:\n\n${url}\n\nIf you did not ask for it, you can ignore this message."
+#: collective/techevent/users/emails.py:137
+msgid "email_duplicate_unverified_body"
 msgstr ""
 
 #. Default: "Hello ${name},\n\nThank you for registering for ${event}. Please confirm your email address by following this link within 48 hours:\n\n${url}\n\nYour registration code is ${code}.\n\nIf you did not register, ignore this message."
@@ -926,7 +956,7 @@ msgstr ""
 
 #. Default: "Used in item listings and search results."
 #: collective/techevent/content/presenter.py:29
-#: collective/techevent/content/sponsors/sponsor.py:20
+#: collective/techevent/content/sponsors/sponsor.py:30
 msgid "help_description"
 msgstr ""
 
@@ -936,7 +966,7 @@ msgid "label_biography"
 msgstr ""
 
 #. Default: "Summary"
-#: collective/techevent/content/sponsors/sponsor.py:19
+#: collective/techevent/content/sponsors/sponsor.py:29
 msgid "label_description"
 msgstr ""
 
@@ -951,11 +981,11 @@ msgid "label_name"
 msgstr ""
 
 #. Default: "Text"
-#: collective/techevent/content/sponsors/sponsor.py:29
+#: collective/techevent/content/sponsors/sponsor.py:39
 msgid "label_text"
 msgstr ""
 
 #. Default: "Title"
-#: collective/techevent/content/sponsors/sponsor.py:16
+#: collective/techevent/content/sponsors/sponsor.py:26
 msgid "label_title"
 msgstr ""

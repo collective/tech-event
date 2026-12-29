@@ -14,7 +14,13 @@ import path from 'node:path';
  */
 export const BLOCK_FIELDS: Record<string, string[]> = {
   eventRegistration: ['title', 'buttonLabel'],
-  scheduleBlock: ['title', 'displayDayIndex', 'filterByDay'],
+  scheduleBlock: [
+    'title',
+    'displayDayIndex',
+    'filterByDay',
+    'showPresenterPicture',
+    'showPresenterDescription',
+  ],
   sponsorsShowcaseBlock: ['title', 'layout', 'levels', 'href', 'label'],
   sponsorLevelBlock: ['title', 'href', 'displayCTA', 'label'],
   levelBenefitsBlock: ['title', 'tableTitle'],

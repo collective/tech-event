@@ -1,0 +1,161 @@
+{
+  "@id": "/sponsor-us/gold",
+  "@type": "SponsorLevel",
+  "UID": "1bbc55a8af384c26815d8120cfbd8879",
+  "allow_discussion": null,
+  "benefits": [
+    {
+      "@id": "21b586ea-8ac5-4ee8-b2d0-f990e930ef5a",
+      "code": {
+        "title": "Complementary tickets",
+        "token": "327e1e26-77fc-4b3b-8748-32a4c1dae4ce"
+      },
+      "id": "21b586ea-8ac5-4ee8-b2d0-f990e930ef5a",
+      "title": "Complementary tickets",
+      "value": "20"
+    },
+    {
+      "@id": "33120cc8-3f12-460f-92b7-139493c91376",
+      "code": {
+        "title": "Logo on the site",
+        "token": "1b0c0980-8f16-4444-8fbb-ec8126cedbc7"
+      },
+      "id": "33120cc8-3f12-460f-92b7-139493c91376",
+      "title": "Logo on the site",
+      "value": null
+    },
+    {
+      "@id": "fc54f394-c8fa-47c5-b8df-1fca0976a060",
+      "code": {
+        "title": "Logo in the registration",
+        "token": "6f9cd442-a7c7-41ea-9af2-4e6c2e9ef1e6"
+      },
+      "id": "fc54f394-c8fa-47c5-b8df-1fca0976a060",
+      "title": "Logo in the registration",
+      "value": null
+    },
+    {
+      "@id": "911a6e1e-6340-4f01-acd7-df661f31d44a",
+      "code": {
+        "title": "Social Media",
+        "token": "9997992b-343a-4484-a3ab-a6f9eef89194"
+      },
+      "id": "911a6e1e-6340-4f01-acd7-df661f31d44a",
+      "title": "Social Media",
+      "value": "43"
+    }
+  ],
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Gold"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Gold Package"
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "@type": "levelBenefitsBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "id": "9b5557a9-951a-4254-b602-952966df6e80",
+          "tableTitle": "Compare",
+          "title": "Benefits",
+          "type": "ploneBlock"
+        },
+        {
+          "@type": "sponsorLevelBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "displayCTA": true,
+          "href": [
+            {
+              "@id": "../../resolveuid/bd6bc5bf93e94938b9bf12ae1cd21994",
+              "@type": "SponsorsDB",
+              "Description": "Support our event",
+              "Title": "Sponsor Us",
+              "hasPreviewImage": null,
+              "head_title": null,
+              "image_field": "",
+              "title": "Sponsor Us"
+            }
+          ],
+          "id": "fd8ac74c-ceaf-4367-aab9-afce9d068b1e",
+          "label": "Become a sponsor",
+          "styles": {
+            "align:noprefix": {
+              "--block-alignment": "var(--align-center)"
+            }
+          },
+          "title": "Our sponsors",
+          "type": "ploneBlock"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "changeNote": "",
+  "color": "#000000",
+  "created": "2025-05-16T18:29:16+00:00",
+  "description": "Gold Package",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "gold",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "modified": "2026-12-28T18:36:45+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "price": "USD 500",
+  "review_state": "published",
+  "title": "Gold",
+  "type_title": "Sponsorship Level",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2025-05-16T18:29:16+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2025-05-16T18:34:49+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

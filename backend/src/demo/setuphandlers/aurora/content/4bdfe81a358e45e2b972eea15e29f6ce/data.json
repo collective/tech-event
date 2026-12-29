@@ -1,0 +1,93 @@
+{
+  "@id": "/sponsor-us/bronze",
+  "@type": "SponsorLevel",
+  "UID": "4bdfe81a358e45e2b972eea15e29f6ce",
+  "allow_discussion": null,
+  "benefits": [],
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Bronze"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Bronze Package"
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "@type": "sponsorLevelBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "id": "142d9eaa-a923-4a22-b764-b04bae00f2c8",
+          "styles": {
+            "align:noprefix": {
+              "--block-alignment": "var(--align-left)"
+            }
+          },
+          "title": "Our Sponsors",
+          "type": "ploneBlock"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "changeNote": "",
+  "color": "#000000",
+  "created": "2025-05-16T18:29:16+00:00",
+  "description": "Bronze Package",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "bronze",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "modified": "2026-12-28T18:36:45+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "price": null,
+  "review_state": "published",
+  "title": "Bronze",
+  "type_title": "Sponsorship Level",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2025-05-16T18:29:37+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2025-05-16T18:34:50+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

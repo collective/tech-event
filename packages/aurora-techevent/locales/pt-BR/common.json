@@ -22,6 +22,8 @@
   "Details": "Detalhes",
   "Display CTA?": "Exibir botão de ação",
   "Display Headline?": "Exibir Cabeçalho",
+  "Show presenter description": "Exibir descrição do apresentador",
+  "Show presenter picture": "Exibir foto do apresentador",
   "Email": "E-mail",
   "Email confirmed": "Email confirmado",
   "Email not confirmed": "Email não confirmado",
@@ -147,5 +149,6 @@
   "This event has no Attendees container, so visitors don't see this block.": "Este evento não tem a pasta Participantes, então os visitantes não veem este bloco.",
   "Move {name} up": "Mover {name} para cima",
   "Move {name} down": "Mover {name} para baixo",
-  "This event does not take registrations.": "Este evento não recebe inscrições."
+  "This event does not take registrations.": "Este evento não recebe inscrições.",
+  "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it.": "Se você acabou de se inscrever com este endereço, verifique seu e-mail: ele traz o link para confirmar sua inscrição e o seu código. Se o endereço já tinha uma inscrição, o titular recebeu um e-mail sobre isso."
 }

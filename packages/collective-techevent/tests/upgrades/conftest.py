@@ -6,7 +6,7 @@ import pytest
 
 
 @pytest.fixture
-def demo_portal(portal):
+def demo_portal(portal, no_intermediate_commits):
     """Return the portal with the demo content, which the steps act on.
 
     :param portal: The Plone site.
@@ -14,4 +14,4 @@ def demo_portal(portal):
     """
     with api.env.adopt_roles(["Manager"]):
         portal.portal_setup.runAllImportStepsFromProfile("demo:volto")
-    return portal
+    yield portal

@@ -5,7 +5,7 @@ import type {
   SponsorLevel,
   SponsorsLevels,
 } from '@plone-collective/techevent/types/sponsors';
-import { fetchJSON } from '../helpers/api';
+import { fetchJSON, toAppPaths } from '../helpers/api';
 
 export interface SponsorsState {
   benefits: SponsorBenefit[];
@@ -29,11 +29,13 @@ const EMPTY: SponsorsState = {
  *
  * @param eventRoot - The URL of the event root. Nothing is fetched without it.
  * @param isRootKnown - Whether an empty URL means that there is no event.
+ * @param site - The URL of the site, to give app paths in place of its URLs.
  * @returns The levels, the benefits, and the loading and error state.
  */
 export function useSponsors(
   eventRoot: string,
   isRootKnown = true,
+  site = '',
 ): SponsorsState {
   const [state, setState] = useState<SponsorsState>(EMPTY);
 
@@ -50,6 +52,7 @@ export function useSponsors(
       settled: false,
     }));
     fetchJSON<SponsorsLevels>(sponsorsEndpoint(eventRoot), controller.signal)
+      .then((data) => toAppPaths(data, site))
       .then((data) =>
         setState({
           benefits: data.benefits ?? [],
@@ -70,7 +73,7 @@ export function useSponsors(
         });
       });
     return () => controller.abort();
-  }, [eventRoot]);
+  }, [eventRoot, site]);
 
   return eventRoot ? state : { ...EMPTY, settled: isRootKnown };
 }

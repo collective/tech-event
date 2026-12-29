@@ -1,0 +1,1 @@
+The answer to an anonymous registration on `@registration` no longer has the `code`: the visitor reads it in the email instead. The answer to a logged-in user keeps it. @ericof

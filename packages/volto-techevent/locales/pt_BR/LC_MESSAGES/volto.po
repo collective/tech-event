@@ -256,6 +256,11 @@ msgstr "Nome"
 msgid "Heading"
 msgstr "Cabeçalho"
 
+#. Default: "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+#: components/Registration/messages
+msgid "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+msgstr "Se você acabou de se inscrever com este endereço, verifique seu e-mail: ele traz o link para confirmar sua inscrição e o seu código. Se o endereço já tinha uma inscrição, o titular recebeu um e-mail sobre isso."
+
 #. Default: "Included"
 #: messages
 msgid "Included"
@@ -656,6 +661,16 @@ msgstr "Mural: uma linha para cada cota"
 #: messages
 msgid "With no day selected, the block shows them all."
 msgstr "Sem nenhum dia selecionado, o bloco mostra todos."
+
+#. Default: "Show presenter picture"
+#: messages
+msgid "Show presenter picture"
+msgstr "Exibir foto do apresentador"
+
+#. Default: "Show presenter description"
+#: messages
+msgid "Show presenter description"
+msgstr "Exibir descrição do apresentador"
 
 #. Default: "Without a choice, every level shows."
 #: messages

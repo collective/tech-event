@@ -36,6 +36,22 @@ def portal_class(integration_class):
         integration_class.testTearDown()
 
 
+@pytest.fixture()
+def no_intermediate_commits(monkeypatch):
+    """Keep the import of a demo profile in the test transaction.
+
+    The importer commits its batches by default. In the integration layer the
+    transaction is aborted only at teardown, so a committed import would leak
+    into the next tests of the shared portal. With this fixture the abort
+    removes what the import created.
+
+    :param monkeypatch: The pytest monkeypatch fixture.
+    """
+    from plone.exportimport.importers.base import BaseImporter
+
+    monkeypatch.setattr(BaseImporter, "intermediate_commits", False)
+
+
 @pytest.fixture(scope="session")
 def resources_folder() -> Path:
     return Path(__file__).parent / "_resources"

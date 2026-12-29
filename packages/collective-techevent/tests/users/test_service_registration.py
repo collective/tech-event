@@ -169,10 +169,12 @@ class TestCancelAndVerify:
 
     def test_verify(self, api_anon, container_factory, functional_portal):
         container_factory(allow_anonymous_registration=True)
-        code = api_anon.post("/@registration", json=PAYLOAD).json()["code"]
-        # See what the server committed
+        response = api_anon.post("/@registration", json=PAYLOAD)
+        assert "code" not in response.json()
+        # See what the server committed; the code is only in the email
         transaction.begin()
         container = functional_portal["attendees"]
+        code = container.objectIds()[0]
         token = create_token(container[code].UID())
         response = api_anon.post("/@registration/verify", json={"token": token})
         assert response.status_code == 200
@@ -295,3 +297,40 @@ class TestAttendeesService:
         )
         assert response.status_code == 400
         assert "already registered" in response.text
+
+
+class TestAnonymousAnswerSameForRegisteredAddress:
+    """The answer to an anonymous POST does not tell whether an address is taken."""
+
+    @pytest.fixture
+    def ticketed(self, container_factory, ticket_factory, commit):
+        """Create the container, with one available ticket."""
+
+        def func(with_ticket: bool):
+            container = container_factory(allow_anonymous_registration=True)
+            if with_ticket:
+                ticket_factory(container, title="Full conference")
+                commit()
+            return container
+
+        return func
+
+    @pytest.mark.parametrize("with_ticket", [False, True])
+    def test_whole_answer_is_the_same(self, api_anon, ticketed, with_ticket):
+        ticketed(with_ticket)
+        new = api_anon.post("/@registration", json=PAYLOAD)
+        registered = api_anon.post("/@registration", json=PAYLOAD)
+        assert new.status_code == 201
+        assert registered.status_code == new.status_code
+        assert registered.json() == new.json()
+        assert "code" not in new.json()
+        assert (new.json()["ticket"] is not None) is with_ticket
+
+    def test_logged_in_duplicate_keeps_409(self, api_member, container_factory):
+        container_factory(allow_anonymous_registration=True)
+        assert api_member.post("/@registration", json={}).status_code == 201
+        response = api_member.post("/@registration", json={})
+        assert response.status_code == 409
+        assert response.json()["error"]["message"] == (
+            "You are already registered for this event."
+        )

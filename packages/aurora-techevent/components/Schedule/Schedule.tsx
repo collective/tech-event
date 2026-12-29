@@ -10,6 +10,10 @@ import DaySchedule from './DaySchedule';
 interface ScheduleProps {
   days: DayScheduleData[];
   displayDayIndex?: boolean;
+  /** Show each presenter's picture beside the name. */
+  showPresenterPicture?: boolean;
+  /** Show each presenter's bio under the name. */
+  showPresenterDescription?: boolean;
 }
 
 /**
@@ -19,6 +23,8 @@ interface ScheduleProps {
 const Schedule: React.FC<ScheduleProps> = ({
   days,
   displayDayIndex = false,
+  showPresenterPicture = false,
+  showPresenterDescription = false,
 }) => {
   const locale = currentLanguage();
   const id = React.useId();
@@ -98,6 +104,8 @@ const Schedule: React.FC<ScheduleProps> = ({
           day={day}
           selectedRooms={selectedRooms}
           onSelectRooms={setSelectedRooms}
+          showPresenterPicture={showPresenterPicture}
+          showPresenterDescription={showPresenterDescription}
         />
       </div>
     </div>

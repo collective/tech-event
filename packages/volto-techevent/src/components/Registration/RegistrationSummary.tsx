@@ -64,34 +64,55 @@ const RegistrationSummary: React.FC<RegistrationSummaryProps> = ({
           />
         </div>
       )}
-      <dl className="registration-facts">
-        <div className="registration-code-box">
-          <dt>{intl.formatMessage(messages.yourCode)}</dt>
-          <dd className="registration-code">{code}</dd>
-        </div>
-        {ticket && (
-          <div>
-            <dt>{intl.formatMessage(messages.ticket)}</dt>
-            <dd className="registration-ticket">{ticket.title}</dd>
-          </div>
-        )}
-        <div>
-          <dt>{intl.formatMessage(messages.status)}</dt>
-          <dd>
-            <RegistrationStateLabel state={state} />
-          </dd>
-        </div>
-      </dl>
-      {state === 'pending' && (
-        <RegistrationNotice kind="info" className="registration-next-step">
-          <p>
-            {intl.formatMessage(
-              email_verified
-                ? messages.awaitingConfirmation
-                : messages.checkEmail,
+      {/* An anonymous registration has no code: the answer does not tell
+          whether the address was already registered, so it says what happens
+          in both cases instead */}
+      {code ? (
+        <>
+          <dl className="registration-facts">
+            <div className="registration-code-box">
+              <dt>{intl.formatMessage(messages.yourCode)}</dt>
+              <dd className="registration-code">{code}</dd>
+            </div>
+            {ticket && (
+              <div>
+                <dt>{intl.formatMessage(messages.ticket)}</dt>
+                <dd className="registration-ticket">{ticket.title}</dd>
+              </div>
             )}
-          </p>
-        </RegistrationNotice>
+            <div>
+              <dt>{intl.formatMessage(messages.status)}</dt>
+              <dd>
+                <RegistrationStateLabel state={state} />
+              </dd>
+            </div>
+          </dl>
+          {state === 'pending' && (
+            <RegistrationNotice kind="info" className="registration-next-step">
+              <p>
+                {intl.formatMessage(
+                  email_verified
+                    ? messages.awaitingConfirmation
+                    : messages.checkEmail,
+                )}
+              </p>
+            </RegistrationNotice>
+          )}
+        </>
+      ) : (
+        <>
+          {ticket && (
+            <dl className="registration-facts">
+              <div>
+                <dt>{intl.formatMessage(messages.ticket)}</dt>
+                <dd className="registration-ticket">{ticket.title}</dd>
+              </div>
+            </dl>
+          )}
+          <RegistrationNotice kind="info" className="registration-next-step">
+            <p>{intl.formatMessage(messages.anonymousSent)}</p>
+          </RegistrationNotice>
+        </>
       )}
       {cancellable && !confirming && (
         <button

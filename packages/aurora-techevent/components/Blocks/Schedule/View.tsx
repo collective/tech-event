@@ -13,6 +13,8 @@ interface ScheduleBlockData {
   title?: string;
   displayDayIndex?: boolean;
   filterByDay?: string[];
+  showPresenterPicture?: boolean;
+  showPresenterDescription?: boolean;
 }
 
 const NO_SLOTS =
@@ -31,10 +33,10 @@ export const ScheduleView: React.FC<BlockViewProps> = (props) => {
   const data = (props.data ?? {}) as ScheduleBlockData;
   // The page may not carry its inherited event settings: the root is then asked for
   // The schedule is read from the backend, so the URL of the event root is needed
-  const { url, isKnown } = useEventRootUrl(
+  const { url, site, isKnown } = useEventRootUrl(
     props.properties as WithComponents | null | undefined,
   );
-  const { days, loading, error, settled } = useSchedule(url, isKnown);
+  const { days, loading, error, settled } = useSchedule(url, isKnown, site);
   const visibleDays = filterScheduleDays(days, data.filterByDay);
 
   if (error) {
@@ -65,7 +67,12 @@ export const ScheduleView: React.FC<BlockViewProps> = (props) => {
         <p className="loading">{translate('Loading the schedule')}</p>
       )}
       {!loading && visibleDays.length > 0 && (
-        <Schedule days={visibleDays} displayDayIndex={data.displayDayIndex} />
+        <Schedule
+          days={visibleDays}
+          displayDayIndex={data.displayDayIndex}
+          showPresenterPicture={Boolean(data.showPresenterPicture)}
+          showPresenterDescription={Boolean(data.showPresenterDescription)}
+        />
       )}
     </Container>
   );

@@ -32,6 +32,9 @@ IMAGE_NAME_PREFIX_WITH_SEPARATOR := $(IMAGE_NAME_PREFIX)$(IMAGE_NAME_SEPARATOR)
 IMAGE_TAG=latest
 IMAGE_NAME=$(IMAGE_NAME_PREFIX_WITH_SEPARATOR)frontend:$(IMAGE_TAG)
 
+# The backend site that the development frontend reads: the `volto` site
+PLONE_API_PATH ?= http://localhost:8080/volto
+
 # Environment variables to be exported
 export VOLTO_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.frontend.volto_version')
 export PLONE_VERSION := $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '.backend.base_package_version')
@@ -62,11 +65,11 @@ install: ## Installs the add-on in a development environment
 
 .PHONY: start
 start: ## Starts Volto, allowing reloading of the add-on during development
-	pnpm start
+	RAZZLE_DEV_PROXY_API_PATH=$(PLONE_API_PATH) pnpm start
 
 .PHONY: start-plain
 start-plain: ## Starts plain Volto, without the Volto Light Theme
-	PLAIN_VOLTO=1 pnpm start
+	PLAIN_VOLTO=1 RAZZLE_DEV_PROXY_API_PATH=$(PLONE_API_PATH) pnpm start
 
 .PHONY: build
 build: build-deps ## Build a production bundle for distribution of the project with the add-on
@@ -127,7 +130,7 @@ ci-test: ## Run unit tests in CI
 .PHONY: backend-docker-start
 backend-docker-start:	## Starts a Docker-based backend for development
 	@echo "$(GREEN)==> Start Docker-based Plone Backend$(RESET)"
-	docker run -it --rm --name=backend -p 8080:8080 -e SITE=Plone $(DOCKER_IMAGE)
+	docker run -it --rm --name=backend -p 8080:8080 -e SITE=volto $(DOCKER_IMAGE)
 
 ## Storybook
 .PHONY: storybook-start

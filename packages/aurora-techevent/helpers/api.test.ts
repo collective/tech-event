@@ -4,6 +4,7 @@ import {
   RequestFailure,
   requestJSON,
   siteUrlOf,
+  toAppPaths,
   toAppPath,
   toLinkHref,
 } from './api';
@@ -120,6 +121,33 @@ describe('requestJSON', () => {
     const failure = await requestJSON('GET', '/x').catch((error) => error);
     expect(failure).toMatchObject({ status: 502 });
     expect((failure as Error).message).toMatch(/^502/);
+  });
+});
+
+describe('toAppPaths', () => {
+  const site = 'http://localhost:8080/aurora';
+
+  it('makes app paths of the URLs of the site, at any depth', () => {
+    const answer = {
+      items: [{ '@id': `${site}/a`, presenters: [{ '@id': `${site}/b` }] }],
+      total: 1,
+      next: null,
+    };
+    expect(toAppPaths(answer, site)).toEqual({
+      items: [{ '@id': '/a', presenters: [{ '@id': '/b' }] }],
+      total: 1,
+      next: null,
+    });
+  });
+
+  it('keeps the other addresses, and those of a site with a longer name', () => {
+    const answer = { a: 'https://plone.org', b: `${site}-old/a`, c: 'Lunch' };
+    expect(toAppPaths(answer, site)).toEqual(answer);
+  });
+
+  it('keeps the answer when the site is not known', () => {
+    const answer = { '@id': `${site}/a` };
+    expect(toAppPaths(answer, '')).toBe(answer);
   });
 });
 

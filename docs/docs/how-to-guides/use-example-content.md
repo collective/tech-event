@@ -14,18 +14,21 @@ The example content lets you explore the add-on before you add your own event.
 
 ## Load the example content in a new site
 
-The script that creates the development site loads the example content by default.
+The script that creates the development sites loads the example content by default.
+It creates two sites, `volto` for the Volto frontend and `aurora` for the Aurora frontend.
 Run the target with its default settings.
 
 ```shell
 make backend-create-site
 ```
 
-To create the site without the example content, set the `EXAMPLE_CONTENT` variable to `0` before you run the target.
+To create the sites without the example content, set the `EXAMPLE_CONTENT` variable to `0` before you run the target.
 
 ```shell
 EXAMPLE_CONTENT=0 make backend-create-site
 ```
+
+Each frontend uses its own site by default: the Volto frontend reads `http://localhost:8080/volto`, and the Aurora frontend `http://localhost:8080/aurora`.
 
 ## Load the demo profile in an existing site
 
@@ -35,7 +38,9 @@ Apply the profile of your frontend with the `portal_setup` tool:
 - `profile-demo:volto`, titled **Tech Event demo: Volto content**, for the Volto frontend;
 - `profile-demo:aurora`, titled **Tech Event demo: Aurora content**, for the Aurora frontend.
 
-Each profile creates the example pages of its frontend.
+Each profile imports its own folder of the package, which is an export of a site.
+The Aurora pages are stored the way the Aurora editor stores them, as Plate documents, so the Aurora profile needs no conversion.
+The two frontends start with the same kind of content, but the folders are independent: a page that exists in one frontend need not exist in the other.
 
 The content is an event of three days, with these items:
 
@@ -54,13 +59,17 @@ Apply it only on a site that you use for testing, or on a site where the content
 
 ## Export your own content
 
-The example content lives in the backend package.
-To update it with the content of your development site, run the following target.
-It overwrites the example content that the package ships, so review the changes before you commit them.
+The example content lives in the backend package, in one folder for each frontend: `backend/src/demo/setuphandlers/volto` and `backend/src/demo/setuphandlers/aurora`.
+To update both folders with the content of your development sites, run the following target from the root of the repository.
 
 ```shell
-make -C backend update-example-content
+make backend-update-example-content
 ```
+
+The target exports each site into a temporary folder first, and replaces the folder of the site only when the export succeeded.
+A site that is missing, or a failed export, never empties a folder.
+Both folders hold the registration desk, but never the registrations of people: an export that holds one is refused, and the folder stays as it was.
+It overwrites the example content that the package ships, so review the changes before you commit them.
 
 ## Remove the example content
 

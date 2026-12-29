@@ -251,6 +251,11 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
+#. Default: "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+#: components/Registration/messages
+msgid "If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it."
+msgstr ""
+
 #. Default: "Included"
 #: messages
 msgid "Included"
@@ -650,6 +655,16 @@ msgstr ""
 #. Default: "With no day selected, the block shows them all."
 #: messages
 msgid "With no day selected, the block shows them all."
+msgstr ""
+
+#. Default: "Show presenter picture"
+#: messages
+msgid "Show presenter picture"
+msgstr ""
+
+#. Default: "Show presenter description"
+#: messages
+msgid "Show presenter description"
 msgstr ""
 
 #. Default: "Without a choice, every level shows."

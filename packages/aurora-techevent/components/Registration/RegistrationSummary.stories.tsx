@@ -33,6 +33,11 @@ export const PendingEmailNotConfirmed: Story = {
 };
 
 /** A confirmed registration, which the visitor can still cancel. */
+/** An anonymous visitor: no code, and what happens next in both cases. */
+export const AnonymousNoCode: Story = {
+  args: { registration: { ...ADA_REGISTRATION, code: undefined } },
+};
+
 export const Registered: Story = {
   args: { registration: { ...ADA_REGISTRATION, state: 'registered' } },
 };

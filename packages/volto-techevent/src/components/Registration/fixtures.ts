@@ -84,6 +84,16 @@ export const pendingRegistration: Registration = {
   email_verified: false,
 };
 
+/** The answer to an anonymous registration: it has no code. */
+export const anonymousRegistration: Registration = {
+  state: 'pending',
+  first_name: 'Grace',
+  last_name: 'Hopper',
+  email: 'grace@example.org',
+  email_verified: false,
+  ticket: null,
+};
+
 export const registeredStatus: RegistrationStatus = {
   ...memberStatus,
   defaults: undefined,
@@ -116,12 +126,14 @@ export const attendeesListing: AttendeesListing = {
   items: [
     {
       ...registration,
+      code: registration.code ?? '',
       '@id': `${eventRoot}/attendees/${registration.code}`,
       title: 'Ada Lovelace',
       UID: 'uid-ada',
     },
     {
       ...pendingRegistration,
+      code: pendingRegistration.code ?? '',
       '@id': `${eventRoot}/attendees/${pendingRegistration.code}`,
       title: 'Grace Hopper',
       UID: 'uid-grace',

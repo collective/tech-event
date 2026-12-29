@@ -55,10 +55,27 @@ class TestMultipleEvents:
         first = self.attendees_factory(self.first, registration_prefix="FIRST")
         second = self.attendees_factory(self.second, registration_prefix="SECOND")
         login(self.portal, "ada")
-        one = registration.register(first, {})
-        two = registration.register(second, {})
+        registration.register(first, {})
+        one = _stored(first)
+        registration.register(second, {})
+        two = _stored(second)
         logout()
         assert one.getId().startswith("FIRST-")
         assert two.getId().startswith("SECOND-")
         assert one.__parent__.UID() == first.UID()
         assert two.__parent__.UID() == second.UID()
+
+
+def _stored(container, email: str | None = None):
+    """Return the Attendee stored in a container, by its address when given.
+
+    :param container: The Attendees container.
+    :param email: The address to look for, if the container has several.
+    :returns: The Attendee.
+    """
+    query = {"attendee_email": email.lower()} if email else {}
+    brains = api.content.find(
+        context=container, depth=1, portal_type="Attendee", unrestricted=True, **query
+    )
+    assert len(brains) == 1
+    return brains[0]._unrestrictedGetObject()

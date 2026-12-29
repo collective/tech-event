@@ -49,6 +49,7 @@ export const listing: AttendeesListing = {
     {
       ...pending,
       state: 'registered',
+      code: pending.code ?? '',
       '@id': `${ATTENDEES_URL}/${pending.code}`,
       title: 'Ada Lovelace',
       UID: 'uid-ada',

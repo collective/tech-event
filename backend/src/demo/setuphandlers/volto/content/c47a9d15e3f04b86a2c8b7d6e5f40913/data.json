@@ -1,0 +1,70 @@
+{
+  "@id": "/schedule/2025-08-02/lightning-talks",
+  "@type": "LightningTalks",
+  "UID": "c47a9d15e3f04b86a2c8b7d6e5f40913",
+  "allow_discussion": null,
+  "changeNote": "",
+  "created": "2025-08-25T04:01:33+00:00",
+  "description": "Five minutes for each idea, one after the other. Sign up at the registration desk before lunch.",
+  "end": "2025-08-02T20:00:00+00:00",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "lightning-talks",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "modified": "2025-08-25T04:01:33+00:00",
+  "preview_caption_link": null,
+  "review_state": "published",
+  "room": [
+    "3bc34856166b45199360f6699bb102f4"
+  ],
+  "session_video": null,
+  "slot_category": "activity",
+  "start": "2025-08-02T19:00:00+00:00",
+  "subjects": [],
+  "talks": [
+    {
+      "presenters": "Lia Monteiro",
+      "title": "A block in five minutes"
+    },
+    {
+      "presenters": "Tom\u00e1s Vidal",
+      "title": "What I learned from closing old issues"
+    },
+    {
+      "presenters": "In\u00eas Prado and Caio Lemos",
+      "title": "Accessible schedules"
+    },
+    {
+      "presenters": "Noa Berg",
+      "title": "My first add-on"
+    }
+  ],
+  "title": "Lightning talks",
+  "type_title": "Lightning Talks",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2025-08-25T04:01:33+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2025-08-25T04:01:33+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

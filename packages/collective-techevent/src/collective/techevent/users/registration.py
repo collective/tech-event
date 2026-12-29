@@ -14,6 +14,7 @@ from collective.techevent.users.content.attendees import CONFIRMATION_AUTOMATIC
 from collective.techevent.users.content.attendees import CONFIRMATION_EMAIL
 from collective.techevent.users.content.attendees import OPEN_STATE
 from collective.techevent.users.content.ticket import Ticket
+from collective.techevent.users.emails import send_duplicate_notice
 from collective.techevent.users.emails import send_verification
 from collective.techevent.users.tokens import InvalidToken
 from collective.techevent.users.tokens import read_token
@@ -30,6 +31,9 @@ from zope.schema import ValidationError
 
 
 CANCELLABLE_STATES = ("pending", "registered")
+
+# The state of every new anonymous registration: the initial state of the workflow
+ANONYMOUS_STATE = "pending"
 
 EMAIL_FIELD = IAttendee.get("email")
 
@@ -279,36 +283,60 @@ def _choose_ticket(container: Attendees, data: dict[str, Any]) -> str | None:
     return uid
 
 
-def register(container: Attendees, data: dict[str, Any]) -> Attendee:
-    """Register the current user, or an anonymous visitor, for an event.
+def _tickets_answer(
+    container: Attendees, ticket_uid: str | None
+) -> dict[str, Any] | None:
+    """Describe the ticket of a registration, as the answer to a POST does.
 
     :param container: The Attendees container of the event.
-    :param data: ``first_name``, ``last_name`` and ``email``. For a logged-in
-        user, each defaults to the account's. ``ticket`` is the UID of the
-        chosen ticket, for an event with tickets.
-    :returns: The new Attendee.
-    :raises RegistrationError: ``403`` when registration is not open, the
-        deadline passed or no ticket is available, ``401`` for an anonymous
-        visitor when the event only takes registrations from accounts,
-        ``400`` for invalid data, ``409`` for a duplicate.
+    :param ticket_uid: The UID of the chosen ticket, or ``None``.
+    :returns: The description of the ticket, or ``None``.
     """
-    _check_open(container)
-    anonymous = api.user.is_anonymous()
-    if anonymous and not container.allow_anonymous_registration:
-        raise RegistrationError(
-            401, "Unauthorized", _("Log in to register for this event.")
-        )
-    user = None if anonymous else api.user.get_current()
-    account = _account(user) if user is not None else {}
-    cleaned = _clean(data, account)
-    user_id = user.getId() if user is not None else None
-    if message := duplicate_message(container, email=cleaned["email"], user_id=user_id):
-        raise RegistrationError(409, "Conflict", message)
-    ticket = _choose_ticket(container, data)
-    # The address of an account counts as verified
-    email_verified = bool(account) and normalize_email(
-        account["email"]
-    ) == normalize_email(cleaned["email"])
+    if not ticket_uid:
+        return None
+    return tickets_by_uid(container).get(ticket_uid)
+
+
+def _anonymous_answer(
+    cleaned: dict[str, str], ticket: dict[str, Any] | None
+) -> dict[str, Any]:
+    """Answer an anonymous registration, whether or not the address is new.
+
+    The answer is built from what the visitor sent and from what is always
+    true of a new anonymous registration: it is pending and its address is
+    not verified. Nothing comes from an existing registration, and there is
+    no registration code: it arrives by email.
+
+    :param cleaned: The validated personal data of the visitor.
+    :param ticket: The description of the chosen ticket, or ``None``.
+    :returns: The registration as the visitor may see it.
+    """
+    return {
+        "state": ANONYMOUS_STATE,
+        "first_name": cleaned["first_name"],
+        "last_name": cleaned["last_name"],
+        "email": cleaned["email"],
+        "email_verified": False,
+        "ticket": ticket,
+    }
+
+
+def _create(
+    container: Attendees,
+    cleaned: dict[str, str],
+    user_id: str | None,
+    email_verified: bool,
+    ticket_uid: str | None,
+) -> Attendee:
+    """Create the Attendee of a registration.
+
+    :param container: The Attendees container of the event.
+    :param cleaned: The validated personal data.
+    :param user_id: The account of the registration, if any.
+    :param email_verified: Whether the address is already verified.
+    :param ticket_uid: The UID of the chosen ticket, or ``None``.
+    :returns: The new Attendee.
+    """
     with api.env.adopt_roles(["Manager"]):
         # The title only lets plone.api call the name chooser, which names
         # the Attendee with a registration code; the title itself is computed
@@ -321,13 +349,78 @@ def register(container: Attendees, data: dict[str, Any]) -> Attendee:
             email=cleaned["email"],
             user_id=user_id,
             email_verified=email_verified,
-            ticket=ticket,
+            ticket=ticket_uid,
         )
         _set_owner(attendee, user_id)
-    policy = container.registration_confirmation
-    if anonymous or policy == CONFIRMATION_EMAIL:
-        send_verification(attendee)
     return attendee
+
+
+def register(container: Attendees, data: dict[str, Any]) -> dict[str, Any]:
+    """Register the current user, or an anonymous visitor, for an event.
+
+    An anonymous visitor gets the same answer whether the address is new or
+    already registered: when it is, the owner of the address is emailed
+    instead, and nothing is created or changed. Validation comes first, so
+    errors that do not depend on the address are the same for both. Logged-in
+    users keep the specific ``409`` messages.
+
+    :param container: The Attendees container of the event.
+    :param data: ``first_name``, ``last_name`` and ``email``. For a logged-in
+        user, each defaults to the account's. ``ticket`` is the UID of the
+        chosen ticket, for an event with tickets.
+    :returns: The registration: for a logged-in user, its description with
+        the registration code; for an anonymous visitor, the same description
+        without the code.
+    :raises RegistrationError: ``403`` when registration is not open, the
+        deadline passed or no ticket is available, ``401`` for an anonymous
+        visitor when the event only takes registrations from accounts,
+        ``400`` for invalid data, ``409`` for a duplicate of a logged-in user.
+    """
+    _check_open(container)
+    anonymous = api.user.is_anonymous()
+    if anonymous and not container.allow_anonymous_registration:
+        raise RegistrationError(
+            401, "Unauthorized", _("Log in to register for this event.")
+        )
+    user = api.user.get_current()
+    account = {} if anonymous else _account(user)
+    cleaned = _clean(data, account)
+    ticket_uid = _choose_ticket(container, data)
+    if anonymous:
+        return _register_anonymous(container, cleaned, ticket_uid)
+    user_id = user.getId()
+    if message := duplicate_message(container, email=cleaned["email"], user_id=user_id):
+        raise RegistrationError(409, "Conflict", message)
+    # The address of an account counts as verified
+    email_verified = normalize_email(account["email"]) == normalize_email(
+        cleaned["email"]
+    )
+    attendee = _create(container, cleaned, user_id, email_verified, ticket_uid)
+    if container.registration_confirmation == CONFIRMATION_EMAIL:
+        send_verification(attendee)
+    return serialize_registration(attendee)
+
+
+def _register_anonymous(
+    container: Attendees, cleaned: dict[str, str], ticket_uid: str | None
+) -> dict[str, Any]:
+    """Register an anonymous visitor, or tell the owner of a registered address.
+
+    :param container: The Attendees container of the event.
+    :param cleaned: The validated personal data of the visitor.
+    :param ticket_uid: The UID of the chosen ticket, or ``None``.
+    :returns: The answer of :func:`_anonymous_answer`, the same in both cases.
+    """
+    ticket = _tickets_answer(container, ticket_uid)
+    existing = find_attendees(
+        container, attendee_email=normalize_email(cleaned["email"])
+    )
+    if existing:
+        send_duplicate_notice(existing[0]._unrestrictedGetObject())
+    else:
+        attendee = _create(container, cleaned, None, False, ticket_uid)
+        send_verification(attendee)
+    return _anonymous_answer(cleaned, ticket)
 
 
 def cancel(container: Attendees) -> Attendee:

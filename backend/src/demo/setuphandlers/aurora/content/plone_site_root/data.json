@@ -1,0 +1,329 @@
+{
+  "@id": "/aurora",
+  "@type": "Plone Site",
+  "UID": "plone_site_root",
+  "allow_discussion": null,
+  "audience": [
+    {
+      "@id": "developers",
+      "color": "#0b3819",
+      "id": "developers",
+      "title": "Developers"
+    },
+    {
+      "@id": "devops",
+      "color": "#000000",
+      "id": "devops",
+      "title": "DevOps"
+    }
+  ],
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Project Title"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Welcome to your new Plone site!"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Find out more about Plone"
+            }
+          ],
+          "type": "h3"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Plone is a powerful content management system built on a rock-solid application stack written in the "
+            },
+            {
+              "italic": true,
+              "text": "Python"
+            },
+            {
+              "text": " and "
+            },
+            {
+              "italic": true,
+              "text": "JavaScript"
+            },
+            {
+              "text": " programming languages."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            },
+            {
+              "children": [
+                {
+                  "text": "The features of Plone"
+                }
+              ],
+              "type": "a",
+              "url": "https://plone.org/why-plone/features"
+            },
+            {
+              "text": ""
+            }
+          ],
+          "indent": 1,
+          "listStyleType": "disc",
+          "type": "p"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            },
+            {
+              "children": [
+                {
+                  "text": "Plone Documentation"
+                }
+              ],
+              "type": "a",
+              "url": "https://docs.plone.org/"
+            },
+            {
+              "text": ""
+            }
+          ],
+          "indent": 1,
+          "listStart": 2,
+          "listStyleType": "disc",
+          "type": "p"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            },
+            {
+              "children": [
+                {
+                  "text": "Plone Training"
+                }
+              ],
+              "type": "a",
+              "url": "https://training.plone.org/"
+            },
+            {
+              "text": ""
+            }
+          ],
+          "indent": 1,
+          "listStart": 3,
+          "listStyleType": "disc",
+          "type": "p"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            },
+            {
+              "children": [
+                {
+                  "text": "Plone Community Forum"
+                }
+              ],
+              "type": "a",
+              "url": "https://community.plone.org/"
+            },
+            {
+              "text": ""
+            }
+          ],
+          "indent": 1,
+          "listStart": 4,
+          "listStyleType": "disc",
+          "type": "p"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            },
+            {
+              "children": [
+                {
+                  "text": "Add-ons for Plone (backend)"
+                }
+              ],
+              "type": "a",
+              "url": "https://github.com/collective/awesome-plone#readme"
+            },
+            {
+              "text": ""
+            }
+          ],
+          "indent": 1,
+          "listStart": 5,
+          "listStyleType": "disc",
+          "type": "p"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            },
+            {
+              "children": [
+                {
+                  "text": "Add-ons for Volto (frontend)"
+                }
+              ],
+              "type": "a",
+              "url": "https://github.com/collective/awesome-volto#readme"
+            },
+            {
+              "text": ""
+            }
+          ],
+          "indent": 1,
+          "listStart": 6,
+          "listStyleType": "disc",
+          "type": "p"
+        },
+        {
+          "@type": "sponsorsShowcaseBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "id": "ad31a137-f9a6-4f0f-adbf-3eda7cf3b849",
+          "styles": {
+            "align:noprefix": "left"
+          },
+          "title": "Sponsored by",
+          "type": "ploneBlock"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "contributors": [],
+  "creators": [
+    "admin"
+  ],
+  "days": [
+    "2025-07-31",
+    "2025-08-01",
+    "2025-08-02"
+  ],
+  "description": "",
+  "durations_keynote": [
+    {
+      "@id": "keynote",
+      "color": "#000000",
+      "duration": 60,
+      "id": "keynote",
+      "title": "Keynote"
+    }
+  ],
+  "durations_talk": [
+    {
+      "@id": "short",
+      "color": "#000000",
+      "duration": 30,
+      "id": "short",
+      "title": "Short Talk"
+    },
+    {
+      "@id": "long",
+      "color": "#000000",
+      "duration": 45,
+      "id": "long",
+      "title": "Long Talk"
+    }
+  ],
+  "durations_training": [
+    {
+      "@id": "half-day",
+      "color": "#000000",
+      "duration": 240,
+      "id": "half-day",
+      "title": "Half Day"
+    },
+    {
+      "@id": "full-day",
+      "color": "#000000",
+      "duration": 480,
+      "id": "full-day",
+      "title": "Full Day"
+    }
+  ],
+  "effective": null,
+  "end": "2025-08-02T21:00:00+00:00",
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "aurora",
+  "is_folderish": true,
+  "items_total": 6,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "levels": [
+    {
+      "@id": "general",
+      "color": "#000000",
+      "id": "general",
+      "title": "General"
+    }
+  ],
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "review_state": null,
+  "rights": "",
+  "schedule_review_states": [],
+  "start": "2025-07-31T12:00:00+00:00",
+  "subjects": [],
+  "title": "Project Title",
+  "tracks": [
+    {
+      "@id": "main",
+      "color": "#be28bb",
+      "id": "main",
+      "title": "Main Track"
+    }
+  ],
+  "type_title": "Plone Site",
+  "workflow_history": {},
+  "working_copy": null,
+  "working_copy_of": null
+}

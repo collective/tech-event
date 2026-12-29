@@ -17,7 +17,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-CONTENT = Path(__file__).parents[1] / "src" / "demo" / "examplecontent" / "content"
+SETUP = Path(__file__).parents[1] / "src" / "demo" / "setuphandlers"
+# Each frontend has its own example content, and the sponsors have logos in both
+CONTENTS = (SETUP / "volto" / "content", SETUP / "aurora" / "content")
 CLEAR = (0, 0, 0, 0)
 WHITE = (255, 255, 255, 255)
 
@@ -64,15 +66,16 @@ def draw_paper_kite() -> Image.Image:
 
 
 def main() -> None:
-    """Write both logos into the example content."""
-    for uid, name, logo in (
-        ("6d3f0c0f5c5d4b0f9a4e27d1c8b7e301", "moonlit.png", draw_moonlit()),
-        ("8e52b7a94c1e4f7fb6d05a3e9f1c2d47", "paper-kite.png", draw_paper_kite()),
-    ):
-        target = CONTENT / uid / "image" / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        logo.save(target, optimize=True)
-        print(f"{target.relative_to(CONTENT)}: {target.stat().st_size} bytes")
+    """Write both logos into the example content of each frontend."""
+    for content in CONTENTS:
+        for uid, name, logo in (
+            ("6d3f0c0f5c5d4b0f9a4e27d1c8b7e301", "moonlit.png", draw_moonlit()),
+            ("8e52b7a94c1e4f7fb6d05a3e9f1c2d47", "paper-kite.png", draw_paper_kite()),
+        ):
+            target = content / uid / "image" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            logo.save(target, optimize=True)
+            print(f"{target.relative_to(SETUP)}: {target.stat().st_size} bytes")
 
 
 if __name__ == "__main__":

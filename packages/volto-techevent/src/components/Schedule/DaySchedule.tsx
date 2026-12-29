@@ -17,6 +17,10 @@ interface DayScheduleProps {
   selectedRooms?: string[];
   /** Without it, the room filter doesn't show. */
   onSelectRooms?: (rooms: string[]) => void;
+  /** Show each presenter's picture beside the name. */
+  showPresenterPicture?: boolean;
+  /** Show each presenter's bio under the name. */
+  showPresenterDescription?: boolean;
 }
 
 /**
@@ -27,6 +31,8 @@ const DaySchedule: React.FC<DayScheduleProps> = ({
   day,
   selectedRooms = [],
   onSelectRooms,
+  showPresenterPicture = false,
+  showPresenterDescription = false,
 }) => {
   const intl = useIntl();
   const head = React.useRef<HTMLDivElement>(null);
@@ -123,6 +129,8 @@ const DaySchedule: React.FC<DayScheduleProps> = ({
                 <ScheduleTile
                   cell={entry}
                   showLanguage={layout.isMultilingual}
+                  showPresenterPicture={showPresenterPicture}
+                  showPresenterDescription={showPresenterDescription}
                 />
               </div>
             ),

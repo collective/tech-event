@@ -17,7 +17,8 @@ def portal(functional):
     with api.env.adopt_roles(["Manager"]):
         tool.runAllImportStepsFromProfile("demo:volto")
     transaction.commit()
-    return portal
+    yield portal
+    setSite(None)
 
 
 @pytest.fixture()

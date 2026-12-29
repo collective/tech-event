@@ -1,9 +1,12 @@
 from AccessControl.SecurityManagement import newSecurityManager
+from Acquisition import aq_base
 from collective.techevent.interfaces import IBrowserLayer
 from Products.CMFPlone.factory import _DEFAULT_PROFILE
 from Products.CMFPlone.factory import addPloneSite
 from Products.GenericSetup.tool import SetupTool
 from Testing.makerequest import makerequest
+from zope.component.hooks import setSite
+from zope.globalrequest import setRequest
 from zope.interface import directlyProvidedBy
 from zope.interface import directlyProvides
 
@@ -27,49 +30,75 @@ def asbool(s):
 
 
 DELETE_EXISTING = asbool(os.getenv("DELETE_EXISTING"))
-EXAMPLE_CONTENT = asbool(
-    os.getenv("EXAMPLE_CONTENT", "1")
-)  # Create example content by default
+# Create example content by default
+EXAMPLE_CONTENT = asbool(os.getenv("EXAMPLE_CONTENT", "1"))
 
-app = makerequest(globals()["app"])
+# Without the request that the console gave it, which would hide a new one
+root = aq_base(globals()["app"])
 
-request = app.REQUEST
 
-ifaces = [IBrowserLayer]
-for iface in directlyProvidedBy(request):
-    ifaces.append(iface)
+def app_with_request():
+    """Return the application with a request of its own, as the active one.
 
-directlyProvides(request, *ifaces)
+    The catalog keeps the results of its queries in the request. The example
+    sites have items with the same UIDs, so with a shared request a search in
+    the second site finds the items of the first one.
 
-admin = app.acl_users.getUserById("admin")
-admin = admin.__of__(app.acl_users)
-newSecurityManager(None, admin)
+    :returns: The application, wrapped in the new request.
+    """
+    app = makerequest(root)
+    request = app.REQUEST
+    directlyProvides(request, IBrowserLayer, *directlyProvidedBy(request))
+    setRequest(request)
+    admin = app.acl_users.getUserById("admin")
+    newSecurityManager(None, admin.__of__(app.acl_users))
+    return app
 
-site_id = "Plone"
-payload = {
-    "title": "Tech Event for Plone",
-    "profile_id": _DEFAULT_PROFILE,
-    "distribution_name": "volto",
-    "setup_content": False,
-    "default_language": "en",
-    "portal_timezone": "UTC",
-}
 
-if site_id in app.objectIds() and DELETE_EXISTING:
-    app.manage_delObjects([site_id])
-    transaction.commit()
-    app._p_jar.sync()
+app = app_with_request()
 
-if site_id not in app.objectIds():
+# One site for each frontend, as the sister add-ons do. The site named `Plone`
+# is never touched: a developer's database keeps it.
+sites = (
+    ("volto", "profile-demo:volto"),
+    ("aurora", "profile-demo:aurora"),
+)
+
+if DELETE_EXISTING:
+    to_delete = [site_id for site_id, _ in sites if site_id in app.objectIds()]
+    if to_delete:
+        app.manage_delObjects(to_delete)
+        transaction.commit()
+        app._p_jar.sync()
+
+for site_id, demo_profile in sites:
+    if site_id in app.objectIds():
+        continue
+    payload = {
+        "title": "Tech Event for Plone",
+        "profile_id": _DEFAULT_PROFILE,
+        "distribution_name": "volto",
+        "setup_content": False,
+        "default_language": "en",
+        "portal_timezone": "UTC",
+    }
+    # Each site starts from the application and a new request, not from those
+    # of the site created before it
+    setSite(None)
+    app = app_with_request()
     site = addPloneSite(app, site_id, **payload)
     transaction.commit()
-
+    # The profile steps find their site through the component hooks
+    setSite(site)
     portal_setup: SetupTool = site.portal_setup
-    portal_setup.runAllImportStepsFromProfile("profile-collective.techevent:default")
+    portal_setup.runAllImportStepsFromProfile(
+        "profile-collective.techevent:default"
+    )
     transaction.commit()
-
     if EXAMPLE_CONTENT:
-        portal_setup.runAllImportStepsFromProfile("profile-demo:volto")
-        portal_setup.runAllImportStepsFromProfile("profile-demo:registration")
+        portal_setup.runAllImportStepsFromProfile(demo_profile)
         transaction.commit()
     app._p_jar.sync()
+
+setSite(None)
+setRequest(None)

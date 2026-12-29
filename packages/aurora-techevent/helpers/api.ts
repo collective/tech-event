@@ -105,6 +105,30 @@ export function toAppPath(url: string, site: string = apiBase()): string {
 }
 
 /**
+ * An answer of the REST API with app paths in place of the URLs of the site, as
+ * Aurora makes the content of a page on the server. The components can then
+ * link to an item, and show its image, without knowing the site.
+ *
+ * @param data - The JSON of the answer.
+ * @param site - The URL of the site. Without it, the answer stays as it is.
+ * @returns A copy of the answer.
+ */
+export function toAppPaths<T>(data: T, site: string): T {
+  if (!site) return data;
+  const convert = (value: unknown): unknown => {
+    if (typeof value === 'string') return toAppPath(value, site);
+    if (Array.isArray(value)) return value.map(convert);
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(
+        Object.entries(value).map(([key, item]) => [key, convert(item)]),
+      );
+    }
+    return value;
+  };
+  return convert(data) as T;
+}
+
+/**
  * The URL of the site, from the URL of a page and the app path of the page:
  * the browser has no configured site URL, but the page's own `@id` ends with
  * its path. A page at the site root gives the site URL as it is.

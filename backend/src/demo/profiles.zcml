@@ -10,25 +10,16 @@
       description="Create example content for the Volto frontend of the tech event add-on."
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/volto"
-      post_handler=".setuphandlers.create_example_content"
+      post_handler=".setuphandlers.create_volto_content"
       />
 
   <genericsetup:registerProfile
       name="aurora"
       title="Tech Event demo: Aurora content"
-      description="Create example content for the Aurora frontend of the tech event add-on: the same pages as the Volto profile, as Plate documents."
+      description="Create example content for the Aurora frontend of the tech event add-on: its own pages, as Aurora stores them."
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/aurora"
-      post_handler=".setuphandlers.create_aurora_site"
-      />
-
-  <genericsetup:registerProfile
-      name="registration"
-      title="Tech Event demo: registration desk"
-      description="Create the registration desk of the demo event, open for anonymous registration. Apply it with a demo profile, after it."
-      provides="Products.GenericSetup.interfaces.EXTENSION"
-      directory="profiles/registration"
-      post_handler=".setuphandlers.create_registration_desk"
+      post_handler=".setuphandlers.create_aurora_content"
       />
 
 </configure>

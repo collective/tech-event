@@ -1,0 +1,135 @@
+{
+  "@id": "/sponsor-us/silver",
+  "@type": "SponsorLevel",
+  "UID": "da90e786e9af4f9d8181fa691d2c65b7",
+  "allow_discussion": null,
+  "benefits": [
+    {
+      "@id": "9d4fbc03-5584-4615-ba76-052d3a777fcb",
+      "code": {
+        "title": "Complementary tickets",
+        "token": "327e1e26-77fc-4b3b-8748-32a4c1dae4ce"
+      },
+      "id": "9d4fbc03-5584-4615-ba76-052d3a777fcb",
+      "title": "Complementary tickets",
+      "value": "10"
+    },
+    {
+      "@id": "9d1e2b48-cd0a-414f-8b48-1de0ed4efb89",
+      "code": {
+        "title": "Logo on the site",
+        "token": "1b0c0980-8f16-4444-8fbb-ec8126cedbc7"
+      },
+      "id": "9d1e2b48-cd0a-414f-8b48-1de0ed4efb89",
+      "title": "Logo on the site",
+      "value": null
+    },
+    {
+      "@id": "4df62b10-30bb-41e4-ad9b-a09c346511bd",
+      "code": {
+        "title": "Logo in the registration",
+        "token": "6f9cd442-a7c7-41ea-9af2-4e6c2e9ef1e6"
+      },
+      "id": "4df62b10-30bb-41e4-ad9b-a09c346511bd",
+      "title": "Logo in the registration",
+      "value": null
+    }
+  ],
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Silver"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Silver Package"
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "@type": "levelBenefitsBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "id": "19f6b2f4-c276-4ed0-9c44-87e157a7209f",
+          "tableTitle": "Compare",
+          "title": "Our Packages",
+          "type": "ploneBlock"
+        },
+        {
+          "@type": "sponsorLevelBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "id": "142d9eaa-a923-4a22-b764-b04bae00f2c8",
+          "styles": {
+            "align:noprefix": "left"
+          },
+          "title": "Our Sponsors",
+          "type": "ploneBlock"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "changeNote": "",
+  "color": "#000000",
+  "created": "2025-05-16T18:29:16+00:00",
+  "description": "Silver Package",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "silver",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "modified": "2026-12-28T18:36:45+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "price": null,
+  "review_state": "published",
+  "title": "Silver",
+  "type_title": "Sponsorship Level",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2025-05-16T18:29:37+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2025-05-16T18:34:50+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

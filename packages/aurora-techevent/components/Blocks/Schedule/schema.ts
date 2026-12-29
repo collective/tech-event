@@ -15,7 +15,13 @@ export function scheduleSchema(): JSONSchema {
       {
         id: 'default',
         title: translate('Default'),
-        fields: ['title', 'displayDayIndex', 'filterByDay'],
+        fields: [
+          'title',
+          'displayDayIndex',
+          'filterByDay',
+          'showPresenterPicture',
+          'showPresenterDescription',
+        ],
       },
     ],
     properties: {
@@ -27,6 +33,17 @@ export function scheduleSchema(): JSONSchema {
         title: translate('Display Headline?'),
         // The page shows the weekday until an editor turns this on, and the form
         // of Aurora shows a default as if it were stored
+        default: false,
+        type: 'boolean',
+      },
+      showPresenterPicture: {
+        title: translate('Show presenter picture'),
+        // As for the headline: the form shows a default as if it were stored
+        default: false,
+        type: 'boolean',
+      },
+      showPresenterDescription: {
+        title: translate('Show presenter description'),
         default: false,
         type: 'boolean',
       },

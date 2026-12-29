@@ -1,0 +1,649 @@
+{
+  "__version__": "1.0.0",
+  "_blob_files_": [
+    "b5f911fa181343bda8c8aeca72c29854/image/bronze.png",
+    "5f3664436f464aae9e3a8a31cb6cf649/image/gold.png",
+    "878f534082644218948327c5caece760/image/organizer.png",
+    "ef65877906c84dfa929d97c172c3bd4a/image/silver.png",
+    "af5b7bb838064a2384e3b5b8caae7d3b/image/supporting.png",
+    "51296283d3dc41b0aac636c7e6999eb1/image/github.jpg",
+    "51296283d3dc41b0aac636c7e6999eb1/image/github.jpg",
+    "51296283d3dc41b0aac636c7e6999eb1/image/github.jpg",
+    "51296283d3dc41b0aac636c7e6999eb1/image/github.jpg",
+    "b31955453aaa423482b478515ae1cceb/image/simples.png",
+    "2f4f1da2d12d4d3db24ea76b7aefec7e/image/plonegov-br.png",
+    "6d3f0c0f5c5d4b0f9a4e27d1c8b7e301/image/moonlit.png",
+    "8e52b7a94c1e4f7fb6d05a3e9f1c2d47/image/paper-kite.png",
+    "31c554e34bc2422a9941b0904ae9e581/image/foundation.png"
+  ],
+  "_data_files_": [
+    "plone_site_root/data.json",
+    "6b6c3388dfc347aaaba4f24d0160d3e2/data.json",
+    "a5b298726b3d489bbeb2fb2877c91687/data.json",
+    "145bd2eda2ba493e857734c02fcda68d/data.json",
+    "3bc34856166b45199360f6699bb102f4/data.json",
+    "a4ce8fd1773f4e61af1731db1012b4d5/data.json",
+    "a720393b3c0240e5bd27c43fcd2cfd1e/data.json",
+    "b5f911fa181343bda8c8aeca72c29854/data.json",
+    "5f3664436f464aae9e3a8a31cb6cf649/data.json",
+    "878f534082644218948327c5caece760/data.json",
+    "ef65877906c84dfa929d97c172c3bd4a/data.json",
+    "af5b7bb838064a2384e3b5b8caae7d3b/data.json",
+    "c13aae0e699f4186b184e033badf8e66/data.json",
+    "51296283d3dc41b0aac636c7e6999eb1/data.json",
+    "3b1f6e0d92a84c7eb5d1f04c6a7e8b92/data.json",
+    "5c8e2b7a41d94f0c9e63a17d0b5f8c24/data.json",
+    "b0ef24399e714566aa40d135fc7b4716/data.json",
+    "ba42235ec33c4ecbb48a1e7be484cd71/data.json",
+    "a093a9bab51a4c2eb4e36e148899c724/data.json",
+    "91b91271f1754a96ae24482be26836bb/data.json",
+    "b3b938b6ef494003ba1d27ccf067c171/data.json",
+    "aefb5fae7acf45b89701a6b091e0eef3/data.json",
+    "451fca940df14cdb89c12a831df10db6/data.json",
+    "88b84861e89245919794faac45384a6f/data.json",
+    "0f203c3794c4455592a59ae7fce50c71/data.json",
+    "52588c54077343dfaed01762740c13df/data.json",
+    "f507dea8d63b432cb371f89bb37a7de2/data.json",
+    "d0edf73370bb4baa890fca8dcc4e1896/data.json",
+    "c47a9d15e3f04b86a2c8b7d6e5f40913/data.json",
+    "e1ffa50c88224bdc9f187b4c5a7ac8b2/data.json",
+    "f0d13e7454594b2a8f3360db16769a47/data.json",
+    "dc7237dea7084987a31d2f19423b114c/data.json",
+    "a91e5c7d3b2f4860b7e4d8c1f6a02b35/data.json",
+    "c47d90b16e5a4f3b8a2d5e7f1c3069ab/data.json",
+    "bd6bc5bf93e94938b9bf12ae1cd21994/data.json",
+    "4bdfe81a358e45e2b972eea15e29f6ce/data.json",
+    "1bbc55a8af384c26815d8120cfbd8879/data.json",
+    "b31955453aaa423482b478515ae1cceb/data.json",
+    "40b00569d17d4b71b018419a9d8bcea1/data.json",
+    "2f4f1da2d12d4d3db24ea76b7aefec7e/data.json",
+    "da90e786e9af4f9d8181fa691d2c65b7/data.json",
+    "6d3f0c0f5c5d4b0f9a4e27d1c8b7e301/data.json",
+    "8e52b7a94c1e4f7fb6d05a3e9f1c2d47/data.json",
+    "94c5c92fd5904b13b97aa9fcb69d106e/data.json",
+    "31c554e34bc2422a9941b0904ae9e581/data.json"
+  ],
+  "default_page": {},
+  "local_permissions": {
+    "0f203c3794c4455592a59ae7fce50c71": {},
+    "145bd2eda2ba493e857734c02fcda68d": {},
+    "1bbc55a8af384c26815d8120cfbd8879": {},
+    "2f4f1da2d12d4d3db24ea76b7aefec7e": {},
+    "31c554e34bc2422a9941b0904ae9e581": {},
+    "3b1f6e0d92a84c7eb5d1f04c6a7e8b92": {},
+    "3bc34856166b45199360f6699bb102f4": {},
+    "40b00569d17d4b71b018419a9d8bcea1": {},
+    "451fca940df14cdb89c12a831df10db6": {},
+    "4bdfe81a358e45e2b972eea15e29f6ce": {},
+    "51296283d3dc41b0aac636c7e6999eb1": {},
+    "52588c54077343dfaed01762740c13df": {},
+    "5f3664436f464aae9e3a8a31cb6cf649": {},
+    "6b6c3388dfc347aaaba4f24d0160d3e2": {},
+    "6d3f0c0f5c5d4b0f9a4e27d1c8b7e301": {},
+    "878f534082644218948327c5caece760": {},
+    "88b84861e89245919794faac45384a6f": {},
+    "8e52b7a94c1e4f7fb6d05a3e9f1c2d47": {},
+    "91b91271f1754a96ae24482be26836bb": {},
+    "94c5c92fd5904b13b97aa9fcb69d106e": {},
+    "a093a9bab51a4c2eb4e36e148899c724": {},
+    "a4ce8fd1773f4e61af1731db1012b4d5": {},
+    "a5b298726b3d489bbeb2fb2877c91687": {},
+    "a720393b3c0240e5bd27c43fcd2cfd1e": {},
+    "a91e5c7d3b2f4860b7e4d8c1f6a02b35": {},
+    "aefb5fae7acf45b89701a6b091e0eef3": {},
+    "af5b7bb838064a2384e3b5b8caae7d3b": {},
+    "b0ef24399e714566aa40d135fc7b4716": {},
+    "b31955453aaa423482b478515ae1cceb": {},
+    "b3b938b6ef494003ba1d27ccf067c171": {},
+    "b5f911fa181343bda8c8aeca72c29854": {},
+    "ba42235ec33c4ecbb48a1e7be484cd71": {
+      "collective.techevent: Add Keynote": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add Slot": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add Talk": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add Training": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      }
+    },
+    "bd6bc5bf93e94938b9bf12ae1cd21994": {},
+    "c13aae0e699f4186b184e033badf8e66": {},
+    "c47a9d15e3f04b86a2c8b7d6e5f40913": {},
+    "d0edf73370bb4baa890fca8dcc4e1896": {},
+    "da90e786e9af4f9d8181fa691d2c65b7": {},
+    "dc7237dea7084987a31d2f19423b114c": {},
+    "e1ffa50c88224bdc9f187b4c5a7ac8b2": {},
+    "ef65877906c84dfa929d97c172c3bd4a": {},
+    "f0d13e7454594b2a8f3360db16769a47": {},
+    "f507dea8d63b432cb371f89bb37a7de2": {},
+    "plone_site_root": {
+      "Add portal member": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner"
+        ]
+      },
+      "Content rules: Manage rules": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator"
+        ]
+      },
+      "Set own password": {
+        "acquire": false,
+        "roles": [
+          "Authenticated",
+          "Manager",
+          "Site Administrator"
+        ]
+      },
+      "Set own properties": {
+        "acquire": false,
+        "roles": [
+          "Authenticated",
+          "Manager",
+          "Site Administrator"
+        ]
+      },
+      "Show Toolbar": {
+        "acquire": false,
+        "roles": [
+          "Authenticated"
+        ]
+      },
+      "collective.techevent: Add Attendees Database": {
+        "acquire": false,
+        "roles": []
+      },
+      "collective.techevent: Add Keynote": {
+        "acquire": false,
+        "roles": []
+      },
+      "collective.techevent: Add Presenter": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add Room": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add Schedule": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add Slot": {
+        "acquire": false,
+        "roles": []
+      },
+      "collective.techevent: Add Sponsor": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add SponsorsDB": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add Talk": {
+        "acquire": false,
+        "roles": []
+      },
+      "collective.techevent: Add Tech Event": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "collective.techevent: Add Training": {
+        "acquire": false,
+        "roles": []
+      },
+      "collective.techevent: Add Venue": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner",
+          "Contributor"
+        ]
+      },
+      "plone.resource: Export ZIP file": {
+        "acquire": false,
+        "roles": [
+          "Manager"
+        ]
+      },
+      "plone.resourceeditor: Manage Sources": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator"
+        ]
+      }
+    },
+    "5c8e2b7a41d94f0c9e63a17d0b5f8c24": {},
+    "c47d90b16e5a4f3b8a2d5e7f1c3069ab": {}
+  },
+  "local_roles": {
+    "0f203c3794c4455592a59ae7fce50c71": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "145bd2eda2ba493e857734c02fcda68d": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "1bbc55a8af384c26815d8120cfbd8879": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "2f4f1da2d12d4d3db24ea76b7aefec7e": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "31c554e34bc2422a9941b0904ae9e581": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "3b1f6e0d92a84c7eb5d1f04c6a7e8b92": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "3bc34856166b45199360f6699bb102f4": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "40b00569d17d4b71b018419a9d8bcea1": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "451fca940df14cdb89c12a831df10db6": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "4bdfe81a358e45e2b972eea15e29f6ce": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "51296283d3dc41b0aac636c7e6999eb1": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "52588c54077343dfaed01762740c13df": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "5f3664436f464aae9e3a8a31cb6cf649": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "6b6c3388dfc347aaaba4f24d0160d3e2": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "6d3f0c0f5c5d4b0f9a4e27d1c8b7e301": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "878f534082644218948327c5caece760": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "88b84861e89245919794faac45384a6f": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "8e52b7a94c1e4f7fb6d05a3e9f1c2d47": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "91b91271f1754a96ae24482be26836bb": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "94c5c92fd5904b13b97aa9fcb69d106e": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "a093a9bab51a4c2eb4e36e148899c724": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "a4ce8fd1773f4e61af1731db1012b4d5": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "a5b298726b3d489bbeb2fb2877c91687": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "a720393b3c0240e5bd27c43fcd2cfd1e": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "a91e5c7d3b2f4860b7e4d8c1f6a02b35": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "aefb5fae7acf45b89701a6b091e0eef3": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "af5b7bb838064a2384e3b5b8caae7d3b": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "b0ef24399e714566aa40d135fc7b4716": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "b31955453aaa423482b478515ae1cceb": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "b3b938b6ef494003ba1d27ccf067c171": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "b5f911fa181343bda8c8aeca72c29854": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "ba42235ec33c4ecbb48a1e7be484cd71": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "bd6bc5bf93e94938b9bf12ae1cd21994": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "c13aae0e699f4186b184e033badf8e66": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "c47a9d15e3f04b86a2c8b7d6e5f40913": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "d0edf73370bb4baa890fca8dcc4e1896": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "da90e786e9af4f9d8181fa691d2c65b7": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "dc7237dea7084987a31d2f19423b114c": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "e1ffa50c88224bdc9f187b4c5a7ac8b2": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "ef65877906c84dfa929d97c172c3bd4a": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "f0d13e7454594b2a8f3360db16769a47": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "f507dea8d63b432cb371f89bb37a7de2": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "plone_site_root": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "5c8e2b7a41d94f0c9e63a17d0b5f8c24": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "c47d90b16e5a4f3b8a2d5e7f1c3069ab": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    }
+  },
+  "ordering": {
+    "0f203c3794c4455592a59ae7fce50c71": 0,
+    "145bd2eda2ba493e857734c02fcda68d": 1,
+    "1bbc55a8af384c26815d8120cfbd8879": 0,
+    "2f4f1da2d12d4d3db24ea76b7aefec7e": 0,
+    "31c554e34bc2422a9941b0904ae9e581": 0,
+    "3b1f6e0d92a84c7eb5d1f04c6a7e8b92": 1,
+    "3bc34856166b45199360f6699bb102f4": 0,
+    "40b00569d17d4b71b018419a9d8bcea1": 4,
+    "451fca940df14cdb89c12a831df10db6": 1,
+    "4bdfe81a358e45e2b972eea15e29f6ce": 2,
+    "51296283d3dc41b0aac636c7e6999eb1": 0,
+    "52588c54077343dfaed01762740c13df": 1,
+    "5f3664436f464aae9e3a8a31cb6cf649": 0,
+    "6b6c3388dfc347aaaba4f24d0160d3e2": 42,
+    "6d3f0c0f5c5d4b0f9a4e27d1c8b7e301": 0,
+    "878f534082644218948327c5caece760": 4,
+    "88b84861e89245919794faac45384a6f": 2,
+    "8e52b7a94c1e4f7fb6d05a3e9f1c2d47": 1,
+    "91b91271f1754a96ae24482be26836bb": 2,
+    "94c5c92fd5904b13b97aa9fcb69d106e": 3,
+    "a093a9bab51a4c2eb4e36e148899c724": 0,
+    "a4ce8fd1773f4e61af1731db1012b4d5": 2,
+    "a5b298726b3d489bbeb2fb2877c91687": 0,
+    "a720393b3c0240e5bd27c43fcd2cfd1e": 41,
+    "a91e5c7d3b2f4860b7e4d8c1f6a02b35": 4,
+    "aefb5fae7acf45b89701a6b091e0eef3": 0,
+    "af5b7bb838064a2384e3b5b8caae7d3b": 3,
+    "b0ef24399e714566aa40d135fc7b4716": 46,
+    "b31955453aaa423482b478515ae1cceb": 0,
+    "b3b938b6ef494003ba1d27ccf067c171": 1,
+    "b5f911fa181343bda8c8aeca72c29854": 1,
+    "ba42235ec33c4ecbb48a1e7be484cd71": 44,
+    "bd6bc5bf93e94938b9bf12ae1cd21994": 43,
+    "c13aae0e699f4186b184e033badf8e66": 45,
+    "c47a9d15e3f04b86a2c8b7d6e5f40913": 3,
+    "d0edf73370bb4baa890fca8dcc4e1896": 2,
+    "da90e786e9af4f9d8181fa691d2c65b7": 1,
+    "dc7237dea7084987a31d2f19423b114c": 0,
+    "e1ffa50c88224bdc9f187b4c5a7ac8b2": 1,
+    "ef65877906c84dfa929d97c172c3bd4a": 2,
+    "f0d13e7454594b2a8f3360db16769a47": 2,
+    "f507dea8d63b432cb371f89bb37a7de2": 3,
+    "5c8e2b7a41d94f0c9e63a17d0b5f8c24": 2,
+    "c47d90b16e5a4f3b8a2d5e7f1c3069ab": 5
+  },
+  "relations": []
+}

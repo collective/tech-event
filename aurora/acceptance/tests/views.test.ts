@@ -79,3 +79,21 @@ test('the listing of the presenters shows their pictures and roles', async ({
   );
   expect(loaded).toBe(true);
 });
+
+for (const { name, path, links } of [
+  { name: 'schedule', path: '/schedule', links: '.scheduleTile a' },
+  { name: 'sponsors', path: '/sponsor-us', links: '.showcaseTiles a' },
+]) {
+  test(`the links of the ${name} lead to pages of the app`, async ({
+    page,
+    baseURL,
+  }) => {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await expect(page.locator(links).first()).toBeVisible();
+    const hrefs = await page
+      .locator(links)
+      .evaluateAll((all) => all.map((link) => (link as HTMLAnchorElement).href));
+    const app = new URL(baseURL ?? '').origin;
+    expect(hrefs.filter((href) => new URL(href).origin !== app)).toEqual([]);
+  });
+}

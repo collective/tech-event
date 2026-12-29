@@ -14,5 +14,7 @@ export default defineConfig({
   },
   server: {
     port: 3100,
+    // The pages of the add-on are in `../packages`, outside this app
+    fs: { allow: ['..'] },
   },
 });

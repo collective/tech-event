@@ -31,11 +31,13 @@ test('a visitor registers for the event from the registration block', async ({
   await dialog.getByLabel('Email').fill(email);
   await dialog.getByRole('button', { name: 'Register' }).click();
 
-  // The registration is made: the dialog shows the registration code
-  await expect(dialog.getByText('Your registration code')).toBeVisible();
-  // A new registration waits for the email link: the summary says so
-  await expect(dialog.getByText('Pending')).toBeVisible();
-  await expect(dialog.getByText(/Check your email/)).toBeVisible();
+  // The registration is made: without an account, the answer has no code, and
+  // the summary says what happens next, which is true for a new address and for
+  // one that is already registered
+  await expect(
+    dialog.getByText(/If you just registered this address/),
+  ).toBeVisible();
+  await expect(dialog.getByText('Your registration code')).toHaveCount(0);
 });
 
 test('a visitor gets a message, not a form, when the email is not valid', async ({

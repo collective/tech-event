@@ -4,7 +4,7 @@ import type {
   DaySchedule,
   ScheduleActionResult,
 } from '@plone-collective/techevent/types/schedule';
-import { fetchJSON } from '../helpers/api';
+import { fetchJSON, toAppPaths } from '../helpers/api';
 
 export interface ScheduleState {
   days: DaySchedule[];
@@ -26,11 +26,13 @@ const EMPTY: ScheduleState = {
  *
  * @param eventRoot - The URL of the event root. Nothing is fetched without it.
  * @param isRootKnown - Whether an empty URL means that there is no event.
+ * @param site - The URL of the site, to give app paths in place of its URLs.
  * @returns The days, and the loading and error state.
  */
 export function useSchedule(
   eventRoot: string,
   isRootKnown = true,
+  site = '',
 ): ScheduleState {
   const [state, setState] = useState<ScheduleState>(EMPTY);
 
@@ -50,6 +52,7 @@ export function useSchedule(
       scheduleEndpoint(eventRoot),
       controller.signal,
     )
+      .then((data) => toAppPaths(data, site))
       .then((data) =>
         setState({
           days: data.items ?? [],
@@ -69,7 +72,7 @@ export function useSchedule(
         });
       });
     return () => controller.abort();
-  }, [eventRoot]);
+  }, [eventRoot, site]);
 
   return eventRoot ? state : { ...EMPTY, settled: isRootKnown };
 }

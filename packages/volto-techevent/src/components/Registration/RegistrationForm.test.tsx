@@ -59,12 +59,12 @@ describe('RegistrationForm', () => {
   it('shows the error of a refused registration', () => {
     const { container } = renderInVolto(
       <RegistrationForm
-        error="This email is already registered for this event."
+        error="This ticket is not available."
         onSubmit={vi.fn()}
       />,
     );
     expect(container.querySelector('[role="alert"]')?.textContent).toBe(
-      'Not registered yetThis email is already registered for this event.',
+      'Not registered yetThis ticket is not available.',
     );
   });
 

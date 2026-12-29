@@ -4,13 +4,14 @@
 # ///
 """Capture the screenshots of the documentation, in Volto and in Aurora.
 
-Both frontends show the same Plone site, so every image is captured from the
-same content in each one. The site needs the demo content with its Aurora pages,
-which the acceptance backend has. Start the three servers, each in its terminal:
+Each frontend shows its own demo site. Use a new database, never one with real
+registrations. Create both sites, and start the three servers, each in its
+terminal:
 
-    make -C aurora ci-acceptance-backend-start
-    make -C volto acceptance-frontend-prod-start
-    PORT=3001 make -C aurora acceptance-frontend-prod-start
+    make backend-create-site
+    make backend-start
+    make volto-start
+    make aurora-start
 
 Then capture the images from the root of the repository:
 
@@ -174,6 +175,13 @@ PAGES = [
 
 BLOCKS = [
     Shot("blocks/schedule", "/schedule", ".block.schedule"),
+    Shot("blocks/schedule-presenters", "/schedule/2025-08-02", ".block.schedule"),
+    Shot(
+        "blocks/schedule-presenters-narrow",
+        "/schedule/2025-08-02",
+        ".block.schedule",
+        width=NARROW,
+    ),
     Shot("blocks/event-registration", "/registration", ".block.registration"),
     Shot(
         "blocks/event-registration-form",
@@ -352,11 +360,21 @@ class Site:
                 "last_name": last,
                 "email": f"{first.lower()}@example.org",
             }
-            made = self.call("POST", "/@registration", person, anonymous=True)
-            path = f"/registration/{made['code']}"
+            # The answer to an anonymous registration has no code: the organizers' listing has it
+            self.call("POST", "/@registration", person, anonymous=True)
+            path = f"/registration/{self.code_of(person['email'])}"
             paths.append(path)
             for transition in transitions:
                 self.call("POST", f"{path}/@workflow/{transition}", {})
+
+    def code_of(self, email: str) -> str:
+        """Return the registration code of a registration, from the organizers' listing.
+
+        :param email: The email address of the registration.
+        :returns: Its code.
+        """
+        listing = self.call("GET", "/registration/@attendees")["items"]
+        return next(item["code"] for item in listing if item["email"] == email)
 
     def unlock(self, path: str) -> None:
         """Remove the lock that an editor left on an item.
@@ -397,6 +415,10 @@ def go(page: Page, url: str) -> None:
         raise RuntimeError(f"{url} answered {status}")
     page.wait_for_function(
         "!document.body.innerText.includes('Loading')", timeout=20000
+    )
+    # The development server of Aurora adds a button to every page
+    page.add_style_tag(
+        content=".tanstack_devtools, [aria-label='Open TanStack Devtools'] { display: none !important; }"
     )
     page.evaluate("document.fonts.ready")
     page.wait_for_timeout(500)
@@ -646,43 +668,60 @@ def capture(
     return count
 
 
-def main(argv: list[str] | None = None) -> int:
+def capture_site(
+    browser: Browser, base: str, frontend: str, site: Site, only: list[str]
+) -> int:
     """Create the content that the images need, capture them, and clean up.
 
-    :param argv: The arguments of the command.
-    :returns: The exit code.
+    :param browser: The browser.
+    :param base: The address of the frontend.
+    :param frontend: The name of the frontend.
+    :param site: The demo site of the frontend.
+    :param only: The starts of the names to capture; every name when empty.
+    :returns: The number of images.
     """
-    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    parser.add_argument("--volto-url", default="http://localhost:3000")
-    parser.add_argument("--aurora-url", default="http://localhost:3001")
-    parser.add_argument("--api-url", default="http://127.0.0.1:55001/plone")
-    parser.add_argument("--user", default="admin")
-    parser.add_argument("--password", default="secret")
-    parser.add_argument("--only", default="", help="Starts of names, with commas")
-    args = parser.parse_args(argv)
-    urls = {"volto": args.volto_url, "aurora": args.aurora_url}
-    only = [name for name in args.only.split(",") if name]
-    site = Site(args.api_url, args.user, args.password)
     if site.exists(f"/{DEMO}"):
         raise RuntimeError(f"The site already has /{DEMO}: delete it first")
-    total = 0
     attendees: list[str] = []
     try:
         site.register(attendees)
         site.create_page("", DEMO, None)
         for name, block in BLOCK_PAGES.items():
             site.create_page(f"/{DEMO}", name, block)
-        with sync_playwright() as playwright:
-            # The Aurora pages read the REST API from the browser, on another port
-            browser = playwright.chromium.launch(args=["--disable-web-security"])
-            for frontend in FRONTENDS:
-                base = urls[frontend].rstrip("/")
-                total += capture(browser, base, frontend, site, attendees[2], only)
-            browser.close()
+        return capture(browser, base, frontend, site, attendees[2], only)
     finally:
         for path in [*attendees, f"/{DEMO}"]:
             if site.exists(path):
                 site.call("DELETE", path)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Capture the images of both frontends.
+
+    :param argv: The arguments of the command.
+    :returns: The exit code.
+    """
+    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    parser.add_argument("--volto-url", default="http://localhost:3000")
+    parser.add_argument("--aurora-url", default="http://localhost:3100")
+    parser.add_argument("--volto-api-url", default="http://localhost:8080/volto")
+    parser.add_argument("--aurora-api-url", default="http://localhost:8080/aurora")
+    parser.add_argument("--user", default="admin")
+    parser.add_argument("--password", default="admin")
+    parser.add_argument("--only", default="", help="Starts of names, with commas")
+    args = parser.parse_args(argv)
+    urls = {"volto": args.volto_url, "aurora": args.aurora_url}
+    apis = {"volto": args.volto_api_url, "aurora": args.aurora_api_url}
+    only = [name for name in args.only.split(",") if name]
+    total = 0
+    with sync_playwright() as playwright:
+        # The Aurora pages read the REST API from the browser, on another port
+        browser = playwright.chromium.launch(args=["--disable-web-security"])
+        for frontend in FRONTENDS:
+            site = Site(apis[frontend], args.user, args.password)
+            base = urls[frontend].rstrip("/")
+            total += capture_site(browser, base, frontend, site, only)
+        browser.close()
     print(f"captured {total} screenshots")
     return 0
 

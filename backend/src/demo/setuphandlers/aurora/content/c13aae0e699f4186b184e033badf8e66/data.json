@@ -1,0 +1,113 @@
+{
+  "@id": "/presenters",
+  "@type": "Document",
+  "UID": "c13aae0e699f4186b184e033badf8e66",
+  "allow_discussion": null,
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Presenters"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Presenters of the conference"
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "@type": "listing",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "headline": "Our Presenters",
+          "headlineTag": "h2",
+          "id": "f12b73bb-2f15-4ece-9b23-dff20eda0545",
+          "querystring": {
+            "query": [
+              {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.any",
+                "v": [
+                  "Presenter"
+                ]
+              }
+            ],
+            "sort_on": "sortable_title",
+            "sort_order": "ascending",
+            "sort_order_boolean": false
+          },
+          "styles": {},
+          "type": "ploneBlock",
+          "variation": "grid"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "changeNote": "",
+  "contributors": [],
+  "created": "2025-05-22T19:05:58+00:00",
+  "creators": [
+    "admin"
+  ],
+  "description": "Presenters of the conference",
+  "effective": "2025-05-26T14:16:00+00:00",
+  "exclude_from_nav": false,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "presenters",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "modified": "2026-12-28T18:36:45+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "review_state": "published",
+  "rights": "",
+  "subjects": [],
+  "title": "Presenters",
+  "type_title": "Page",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2025-05-22T19:05:58+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2025-05-26T14:16:31+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

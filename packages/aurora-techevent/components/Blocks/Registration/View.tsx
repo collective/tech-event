@@ -141,10 +141,20 @@ export const RegistrationBlockView: React.FC<BlockViewProps> = (props) => {
             <>
               {status.registration ? (
                 <p className="registration-line">
-                  <span className="registration-code">
-                    {status.registration.code}
-                  </span>
-                  <RegistrationStateLabel state={status.registration.state} />
+                  {status.registration.code ? (
+                    <>
+                      <span className="registration-code">
+                        {status.registration.code}
+                      </span>
+                      <RegistrationStateLabel
+                        state={status.registration.state}
+                      />
+                    </>
+                  ) : (
+                    translate(
+                      'If you just registered this address, check your email: it has the link to confirm your registration and your code. If the address already had a registration, its owner has received an email about it.',
+                    )
+                  )}
                 </p>
               ) : (
                 <RegistrationDeadline closesAt={status.closes_at} />

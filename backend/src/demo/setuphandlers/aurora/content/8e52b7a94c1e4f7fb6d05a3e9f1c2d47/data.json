@@ -1,0 +1,70 @@
+{
+  "@id": "/sponsor-us/silver/paper-kite",
+  "@type": "Sponsor",
+  "UID": "8e52b7a94c1e4f7fb6d05a3e9f1c2d47",
+  "allow_discussion": null,
+  "changeNote": "",
+  "created": "2025-08-25T04:01:33+00:00",
+  "description": "A made-up company, with a transparent logo",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "paper-kite",
+  "image": {
+    "blob_path": "8e52b7a94c1e4f7fb6d05a3e9f1c2d47/image/paper-kite.png",
+    "content-type": "image/png",
+    "filename": "paper-kite.png",
+    "height": 1000,
+    "size": 16926,
+    "width": 1200
+  },
+  "image_caption": null,
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "logo_background": "auto",
+  "modified": "2026-12-28T18:36:45+00:00",
+  "review_state": "published",
+  "social_links": [],
+  "sponsor_logo": {
+    "background": "light",
+    "box": [
+      0.2225,
+      0.173,
+      0.5617,
+      0.64
+    ],
+    "ratio": 1.0531,
+    "width": 674
+  },
+  "text": {
+    "content-type": "text/html",
+    "data": "<p>Paper Kite is a made-up company of the example content.</p>",
+    "encoding": "utf8"
+  },
+  "title": "Paper Kite",
+  "type_title": "Sponsor",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2025-08-25T04:01:33+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2025-08-25T04:01:33+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}
