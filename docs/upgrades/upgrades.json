@@ -19,7 +19,7 @@
   "changes": [
     {
       "id": "plone-6-2",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "requirement",
       "change": "changed",
@@ -34,7 +34,7 @@
     },
     {
       "id": "volto-19-9",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "requirement",
       "change": "changed",
@@ -49,7 +49,7 @@
     },
     {
       "id": "socialmedia-3-1",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "requirement",
       "change": "changed",
@@ -64,7 +64,7 @@
     },
     {
       "id": "volto-social-media-3-1",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "requirement",
       "change": "changed",
@@ -79,7 +79,7 @@
     },
     {
       "id": "extra-users",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "python-extra",
       "change": "removed",
@@ -93,7 +93,7 @@
     },
     {
       "id": "profile-demo",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "profile",
       "change": "renamed",
@@ -105,7 +105,7 @@
     },
     {
       "id": "profile-users-membrane",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "profile",
       "change": "removed",
@@ -119,7 +119,7 @@
     },
     {
       "id": "step-default-1009",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "upgrade-step",
       "change": "added",
@@ -132,7 +132,7 @@
     },
     {
       "id": "step-default-1010",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "upgrade-step",
       "change": "added",
@@ -147,7 +147,7 @@
     },
     {
       "id": "step-default-1011",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "upgrade-step",
       "change": "added",
@@ -162,7 +162,7 @@
     },
     {
       "id": "step-users-1001",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "upgrade-step",
       "change": "added",
@@ -177,7 +177,7 @@
     },
     {
       "id": "npm-techevent",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "npm-dependency",
       "change": "added",
@@ -191,7 +191,7 @@
     },
     {
       "id": "npm-react-animate-height",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "npm-dependency",
       "change": "removed",
@@ -205,7 +205,7 @@
     },
     {
       "id": "npm-uuid",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "npm-dependency",
       "change": "removed",
@@ -219,7 +219,7 @@
     },
     {
       "id": "api-registration",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "rest-api",
       "change": "added",
@@ -233,7 +233,7 @@
     },
     {
       "id": "api-attendees",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "rest-api",
       "change": "added",
@@ -247,7 +247,7 @@
     },
     {
       "id": "api-sponsors-price",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "rest-api",
       "change": "added",
@@ -261,7 +261,7 @@
     },
     {
       "id": "api-sponsor-logo",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "rest-api",
       "change": "added",
@@ -275,7 +275,7 @@
     },
     {
       "id": "api-presenter-categories",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "rest-api",
       "change": "added",
@@ -289,7 +289,7 @@
     },
     {
       "id": "api-open-space-room",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "rest-api",
       "change": "added",
@@ -303,7 +303,7 @@
     },
     {
       "id": "api-registration-code-anonymous",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "rest-api",
       "change": "removed",
@@ -317,7 +317,7 @@
     },
     {
       "id": "route-attendee-login",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "route",
       "change": "removed",
@@ -331,7 +331,7 @@
     },
     {
       "id": "route-registration-verify",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "route",
       "change": "added",
@@ -345,7 +345,7 @@
     },
     {
       "id": "route-manage-registrations",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "route",
       "change": "added",
@@ -359,7 +359,7 @@
     },
     {
       "id": "block-event-registration",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block",
       "change": "added",
@@ -373,7 +373,7 @@
     },
     {
       "id": "block-listing-grid",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block",
       "change": "added",
@@ -387,7 +387,7 @@
     },
     {
       "id": "block-schedule",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block",
       "change": "changed",
@@ -401,7 +401,7 @@
     },
     {
       "id": "block-sponsors-showcase",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block",
       "change": "changed",
@@ -415,7 +415,7 @@
     },
     {
       "id": "block-sponsor-level",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block",
       "change": "changed",
@@ -429,7 +429,7 @@
     },
     {
       "id": "block-level-benefits",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block",
       "change": "changed",
@@ -443,7 +443,7 @@
     },
     {
       "id": "block-level-comparison",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block",
       "change": "changed",
@@ -457,7 +457,7 @@
     },
     {
       "id": "setting-showcase-layout",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block-setting",
       "change": "added",
@@ -471,7 +471,7 @@
     },
     {
       "id": "setting-showcase-levels",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block-setting",
       "change": "added",
@@ -485,7 +485,7 @@
     },
     {
       "id": "setting-showcase-href",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block-setting",
       "change": "added",
@@ -499,7 +499,7 @@
     },
     {
       "id": "setting-showcase-label",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block-setting",
       "change": "added",
@@ -513,7 +513,7 @@
     },
     {
       "id": "setting-showcase-align",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "block-setting",
       "change": "removed",
@@ -527,7 +527,7 @@
     },
     {
       "id": "module-attendee-login",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "removed",
@@ -541,7 +541,7 @@
     },
     {
       "id": "module-schedule-room-headers",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "removed",
@@ -555,7 +555,7 @@
     },
     {
       "id": "module-schedule-time-header",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "removed",
@@ -569,7 +569,7 @@
     },
     {
       "id": "module-schedule-timeslot",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "removed",
@@ -583,7 +583,7 @@
     },
     {
       "id": "module-presenter-category",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -597,7 +597,7 @@
     },
     {
       "id": "module-slot-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "removed",
@@ -611,7 +611,7 @@
     },
     {
       "id": "module-sponsor-level",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "removed",
@@ -625,7 +625,7 @@
     },
     {
       "id": "module-card",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "removed",
@@ -639,7 +639,7 @@
     },
     {
       "id": "module-helpers-styles",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "removed",
@@ -653,7 +653,7 @@
     },
     {
       "id": "module-helpers-blocks",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -667,7 +667,7 @@
     },
     {
       "id": "module-helpers-date",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -682,7 +682,7 @@
     },
     {
       "id": "module-helpers-schedule",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -697,7 +697,7 @@
     },
     {
       "id": "module-types-common",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -711,7 +711,7 @@
     },
     {
       "id": "module-types-event-settings",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -725,7 +725,7 @@
     },
     {
       "id": "module-types-presenter",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -739,7 +739,7 @@
     },
     {
       "id": "module-types-schedule",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -753,7 +753,7 @@
     },
     {
       "id": "module-types-sponsors",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "renamed",
@@ -767,7 +767,7 @@
     },
     {
       "id": "export-grid-template",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -781,7 +781,7 @@
     },
     {
       "id": "export-slot-entry",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -795,7 +795,7 @@
     },
     {
       "id": "export-time-entry",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -809,7 +809,7 @@
     },
     {
       "id": "export-timeline-entry",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -823,7 +823,7 @@
     },
     {
       "id": "export-build-continuous-grid-rows",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -837,7 +837,7 @@
     },
     {
       "id": "export-build-timeline",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -851,7 +851,7 @@
     },
     {
       "id": "export-get-grid-rows-and-columns",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -865,7 +865,7 @@
     },
     {
       "id": "export-get-grid-template",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -879,7 +879,7 @@
     },
     {
       "id": "export-get-slot-rooms-class",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -893,7 +893,7 @@
     },
     {
       "id": "export-grid-labels",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -907,7 +907,7 @@
     },
     {
       "id": "export-next-time-slot",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -921,7 +921,7 @@
     },
     {
       "id": "export-block-schema-props",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -935,7 +935,7 @@
     },
     {
       "id": "export-schedule-block-schema-props",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -949,7 +949,7 @@
     },
     {
       "id": "export-get-slot-icon",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -963,7 +963,7 @@
     },
     {
       "id": "export-slot-category-icons",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "export",
       "change": "removed",
@@ -977,7 +977,7 @@
     },
     {
       "id": "custom-blocks-listing-presenter-grid-item",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -991,7 +991,7 @@
     },
     {
       "id": "custom-blocks-listing-session-grid-item",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1005,7 +1005,7 @@
     },
     {
       "id": "custom-blocks-schedule-data",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "custom-blocks-schedule-default-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1033,7 +1033,7 @@
     },
     {
       "id": "custom-blocks-schedule-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "custom-blocks-schedule-index",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1061,7 +1061,7 @@
     },
     {
       "id": "custom-blocks-schedule-schema",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1075,7 +1075,7 @@
     },
     {
       "id": "custom-blocks-sponsors-level-benefits-data",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1089,7 +1089,7 @@
     },
     {
       "id": "custom-blocks-sponsors-level-benefits-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1103,7 +1103,7 @@
     },
     {
       "id": "custom-blocks-sponsors-level-benefits-index",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1117,7 +1117,7 @@
     },
     {
       "id": "custom-blocks-sponsors-level-comparison-data",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1131,7 +1131,7 @@
     },
     {
       "id": "custom-blocks-sponsors-level-comparison-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1145,7 +1145,7 @@
     },
     {
       "id": "custom-blocks-sponsors-sponsor-level-data",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1159,7 +1159,7 @@
     },
     {
       "id": "custom-blocks-sponsors-sponsor-level-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1173,7 +1173,7 @@
     },
     {
       "id": "custom-blocks-sponsors-sponsor-level-index",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1187,7 +1187,7 @@
     },
     {
       "id": "custom-blocks-sponsors-sponsors-showcase-data",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1201,7 +1201,7 @@
     },
     {
       "id": "custom-blocks-sponsors-sponsors-showcase-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1215,7 +1215,7 @@
     },
     {
       "id": "custom-blocks-sponsors-sponsors-showcase-schema",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1229,7 +1229,7 @@
     },
     {
       "id": "custom-presenter-presenter-activities",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1243,7 +1243,7 @@
     },
     {
       "id": "custom-presenter-presenter-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1257,7 +1257,7 @@
     },
     {
       "id": "custom-presenter-presenter-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1271,7 +1271,7 @@
     },
     {
       "id": "custom-presenter-types",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1285,7 +1285,7 @@
     },
     {
       "id": "custom-schedule-day-schedule",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1299,7 +1299,7 @@
     },
     {
       "id": "custom-schedule-lightning-talks-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1313,7 +1313,7 @@
     },
     {
       "id": "custom-schedule-schedule",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1327,7 +1327,7 @@
     },
     {
       "id": "custom-schedule-session-audience",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1341,7 +1341,7 @@
     },
     {
       "id": "custom-schedule-session-language",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1355,7 +1355,7 @@
     },
     {
       "id": "custom-schedule-session-level",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1369,7 +1369,7 @@
     },
     {
       "id": "custom-schedule-session-materials",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1383,7 +1383,7 @@
     },
     {
       "id": "custom-schedule-session-metadata",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1397,7 +1397,7 @@
     },
     {
       "id": "custom-schedule-session-pill",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1411,7 +1411,7 @@
     },
     {
       "id": "custom-schedule-session-presenters",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1425,7 +1425,7 @@
     },
     {
       "id": "custom-schedule-session-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1439,7 +1439,7 @@
     },
     {
       "id": "custom-schedule-session-track",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1453,7 +1453,7 @@
     },
     {
       "id": "custom-schedule-session-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1467,7 +1467,7 @@
     },
     {
       "id": "custom-schedule-slot-date",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1481,7 +1481,7 @@
     },
     {
       "id": "custom-schedule-slot-room",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1495,7 +1495,7 @@
     },
     {
       "id": "custom-schedule-slot-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1509,7 +1509,7 @@
     },
     {
       "id": "custom-sponsors-sponsor-list",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1523,7 +1523,7 @@
     },
     {
       "id": "custom-sponsors-sponsor-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1537,7 +1537,7 @@
     },
     {
       "id": "custom-sponsors-sponsor-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1551,7 +1551,7 @@
     },
     {
       "id": "custom-sponsors-types",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1565,7 +1565,7 @@
     },
     {
       "id": "custom-video-video",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1579,7 +1579,7 @@
     },
     {
       "id": "custom-widgets-data-grid-list",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1593,7 +1593,7 @@
     },
     {
       "id": "custom-widgets-dnd-sortable-list-dnd-sortable-list",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "module",
       "change": "changed",
@@ -1607,7 +1607,7 @@
     },
     {
       "id": "css-schedule-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1623,7 +1623,7 @@
     },
     {
       "id": "css-schedule-reverse-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1639,7 +1639,7 @@
     },
     {
       "id": "css-session-tile-background-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1655,7 +1655,7 @@
     },
     {
       "id": "css-slot-info-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1671,7 +1671,7 @@
     },
     {
       "id": "css-presenter-category-background-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1687,7 +1687,7 @@
     },
     {
       "id": "css-sponsorlevel-border-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1702,7 +1702,7 @@
     },
     {
       "id": "css-sponsor-background",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1717,7 +1717,7 @@
     },
     {
       "id": "css-sponsor-padding",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1732,7 +1732,7 @@
     },
     {
       "id": "css-sponsor-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1748,7 +1748,7 @@
     },
     {
       "id": "css-schedule-column-gap",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1762,7 +1762,7 @@
     },
     {
       "id": "css-schedule-secondary-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1776,7 +1776,7 @@
     },
     {
       "id": "css-schedule-border-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1790,7 +1790,7 @@
     },
     {
       "id": "css-schedule-room-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1804,7 +1804,7 @@
     },
     {
       "id": "css-session-tile-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1818,7 +1818,7 @@
     },
     {
       "id": "css-presenter-category-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1832,7 +1832,7 @@
     },
     {
       "id": "css-sponsorlevel-title-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1846,7 +1846,7 @@
     },
     {
       "id": "css-sponsorlevel-before-background",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1860,7 +1860,7 @@
     },
     {
       "id": "css-sponsorlevel-title-margin",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1874,7 +1874,7 @@
     },
     {
       "id": "css-sponsorlevel-title-padding",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1888,7 +1888,7 @@
     },
     {
       "id": "css-session-track-background-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -1902,7 +1902,7 @@
     },
     {
       "id": "css-session-track-foreground-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -1916,7 +1916,7 @@
     },
     {
       "id": "css-vocabulary-foreground-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -1930,7 +1930,7 @@
     },
     {
       "id": "css-vocabulary-background-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -1944,7 +1944,7 @@
     },
     {
       "id": "css-sponsorlevel-title-before-height",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -1958,7 +1958,7 @@
     },
     {
       "id": "css-sponsorlevel-title-before-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -1972,7 +1972,7 @@
     },
     {
       "id": "css-sponsorlevel-title-border-bottom-style",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -1986,7 +1986,7 @@
     },
     {
       "id": "css-sponsorlevel-title-border-bottom-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2000,7 +2000,7 @@
     },
     {
       "id": "css-sponsortile-align-items",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2014,7 +2014,7 @@
     },
     {
       "id": "css-sponsortile-border-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -2028,7 +2028,7 @@
     },
     {
       "id": "css-sponsortile-border-radius",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -2042,7 +2042,7 @@
     },
     {
       "id": "css-sponsortile-border-style",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2056,7 +2056,7 @@
     },
     {
       "id": "css-sponsortile-border-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2070,7 +2070,7 @@
     },
     {
       "id": "css-sponsortile-box-shadow",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2084,7 +2084,7 @@
     },
     {
       "id": "css-sponsortile-hover-border-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "renamed",
@@ -2098,7 +2098,7 @@
     },
     {
       "id": "css-sponsortile-hover-border-radius",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2112,7 +2112,7 @@
     },
     {
       "id": "css-sponsortile-hover-border-style",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2126,7 +2126,7 @@
     },
     {
       "id": "css-sponsortile-hover-border-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2140,7 +2140,7 @@
     },
     {
       "id": "css-sponsortile-hover-box-shadow",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2154,7 +2154,7 @@
     },
     {
       "id": "css-sponsortile-hover-margin",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2168,7 +2168,7 @@
     },
     {
       "id": "css-sponsortile-justify-content",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2182,7 +2182,7 @@
     },
     {
       "id": "css-sponsortile-margin",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2196,7 +2196,7 @@
     },
     {
       "id": "css-sponsortile-min-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "removed",
@@ -2210,7 +2210,7 @@
     },
     {
       "id": "css-color-surface",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2224,7 +2224,7 @@
     },
     {
       "id": "css-color-success",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2238,7 +2238,7 @@
     },
     {
       "id": "css-color-info",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2252,7 +2252,7 @@
     },
     {
       "id": "css-color-warning",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2266,7 +2266,7 @@
     },
     {
       "id": "css-color-danger",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2280,7 +2280,7 @@
     },
     {
       "id": "css-font-size",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2294,7 +2294,7 @@
     },
     {
       "id": "css-tint",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2308,7 +2308,7 @@
     },
     {
       "id": "css-session-card-min-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2322,7 +2322,7 @@
     },
     {
       "id": "css-presenter-photo-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2336,7 +2336,7 @@
     },
     {
       "id": "css-track-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2350,7 +2350,7 @@
     },
     {
       "id": "css-on-track-color",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-property",
       "change": "added",
@@ -2364,7 +2364,7 @@
     },
     {
       "id": "css-schedule-minute",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/techevent",
       "kind": "css-property",
       "change": "added",
@@ -2378,7 +2378,7 @@
     },
     {
       "id": "css-schedule-room-min-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/techevent",
       "kind": "css-property",
       "change": "added",
@@ -2392,7 +2392,7 @@
     },
     {
       "id": "css-schedule-sticky-top",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/techevent",
       "kind": "css-property",
       "change": "added",
@@ -2406,7 +2406,7 @@
     },
     {
       "id": "css-schedule-times-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/techevent",
       "kind": "css-property",
       "change": "added",
@@ -2420,7 +2420,7 @@
     },
     {
       "id": "class-timeslot",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2434,7 +2434,7 @@
     },
     {
       "id": "class-row-header",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2448,7 +2448,7 @@
     },
     {
       "id": "class-time-indication",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2462,7 +2462,7 @@
     },
     {
       "id": "class-day-header",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2476,7 +2476,7 @@
     },
     {
       "id": "class-room-header",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2490,7 +2490,7 @@
     },
     {
       "id": "class-room-label",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2504,7 +2504,7 @@
     },
     {
       "id": "class-day-label",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2518,7 +2518,7 @@
     },
     {
       "id": "class-tab-container",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2532,7 +2532,7 @@
     },
     {
       "id": "class-tab-content",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2546,7 +2546,7 @@
     },
     {
       "id": "class-aside-indication",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2560,7 +2560,7 @@
     },
     {
       "id": "class-timeslot-container",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2574,7 +2574,7 @@
     },
     {
       "id": "class-session-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "changed",
@@ -2589,7 +2589,7 @@
     },
     {
       "id": "class-session-tile-header",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "changed",
@@ -2603,7 +2603,7 @@
     },
     {
       "id": "class-track",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2617,7 +2617,7 @@
     },
     {
       "id": "class-audience",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2631,7 +2631,7 @@
     },
     {
       "id": "class-token",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2645,7 +2645,7 @@
     },
     {
       "id": "class-slot-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2659,7 +2659,7 @@
     },
     {
       "id": "class-slot-title",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2673,7 +2673,7 @@
     },
     {
       "id": "class-slot-description",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2687,7 +2687,7 @@
     },
     {
       "id": "class-slot-data",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2701,7 +2701,7 @@
     },
     {
       "id": "class-slot-header",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2715,7 +2715,7 @@
     },
     {
       "id": "class-category-icon",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2729,7 +2729,7 @@
     },
     {
       "id": "class-icon-type",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2743,7 +2743,7 @@
     },
     {
       "id": "class-profile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2757,7 +2757,7 @@
     },
     {
       "id": "class-presenter-labels",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2771,7 +2771,7 @@
     },
     {
       "id": "class-presenter-category-wrapper",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2785,7 +2785,7 @@
     },
     {
       "id": "class-document-description",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2799,7 +2799,7 @@
     },
     {
       "id": "class-card",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2813,7 +2813,7 @@
     },
     {
       "id": "class-card-inner",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2827,7 +2827,7 @@
     },
     {
       "id": "class-card-summary",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2841,7 +2841,7 @@
     },
     {
       "id": "class-image-wrapper",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "removed",
@@ -2855,7 +2855,7 @@
     },
     {
       "id": "class-sponsor-level",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2869,7 +2869,7 @@
     },
     {
       "id": "class-sponsor-levels",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2883,7 +2883,7 @@
     },
     {
       "id": "class-sponsor-title",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2897,7 +2897,7 @@
     },
     {
       "id": "class-olw-item-wrapper",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2911,7 +2911,7 @@
     },
     {
       "id": "class-olw-item-title-bar",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2925,7 +2925,7 @@
     },
     {
       "id": "class-olw-item-title",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2939,7 +2939,7 @@
     },
     {
       "id": "class-olw-tools",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2953,7 +2953,7 @@
     },
     {
       "id": "class-olw-item-content",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2967,7 +2967,7 @@
     },
     {
       "id": "class-add-item-button-wrapper",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2981,7 +2981,7 @@
     },
     {
       "id": "class-handle",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "css-class",
       "change": "renamed",
@@ -2995,7 +2995,7 @@
     },
     {
       "id": "mixin-add",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3009,7 +3009,7 @@
     },
     {
       "id": "mixin-block-title",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3023,7 +3023,7 @@
     },
     {
       "id": "mixin-body-text",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3037,7 +3037,7 @@
     },
     {
       "id": "mixin-cta-button",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3051,7 +3051,7 @@
     },
     {
       "id": "mixin-default-container-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3065,7 +3065,7 @@
     },
     {
       "id": "mixin-description",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3079,7 +3079,7 @@
     },
     {
       "id": "mixin-group-divider",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3093,7 +3093,7 @@
     },
     {
       "id": "mixin-headtitle1",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3107,7 +3107,7 @@
     },
     {
       "id": "mixin-layout-container-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3121,7 +3121,7 @@
     },
     {
       "id": "mixin-narrow-container-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3135,7 +3135,7 @@
     },
     {
       "id": "mixin-pill",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3149,7 +3149,7 @@
     },
     {
       "id": "mixin-pill-text",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3163,7 +3163,7 @@
     },
     {
       "id": "mixin-rooms-width",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3177,7 +3177,7 @@
     },
     {
       "id": "mixin-sponsor-size-01",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3191,7 +3191,7 @@
     },
     {
       "id": "mixin-sponsor-size-02",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3205,7 +3205,7 @@
     },
     {
       "id": "mixin-sponsor-size-03",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3219,7 +3219,7 @@
     },
     {
       "id": "mixin-sponsor-size-04",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3233,7 +3233,7 @@
     },
     {
       "id": "mixin-sponsor-size-05",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3247,7 +3247,7 @@
     },
     {
       "id": "mixin-sponsor-size-06",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3261,7 +3261,7 @@
     },
     {
       "id": "mixin-text-heading-h2",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3275,7 +3275,7 @@
     },
     {
       "id": "mixin-text-heading-h3",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3289,7 +3289,7 @@
     },
     {
       "id": "mixin-text-heading-h4",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3303,7 +3303,7 @@
     },
     {
       "id": "mixin-vertical-space-text",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-mixin",
       "change": "removed",
@@ -3317,7 +3317,7 @@
     },
     {
       "id": "sass-aspect-ratio",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3331,7 +3331,7 @@
     },
     {
       "id": "sass-font-sizes",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3345,7 +3345,7 @@
     },
     {
       "id": "sass-font-weights",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3359,7 +3359,7 @@
     },
     {
       "id": "sass-grey",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3373,7 +3373,7 @@
     },
     {
       "id": "sass-largest-mobile-screen",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3387,7 +3387,7 @@
     },
     {
       "id": "sass-line-heights",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3401,7 +3401,7 @@
     },
     {
       "id": "sass-spacing-2xsmall",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3415,7 +3415,7 @@
     },
     {
       "id": "sass-spacing-large",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3429,7 +3429,7 @@
     },
     {
       "id": "sass-spacing-medium",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3443,7 +3443,7 @@
     },
     {
       "id": "sass-spacing-small",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3457,7 +3457,7 @@
     },
     {
       "id": "sass-spacing-xlarge",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3471,7 +3471,7 @@
     },
     {
       "id": "sass-spacing-xsmall",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3485,7 +3485,7 @@
     },
     {
       "id": "sass-tablet-breakpoint",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "sass-variable",
       "change": "removed",
@@ -3499,7 +3499,7 @@
     },
     {
       "id": "file-icons-beer-svg",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "removed",
@@ -3513,7 +3513,7 @@
     },
     {
       "id": "file-icons-github-svg",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "removed",
@@ -3527,7 +3527,7 @@
     },
     {
       "id": "file-icons-lunch-svg",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "removed",
@@ -3541,7 +3541,7 @@
     },
     {
       "id": "file-main",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "removed",
@@ -3555,7 +3555,7 @@
     },
     {
       "id": "file-root",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3569,7 +3569,7 @@
     },
     {
       "id": "file-variables",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3583,7 +3583,7 @@
     },
     {
       "id": "file-components-block-listing",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3597,7 +3597,7 @@
     },
     {
       "id": "file-components-block-sponsors-levelbenefits",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3611,7 +3611,7 @@
     },
     {
       "id": "file-components-block-sponsors-levelcomparison",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3625,7 +3625,7 @@
     },
     {
       "id": "file-components-block-sponsors-showcase",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3639,7 +3639,7 @@
     },
     {
       "id": "file-components-block-sponsors-sponsorlevel",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3653,7 +3653,7 @@
     },
     {
       "id": "file-components-card",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "removed",
@@ -3667,7 +3667,7 @@
     },
     {
       "id": "file-components-search",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "removed",
@@ -3681,7 +3681,7 @@
     },
     {
       "id": "file-components-sponsor-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3695,7 +3695,7 @@
     },
     {
       "id": "file-components-sponsorlevel",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3709,7 +3709,7 @@
     },
     {
       "id": "file-components-sponsorlist",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3723,7 +3723,7 @@
     },
     {
       "id": "file-components-sponsortile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3737,7 +3737,7 @@
     },
     {
       "id": "file-components-widget-datagrid",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3751,7 +3751,7 @@
     },
     {
       "id": "file-components-presenter-presenter-activities",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3765,7 +3765,7 @@
     },
     {
       "id": "file-components-presenter-presenter-category",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3779,7 +3779,7 @@
     },
     {
       "id": "file-components-presenter-presenter-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3793,7 +3793,7 @@
     },
     {
       "id": "file-components-presenter-presenter-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3807,7 +3807,7 @@
     },
     {
       "id": "file-components-schedule-lightningtalks-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3821,7 +3821,7 @@
     },
     {
       "id": "file-components-schedule-schedule",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3835,7 +3835,7 @@
     },
     {
       "id": "file-components-schedule-session-audience",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3849,7 +3849,7 @@
     },
     {
       "id": "file-components-schedule-session-date",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3863,7 +3863,7 @@
     },
     {
       "id": "file-components-schedule-session-info",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3877,7 +3877,7 @@
     },
     {
       "id": "file-components-schedule-session-language",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3891,7 +3891,7 @@
     },
     {
       "id": "file-components-schedule-session-level",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3905,7 +3905,7 @@
     },
     {
       "id": "file-components-schedule-session-room",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3919,7 +3919,7 @@
     },
     {
       "id": "file-components-schedule-session-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3933,7 +3933,7 @@
     },
     {
       "id": "file-components-schedule-session-track",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3947,7 +3947,7 @@
     },
     {
       "id": "file-components-schedule-session-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3961,7 +3961,7 @@
     },
     {
       "id": "file-components-schedule-slot-tile",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3975,7 +3975,7 @@
     },
     {
       "id": "file-components-schedule-slot-view",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "source-file",
       "change": "renamed",
@@ -3989,7 +3989,7 @@
     },
     {
       "id": "message-be-the-first",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "renamed",
@@ -4003,7 +4003,7 @@
     },
     {
       "id": "message-collapse-item",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4017,7 +4017,7 @@
     },
     {
       "id": "message-default",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4031,7 +4031,7 @@
     },
     {
       "id": "message-empty-object-list",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4045,7 +4045,7 @@
     },
     {
       "id": "message-remove-item",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4059,7 +4059,7 @@
     },
     {
       "id": "message-request-sent",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4073,7 +4073,7 @@
     },
     {
       "id": "message-send-request",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4087,7 +4087,7 @@
     },
     {
       "id": "message-show-item",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4101,7 +4101,7 @@
     },
     {
       "id": "message-box-request-one-time-password",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4115,7 +4115,7 @@
     },
     {
       "id": "message-continue-to-login",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4129,7 +4129,7 @@
     },
     {
       "id": "message-description-request-one-time-password",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4143,7 +4143,7 @@
     },
     {
       "id": "message-description-request-sent",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4157,7 +4157,7 @@
     },
     {
       "id": "message-heading-request-sent",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4171,7 +4171,7 @@
     },
     {
       "id": "message-label-my-email-is",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "@plone-collective/volto-techevent",
       "kind": "message",
       "change": "removed",
@@ -4185,7 +4185,7 @@
     },
     {
       "id": "message-a-attendee-in-the-conference",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
@@ -4199,7 +4199,7 @@
     },
     {
       "id": "message-attendees-database",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
@@ -4213,7 +4213,7 @@
     },
     {
       "id": "message-cancel-this-attendee",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
@@ -4227,7 +4227,7 @@
     },
     {
       "id": "message-credentials",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
@@ -4241,7 +4241,7 @@
     },
     {
       "id": "message-revert-attendee-to-registered-state",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
@@ -4255,7 +4255,7 @@
     },
     {
       "id": "message-totp-shared-secret",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
@@ -4269,7 +4269,7 @@
     },
     {
       "id": "message-mailtemplate-subject-totp",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
@@ -4283,7 +4283,7 @@
     },
     {
       "id": "message-create-example-content-to-showcase-this-add-on",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
@@ -4295,7 +4295,7 @@
     },
     {
       "id": "message-tech-event-for-plone-demo-content",
-      "version": "unreleased",
+      "version": "1.0.0",
       "package": "collective.techevent",
       "kind": "message",
       "change": "removed",
