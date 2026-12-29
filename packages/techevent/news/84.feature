@@ -1,1 +1,0 @@
-Add `styles/sessions.css`, for the session card and the pages of the sessions, the slots and the lightning talks. Add `helpers/sessions`, with the names of the languages, the lists of presenters, and the color of a session. @ericof

@@ -1,1 +1,0 @@
-Redesign the registration: a clear text and action for each state of the block, form errors that say how to correct each field and keep the text, states with an icon and a name, a question in place before cancelling, and a registration desk that works on a phone and with a keyboard. A visitor who must log in gets a link to the login page. @ericof

@@ -1,1 +1,0 @@
-Redesign the tile and the page of a presenter. They have new elements and classes: a theme that styles `.profile`, `.presenter-labels`, `.presenterCategoryWrapper`, `.documentDescription` or the tabs of the activities needs to follow. The page no longer needs the `contenttype-presenter` class of `body`. @ericof

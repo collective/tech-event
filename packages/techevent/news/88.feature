@@ -1,1 +1,0 @@
-Add the styles of the lists of the editor to `styles/editor.css`, `formatFullDay` to `helpers/scheduleLayout`, `rowColor`, `openAfterRemoval` and `titleInSentence` to `helpers/dataGrid`, and `isFilteredOut` to the answer of `showcase`. @ericof

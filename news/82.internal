@@ -1,1 +1,0 @@
-Run the acceptance tests of the Volto add-on on plain Volto too, and add `make volto-start-plain`. @ericof

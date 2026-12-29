@@ -1,1 +1,0 @@
-Add the logic that both add-ons share for the registration: the states of the registration block in `helpers/registrationBlock`, and the check of the form, the transitions and the search of the registration desk in `helpers/registration`. @ericof

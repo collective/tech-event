@@ -1,6 +1,6 @@
 {
   "name": "@plone-collective/aurora-techevent",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0",
   "description": "Aurora components to implement a tech event (conference / symposium / seminar) frontend for the Plone CMS.",
   "license": "GPL-2.0-only",
   "type": "module",

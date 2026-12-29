@@ -1,1 +1,0 @@
-Describe the blocks, and the Grid of the Listing block, for agents and tools: the `@blocks-schema` endpoint now returns their documentation, as in Volto. Sponsor Level and Level Benefits are marked as blocks for a sponsor level only. @ericof

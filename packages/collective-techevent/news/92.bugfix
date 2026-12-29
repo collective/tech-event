@@ -1,1 +1,0 @@
-Fix the upgrade of the attendee registration to 1001 on a site with several events: an Attendees database outside of every event now takes its registration prefix from the ID of its parent. @ericof

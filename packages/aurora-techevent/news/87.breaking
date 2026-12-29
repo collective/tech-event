@@ -1,1 +1,0 @@
-The registration dialog, form and desk no longer use the components of Quanta, so their markup and classes changed. `TRANSITIONS` and `matches` moved from `ManageRegistrations`, and `validateRegistration` from `RegistrationForm`, where it is now `invalidFields`, to `@plone-collective/techevent/helpers/registration`. @ericof

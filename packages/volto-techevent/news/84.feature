@@ -1,1 +1,0 @@
-Show the language of a session by its name, join the presenters by the rules of the language of the site, and never write on the color of a track, an audience or a level. A part without a value leaves no space. @ericof

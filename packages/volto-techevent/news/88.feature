@@ -1,1 +1,0 @@
-The lists of the event settings, such as the tracks, now work with the keyboard alone: a row opens with a button, a screen reader hears the new position of a row that moves, and the focus stays in the list after a removal. @ericof

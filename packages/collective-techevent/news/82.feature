@@ -1,1 +1,0 @@
-Measure the logo of each sponsor when it is saved: where its artwork is inside transparent or white margins, and whether it reads on white, grey or black. Add the **Logo background** field to the Sponsor, to choose it by hand. Add `sponsor_logo` to the sponsors, and `price` to the levels, in the `@sponsors` endpoint. @ericof

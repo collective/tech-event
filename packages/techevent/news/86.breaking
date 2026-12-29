@@ -1,1 +1,0 @@
-`benefitValue` and `benefitRows` return a value with a `kind`, `included`, `value` or `missing`, and a `text`, so that each add-on translates it. They returned a text with `✅`. Add `levelComparison`, with the levels, the benefits and the prices to compare. @ericof

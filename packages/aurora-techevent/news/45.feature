@@ -1,1 +1,0 @@
-Show the picture and the bio of each presenter in the Schedule block, with two settings, **Show presenter picture** and **Show presenter description**, both off by default. A presenter without a picture shows initials, and a short session keeps the names only, so the text stays inside its tile. @ericof

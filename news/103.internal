@@ -1,1 +1,0 @@
-Asked for the release approval once per release instead of once per package: `release.yml` builds every package first, then publishes them all from one job. @ericof

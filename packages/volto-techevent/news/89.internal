@@ -1,1 +1,0 @@
-Remove the dependencies `react-animate-height` and `uuid`. `make storybook-build` now writes the Storybook of Volto in the one of Aurora, and `make storybook-test` tests the stories of both. @ericof

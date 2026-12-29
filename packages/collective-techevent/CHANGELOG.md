@@ -9,6 +9,49 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0 (2026-12-29)
+
+
+### Breaking changes:
+
+- Remove the dependency on `Products.membrane`: an Attendee is now a registration linked to an account, not a user. The one-time password login and the `users` extra are gone, and the attendee registration profile no longer creates an `attendees` folder. Uninstall Products.membrane before upgrading. @ericof [#48](https://github.com/collective/tech-event/issues/48)
+- Drop Plone 6.1: the add-on supports Plone 6.2 only, and the test matrix runs on Plone 6.2 alone. @ericof [#57](https://github.com/collective/tech-event/issues/57)
+- Move the example content to the demo project of the backend, and apply it with the `demo:volto` profile instead of `collective.techevent:demo`, which the add-on no longer ships. Sites that applied `collective.techevent:demo` must apply `demo:volto` from the demo project. @ericof 
+
+
+### New features:
+
+- Send the bio and the picture scales of each presenter in the `@schedule` sessions; a bio that is private to the visitor is sent as `null`. @ericof [#45](https://github.com/collective/tech-event/issues/45)
+- Add attendee self-registration, for logged-in users with any authentication plugin and, when allowed, anonymous visitors who confirm their email address. Each event opts in with an Attendees database, which has a registration prefix, a confirmation policy, a registration deadline that ends registration even while the database is open, and a created, open and closed workflow. The database is a page with blocks that starts with the registration block, so it is the registration page of the event; once opened, it is public and shows in the navigation, also after it is closed, but only organizers can list its registrations. An event can offer tickets by adding Ticket items to its Attendees database, each with an optional period of availability: registrants then choose one, and each Attendee holds it. Registrations are named with codes such as `PYC26-7KQ3M9XD`, move through the pending, registered, attended and cancelled states, and are handled by the new `@registration` endpoint on the event root and `@attendees` endpoint on the Attendees database. @ericof [#48](https://github.com/collective/tech-event/issues/48)
+- Spanish translations added [#49](https://github.com/collective/tech-event/issues/49)
+- Measure the logo of each sponsor when it is saved: where its artwork is inside transparent or white margins, and whether it reads on white, grey or black. Add the **Logo background** field to the Sponsor, to choose it by hand. Add `sponsor_logo` to the sponsors, and `price` to the levels, in the `@sponsors` endpoint. @ericof [#82](https://github.com/collective/tech-event/issues/82)
+- Send the roles of a presenter in listings, as `categories`. The `presenter_categories` metadata column holds them, which the upgrade step to 1011 adds. @ericof [#85](https://github.com/collective/tech-event/issues/85)
+
+
+### Bug fixes:
+
+- Fix deleting a Presenter that a session references, and deleting a Tech Event whose sessions have presenters. Both raised `AttributeError` and deleted nothing. The summary of a session whose presenter was deleted no longer fails either. @ericof [#38](https://github.com/collective/tech-event/issues/38)
+- Fix adding content inside a session whose audience or level is empty. The session summary now returns an empty list for these fields, instead of a value that broke the response with a 500. @ericof [#47](https://github.com/collective/tech-event/issues/47)
+- Send the room of an open space with its name in listings, as for the other sessions. It was missing. @ericof [#84](https://github.com/collective/tech-event/issues/84)
+- Fix the upgrade of the attendee registration to 1001 on a site with several events: an Attendees database outside of every event now takes its registration prefix from the ID of its parent. @ericof [#92](https://github.com/collective/tech-event/issues/92)
+- Apply the event settings at once when the add-on is installed or when the support for multiple events changes. Content imported right after the installation no longer loses the tracks, levels, audiences and rooms of its sessions. @ericof [#93](https://github.com/collective/tech-event/issues/93)
+- Keep the schedule and the listings working when a session has a room that is private or deleted, or a track, level or audience that the event no longer has. The value is left out, where the request failed with an error 500 before. @ericof [#95](https://github.com/collective/tech-event/issues/95)
+- Stop telling anonymous visitors whether an email address is already registered. A registration with such an address gets the same answer as a new one, and the owner of the address gets an email saying there is already a registration for the event. The answer to an anonymous registration leaves out the registration code, which arrives by email. Logged-in users keep their specific messages. @ericof [#97](https://github.com/collective/tech-event/issues/97)
+- Fix adding Presenters, Venues and a SponsorsDB inside a Tech Event when multiple events are enabled. Nobody, not even a Manager, could add them. New Tech Events now grant these permissions, and so does enabling multiple events; the upgrade step to 1009 grants them on existing Tech Events. @ericof 
+- Rename the empty `__init__py` of the sponsors content package to `__init__.py`, so the package is a regular one. @ericof 
+
+
+### Internal:
+
+- Upgrade `plonegovbr.socialmedia` to 3.1.0. @ericof [#55](https://github.com/collective/tech-event/issues/55)
+- Move the add-on to `packages/collective-techevent`, with its own changelog and towncrier configuration, and `backend/` to a uv app that installs it. @ericof [#57](https://github.com/collective/tech-event/issues/57)
+- Upgrade the backend to Plone 6.2.4, the release the add-on is tested and released on. @ericof 
+
+
+### Documentation:
+
+- Fix the broken screenshots in the README. @ericof 
+
 ## 1.0.0b5 (2026-10-28)
 
 
