@@ -2,7 +2,8 @@
 # .venv, the environment of the backend, with uv. It does not need the add-on.
 graphviz
 jsonschema
-linkify-it-py
+# linkify-it-py 3.0.0 dropped the pretest() that markdown-it-py's linkify calls
+linkify-it-py<3
 myst-parser
 plone-sphinx-theme
 pytest
